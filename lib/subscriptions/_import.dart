@@ -100,6 +100,7 @@ class _SubscriptionImportScreenState extends State<SubscriptionImportScreen> {
     return switch (snapshot.connectionState) {
       ConnectionState.none || ConnectionState.waiting => const SizedBox.shrink(),
       ConnectionState.active => Column(crossAxisAlignment: CrossAxisAlignment.start, spacing: 8, children: [
+          // Still the only way to drop the 2023 look.
           // ignore: deprecated_member_use
           const LinearProgressIndicator(year2023: false),
           Text(l10n.imported_snapshot_data_users_so_far(snapshot.data.toString())),

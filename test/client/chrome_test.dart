@@ -62,6 +62,21 @@ void main() {
     });
   });
 
+  group('Header names', () {
+    test('Should name every header in lowercase, like Chrome', () async {
+      final loggedIn = await TwitterHeaders.getHeaders(null, {'Cookie': 'auth_token=secret'});
+      final headers = {...await _headersByRequest(), _loggedInRequest: loggedIn};
+
+      for (final MapEntry(key: request, value: names) in headers.entries) {
+        expect(
+          names.keys.where((name) => name != name.toLowerCase()),
+          isEmpty,
+          reason: 'The $request request should send its header names in lowercase, as Chrome does with X',
+        );
+      }
+    });
+  });
+
   group('Chrome identity', () {
     test('Should claim the same Chrome version in the user agent and in sec-ch-ua', () {
       final major = chromeFullVersion.split('.').first;

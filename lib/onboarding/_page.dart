@@ -36,6 +36,7 @@ class OnboardingPage extends StatelessWidget {
 
   /// Shown only while the step waits for something, at the same height as the space it takes otherwise
   Widget _progress() {
+    // Still the only way to drop the 2023 look.
     // ignore: deprecated_member_use
     return busy ? const LinearProgressIndicator(year2023: false) : const SizedBox(height: 4);
   }

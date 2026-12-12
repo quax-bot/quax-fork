@@ -545,6 +545,7 @@ class _FritterAppState extends State<FritterApp> {
                           prefix: (l10n) => l10n.something_broke_in_fritter,
                         );
 
+                    // Dependencies still on flutter/material read their theme and localizations from it.
                     // ignore: deprecated_member_use
                     return MaterialUiCompatibilityBridge(
                       child: SecureContentScope(

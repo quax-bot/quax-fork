@@ -33,8 +33,10 @@ class TwitterHeaders {
     final xClientTransactionIdHeader = await getXClientTransactionIdHeader(uri);
     return {
       ..._baseHeaders,
-      if (authHeader != null) ...Map<String, String>.from(authHeader),
-      ...?xClientTransactionIdHeader
+      // Chrome sends header names in lowercase, and http 1.7 no longer lowercases them.
+      if (authHeader != null)
+        ...Map<String, String>.from(authHeader).map((name, value) => MapEntry(name.toLowerCase(), value)),
+      ...?xClientTransactionIdHeader,
     };
   }
 }
