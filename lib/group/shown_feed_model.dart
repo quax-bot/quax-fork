@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' show setEquals;
 import 'package:flutter_triple/flutter_triple.dart';
 import 'package:http/http.dart' as http;
 import 'package:quax/client/client.dart';
@@ -16,7 +17,10 @@ class ShownFeedView {
   final bool loadingMore;
   final Object? bottomError;
 
-  const ShownFeedView(this.feed, {this.loadingMore = false, this.bottomError});
+  /// Whether the list holds posts of accounts the feed does not follow, until the next rebuild.
+  final bool hasUnrelatedPosts;
+
+  const ShownFeedView(this.feed, {this.loadingMore = false, this.bottomError, this.hasUnrelatedPosts = false});
 }
 
 /// The list of one view of a feed: built from the cache, rebuilt on demand, and going down page by page.
@@ -54,11 +58,12 @@ class ShownFeedModel extends Store<ShownFeedView> {
     _toldDuringReads.add(told);
     try {
       final cached = await cache.cachedPagesByChunk(feed.hashes);
+      final unrelated = await cache.chunksWithUnrelatedPosts(feed.hashes);
       // Only the latest rebuild shows, the one started after the others
       if (_destroyed || ticket != _rebuilds) return;
       final built = told.fold(feed.rebuild(cached), (built, event) => built.onChunkStored(event));
       // A new list drops the error at the bottom of the old one
-      update(ShownFeedView(built, loadingMore: state.loadingMore));
+      update(ShownFeedView(built, loadingMore: state.loadingMore, hasUnrelatedPosts: unrelated.isNotEmpty));
     } finally {
       _toldDuringReads.remove(told);
     }
@@ -68,14 +73,18 @@ class ShownFeedModel extends Store<ShownFeedView> {
 
   /// Follows the chunks the feed is made of now, without removing a post from the list.
   void withChunks(List<FeedChunk> chunks) {
+    final hashes = chunks.map((chunk) => chunk.hash).toSet();
+    if (setEquals(hashes, feed.hashes)) return;
     _chunks = {for (final chunk in chunks) chunk.hash: chunk};
     _showFeed(feed.withChunks(_chunks.keys.toSet()));
+    // A new chunk may already hold posts, shared with another feed
+    if (feed.shown.isEmpty) unawaited(rebuild());
   }
 
   /// Loads next pages until one shows a post, or no chunk has pages left.
   Future<void> loadMore() async {
     if (state.loadingMore || !feed.hasMore) return;
-    update(ShownFeedView(feed, loadingMore: true));
+    _setBottom(loadingMore: true);
     final shownBefore = feed.shown.length;
     Object? error;
     try {
@@ -86,7 +95,7 @@ class ShownFeedModel extends Store<ShownFeedView> {
     } catch (failure) {
       error = failure;
     }
-    if (!_destroyed) update(ShownFeedView(feed, bottomError: error));
+    if (!_destroyed) _setBottom(bottomError: error);
   }
 
   Future<void> _loadNextPage() async {
@@ -103,6 +112,7 @@ class ShownFeedModel extends Store<ShownFeedView> {
     final page = await fetchChunkPage(chunk, cursor, send: send);
     await cache.storeNextPage(chunk.hash, cursor, page);
     onAuthors(authorsOf(page.chains));
+    if (!_destroyed && containsUnrelatedTweets(chunk, page)) _showFeed(feed, hasUnrelatedPosts: true);
     return page;
   }
 
@@ -120,9 +130,24 @@ class ShownFeedModel extends Store<ShownFeedView> {
   /// Whether [event] brings posts to an empty list, which then fills itself.
   bool _fills(ChunkStored event) => feed.shown.isEmpty && feed.hashes.contains(event.hash) && event.addedIds.isNotEmpty;
 
-  /// Shows [next], keeping the loading or the error at the bottom of the list.
-  void _showFeed(ShownFeed next) =>
-      update(ShownFeedView(next, loadingMore: state.loadingMore, bottomError: state.bottomError));
+  /// Shows [next], keeping what the view tells besides the list.
+  void _showFeed(ShownFeed next, {bool? hasUnrelatedPosts}) => update(
+    ShownFeedView(
+      next,
+      loadingMore: state.loadingMore,
+      bottomError: state.bottomError,
+      hasUnrelatedPosts: hasUnrelatedPosts ?? state.hasUnrelatedPosts,
+    ),
+  );
+
+  void _setBottom({bool loadingMore = false, Object? bottomError}) => update(
+    ShownFeedView(
+      feed,
+      loadingMore: loadingMore,
+      bottomError: bottomError,
+      hasUnrelatedPosts: state.hasUnrelatedPosts,
+    ),
+  );
 
   @override
   Future<void> destroy() async {
@@ -131,6 +156,9 @@ class ShownFeedModel extends Store<ShownFeedView> {
     await super.destroy();
   }
 }
+
+/// The key of the view of the feed [groupId]: its tab, or the group opened over the tabs.
+String feedViewKey(String groupId, {required bool overTabs}) => '${overTabs ? 'over' : 'tab'}:$groupId';
 
 /// Keeps the list of each view of a feed for the session, so that coming back to a tab finds it as it was.
 class ShownFeedRegistry {

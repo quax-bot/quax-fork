@@ -49,6 +49,11 @@ class _Cache extends Fake implements FeedCache {
     return snapshot;
   }
 
+  Set<String> unrelated = {};
+
+  @override
+  Future<Set<String>> chunksWithUnrelatedPosts(Iterable<String> hashes) async => unrelated;
+
   @override
   Future<CachedPage?> cachedPageAfter(String hash, String cursor) async {
     await nextPageHeld?.future;
@@ -384,5 +389,55 @@ void main() {
     await model.rebuild();
 
     expect(model.state.bottomError, isNull, reason: 'The new list drops the error card of the old one');
+  });
+
+  test('F68 Should warn after a next page with posts of other accounts, until a rebuild', () async {
+    final cache = _Cache({
+      _chunk.hash: [
+        CachedPage([_post('a1', 1)], 'page2'),
+      ],
+    });
+    final model = await _open(cache);
+    expect(model.state.hasUnrelatedPosts, isFalse, reason: 'The cache holds only posts of the chunk');
+
+    await model.loadMore();
+    expect(model.state.hasUnrelatedPosts, isTrue, reason: 'X answered posts of accounts the chunk does not search');
+
+    await model.rebuild();
+    expect(model.state.hasUnrelatedPosts, isFalse, reason: 'The rebuild reads the warning from the cache again');
+  });
+
+  test('F43 Should fill an empty list with a chunk added that already holds posts', () async {
+    final other = SharedSearchFeedChunk([account('b')], includeReplies: true, includeRetweets: true);
+    final cache = _Cache({
+      other.hash: [
+        CachedPage([_post('b1', 1)], 'next'),
+      ],
+    });
+    final model = await _open(cache);
+
+    model.withChunks([other]);
+    await Future<void>.delayed(Duration.zero);
+
+    expect(model.feed.shown.map((chain) => chain.id), ['b1'],
+        reason: 'A new chunk may already hold posts, shared with another feed');
+  });
+
+  test('F41 Should not rebuild a list with posts when its chunks change', () async {
+    final other = SharedSearchFeedChunk([account('b')], includeReplies: true, includeRetweets: true);
+    final cache = _Cache({
+      _chunk.hash: [
+        CachedPage([_post('a1', 1)], 'next'),
+      ],
+      other.hash: [
+        CachedPage([_post('b1', 1)], 'next'),
+      ],
+    });
+    final model = await _open(cache);
+
+    model.withChunks([other]);
+    await Future<void>.delayed(Duration.zero);
+
+    expect(model.feed.shown.map((chain) => chain.id), ['a1'], reason: 'The list on screen stays until a rebuild');
   });
 }

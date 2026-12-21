@@ -328,6 +328,7 @@ class BackgroundRefreshModel extends Store<BackgroundRefreshState> {
         guestError: _guestError,
         neverLoaded: neverLoaded.map((chunk) => chunk.hash).toSet(),
         unloadable: neverLoaded.where((chunk) => !_canLoad(chunk)).map((chunk) => chunk.hash).toSet(),
+        known: true,
       ),
     );
   }

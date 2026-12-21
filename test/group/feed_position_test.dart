@@ -24,9 +24,8 @@ final _stored = Twitter.parseSearchTimeline(
 
 Future<void> _storeFeed(WidgetTester tester, {String? position}) => tester.runAsync(() async {
       final repository = await Repository.writable();
-      await storeChunkPage(repository, flutterDevChunk.hash,
-          TweetStatus(chains: _stored, cursorBottom: 'stored', cursorTop: null),
-          firstPage: true);
+      await FeedCache(Repository.writable)
+          .storeFirstPage(flutterDevChunk.hash, TweetStatus(chains: _stored, cursorBottom: 'stored', cursorTop: null));
       if (position != null) {
         await storeFeedPosition(repository, '-1', position);
       }

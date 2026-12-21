@@ -36,9 +36,6 @@ List<TweetChain> unseenChains(Iterable<TweetChain> chains, [Iterable<TweetChain>
   return chains.where((c) => seen.add(c.id)).toList();
 }
 
-Future<List<TweetChain>> readStoredChains(Database repository, String hash) async =>
-    (await readCachedPages(repository, hash)).expand((page) => page.chains).toList();
-
 /// The cached pages of the chunk [hash], in their order.
 Future<List<CachedPage>> readCachedPages(DatabaseExecutor database, String hash) async {
   final rows = await database.query(tableFeedGroupChunk, where: 'hash = ?', whereArgs: [hash], orderBy: 'rowid');
@@ -53,35 +50,6 @@ Map<String, Object?> _rowOf(String hash, CachedPage page) => {
   'cursor_bottom': page.cursor,
   'response': jsonEncode(page.chains.map((chain) => chain.toJson()).toList()),
 };
-
-/// Returns the cursor of the last page stored for this chunk.
-Future<String?> readChunkCursor(Database repository, String hash) async {
-  var rows = await repository.query(tableFeedGroupChunk,
-      columns: ['cursor_bottom'], where: 'hash = ?', whereArgs: [hash], orderBy: 'rowid DESC', limit: 1);
-  return rows.firstOrNull?['cursor_bottom'] as String?;
-}
-
-Future<void> storeChunkPage(Database repository, String hash, TweetStatus page, {required bool firstPage}) async {
-  if (firstPage) {
-    await repository.delete(tableFeedGroupChunk, where: 'hash = ?', whereArgs: [hash]);
-  }
-  await repository.insert(tableFeedGroupChunk, _rowOf(hash, CachedPage.fromResponse(page)));
-}
-
-/// Returns null when no chunk has a next page.
-String? feedCursorOf(Iterable<String?> chunkCursors) {
-  var cursor = chunkCursors.nonNulls.join(' ');
-  return cursor.isEmpty ? null : cursor;
-}
-
-/// Cached tweets for the given chunk [hashes], newest first.
-Future<List<TweetChain>> readCachedChainsForHashes(Database repository, Iterable<String> hashes) async {
-  var chains = <TweetChain>[];
-  for (var hash in hashes) {
-    chains.addAll(await readStoredChains(repository, hash));
-  }
-  return sortChainsNewestFirst(unseenChains(chains));
-}
 
 Future<String?> readFeedPosition(Database repository, String groupId) async {
   var rows = await repository.query(tableSubscriptionGroup,
@@ -214,6 +182,19 @@ class FeedCache {
           attemptedAt: _timeOf(row['attempted_at'] as int)!,
         ),
     };
+  }
+
+  /// The chunks among [hashes] whose last answer held posts of accounts they do not search.
+  Future<Set<String>> chunksWithUnrelatedPosts(Iterable<String> hashes) async {
+    final hashList = hashes.toList();
+    if (hashList.isEmpty) return {};
+    final rows = await (await _database()).query(
+      tableFeedGroupChunkRefresh,
+      columns: ['hash'],
+      where: '${_hashIn(hashList)} AND has_unrelated_posts = 1',
+      whereArgs: hashList,
+    );
+    return rows.map((row) => row['hash'] as String).toSet();
   }
 
   /// Notes that X answered the chunk [hash] at [at].

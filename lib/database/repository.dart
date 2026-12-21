@@ -42,8 +42,11 @@ class Repository {
   }
 
   static Future<Database> writable() async {
-    return openDatabase(databaseName);
+    return openDatabase(databaseName, onConfigure: _writeAhead);
   }
+
+  /// Lets the reads go on while a write runs, and the other way round.
+  static Future<void> _writeAhead(Database database) => database.setJournalMode('WAL');
 
   static MigrationPlan migrationPlan() {
     return MigrationPlan({
@@ -353,6 +356,7 @@ class Repository {
     final plan = migrationPlan();
     await openDatabase(
       databaseName,
+      onConfigure: _writeAhead,
       version: databaseVersion,
       onUpgrade: plan.call,
       onCreate: plan.call,

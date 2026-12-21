@@ -32,7 +32,6 @@ class GroupFeedShell extends StatefulWidget {
 class _GroupFeedShellState extends State<GroupFeedShell> with AutomaticKeepAliveClientMixin<GroupFeedShell> {
   late final GroupModel _groupModel;
   final FeedRefreshController _feedRefreshController = FeedRefreshController();
-  int _refreshCounter = 0;
   // Cached refs captured in didChangeDependencies — accessing the InheritedWidget
   // tree via context.read in dispose() triggers a framework warning, since
   // ancestors may already be unmounted by then.
@@ -65,14 +64,10 @@ class _GroupFeedShellState extends State<GroupFeedShell> with AutomaticKeepAlive
     }
   }
 
-  // Triggered when subscriptions or group memberships change. Refresh the group
-  // state and bump the counter to remount the body on its new chunks.
+  // Triggered when subscriptions or group memberships change: the feed follows its new chunks without losing its list
   void _onReload() {
     if (!mounted) return;
-    setState(() {
-      _groupModel.loadGroup();
-      _refreshCounter++;
-    });
+    _groupModel.loadGroup();
   }
 
   @override
@@ -108,10 +103,7 @@ class _GroupFeedShellState extends State<GroupFeedShell> with AutomaticKeepAlive
                 ),
               ];
             },
-            body: KeyedSubtree(
-              key: ValueKey(_refreshCounter),
-              child: widget.bodyBuilder(context),
-            ),
+            body: widget.bodyBuilder(context),
           ),
         );
       },

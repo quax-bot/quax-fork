@@ -232,4 +232,18 @@ void main() {
       expect(await cache.refreshTimes(), isEmpty, reason: 'An answer that comes after its chunk left every feed');
     });
   });
+
+  group('F68: the chunks that got posts of other accounts', () {
+    useFreshDatabase();
+
+    test('Should tell the chunks whose last answer held posts of other accounts', () async {
+      final cache = FeedCache(Repository.writable);
+      await cache.recordRefreshed('a', DateTime(2026), hasUnrelatedPosts: true);
+      await cache.recordRefreshed('b', DateTime(2026), hasUnrelatedPosts: false);
+
+      expect(await cache.chunksWithUnrelatedPosts(['a', 'b']), {'a'}, reason: 'Only a got posts of other accounts');
+      expect(await cache.chunksWithUnrelatedPosts(['b']), isEmpty, reason: 'b got only posts of its accounts');
+      expect(await cache.chunksWithUnrelatedPosts([]), isEmpty, reason: 'No chunk, no query');
+    });
+  });
 }

@@ -22,6 +22,9 @@ class BackgroundRefreshState {
   /// The chunks never loaded that no account can load anymore.
   final Set<String> unloadable;
 
+  /// Whether the refresh read the chunks of the feeds yet: before, nothing is known of them.
+  final bool known;
+
   const BackgroundRefreshState({
     this.accountErrors = const {},
     this.lastSuccess = const {},
@@ -29,5 +32,6 @@ class BackgroundRefreshState {
     this.guestError,
     this.neverLoaded = const {},
     this.unloadable = const {},
+    this.known = false,
   });
 }

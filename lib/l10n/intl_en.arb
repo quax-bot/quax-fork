@@ -446,7 +446,7 @@
   },
   "keep_feed_position": "Keep the feed position",
   "@keep_feed_position": {},
-  "keep_feed_position_description": "Feeds reopen where you left them, without loading new posts. Pull down to load them.",
+  "keep_feed_position_description": "Feeds reopen on the post you left them at.",
   "@keep_feed_position_description": {},
   "kind_accounts": "Accounts",
   "@kind_accounts": {
@@ -611,6 +611,24 @@
   "@new_badge": {},
   "new_group": "New group",
   "@new_group": {},
+  "new_posts_pill": "{count, plural, one{1 new post} other{{count} new posts}}",
+  "@new_posts_pill": {
+    "description": "Button on top of a feed: how many new posts came in since the list was built. Tapping it shows them.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "new_posts_pill_over_max": "{count}+ new posts",
+  "@new_posts_pill_over_max": {
+    "description": "The same button when more than count new posts came in",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "next": "Next",
   "@next": {},
   "no": "No",

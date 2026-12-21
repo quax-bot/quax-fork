@@ -67,14 +67,16 @@ class _GroupScreenState extends State<GroupScreen> {
       id: args.id,
       name: args.name,
       actions: const [],
+      overTabs: true,
     );
   }
 }
 
 class SubscriptionGroupScreenContent extends StatelessWidget {
   final String id;
+  final bool overTabs;
 
-  const SubscriptionGroupScreenContent({super.key, required this.id});
+  const SubscriptionGroupScreenContent({super.key, required this.id, this.overTabs = false});
 
   @override
   Widget build(BuildContext context) {
@@ -94,8 +96,7 @@ class SubscriptionGroupScreenContent extends StatelessWidget {
           group: group,
           chunks: chunks,
           header: feedLimitWarningOf(allChunks, chunks),
-          includeReplies: group.includeReplies,
-          includeRetweets: group.includeRetweets,
+          overTabs: overTabs,
         );
       },
     );
@@ -107,13 +108,15 @@ class SubscriptionGroupScreen extends StatelessWidget {
   final String id;
   final String name;
   final List<Widget>? actions;
+  final bool overTabs;
 
   const SubscriptionGroupScreen(
       {super.key,
       required this.scrollController,
       required this.id,
       required this.name,
-      this.actions});
+      this.actions,
+      this.overTabs = false});
 
   @override
   Widget build(BuildContext context) {
@@ -121,7 +124,7 @@ class SubscriptionGroupScreen extends StatelessWidget {
       scrollController: scrollController,
       groupId: id,
       titleBuilder: (context) => Text(name),
-      bodyBuilder: (context) => SubscriptionGroupScreenContent(id: id),
+      bodyBuilder: (context) => SubscriptionGroupScreenContent(id: id, overTabs: overTabs),
       actionsBuilder: (context) => defaultGroupActions(
         context,
         model: context.read<GroupModel>(),

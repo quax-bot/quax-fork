@@ -89,8 +89,16 @@ class GroupModel extends Store<SubscriptionGroupGet> {
             includeRetweets: false,
             includeReplies: false));
 
+  /// Reads the group, showing the loading only before it was first read, so that its feed stays on screen.
   Future<void> loadGroup() async {
-    await execute(() async => readSubscriptionGroup(await Repository.readOnly(), id));
+    if (state.id.isEmpty) {
+      return execute(() async => readSubscriptionGroup(await Repository.readOnly(), id));
+    }
+    try {
+      update(await readSubscriptionGroup(await Repository.readOnly(), id));
+    } catch (error) {
+      setError(error);
+    }
   }
 
   Future<void> toggleSubscriptionGroupIncludeReplies(bool value) =>
@@ -102,13 +110,17 @@ class GroupModel extends Store<SubscriptionGroupGet> {
   Future<void> toggleMainFeedIncludeGroupMembers(bool value) =>
       _saveFilter('include_group_members', value, () => state.includeGroupMembers = value);
 
+  /// Saves a filter of the group without showing the loading, so that its feed stays on screen.
   Future<void> _saveFilter(String column, bool value, void Function() applyToState) async {
-    await execute(() async {
+    try {
       await (await Repository.writable())
-          .rawUpdate('UPDATE $tableSubscriptionGroup SET $column = ? WHERE id = ?', [value, state.id]);
+          .rawUpdate('UPDATE $tableSubscriptionGroup SET $column = ? WHERE id = ?', [value ? 1 : 0, state.id]);
       applyToState();
-      return state;
-    });
+      // The state is changed in place
+      update(state, force: true);
+    } catch (error) {
+      setError(error);
+    }
     FeedChunksChanged.emit();
   }
 }

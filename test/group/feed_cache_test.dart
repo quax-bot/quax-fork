@@ -26,14 +26,4 @@ void main() {
           reason: 'A tweet a previous page already listed should not come again at the bottom of the feed');
     });
   });
-
-  group('feedCursorOf()', () {
-    test('Should end the feed when no chunk has a next page', () {
-      expect(feedCursorOf([null, null]), isNull, reason: 'There is nothing more to load');
-    });
-
-    test('Should go on while one chunk has a next page', () {
-      expect(feedCursorOf([null, 'next']), isNotNull, reason: 'The chunk with a cursor still has tweets to load');
-    });
-  });
 }

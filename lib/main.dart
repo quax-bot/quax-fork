@@ -31,6 +31,7 @@ import 'package:quax/group/group_model.dart';
 import 'package:quax/group/group_screen.dart';
 import 'package:quax/group/refresh/background_refresh_model.dart';
 import 'package:quax/group/refresh/shown_feed_id.dart';
+import 'package:quax/group/shown_feed_model.dart';
 import 'package:quax/home/_feed.dart';
 import 'package:quax/home/home_model.dart';
 import 'package:quax/home/home_screen.dart';
@@ -334,8 +335,18 @@ Future<void> main() async {
     FeedChunksChanged.changes.listen((_) => feedCache.purgeOrphans());
     unawaited(feedCache.purgeOrphans());
     final shownFeedId = ShownFeedId();
-    // Not started yet: the feeds still load themselves
     final backgroundRefresh = _backgroundRefresh(feedCache, shownFeedId, homeModel, subscriptionsModel, prefService);
+    // Starts the loop once the accounts are read, without making the launch wait for them
+    unawaited(
+      getAccounts()
+          .then((_) {}, onError: (Object error) => log('Could not read the accounts', error: error))
+          .then((_) {
+            final started = backgroundRefresh.start(WidgetsBinding.instance.lifecycleState);
+            // Follows each change from now on, even those that come while the loop reads the feeds
+            AppLifecycleListener(onStateChange: backgroundRefresh.lifecycleChanged);
+            return started;
+          }),
+    );
 
     await _decideOnboarding(prefService, subscriptionsModel);
 
@@ -354,6 +365,7 @@ Future<void> main() async {
             Provider(create: (context) => feedCache),
             Provider(create: (context) => shownFeedId),
             Provider(create: (context) => backgroundRefresh),
+            Provider(create: (context) => ShownFeedRegistry()),
             Provider(create: (context) => groupMembershipsModel),
             Provider(create: (context) => BackInterceptors()),
             Provider(create: (context) => releaseNotesModel),

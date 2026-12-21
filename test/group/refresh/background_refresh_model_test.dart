@@ -653,6 +653,15 @@ void main() {
   });
 
   group('F43, F55, F64: what the refresh tells the screens', () {
+    test('Should tell once it read the chunks of the feeds', () {
+      fakeAsync((async) {
+        final loop = _startLoop(async, state: null);
+
+        expect(loop.model.state.known, isTrue,
+            reason: 'An empty feed then trusts the refresh to tell the chunks X never answered');
+      });
+    });
+
     test('Should tell the error of an account, and drop it once the account succeeds', () {
       fakeAsync((async) {
         var failing = true;
