@@ -103,6 +103,9 @@ class CachedPage {
   CachedPage.fromResponse(TweetStatus page) : this(page.chains, page.chains.isEmpty ? null : page.cursorBottom);
 }
 
+DateTime? _timeOf(int? milliseconds) =>
+    milliseconds == null ? null : DateTime.fromMillisecondsSinceEpoch(milliseconds);
+
 String _hashIn(List<String> hashes) => 'hash IN (${List.filled(hashes.length, '?').join(', ')})';
 
 Set<String> _idsOf(List<CachedPage> pages) => pages.expand((page) => page.chains).map((chain) => chain.id).toSet();
@@ -151,7 +154,11 @@ class ChunkStored {
 
 enum ChunkStoredKind { firstPage, nextPage }
 
-/// Reads and writes the cached pages of the feed chunks. Each write is a transaction, and is announced on [stored].
+/// When X last answered a chunk, and when it was last asked for. A chunk without times was never loaded.
+typedef RefreshTimes = ({DateTime? refreshedAt, DateTime attemptedAt});
+
+/// Reads and writes the cached pages and the refresh times of the feed chunks. Each write is a transaction, and
+/// each page stored is announced on [stored].
 class FeedCache {
   final Future<Database> Function() _database;
   final _stored = StreamController<ChunkStored>.broadcast();
@@ -195,6 +202,41 @@ class FeedCache {
       _stored.add(ChunkStored(hash, addedIds, ChunkStoredKind.nextPage));
     }
     return true;
+  }
+
+  /// When X last answered each chunk, and when each was last asked for.
+  Future<Map<String, RefreshTimes>> refreshTimes() async {
+    final rows = await (await _database()).query(tableFeedGroupChunkRefresh);
+    return {
+      for (final row in rows)
+        row['hash'] as String: (
+          refreshedAt: _timeOf(row['refreshed_at'] as int?),
+          attemptedAt: _timeOf(row['attempted_at'] as int)!,
+        ),
+    };
+  }
+
+  /// Notes that X answered the chunk [hash] at [at].
+  Future<void> recordRefreshed(String hash, DateTime at, {required bool hasUnrelatedPosts}) => _recordTimes(hash, {
+    'refreshed_at': at.millisecondsSinceEpoch,
+    'attempted_at': at.millisecondsSinceEpoch,
+    'has_unrelated_posts': hasUnrelatedPosts ? 1 : 0,
+  });
+
+  /// Notes that the chunk [hash] was asked for at [at], and X did not answer it.
+  Future<void> recordFailedAttempt(String hash, DateTime at) =>
+      _recordTimes(hash, {'attempted_at': at.millisecondsSinceEpoch});
+
+  Future<void> _recordTimes(String hash, Map<String, Object> values) async {
+    final database = await _database();
+    await database.transaction((transaction) async {
+      if (!_isLive(hash)) return;
+      // Older versions of SQLite on Android have no upsert
+      final updated = await transaction.update(tableFeedGroupChunkRefresh, values, where: 'hash = ?', whereArgs: [hash]);
+      if (updated == 0) {
+        await transaction.insert(tableFeedGroupChunkRefresh, {'hash': hash, ...values});
+      }
+    });
   }
 
   /// The page cached after the page of the chunk [hash] that ends at [cursor], if there is one.

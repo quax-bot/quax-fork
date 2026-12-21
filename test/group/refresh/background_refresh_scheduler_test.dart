@@ -6,6 +6,7 @@ import 'package:http/http.dart' as http;
 import 'package:quax/client/account_endpoint_status.dart';
 import 'package:quax/client/request_regulator.dart';
 import 'package:quax/database/entities.dart';
+import 'package:quax/group/feed_cache.dart';
 import 'package:quax/group/refresh/background_refresh_pacer.dart';
 import 'package:quax/group/refresh/background_refresh_scheduler.dart';
 

@@ -172,4 +172,64 @@ void main() {
       }, reason: 'Each chunk gets its own pages, and a chunk never loaded has none');
     });
   });
+
+  group('F19, F20, F68: the cache keeps when each chunk was refreshed and tried', () {
+    useFreshDatabase();
+
+    final morning = DateTime(2026, 12, 21, 9);
+    final noon = DateTime(2026, 12, 21, 12);
+
+    test('Should keep when X last answered a chunk', () async {
+      final cache = FeedCache(Repository.writable);
+
+      await cache.recordRefreshed('chunk', morning, hasUnrelatedPosts: false);
+
+      expect(await cache.refreshTimes(), {
+        'chunk': (refreshedAt: morning, attemptedAt: morning),
+      }, reason: 'An answer, with or without posts, counts as a refresh and as an attempt');
+    });
+
+    test('Should keep when a chunk was last tried, apart from its last refresh', () async {
+      final cache = FeedCache(Repository.writable);
+      await cache.recordRefreshed('chunk', morning, hasUnrelatedPosts: false);
+
+      await cache.recordFailedAttempt('chunk', noon);
+
+      expect(await cache.refreshTimes(), {
+        'chunk': (refreshedAt: morning, attemptedAt: noon),
+      }, reason: 'A chunk in error waits like one just refreshed, and still knows when it last loaded');
+    });
+
+    test('Should keep a failed attempt of a chunk never loaded', () async {
+      final cache = FeedCache(Repository.writable);
+
+      await cache.recordFailedAttempt('chunk', noon);
+
+      expect(await cache.refreshTimes(), {
+        'chunk': (refreshedAt: null, attemptedAt: noon),
+      }, reason: 'The chunk was tried, but X never answered it');
+    });
+
+    test('Should keep whether the last answer held unrelated posts', () async {
+      final cache = FeedCache(Repository.writable);
+      await cache.recordRefreshed('chunk', morning, hasUnrelatedPosts: false);
+
+      await cache.recordRefreshed('chunk', noon, hasUnrelatedPosts: true);
+      await cache.recordFailedAttempt('chunk', noon);
+
+      final rows = await (await Repository.readOnly()).query(tableFeedGroupChunkRefresh);
+      expect(rows.single['has_unrelated_posts'], 1,
+          reason: 'Only the last answer counts, and a failed attempt leaves it as it was');
+    });
+
+    test('Should keep no time for a chunk no feed is made of anymore', () async {
+      final cache = FeedCache(Repository.writable);
+      await cache.purgeOrphans();
+
+      await cache.recordRefreshed('unsubscribed', noon, hasUnrelatedPosts: false);
+      await cache.recordFailedAttempt('unsubscribed', noon);
+
+      expect(await cache.refreshTimes(), isEmpty, reason: 'An answer that comes after its chunk left every feed');
+    });
+  });
 }

@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:quax/client/account_endpoint_status.dart';
 import 'package:quax/client/request_regulator.dart';
 import 'package:quax/database/entities.dart';
+import 'package:quax/group/feed_cache.dart';
 import 'package:quax/group/refresh/background_refresh_pacer.dart';
 import 'package:quax/utils/iterables.dart';
 
@@ -17,9 +18,6 @@ class RefreshChunk {
 
   const RefreshChunk(this.hash, this.endpoint, this.feeds);
 }
-
-/// When X last answered a chunk, and when it was last asked for. A chunk without times was never loaded.
-typedef RefreshTimes = ({DateTime? refreshedAt, DateTime attemptedAt});
 
 enum RefreshMode { catchUp, normal }
 
