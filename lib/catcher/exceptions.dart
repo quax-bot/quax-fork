@@ -42,18 +42,6 @@ class RateLimitedException with SyntheticException implements Exception {
   String toString() => 'Rate limited until $availableAt';
 }
 
-/// A feed that could only partly load because some of its searches were rate
-/// limited: [loaded] of its [total] subscriptions could be loaded.
-class FeedRateLimitedException extends RateLimitedException {
-  final int loaded;
-  final int total;
-
-  FeedRateLimitedException(super.availableAt, {required this.loaded, required this.total});
-
-  @override
-  String toString() => 'Feed rate limited until $availableAt, $loaded/$total subscriptions loaded';
-}
-
 /// Thrown when X answers 401: it no longer accepts the session of the account, e.g. after a logout on x.com.
 class SessionRejectedException with SyntheticException implements Exception {
   final String? screenName;

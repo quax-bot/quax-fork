@@ -25,7 +25,6 @@ import 'package:quax/tweet/video_controller_pool.dart';
 import 'package:quax/tweet/video_player_budget.dart';
 import 'package:quax/group/feed_cache.dart';
 import 'package:quax/group/feed_chunks_changed.dart';
-import 'package:quax/group/feed_limit.dart';
 import 'package:quax/group/feed_source.dart';
 import 'package:quax/group/group_model.dart';
 import 'package:quax/group/group_screen.dart';
@@ -211,7 +210,6 @@ BackgroundRefreshModel _backgroundRefresh(
   ShownFeedId shownFeedId,
   HomeModel homeModel,
   SubscriptionsModel subscriptionsModel,
-  BasePrefService prefs,
 ) {
   final mockX = mockXServer.isNotEmpty;
   final mockAccount = Account(id: 'mock', authHeader: '{}', screenName: 'mock');
@@ -228,7 +226,7 @@ BackgroundRefreshModel _backgroundRefresh(
         : RegulatedFetch.instance,
     accounts: mockX ? () => [mockAccount] : () => knownAccounts,
     accountsChanged: accountsChanged,
-    feeds: () async => readLoadedChunks(await Repository.readOnly(), limitLifted: feedLimitLifted(prefs)),
+    feeds: () async => readFeedChunks(await Repository.readOnly()),
     shownFeed: shownFeedId,
     tabFeeds: () => homeModel.state
         .where((page) => page.selected)
@@ -335,7 +333,7 @@ Future<void> main() async {
     FeedChunksChanged.changes.listen((_) => feedCache.purgeOrphans());
     unawaited(feedCache.purgeOrphans());
     final shownFeedId = ShownFeedId();
-    final backgroundRefresh = _backgroundRefresh(feedCache, shownFeedId, homeModel, subscriptionsModel, prefService);
+    final backgroundRefresh = _backgroundRefresh(feedCache, shownFeedId, homeModel, subscriptionsModel);
     // Starts the loop once the accounts are read, without making the launch wait for them
     unawaited(
       getAccounts()

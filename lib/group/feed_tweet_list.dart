@@ -33,7 +33,6 @@ const double _postsTopPadding = 4;
 /// The list of a feed: its cache on screen, rebuilt by a pull or the pill, never sending a request but for next pages.
 class FeedTweetList extends StatefulWidget {
   final ShownFeedModel model;
-  final Widget? header;
   final String emptyMessage;
 
   /// The post to open the list on, when the user keeps the feed position.
@@ -44,7 +43,6 @@ class FeedTweetList extends StatefulWidget {
     super.key,
     required this.model,
     required this.emptyMessage,
-    this.header,
     this.initialTopItem,
     this.onTopItemChanged,
   });
@@ -332,7 +330,6 @@ class _FeedTweetListState extends State<FeedTweetList> with SingleTickerProvider
         view.hasUnrelatedPosts &&
         !(PrefService.of(context).get<bool>(optionDisableWarningsForUnrelatedPostsInFeed) ?? false);
     final top = [
-      if (widget.header case final header?) SliverToBoxAdapter(child: header),
       if (warnUnrelated) const SliverToBoxAdapter(child: UnrelatedTweetsWarning()),
       const SliverToBoxAdapter(child: ReleaseNotesBanner()),
       // Above the newest post only, so that the list keeps its heights when laid out from another post

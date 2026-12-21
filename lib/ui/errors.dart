@@ -305,14 +305,6 @@ class ErrorCard extends StatelessWidget {
           details: l10n.session_rejected_message,
           primary: _PrimaryAction.logIn,
         ),
-      FeedRateLimitedException(:final availableAt, :final loaded, :final total) => (
-          icon: Icons.hourglass_empty,
-          title: l10n.feed_rate_limited_title,
-          details: availableAt == null
-              ? l10n.feed_rate_limited_message(loaded.toString(), total.toString())
-              : l10n.feed_rate_limited_until_message(_time(availableAt), loaded.toString(), total.toString()),
-          primary: _PrimaryAction.addAccount,
-        ),
       RateLimitedException(:final availableAt) => (
           icon: Icons.hourglass_empty,
           title: availableAt == null ? l10n.rate_limited_title : l10n.rate_limited_until_title(_time(availableAt)),

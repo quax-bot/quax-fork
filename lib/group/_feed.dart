@@ -21,7 +21,6 @@ import 'package:provider/provider.dart';
 class SubscriptionGroupFeed extends StatefulWidget {
   final SubscriptionGroupGet group;
   final List<FeedChunk> chunks;
-  final Widget? header;
 
   /// Whether the group shows over the tabs, apart from its tab, so that each keeps its own list.
   final bool overTabs;
@@ -30,7 +29,6 @@ class SubscriptionGroupFeed extends StatefulWidget {
     super.key,
     required this.group,
     required this.chunks,
-    this.header,
     this.overTabs = false,
   });
 
@@ -92,7 +90,6 @@ class _SubscriptionGroupFeedState extends State<SubscriptionGroupFeed> {
       body: TweetContextScope(
         child: FeedTweetList(
           model: _model,
-          header: widget.header,
           emptyMessage: L10n.of(context).could_not_find_any_tweets_from_the_last_7_days,
           initialTopItem: _position,
           onTopItemChanged: keepPosition ? _storePosition : null,
