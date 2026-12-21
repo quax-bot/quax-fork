@@ -49,6 +49,7 @@ class RegulatedFetch {
   final AccountEndpointStatus status;
   final DateTime Function() now;
   int _sent = 0;
+  final _successes = StreamController<RequestSucceeded>.broadcast();
 
   RegulatedFetch({
     required this.accounts,
@@ -87,10 +88,38 @@ class RegulatedFetch {
     throw RateLimitedException(await _earliestReset(request.endpoint));
   }
 
+  /// The number of the last request sent: each request sent gets the next one.
+  int get lastSent => _sent;
+
+  /// Tells each answer of X that is a success, for the account and endpoint it came on.
+  Stream<RequestSucceeded> get successes => _successes.stream;
+
+  /// Sends [uri] as a request of the user with [account], at the pace of the regulator, and tells [onSent] its number.
+  /// Throws [AccountGoneException] when the account was deleted meanwhile, and [RateLimitedException] without sending
+  /// when it has no credit left on the endpoint.
+  Future<http.Response> sendAs(Account account, Uri uri, {void Function(int sent)? onSent}) async {
+    if (mockXServer.isNotEmpty) {
+      onSent?.call(++_sent);
+      return _sendToMock(uri);
+    }
+    final request = _Request(uri, null, requestTimeout);
+    await _waitUntil(regulator.reserve(request.of(account), RequestOrigin.user, now()));
+    // A new login during the wait gives the account a new id
+    final saved = await _saved(account);
+    if (saved == null) throw AccountGoneException();
+    if (!status.hasCredit(request.of(saved), now())) throw RateLimitedException(await _earliestReset(request.endpoint));
+    final answer = _sendWith(saved, request);
+    // The request got its number before the first await of the send
+    onSent?.call(_sent);
+    return answer;
+  }
+
   /// Sends [uri] for the background refresh with [account], at once: the caller checked the account and reserved its
   /// turn. Throws [AccountGoneException] when the account was deleted before X answered.
   Future<http.Response> sendInBackground(Account account, Uri uri) async {
     if (mockXServer.isNotEmpty) {
+      // Numbered like any request, so that an answer of the mock of X drops the card of an earlier failure
+      _sent++;
       return _sendToMock(uri);
     }
     final accountEndpoint = AccountEndpoint(account: accountKey(account), endpoint: uri.path);
@@ -151,6 +180,9 @@ class RegulatedFetch {
     // It would bring back a deleted account
     if (stillSaved) {
       status.record(accountEndpoint, response, sent: sent, now: now(), loginId: account.id);
+      if (response.statusCode >= 200 && response.statusCode < 300) {
+        _successes.add((accountEndpoint: accountEndpoint, sent: sent));
+      }
     }
     return (response: response, stillSaved: stillSaved);
   }
@@ -201,3 +233,6 @@ Future<http.Response> _sendToX(Uri uri, {Map<String, String>? headers, Account? 
         log: RegulatedFetch.log,
         authHeader: json.decode(account.authHeader),
       );
+
+/// A success of X for [accountEndpoint], on the request numbered [sent].
+typedef RequestSucceeded = ({AccountEndpoint accountEndpoint, int sent});

@@ -314,6 +314,19 @@
       }
     }
   },
+  "feeds_could_not_be_refreshed": "The feeds could not be refreshed",
+  "@feeds_could_not_be_refreshed": {
+    "description": "Above an error card: the background refresh of the feeds failed, the same way for every account"
+  },
+  "feeds_could_not_be_refreshed_with": "The feeds could not be refreshed with {account}",
+  "@feeds_could_not_be_refreshed_with": {
+    "description": "Above an error card: the background refresh of the feeds failed with this X account (account is like @name)",
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
   "filters": "Filters",
   "@filters": {},
   "finish": "Finish",
@@ -474,6 +487,15 @@
   "@language_subtitle": {},
   "large": "Large",
   "@large": {},
+  "last_successful_refresh": "Last successful refresh: {time}",
+  "@last_successful_refresh": {
+    "description": "After the error of an account: when the feeds were last refreshed with it (time is like '5 minutes ago')",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "let_the_developers_know_if_something_is_broken": "Let the developers know if something's broken",
   "@let_the_developers_know_if_something_is_broken": {},
   "licenses": "Licenses",
@@ -1134,6 +1156,15 @@
   "subscribers_only_post_of_author": "Post reserved for the author's subscribers",
   "@subscribers_only_post_of_author": {
     "description": "On a post X hides entirely as reserved to subscribers, without telling who wrote it"
+  },
+  "subscription_could_not_be_loaded": "{name} could not be loaded",
+  "@subscription_could_not_be_loaded": {
+    "description": "Above an error card: a subscription of the feed (an account, a list or a community, by its name) could not be loaded",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   },
   "subscriptions": "Subscriptions",
   "@subscriptions": {},

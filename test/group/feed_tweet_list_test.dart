@@ -194,7 +194,15 @@ void main() {
         known: true,
         neverLoaded: {flutterDevChunk.hash},
         unloadable: {flutterDevChunk.hash},
-        chunkErrors: {flutterDevChunk.hash: NotFoundException()},
+        chunkErrors: {
+          flutterDevChunk.hash: (
+            error: NotFoundException(),
+            hash: flutterDevChunk.hash,
+            account: 'alice',
+            endpoint: searchTimelinePath,
+            sent: 1,
+          ),
+        },
       ),
     );
 
@@ -290,5 +298,59 @@ void main() {
       tester.getTopLeft(find.byType(CustomScrollView)).dy + 4,
       reason: 'The post kept left the cache, so the list opens on its newest post',
     );
+  });
+
+  testWidgets('F55 Should keep the cards of the refresh above the posts, without moving them', (tester) async {
+    await _show(
+      tester,
+      _Cache(_cached(_posts)),
+      refresh: BackgroundRefreshState(
+        known: true,
+        accountErrors: {
+          'alice': (
+            error: NotFoundException(),
+            hash: flutterDevChunk.hash,
+            account: 'alice',
+            endpoint: searchTimelinePath,
+            sent: 1,
+          ),
+        },
+      ),
+    );
+
+    expect(
+      tester.getTopLeft(find.byWidgetPredicate((w) => w is TweetConversation && w.id == _posts.first.id)).dy,
+      tester.getTopLeft(find.byType(CustomScrollView)).dy + 4,
+      reason: 'The newest post stays at the top of the screen',
+    );
+    await tester.drag(find.byType(CustomScrollView), const Offset(0, 300));
+    await tester.pump();
+    expect(find.byType(ErrorCard), findsOneWidget, reason: 'The card shows when the user scrolls up');
+  });
+
+  testWidgets('F43 Should show the card of an account in place of an empty list', (tester) async {
+    await _show(
+      tester,
+      _Cache({}),
+      refresh: BackgroundRefreshState(
+        known: true,
+        neverLoaded: {flutterDevChunk.hash},
+        unloadable: {flutterDevChunk.hash},
+        accountErrors: {
+          'alice': (
+            error: NotFoundException(),
+            hash: flutterDevChunk.hash,
+            account: 'alice',
+            endpoint: searchTimelinePath,
+            sent: 1,
+          ),
+        },
+      ),
+    );
+
+    expect(find.byType(ErrorCard), findsOneWidget, reason: 'X refused alice, the only account');
+    expect(find.textContaining('@alice'), findsOneWidget,
+        reason: 'The cards of the refresh name the account, in place of the empty list');
+    expect(find.text('Nothing here'), findsNothing, reason: 'The feed is not empty, it could not load');
   });
 }

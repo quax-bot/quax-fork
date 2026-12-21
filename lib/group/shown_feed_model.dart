@@ -45,6 +45,8 @@ class ShownFeedModel extends Store<ShownFeedView> {
 
   ShownFeed get feed => state.feed;
 
+  List<FeedChunk> get chunks => _chunks.values.toList();
+
   /// Builds the list from the cache, without any request, then follows the writes to the cache.
   Future<void> open() async {
     _storedSubscription = cache.stored.listen(_onStored);

@@ -583,4 +583,45 @@ void main() {
       });
     });
   });
+
+  group('F57, F58: what the cards of the refresh need', () {
+    test('Should tell the successes of X, and only them', () async {
+      install(ScriptedX(answer: (uri, _) => uri.queryParameters['fail'] == null ? xResponse(200) : xResponse(503)));
+      final told = <RequestSucceeded>[];
+      final subscription = x!.fetch.successes.listen(told.add);
+      addTearDown(subscription.cancel);
+
+      await x!.fetch.get(searchUri.replace(queryParameters: {'fail': '1'}));
+      await x!.fetch.get(searchUri);
+      await pumpEventQueue();
+
+      expect(told.map((success) => success.accountEndpoint), [aliceSearch], reason: 'Only the second search worked');
+      expect(told.single.sent, 2, reason: 'A card goes only for a success sent after its failure');
+    });
+
+    test('Should send a request of the user with the account asked for', () async {
+      install(ScriptedX(accounts: [alice, bob]));
+
+      await x!.fetch.sendAs(bob, searchUri);
+
+      expect(x!.sent.single.account, 'bob', reason: 'Retry sends with the account that failed');
+    });
+
+    test('Should not send with an account deleted meanwhile', () async {
+      install(ScriptedX(accounts: [alice]));
+      x!.accounts = [];
+
+      await expectLater(x!.fetch.sendAs(alice, searchUri), throwsA(isA<AccountGoneException>()),
+          reason: 'A deleted account sends nothing');
+    });
+  });
+
+  test('Should send no retry with an account out of credits', () async {
+    install(ScriptedX(answer: (_, _) => xResponse(200, remaining: 0, resetIn: const Duration(minutes: 15))));
+    await fetch();
+
+    await expectLater(x!.fetch.sendAs(alice, searchUri), throwsA(isA<RateLimitedException>()),
+        reason: 'X would answer 429');
+    expect(x!.sent, hasLength(1), reason: 'Only the first search left');
+  });
 }

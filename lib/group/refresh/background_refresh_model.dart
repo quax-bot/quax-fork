@@ -56,9 +56,10 @@ class BackgroundRefreshModel extends Store<BackgroundRefreshState> {
   Map<String, String> _logins = {};
   // Without account, one search is tried as a guest each time the app shows
   bool _guestSearchDue = false;
-  final Map<String, AccountRefreshError> _accountErrors = {};
+  final Map<String, RefreshFailure> _accountErrors = {};
   final Map<String, DateTime> _lastSuccess = {};
-  final Map<String, Object> _chunkErrors = {};
+  final Map<String, RefreshFailure> _chunkErrors = {};
+  final Set<String> _retrying = {};
   Object? _guestError;
 
   BackgroundRefreshModel({
@@ -78,7 +79,8 @@ class BackgroundRefreshModel extends Store<BackgroundRefreshState> {
     _logins = _loginsOf(accounts());
     _subscriptions
       ..add(FeedChunksChanged.changes.listen((_) => _reloadChunks()))
-      ..add(accountsChanged.listen((_) => _onAccountsChanged()));
+      ..add(accountsChanged.listen((_) => _onAccountsChanged()))
+      ..add(fetch.successes.listen(_onSuccess));
     _stopObservingShownFeed = shownFeed.observer(onState: (_) => _catchUp());
     lifecycleChanged(lifecycleState);
     await _reloadChunks();
@@ -151,6 +153,8 @@ class BackgroundRefreshModel extends Store<BackgroundRefreshState> {
       if (!logins.containsKey(key)) {
         fetch.status.forget(key);
         _lastSuccess.remove(key);
+        // A deleted account takes its cards away, those of its chunks too
+        _chunkErrors.removeWhere((_, failure) => failure.account == key);
       }
     }
     _logins = logins;
@@ -209,6 +213,7 @@ class BackgroundRefreshModel extends Store<BackgroundRefreshState> {
     final accountEndpoint = AccountEndpoint(account: accountKey(plan.account), endpoint: plan.chunk.endpoint);
     final canSend =
         _running &&
+        !_chunksInFlight.contains(plan.chunk.hash) &&
         account != null &&
         !fetch.status.isRefused(accountEndpoint, loginId: account.id) &&
         backgroundMayUseCredit(fetch.status.limitOf(accountEndpoint, now)) &&
@@ -235,6 +240,8 @@ class BackgroundRefreshModel extends Store<BackgroundRefreshState> {
         return checkStatusCode(response);
       },
     );
+    // The request left before the first await of fetchChunkPage, with this number
+    final sent = fetch.lastSent;
     // A request that timed out stays in flight until X answers it, as Dart cannot cancel it
     request.whenComplete(() {
       _chunksInFlight.remove(chunk.hash);
@@ -244,17 +251,23 @@ class BackgroundRefreshModel extends Store<BackgroundRefreshState> {
     request
         .timeout(requestTimeout)
         .then(
-          (page) => _onPage(plan, chunk, accountEndpoint, page),
-          onError: (Object error) => _onFailure(plan, accountEndpoint, error, reachedX: reachedX),
+          (page) => _onPage(plan, chunk, accountEndpoint, page, sent: sent),
+          onError: (Object error) => _onFailure(plan, accountEndpoint, error, reachedX: reachedX, sent: sent),
         )
         .catchError(
           (Object error, StackTrace stackTrace) => _log.severe('Could not note an answer', error, stackTrace),
         );
   }
 
-  Future<void> _onPage(PlannedRefresh plan, FeedChunk chunk, AccountEndpoint accountEndpoint, TweetStatus page) async {
+  Future<void> _onPage(
+    PlannedRefresh plan,
+    FeedChunk chunk,
+    AccountEndpoint accountEndpoint,
+    TweetStatus page, {
+    required int sent,
+  }) async {
     if (page.chains.isEmpty && page.error != null) {
-      return _onFailure(plan, accountEndpoint, page.error!, reachedX: true);
+      return _onFailure(plan, accountEndpoint, page.error!, reachedX: true, sent: sent);
     }
     final now = _now();
     _spend(plan, accountEndpoint, now);
@@ -262,7 +275,9 @@ class BackgroundRefreshModel extends Store<BackgroundRefreshState> {
     // A login replaced since tells nothing of the new one
     final currentLogin = _logins[accountEndpoint.account] == plan.account.id;
     if (currentLogin) _lastSuccess[accountEndpoint.account] = now;
-    if (currentLogin && _accountErrors[accountEndpoint.account]?.endpoint == accountEndpoint.endpoint) {
+    final failure = _accountErrors[accountEndpoint.account];
+    // Under the mock of X, which tells no success, the answers of the refresh drop the cards themselves
+    if (currentLogin && failure?.endpoint == accountEndpoint.endpoint && sent > failure!.sent) {
       _accountErrors.remove(accountEndpoint.account);
     }
     final stored = _noteAnswer(chunk, page, now);
@@ -285,13 +300,14 @@ class BackgroundRefreshModel extends Store<BackgroundRefreshState> {
     AccountEndpoint accountEndpoint,
     Object error, {
     required bool reachedX,
+    required int sent,
   }) async {
     if (error is AccountGoneException) return;
     final timedOut = error is TimeoutException;
     // The request could not leave: no attempt is noted and the budget is kept, but the account shows the error
     if (!reachedX && !timedOut) {
       _offline = true;
-      _noteError(plan.chunk.hash, accountEndpoint, error, loginId: plan.account.id);
+      _noteError(plan.chunk.hash, accountEndpoint, error, loginId: plan.account.id, sent: sent);
       return _replan();
     }
     final now = _now();
@@ -302,20 +318,79 @@ class BackgroundRefreshModel extends Store<BackgroundRefreshState> {
     if (rateLimited) return _replan();
     final hash = plan.chunk.hash;
     _times[hash] = (refreshedAt: _times[hash]?.refreshedAt, attemptedAt: now);
-    _noteError(hash, accountEndpoint, error, loginId: plan.account.id);
+    _noteError(hash, accountEndpoint, error, loginId: plan.account.id, sent: sent);
     _replan();
     await cache.recordFailedAttempt(hash, now);
   }
 
-  void _noteError(String hash, AccountEndpoint accountEndpoint, Object error, {required String loginId}) {
+  void _noteError(
+    String hash,
+    AccountEndpoint accountEndpoint,
+    Object error, {
+    required String loginId,
+    required int sent,
+  }) {
     // The error of a login the user replaced since would bring back a card just dropped
     if (_logins[accountEndpoint.account] != loginId) return;
+    final failure = (
+      error: error,
+      hash: hash,
+      account: accountEndpoint.account,
+      endpoint: accountEndpoint.endpoint,
+      sent: sent,
+    );
     if (isChunkError(error)) {
-      _chunkErrors[hash] = error;
+      _chunkErrors[hash] = failure;
     } else {
-      _accountErrors[accountEndpoint.account] = (error: error, endpoint: accountEndpoint.endpoint);
+      _accountErrors[accountEndpoint.account] = failure;
     }
     _publish();
+  }
+
+  /// Drops the error of an account once a request of the same type succeeds with it, of the refresh or of the user.
+  void _onSuccess(RequestSucceeded success) {
+    final failure = _accountErrors[success.accountEndpoint.account];
+    if (failure == null || failure.endpoint != success.accountEndpoint.endpoint || success.sent <= failure.sent) return;
+    _accountErrors.remove(success.accountEndpoint.account);
+    _publish();
+  }
+
+  /// Sends the request of [failure] again, as a request of the user, with its account if it is still there.
+  Future<void> retry(RefreshFailure failure) async {
+    final account = accounts().firstWhereOrNull((saved) => accountKey(saved) == failure.account);
+    final chunk = _chunksByHash[failure.hash];
+    // One request per chunk at a time, of the refresh or of the user
+    if (account == null || chunk == null || _chunksInFlight.contains(chunk.hash)) return;
+    _chunksInFlight.add(chunk.hash);
+    _retrying.add(chunk.hash);
+    // A request of the refresh planned on this chunk would leave alongside
+    _replan();
+    _publish();
+    var sent = fetch.lastSent;
+    final accountEndpoint = AccountEndpoint(account: accountKey(account), endpoint: endpointOf(chunk));
+    try {
+      final page = await fetchChunkPage(
+        chunk,
+        null,
+        send: (uri) => fetch.sendAs(account, uri, onSent: (number) => sent = number).then(checkStatusCode),
+      );
+      if (page.chains.isEmpty && page.error != null) throw page.error!;
+      _lastSuccess[accountKey(account)] = _now();
+      await _noteAnswer(chunk, page, _now());
+    } on AccountGoneException {
+      // Nothing to tell of a deleted account
+    } catch (error) {
+      // As for the refresh, a rate limit notes nothing: the card stays as it was
+      if (error is RateLimitedException || (error is HttpException && error.statusCode == 429)) return;
+      _times[chunk.hash] = (refreshedAt: _times[chunk.hash]?.refreshedAt, attemptedAt: _now());
+      _noteError(chunk.hash, accountEndpoint, error, loginId: account.id, sent: sent);
+      unawaited(cache.recordFailedAttempt(chunk.hash, _now()));
+    } finally {
+      _chunksInFlight.remove(chunk.hash);
+      _retrying.remove(chunk.hash);
+      _publish();
+      _replan();
+    }
   }
 
   void _publish() {
@@ -325,6 +400,7 @@ class BackgroundRefreshModel extends Store<BackgroundRefreshState> {
         accountErrors: Map.of(_accountErrors),
         lastSuccess: Map.of(_lastSuccess),
         chunkErrors: Map.of(_chunkErrors),
+        retrying: Set.of(_retrying),
         guestError: _guestError,
         neverLoaded: neverLoaded.map((chunk) => chunk.hash).toSet(),
         unloadable: neverLoaded.where((chunk) => !_canLoad(chunk)).map((chunk) => chunk.hash).toSet(),

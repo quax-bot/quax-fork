@@ -1015,4 +1015,165 @@ void main() {
       });
     });
   });
+
+  group('F57, F58: the card of an error goes, and Retry sends its request again', () {
+    test('F57 Should drop the error of an account once a request of the user succeeds on the same type', () {
+      fakeAsync((async) {
+        var failing = true;
+        final loop = _startLoop(
+          async,
+          feeds: {
+            followingFeedId: [_a],
+          },
+          answer: (_, _) => failing ? xResponse(503) : xResponse(200, body: _posts),
+        );
+        async.elapse(const Duration(seconds: 1));
+        expect(loop.model.state.accountErrors.keys, ['alice'], reason: 'X answered an error to alice');
+
+        failing = false;
+        loop.x.fetch.get(Uri.https('x.com', searchTimelinePath));
+        async.elapse(const Duration(seconds: 5));
+
+        expect(loop.model.state.accountErrors, isEmpty, reason: 'A search of the user worked with alice');
+      });
+    });
+
+    test('F58 Should send the failed request again with its account, and drop its card once it works', () {
+      fakeAsync((async) {
+        var failing = true;
+        final loop = _startLoop(
+          async,
+          accounts: [testAccount('alice'), testAccount('bob')],
+          feeds: {
+            followingFeedId: [_a, _b],
+          },
+          answer: (_, account) => failing && account?.screenName == 'bob' ? xResponse(503) : xResponse(200, body: _posts),
+        );
+        async.elapse(const Duration(seconds: 1));
+        final failure = loop.model.state.accountErrors['bob']!;
+        final sent = loop.x.sent.length;
+
+        failing = false;
+        loop.model.retry(failure);
+        expect(loop.model.state.retrying, {failure.hash}, reason: 'The button waits for its request');
+        async.elapse(const Duration(seconds: 15));
+
+        expect(loop.x.sent[sent].account, 'bob', reason: 'Retry sends with the account that failed');
+        expect(loop.model.state.accountErrors, isEmpty, reason: 'The request worked, so the card goes');
+        expect(loop.model.state.retrying, isEmpty, reason: 'The button is back');
+      });
+    });
+
+    test('F58 Should keep the card of a retry that fails again, with the number of its own request', () {
+      fakeAsync((async) {
+        final loop = _startLoop(
+          async,
+          accounts: [testAccount('alice'), testAccount('bob')],
+          feeds: {
+            followingFeedId: [_a, _b],
+          },
+          answer: (_, account) => account?.screenName == 'bob' ? xResponse(503) : xResponse(200, body: _posts),
+        );
+        async.elapse(const Duration(seconds: 1));
+        final failure = loop.model.state.accountErrors['bob']!;
+        final attempts = loop.cache.failedAttempts.length;
+
+        loop.model.retry(failure);
+        async.elapse(const Duration(seconds: 15));
+
+        final again = loop.model.state.accountErrors['bob'];
+        expect(again, isNotNull, reason: 'X failed the retry too, so the card stays');
+        expect(again!.sent, greaterThan(failure.sent), reason: 'The card keeps the number of the retry');
+        expect(loop.cache.failedAttempts.length, attempts + 1, reason: 'The failed retry is noted as an attempt');
+      });
+    });
+
+    test('Should not retry a chunk the refresh is asking', () {
+      fakeAsync((async) {
+        var answers = 0;
+        final loop = _startLoop(
+          async,
+          feeds: {
+            followingFeedId: [_a],
+          },
+          answer: (_, _) => ++answers == 1 ? xResponse(503) : Future.delayed(const Duration(seconds: 20), () => xResponse(503)),
+        );
+        async.elapse(const Duration(seconds: 1));
+        final failure = loop.model.state.accountErrors['alice']!;
+        async.elapse(const Duration(minutes: 11));
+        final sent = loop.x.sent.length;
+
+        loop.model.retry(failure);
+        async.elapse(Duration.zero);
+
+        expect(loop.x.sent, hasLength(sent), reason: 'One request per chunk at a time');
+        expect(loop.model.state.retrying, isEmpty, reason: 'Nothing is retried');
+      });
+    });
+
+    test('Should send one request per chunk while a retry is on its way', () {
+      fakeAsync((async) {
+        var slow = false;
+        final loop = _startLoop(
+          async,
+          feeds: {
+            followingFeedId: [_a],
+          },
+          answer: (_, _) =>
+              slow ? Future.delayed(const Duration(seconds: 28), () => xResponse(503)) : xResponse(503),
+        );
+        async.elapse(const Duration(seconds: 1));
+        final sent = loop.x.sent.length;
+
+        slow = true;
+        loop.model.retry(loop.model.state.accountErrors['alice']!);
+        // The refresh would ask the chunk again 29 s after its first request, while the retry waits for X
+        async.elapse(const Duration(seconds: 29));
+
+        expect(loop.model.state.retrying, isNotEmpty, reason: 'X has not answered the retry yet');
+        expect(loop.x.sent.length, sent + 1, reason: 'Only the retry asks the chunk until it is answered');
+      });
+    });
+
+    test('Should drop the cards of the chunks of a deleted account', () {
+      fakeAsync((async) {
+        final loop = _startLoop(
+          async,
+          feeds: {
+            followingFeedId: [_a],
+          },
+          answer: (_, _) => xResponse(404),
+        );
+        async.elapse(const Duration(seconds: 1));
+        expect(loop.model.state.chunkErrors, isNotEmpty, reason: 'X did not find the chunk');
+
+        loop.setAccounts([]);
+
+        expect(loop.model.state.chunkErrors, isEmpty, reason: 'A deleted account takes its cards away');
+      });
+    });
+
+    test('F57 Should keep the error of an account when the success came from a request sent before it', () {
+      fakeAsync((async) {
+        var requests = 0;
+        final loop = _startLoop(
+          async,
+          state: AppLifecycleState.paused,
+          feeds: {
+            followingFeedId: [_a],
+          },
+          answer: (_, _) => ++requests == 1
+              ? Future.delayed(const Duration(seconds: 10), () => xResponse(200))
+              : xResponse(503),
+        );
+        loop.x.fetch.get(Uri.https('x.com', searchTimelinePath));
+        async.elapse(const Duration(seconds: 1));
+        loop.model.lifecycleChanged(AppLifecycleState.resumed);
+        async.elapse(const Duration(seconds: 15));
+
+        expect(loop.model.state.accountErrors.keys, ['alice'],
+            reason: 'The search of the user left before the refresh failed, so it says nothing of that failure');
+      });
+    });
+  });
 }

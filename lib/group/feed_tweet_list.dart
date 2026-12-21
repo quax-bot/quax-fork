@@ -8,7 +8,9 @@ import 'package:quax/client/client.dart';
 import 'package:quax/constants.dart';
 import 'package:quax/group/feed_refresh_controller.dart';
 import 'package:quax/group/feed_scroll_controller.dart';
+import 'package:quax/group/feed_chunk.dart';
 import 'package:quax/group/new_posts_pill.dart';
+import 'package:quax/group/refresh/background_refresh_error_cards.dart';
 import 'package:quax/group/refresh/background_refresh_model.dart';
 import 'package:quax/group/refresh/background_refresh_state.dart';
 import 'package:quax/group/shown_feed_model.dart';
@@ -152,33 +154,44 @@ class _FeedTweetListState extends State<FeedTweetList> {
 
   Widget _scrollView(ShownFeedView view) {
     final posts = view.feed.shown;
-    if (posts.isEmpty) return _EmptyFeed(view: view, emptyMessage: widget.emptyMessage);
+    if (posts.isEmpty) return _EmptyFeed(view: view, chunks: widget.model.chunks, emptyMessage: widget.emptyMessage);
     // The list can shrink before the anchor is reset
     final anchor = _anchor < posts.length ? _anchor : 0;
     final warnUnrelated =
         view.hasUnrelatedPosts &&
         !(PrefService.of(context).get<bool>(optionDisableWarningsForUnrelatedPostsInFeed) ?? false);
+    final top = [
+      if (widget.header case final header?) SliverToBoxAdapter(child: header),
+      if (warnUnrelated) const SliverToBoxAdapter(child: UnrelatedTweetsWarning()),
+      const SliverToBoxAdapter(child: ReleaseNotesBanner()),
+    ];
     return CustomScrollView(
-      center: anchor > 0 ? _centerKey : null,
+      // Everything before the center is laid out above it: the cards of errors show up without moving the posts
+      center: _centerKey,
       physics: const AlwaysScrollableScrollPhysics(),
       slivers: [
-        if (widget.header case final header?) SliverToBoxAdapter(child: header),
-        if (warnUnrelated) const SliverToBoxAdapter(child: UnrelatedTweetsWarning()),
-        const SliverToBoxAdapter(child: ReleaseNotesBanner()),
-        if (anchor > 0)
+        SliverToBoxAdapter(child: BackgroundRefreshErrorCards(chunks: widget.model.chunks)),
+        if (anchor > 0) ...[
+          ...top,
           SliverList.builder(
             key: _aboveKey,
             itemCount: anchor,
             itemBuilder: (context, index) => _post(posts[anchor - 1 - index]),
           ),
-        SliverPadding(
+        ],
+        SliverMainAxisGroup(
           key: _centerKey,
-          padding: EdgeInsets.only(top: 4, bottom: MediaQuery.of(context).padding.bottom),
-          sliver: SliverList.builder(
-            key: _belowKey,
-            itemCount: posts.length - anchor + 1,
-            itemBuilder: (context, index) => _below(view, anchor + index),
-          ),
+          slivers: [
+            if (anchor == 0) ...top,
+            SliverPadding(
+              padding: EdgeInsets.only(top: 4, bottom: MediaQuery.of(context).padding.bottom),
+              sliver: SliverList.builder(
+                key: _belowKey,
+                itemCount: posts.length - anchor + 1,
+                itemBuilder: (context, index) => _below(view, anchor + index),
+              ),
+            ),
+          ],
         ),
       ],
     );
@@ -227,9 +240,10 @@ class _BottomOfFeed extends StatelessWidget {
 /// An empty list: loading while the refresh can still load a chunk never loaded, otherwise its errors or a message.
 class _EmptyFeed extends StatelessWidget {
   final ShownFeedView view;
+  final List<FeedChunk> chunks;
   final String emptyMessage;
 
-  const _EmptyFeed({required this.view, required this.emptyMessage});
+  const _EmptyFeed({required this.view, required this.chunks, required this.emptyMessage});
 
   @override
   Widget build(BuildContext context) {
@@ -248,7 +262,8 @@ class _EmptyFeed extends StatelessWidget {
         ? hashes.where(refresh.neverLoaded.contains)
         : hashes.where((hash) => !view.feed.positions.containsKey(hash));
     final loading = neverLoaded.any((hash) => !refresh.unloadable.contains(hash));
-    final error = _errorOf(refresh, hashes);
+    final failed = refresh.accountErrors.isNotEmpty || hashes.any(refresh.chunkErrors.containsKey);
+    final guestError = refresh.guestError;
     return ListView(
       physics: const AlwaysScrollableScrollPhysics(),
       children: [
@@ -257,8 +272,10 @@ class _EmptyFeed extends StatelessWidget {
             padding: EdgeInsets.all(16),
             child: Center(child: CircularProgressIndicator()),
           )
-        else if (error != null)
-          ErrorCard(error: error, stackTrace: null, prefix: (l10n) => l10n.unable_to_load_the_tweets_for_the_feed)
+        else if (failed)
+          BackgroundRefreshErrorCards(chunks: chunks)
+        else if (guestError != null)
+          ErrorCard(error: guestError, stackTrace: null, prefix: (l10n) => l10n.unable_to_load_the_tweets_for_the_feed)
         else
           Padding(
             padding: const EdgeInsets.all(16),
@@ -267,10 +284,4 @@ class _EmptyFeed extends StatelessWidget {
       ],
     );
   }
-
-  /// The error that keeps the feed from loading, until the error cards of the refresh show each of them.
-  Object? _errorOf(BackgroundRefreshState refresh, Set<String> hashes) =>
-      refresh.guestError ??
-      hashes.map((hash) => refresh.chunkErrors[hash]).nonNulls.firstOrNull ??
-      refresh.accountErrors.values.firstOrNull?.error;
 }
