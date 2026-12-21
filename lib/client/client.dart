@@ -67,6 +67,10 @@ class UnknownProfileUnavailableReason with SyntheticException implements Excepti
   }
 }
 
+const searchTimelinePath = '/i/api/graphql/sWZ1gDRWJeyq091NSuyu8A/SearchTimeline';
+
+const communityTweetsPath = '/i/api/graphql/vg996pAgb55qJhjvxOu18g/CommunityTweetsTimeline';
+
 class Twitter {
   static TwitterApi _twitterApi = TwitterApi(client: _QuackerTwitterClient());
 
@@ -515,7 +519,7 @@ class Twitter {
 
   /// What the website sends for a typed search, tab by tab.
   static Uri _searchUri(String query, String product, int count, String? cursor) {
-    return Uri.https('x.com', '/i/api/graphql/sWZ1gDRWJeyq091NSuyu8A/SearchTimeline', {
+    return Uri.https('x.com', searchTimelinePath, {
       'variables': jsonEncode({
         "rawQuery": query,
         "count": count,
@@ -579,7 +583,7 @@ class Twitter {
       {String? cursor,
       CommunityRanking ranking = CommunityRanking.top,
       Future<http.Response> Function(Uri uri)? send}) async {
-    final uri = Uri.https('x.com', '/i/api/graphql/vg996pAgb55qJhjvxOu18g/CommunityTweetsTimeline', {
+    final uri = Uri.https('x.com', communityTweetsPath, {
       'variables': jsonEncode({
         'communityId': id,
         'count': 20,

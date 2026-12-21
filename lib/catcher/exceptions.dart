@@ -24,6 +24,12 @@ class NoAccountAvailableException with SyntheticException implements Exception {
   String toString() => 'No account available';
 }
 
+/// Thrown when the account a request of the background refresh was sent with is deleted before X answered.
+class AccountGoneException implements Exception {
+  @override
+  String toString() => 'The account was deleted';
+}
+
 /// Thrown when every usable account is rate-limited (429) on the requested
 /// endpoint. Surfaced to the user with a dedicated, actionable error widget
 /// rather than reported to the crash catcher.

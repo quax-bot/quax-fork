@@ -110,6 +110,13 @@ class AccountEndpointStatus {
     }
   }
 
+  /// Forgets the quotas and the refusals of [account], once deleted.
+  void forget(String account) {
+    _limits.removeWhere((accountEndpoint, _) => accountEndpoint.account == account);
+    _rejected.remove(account);
+    _forbidden.removeWhere((accountEndpoint, _) => accountEndpoint.account == account);
+  }
+
   DateTime? earliestReset(Iterable<AccountEndpoint> accountEndpoints, DateTime now) => accountEndpoints
       .map((accountEndpoint) => limitOf(accountEndpoint, now)?.resetAt)
       .nonNulls

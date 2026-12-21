@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math';
 
 import 'package:clock/clock.dart';
@@ -7,6 +8,7 @@ import 'package:http/http.dart' as http;
 import 'package:quax/catcher/exceptions.dart';
 import 'package:quax/client/account_endpoint_status.dart';
 import 'package:quax/client/client.dart';
+import 'package:quax/client/regulated_fetch.dart';
 import 'package:quax/database/entities.dart';
 import 'package:quax/group/feed_chunk.dart';
 import 'package:quax/group/feed_chunk_page.dart';
@@ -79,6 +81,26 @@ void main() {
 
       expect(sentBy, hasLength(1), reason: 'The background refresh sends its requests itself, with its own account');
       expect(x!.sent, isEmpty, reason: 'The client should not send the page a second time');
+    });
+
+    test('Should give the endpoint each chunk is asked for on', () async {
+      final chunks = [
+        SharedSearchFeedChunk(const [], includeReplies: true, includeRetweets: true),
+        CommunityFeedChunk(CommunitySubscription(id: '1', name: 'Dart', bannerUrl: null, createdAt: DateTime(2026))),
+      ];
+      final sentTo = <String>[];
+      for (final chunk in chunks) {
+        await fetchChunkPage(
+          chunk,
+          null,
+          send: (uri) async {
+            sentTo.add(uri.path);
+            return xResponse(200);
+          },
+        );
+      }
+
+      expect(sentTo, chunks.map(endpointOf), reason: 'The refresh counts the quota of the endpoint X gets');
     });
 
     test('Should send a guest request when there is no account', () async {
@@ -188,6 +210,28 @@ void main() {
           second.single,
           isA<http.Response>(),
           reason: 'X answered 29 s after the request left: the wait for its turn should not count in its timeout',
+        );
+      });
+    });
+
+    test('Should record the quota of an answer that comes after the timeout', () {
+      fakeAsync((async) {
+        install(
+          ScriptedX(
+            answer: (_, _) => Future.delayed(
+              const Duration(seconds: 40),
+              () => xResponse(200, remaining: 42, resetIn: const Duration(minutes: 15)),
+            ),
+          ),
+        );
+        final request = outcome(fetch());
+        async.elapse(const Duration(seconds: 41));
+
+        expect(request.single, isA<TimeoutException>(), reason: 'The user gets the timeout after 30 s');
+        expect(
+          x!.fetch.status.limitOf(aliceSearch, clock.now())?.remaining,
+          42,
+          reason: 'X counted the request even though the app stopped waiting for it',
         );
       });
     });
@@ -461,6 +505,82 @@ void main() {
 
       expect(x!.fetch.status.isRefused(aliceSearch, loginId: loggedInAgain.id), isFalse,
           reason: 'X refused the old session, not the new one');
+    });
+  });
+  group('The requests of the background refresh', () {
+    Future<http.Response> sendInBackground(Account account) => x!.fetch.sendInBackground(account, searchUri);
+
+    test('Should send with the account the refresh picked', () async {
+      final ids = <String?>[];
+      install(
+        ScriptedX(
+          accounts: [alice, bob],
+          answer: (_, account) {
+            ids.add(account?.id);
+            return xResponse(200);
+          },
+        ),
+      );
+
+      final response = await sendInBackground(bob);
+
+      expect(response.statusCode, 200, reason: 'X answered the request');
+      expect(ids, [bob.id], reason: 'The refresh picked bob, with his session, not a random account');
+    });
+
+    test('Should leave at once, without waiting for a turn', () {
+      fakeAsync((async) {
+        install(ScriptedX(random: Random(8)));
+        fetch();
+        async.elapse(Duration.zero);
+        sendInBackground(alice);
+        async.elapse(Duration.zero);
+
+        expect(x!.sent, hasLength(2), reason: 'The background request should leave right away, with the user request');
+        expect(gapBetween(x!.sent.first, x!.sent.last), Duration.zero,
+            reason: 'The refresh waits for the turn of the account itself, so that it can still give it up');
+      });
+    });
+
+    test('Should count the credit down as soon as it is called', () async {
+      install(ScriptedX(answer: (_, _) => xResponse(200, remaining: 20, resetIn: const Duration(minutes: 15))));
+      await fetch();
+
+      final request = sendInBackground(alice);
+
+      expect(x!.fetch.status.limitOf(aliceSearch, clock.now())?.remaining, 19,
+          reason: 'The next request the refresh plans should see the credit spent');
+      await request;
+    });
+
+    test('Should throw AccountGoneException when the account is deleted before X answers', () {
+      fakeAsync((async) {
+        install(ScriptedX(answer: (_, _) => Future.delayed(const Duration(seconds: 5), () => xResponse(200))));
+        final request = outcome(sendInBackground(alice));
+        async.elapse(const Duration(seconds: 1));
+        x!.accounts = [];
+        async.elapse(const Duration(seconds: 5));
+
+        expect(request.single, isA<AccountGoneException>(), reason: 'The refresh writes nothing for a deleted account');
+      });
+    });
+
+    test('Should record the quota of an answer that comes after the timeout', () {
+      fakeAsync((async) {
+        install(
+          ScriptedX(
+            answer: (_, _) => Future.delayed(
+              const Duration(seconds: 40),
+              () => xResponse(200, remaining: 42, resetIn: const Duration(minutes: 15)),
+            ),
+          ),
+        );
+        sendInBackground(alice).timeout(requestTimeout).ignore();
+        async.elapse(const Duration(seconds: 41));
+
+        expect(x!.fetch.status.limitOf(aliceSearch, clock.now())?.remaining, 42,
+            reason: 'X counted the request even though the refresh stopped waiting for it');
+      });
     });
   });
 }

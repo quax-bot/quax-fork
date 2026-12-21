@@ -65,6 +65,12 @@ Future<TweetStatus> fetchChunkPage(FeedChunk chunk, String? cursor, {Future<http
         Twitter.getCommunityTweets(community.id, cursor: cursor, ranking: CommunityRanking.latest, send: send),
     };
 
+/// The endpoint the pages of [chunk] are asked for on, which X counts the quota of.
+String endpointOf(FeedChunk chunk) => switch (chunk) {
+      SearchFeedChunk() => searchTimelinePath,
+      CommunityFeedChunk() => communityTweetsPath,
+    };
+
 bool _containsUnrelatedTweets(FeedChunk chunk, TweetStatus page) => switch (chunk) {
       SharedSearchFeedChunk(:final subscriptions) => feedContainsUnrelatedTweets(page, subscriptions),
       // Anyone in the community can post there

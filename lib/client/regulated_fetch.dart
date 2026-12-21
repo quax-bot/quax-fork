@@ -61,9 +61,7 @@ class RegulatedFetch {
   Future<http.Response> get(Uri uri, {Map<String, String>? headers, Duration? timeout}) async {
     final request = _Request(uri, headers, timeout ?? requestTimeout);
     if (mockXServer.isNotEmpty) {
-      return http
-          .get(Uri.parse('$mockXServer/${uri.host}${uri.path}').replace(query: uri.hasQuery ? uri.query : null))
-          .timeout(request.timeout);
+      return _sendToMock(uri).timeout(request.timeout);
     }
     if ((await accounts()).isEmpty) {
       return _sendAsGuest(request);
@@ -87,6 +85,21 @@ class RegulatedFetch {
       return _sendAsGuest(request);
     }
     throw RateLimitedException(await _earliestReset(request.endpoint));
+  }
+
+  /// Sends [uri] for the background refresh with [account], at once: the caller checked the account and reserved its
+  /// turn. Throws [AccountGoneException] when the account was deleted before X answered.
+  Future<http.Response> sendInBackground(Account account, Uri uri) async {
+    if (mockXServer.isNotEmpty) {
+      return _sendToMock(uri);
+    }
+    final accountEndpoint = AccountEndpoint(account: accountKey(account), endpoint: uri.path);
+    // Counts the credit down before the first await, so that a request planned meanwhile sees it spent
+    final answer = await _sendAndRecord(account, accountEndpoint, uri, null);
+    if (!answer.stillSaved) {
+      throw AccountGoneException();
+    }
+    return answer.response;
   }
 
   Future<Account?> _nextAccount(_Request request, Set<String> tried) async {
@@ -119,17 +132,31 @@ class RegulatedFetch {
   Future<Account?> _saved(Account account) async =>
       (await accounts()).firstWhereOrNull((saved) => accountKey(saved) == accountKey(account));
 
-  Future<http.Response> _sendWith(Account account, _Request request) async {
-    final accountEndpoint = request.of(account);
+  Future<http.Response> _sendWith(Account account, _Request request) =>
+      _sendAndRecord(account, request.of(account), request.uri, request.headers)
+          .then((answer) => answer.response)
+          .timeout(request.timeout);
+
+  /// Sends [uri] with [account], and records the answer unless the account was deleted meanwhile.
+  Future<({http.Response response, bool stillSaved})> _sendAndRecord(
+    Account account,
+    AccountEndpoint accountEndpoint,
+    Uri uri,
+    Map<String, String>? headers,
+  ) async {
     status.consume(accountEndpoint, now());
     final sent = ++_sent;
-    final response = await send(request.uri, headers: request.headers, account: account).timeout(request.timeout);
+    final response = await send(uri, headers: headers, account: account);
+    final stillSaved = await _saved(account) != null;
     // It would bring back a deleted account
-    if (await _saved(account) != null) {
+    if (stillSaved) {
       status.record(accountEndpoint, response, sent: sent, now: now(), loginId: account.id);
     }
-    return response;
+    return (response: response, stillSaved: stillSaved);
   }
+
+  Future<http.Response> _sendToMock(Uri uri) =>
+      http.get(Uri.parse('$mockXServer/${uri.host}${uri.path}').replace(query: uri.hasQuery ? uri.query : null));
 
   Future<http.Response> _sendAsGuest(_Request request) async {
     final guest = AccountEndpoint(account: guestKey, endpoint: request.endpoint);

@@ -264,4 +264,23 @@ void main() {
       );
     });
   });
+
+  group('A deleted account loses its status', () {
+    test('Should forget the quotas and the refusals of a deleted account, and only them', () {
+      const bobSearch = AccountEndpoint(account: 'bob', endpoint: '/SearchTimeline');
+      final status = AccountEndpointStatus()
+        ..record(search, answer(200, remaining: 3, resetAt: resetAt), sent: 1, now: now, loginId: 'a')
+        ..record(tweetDetail, answer(401), sent: 2, now: now, loginId: 'a')
+        ..record(search, answer(403), sent: 4, now: now, loginId: 'a')
+        ..record(bobSearch, answer(403, remaining: 5, resetAt: resetAt), sent: 3, now: now, loginId: 'b');
+
+      status.forget('alice');
+
+      expect(status.limitOf(search, now), isNull, reason: 'The quota of the deleted account is forgotten');
+      expect(status.isRefused(search, loginId: 'a'), isFalse,
+          reason: 'Its refusals are forgotten too, on every endpoint and on one');
+      expect(status.limitOf(bobSearch, now)?.remaining, 5, reason: 'The other accounts keep their quota');
+      expect(status.isRefused(bobSearch, loginId: 'b'), isTrue, reason: 'The other accounts keep their refusals');
+    });
+  });
 }
