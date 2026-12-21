@@ -16,6 +16,7 @@ import 'package:quax/client/request_regulator.dart';
 import 'package:quax/constants.dart';
 import 'package:quax/database/entities.dart';
 import 'package:quax/utils/iterables.dart';
+import 'package:quax/utils/request_log.dart';
 
 typedef SendToX = Future<http.Response> Function(Uri uri, {Map<String, String>? headers, Account? account});
 
@@ -108,7 +109,7 @@ class RegulatedFetch {
     final saved = await _saved(account);
     if (saved == null) throw AccountGoneException();
     if (!status.hasCredit(request.of(saved), now())) throw RateLimitedException(await _earliestReset(request.endpoint));
-    final answer = _sendWith(saved, request);
+    final answer = _sendWith(saved, request, origin: 'retry');
     // The request got its number before the first await of the send
     onSent?.call(_sent);
     return answer;
@@ -124,7 +125,7 @@ class RegulatedFetch {
     }
     final accountEndpoint = AccountEndpoint(account: accountKey(account), endpoint: uri.path);
     // Counts the credit down before the first await, so that a request planned meanwhile sees it spent
-    final answer = await _sendAndRecord(account, accountEndpoint, uri, null);
+    final answer = await _sendAndRecord(account, accountEndpoint, uri, null, origin: 'background');
     if (!answer.stillSaved) {
       throw AccountGoneException();
     }
@@ -161,8 +162,8 @@ class RegulatedFetch {
   Future<Account?> _saved(Account account) async =>
       (await accounts()).firstWhereOrNull((saved) => accountKey(saved) == accountKey(account));
 
-  Future<http.Response> _sendWith(Account account, _Request request) =>
-      _sendAndRecord(account, request.of(account), request.uri, request.headers)
+  Future<http.Response> _sendWith(Account account, _Request request, {String origin = 'user'}) =>
+      _sendAndRecord(account, request.of(account), request.uri, request.headers, origin: origin)
           .then((answer) => answer.response)
           .timeout(request.timeout);
 
@@ -171,10 +172,12 @@ class RegulatedFetch {
     Account account,
     AccountEndpoint accountEndpoint,
     Uri uri,
-    Map<String, String>? headers,
-  ) async {
+    Map<String, String>? headers, {
+    required String origin,
+  }) async {
     status.consume(accountEndpoint, now());
     final sent = ++_sent;
+    logRequest('$origin @${accountEndpoint.account} ${accountEndpoint.endpoint.split('/').last} #$sent');
     final response = await send(uri, headers: headers, account: account);
     final stillSaved = await _saved(account) != null;
     // It would bring back a deleted account
@@ -193,6 +196,7 @@ class RegulatedFetch {
   Future<http.Response> _sendAsGuest(_Request request) async {
     final guest = AccountEndpoint(account: guestKey, endpoint: request.endpoint);
     await _waitUntil(regulator.reserve(guest, RequestOrigin.user, now()));
+    logRequest('guest ${request.endpoint.split('/').last}');
     final response = await send(request.uri, headers: request.headers).timeout(request.timeout);
     if (response.statusCode >= 200 && response.statusCode < 300) {
       return response;

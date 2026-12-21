@@ -4,6 +4,7 @@ import 'dart:developer';
 import 'dart:io';
 import 'dart:math' show Random;
 
+import 'package:http/http.dart' as http;
 import 'package:dynamic_color/dynamic_color.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
@@ -13,6 +14,7 @@ import 'package:quax/client/regulated_fetch.dart';
 import 'package:quax/client/request_regulator.dart';
 
 import 'package:quax/constants.dart';
+import 'package:quax/utils/request_log.dart';
 import 'package:quax/database/entities.dart';
 import 'package:quax/database/repository.dart';
 import 'package:quax/generated/l10n.dart';
@@ -232,7 +234,10 @@ BackgroundRefreshModel _backgroundRefresh(
   );
 }
 
-Future<void> main() async {
+// Every request sent with package:http is logged, to debug what X sees
+Future<void> main() => http.runWithClient(_main, () => RequestLoggingClient(http.Client()));
+
+Future<void> _main() async {
   Logger.root.onRecord.listen((event) async {
     log(event.message, error: event.error, stackTrace: event.stackTrace);
   });
