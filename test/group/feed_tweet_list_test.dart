@@ -35,6 +35,11 @@ final _posts = Twitter.parseSearchTimeline(
   fixture('SearchTimeline', 'from-flutterdev-filter-links', unstable: true).body,
 ).chains;
 
+/// More posts than one search page holds, newest first.
+final _manyPosts = sortChainsNewestFirst(
+  unseenChains(fixturesOf('SearchTimeline').expand((f) => Twitter.parseSearchTimeline(f.body).chains)),
+).toList();
+
 /// A cache the test fills, that tells its writes as the background refresh would.
 class _Cache extends Fake implements FeedCache {
   final told = StreamController<ChunkStored>.broadcast(sync: true);
@@ -82,7 +87,10 @@ Future<ShownFeedModel> _show(
   ReleaseNotesModel? releaseNotes,
   FeedRefreshController? refreshButton,
   String? initialTopItem,
+  FeedScrollController? scroll,
+  void Function(String id)? onTopItemChanged,
 }) async {
+  final scrollController = scroll ?? FeedScrollController();
   final model = ShownFeedModel(
     cache: cache,
     chunks: [flutterDevChunk],
@@ -97,12 +105,25 @@ Future<ShownFeedModel> _show(
     tester,
     MultiProvider(
       providers: [
-        InheritedProvider<FeedScrollController>.value(value: FeedScrollController()),
+        InheritedProvider<FeedScrollController>.value(value: scrollController),
         Provider<BackgroundRefreshModel?>.value(value: refresh == null ? null : _refresh(refresh)),
         Provider<ReleaseNotesModel?>.value(value: releaseNotes),
         Provider<FeedRefreshController?>.value(value: refreshButton),
       ],
-      child: withAppModels(FeedTweetList(model: model, emptyMessage: 'Nothing here', initialTopItem: initialTopItem)),
+      // Under a floating bar, as in GroupFeedShell
+      child: NestedScrollView(
+        controller: scrollController,
+        floatHeaderSlivers: true,
+        headerSliverBuilder: (_, _) => [const SliverAppBar(pinned: false, snap: true, floating: true, title: Text('Bar'))],
+        body: withAppModels(
+          FeedTweetList(
+            model: model,
+            emptyMessage: 'Nothing here',
+            initialTopItem: initialTopItem,
+            onTopItemChanged: onTopItemChanged,
+          ),
+        ),
+      ),
     ),
     settle: false,
     prefs: {optionMediaDisableAutoload: true, ...prefs},
@@ -160,6 +181,318 @@ void main() {
       reason: 'The new post shows at the top',
     );
     expect(find.text('1 new post'), findsNothing, reason: 'F46: the pill goes with the rebuild');
+  });
+
+  group('F47: a tap on the pill', () {
+    Finder post(int index) => find.byWidgetPredicate((w) => w is TweetConversation && w.id == _posts[index].id);
+    double topOfList(WidgetTester tester) => tester.getTopLeft(find.byType(CustomScrollView)).dy + 4;
+
+    Future<_Cache> showNewPost(
+      WidgetTester tester, {
+      Map<String, dynamic> prefs = const {},
+      FeedScrollController? scroll,
+      String? initialTopItem,
+      void Function(String id)? onTopItemChanged,
+    }) async {
+      final cache = _Cache(_cached(_posts.skip(1).toList()));
+      await _show(
+        tester,
+        cache,
+        initialTopItem: initialTopItem ?? _posts[5].id,
+        prefs: prefs,
+        scroll: scroll,
+        onTopItemChanged: onTopItemChanged,
+      );
+      cache.pages = _cached(_posts);
+      cache.told.add(ChunkStored(flutterDevChunk.hash, {_posts.first.id}, ChunkStoredKind.firstPage));
+      await tester.pump();
+      return cache;
+    }
+
+    Future<void> nextFrames(WidgetTester tester) async {
+      for (var i = 0; i < 5; i++) {
+        await tester.pump();
+      }
+    }
+
+    testWidgets('Should keep the post at the top at its pixel, then scroll up to the newest', (tester) async {
+      final reported = <String>[];
+      await showNewPost(tester, initialTopItem: 'none', onTopItemChanged: reported.add);
+      // A few posts go above the screen
+      await tester.drag(find.byType(CustomScrollView), const Offset(0, -900));
+      await tester.pump();
+      Map<int, double> onScreen() => {
+        for (var i = 1; i < 10; i++)
+          if (post(i).evaluate().isNotEmpty) i: tester.getTopLeft(post(i)).dy,
+      };
+      final before = onScreen();
+      reported.clear();
+
+      await tester.tap(find.text('1 new post'));
+      await nextFrames(tester);
+      expect(onScreen(), before, reason: 'The list is built again without moving the posts read');
+
+      await _settle(tester);
+      expect(reported, [_posts.first.id], reason: 'The position is saved once, at the end of the way up');
+      expect(tester.getTopLeft(post(0)).dy, topOfList(tester), reason: 'It ends on the newest post');
+      expect(find.text('1 new post'), findsNothing, reason: 'The pill goes');
+    });
+
+    testWidgets('Should stop where the user takes the list back', (tester) async {
+      await showNewPost(tester);
+      await tester.tap(find.text('1 new post'));
+      await nextFrames(tester);
+      await tester.pump(const Duration(milliseconds: 200));
+
+      await tester.drag(find.byType(CustomScrollView), const Offset(0, -300));
+      await _settle(tester);
+
+      expect(
+        tester.getTopLeft(post(0)).dy,
+        lessThan(topOfList(tester)),
+        reason: 'The list does not go on to the newest post against the user',
+      );
+    });
+
+    testWidgets('Should keep the post read at its pixel when the bar of the feed shows', (tester) async {
+      await showNewPost(tester, initialTopItem: 'none');
+      await tester.drag(find.byType(CustomScrollView), const Offset(0, -900));
+      await _settle(tester);
+      // Scrolling back up a little brings the floating bar back
+      await tester.drag(find.byType(CustomScrollView), const Offset(0, 100));
+      await _settle(tester);
+      expect(tester.getTopLeft(find.text('Bar')).dy, greaterThanOrEqualTo(0), reason: 'The bar shows');
+      Map<int, double> onScreen() => {
+        for (var i = 1; i < 10; i++)
+          if (post(i).evaluate().isNotEmpty) i: tester.getTopLeft(post(i)).dy,
+      };
+      final before = onScreen();
+
+      await tester.tap(find.text('1 new post'));
+      await nextFrames(tester);
+
+      expect({for (final i in before.keys) i: tester.getTopLeft(post(i)).dy}, before, reason: 'The posts read stay put');
+    });
+
+    testWidgets('Should show the bar of the feed again at the top', (tester) async {
+      await showNewPost(tester);
+      await tester.drag(find.byType(CustomScrollView), const Offset(0, -300));
+      await _settle(tester);
+
+      await tester.tap(find.text('1 new post'));
+      await _settle(tester);
+
+      expect(
+        tester.getBottomLeft(find.byType(AppBar)).dy,
+        tester.getTopLeft(find.byType(CustomScrollView)).dy,
+        reason: 'The whole bar shows above the list',
+      );
+      expect(tester.getTopLeft(post(0)).dy, topOfList(tester), reason: 'The newest post shows under it');
+    });
+
+    testWidgets('Should jump to the newest post past $maxPostsToAnimate new posts above the post read', (tester) async {
+      final read = _manyPosts[maxPostsToAnimate + 1];
+      final cache = _Cache(_cached(_manyPosts.skip(maxPostsToAnimate + 1).toList()));
+      await _show(tester, cache);
+      cache.pages = _cached(_manyPosts);
+      cache.told.add(ChunkStored(flutterDevChunk.hash, {_manyPosts.first.id}, ChunkStoredKind.firstPage));
+      await tester.pump();
+      expect(_manyPosts.indexOf(read), greaterThan(maxPostsToAnimate), reason: 'Test setup: enough posts above');
+
+      await tester.tap(find.textContaining('new post'));
+      await nextFrames(tester);
+
+      expect(
+        tester.getTopLeft(find.byWidgetPredicate((w) => w is TweetConversation && w.id == _manyPosts.first.id)).dy,
+        topOfList(tester),
+        reason: 'Too many posts to scroll through',
+      );
+      // Lets the timers of the posts shown run out
+      await _settle(tester);
+    });
+
+    testWidgets('Should scroll up from where it is when the newest post did not change', (tester) async {
+      final cache = _Cache(_cached([..._posts.take(3), ..._posts.skip(4)]));
+      await _show(tester, cache);
+      cache.pages = _cached(_posts);
+      cache.told.add(ChunkStored(flutterDevChunk.hash, {_posts[3].id}, ChunkStoredKind.firstPage));
+      await tester.pump();
+      await tester.drag(find.byType(CustomScrollView), const Offset(0, -100));
+      await _settle(tester);
+      final before = tester.getTopLeft(post(0)).dy;
+
+      await tester.tap(find.text('1 new post'));
+      await nextFrames(tester);
+      expect(tester.getTopLeft(post(0)).dy, before, reason: 'The post read stays put');
+
+      await _settle(tester);
+      expect(tester.getTopLeft(post(0)).dy, topOfList(tester), reason: 'It ends at the top');
+    });
+
+    testWidgets('Should keep the posts in place when the bar shows and the newest post did not change', (tester) async {
+      final cache = _Cache(_cached([..._posts.take(3), ..._posts.skip(4)]));
+      await _show(tester, cache);
+      cache.pages = _cached(_posts);
+      cache.told.add(ChunkStored(flutterDevChunk.hash, {_posts[3].id}, ChunkStoredKind.firstPage));
+      await tester.pump();
+      await tester.drag(find.byType(CustomScrollView), const Offset(0, -150));
+      await _settle(tester);
+      await tester.drag(find.byType(CustomScrollView), const Offset(0, 40));
+      await _settle(tester);
+      final before = tester.getTopLeft(post(0)).dy;
+
+      await tester.tap(find.text('1 new post'));
+      await nextFrames(tester);
+
+      expect(tester.getTopLeft(post(0)).dy, before, reason: 'The post read does not move with the bar');
+    });
+
+    testWidgets('Should save the post at the top when the user stops the way up', (tester) async {
+      final reported = <String>[];
+      await showNewPost(tester, initialTopItem: 'none', onTopItemChanged: reported.add);
+      await tester.drag(find.byType(CustomScrollView), const Offset(0, -900));
+      await _settle(tester);
+
+      await tester.tap(find.text('1 new post'));
+      await nextFrames(tester);
+      await tester.pump(const Duration(milliseconds: 450));
+      await tester.drag(find.byType(CustomScrollView), const Offset(0, -20));
+      await _settle(tester);
+
+      final listTop = tester.getTopLeft(find.byType(CustomScrollView)).dy;
+      final atTop = _posts.indexWhere(
+        (chain) => find
+            .byWidgetPredicate((w) => w is TweetConversation && w.id == chain.id)
+            .evaluate()
+            .any((e) => tester.getTopLeft(find.byWidget(e.widget)).dy >= listTop),
+      );
+      expect(reported.last, _posts[atTop].id, reason: 'The post of the block at the top of the screen is saved');
+    });
+
+    testWidgets('Should jump to the newest post when animations are disabled', (tester) async {
+      await showNewPost(tester, prefs: {optionDisableAnimations: true});
+
+      await tester.tap(find.text('1 new post'));
+      await nextFrames(tester);
+
+      expect(tester.getTopLeft(post(0)).dy, topOfList(tester), reason: 'No animation: the newest post shows at once');
+    });
+
+    testWidgets('Should jump to the newest post when the post at the top left the list', (tester) async {
+      final cache = await showNewPost(tester);
+      cache.pages = _cached([..._posts.take(5), ..._posts.skip(6)]);
+
+      await tester.tap(find.text('1 new post'));
+      await nextFrames(tester);
+
+      expect(tester.getTopLeft(post(0)).dy, topOfList(tester), reason: 'There is no post to keep in place');
+    });
+
+    testWidgets('F48 Should do as the pill when scrolled to the top while it shows', (tester) async {
+      final scroll = FeedScrollController();
+      await showNewPost(tester, scroll: scroll);
+
+      unawaited(scroll.scrollToTop(animate: true));
+      await _settle(tester);
+
+      expect(tester.getTopLeft(post(0)).dy, topOfList(tester), reason: 'The tab and the arrow show the new posts');
+      expect(find.text('1 new post'), findsNothing, reason: 'The list was built again');
+    });
+  });
+
+  group('F48: back to the top', () {
+    Finder newest() => find.byWidgetPredicate((w) => w is TweetConversation && w.id == _posts.first.id);
+    double topOfList(WidgetTester tester) => tester.getTopLeft(find.byType(CustomScrollView)).dy + 4;
+
+    testWidgets('Should jump to the top of a list opened on the post kept', (tester) async {
+      final scroll = FeedScrollController();
+      await _show(tester, _Cache(_cached(_posts)), initialTopItem: _posts[5].id, scroll: scroll);
+      await tester.drag(find.byType(CustomScrollView), const Offset(0, -300));
+      await _settle(tester);
+
+      unawaited(scroll.scrollToTop(animate: true));
+      await tester.pump();
+      await tester.pump();
+
+      expect(tester.getTopLeft(newest()).dy, topOfList(tester), reason: 'No animation through posts laid out anew');
+    });
+
+    testWidgets('Should keep the bar and the posts in place once scrolled back to the top', (tester) async {
+      await _show(tester, _Cache(_cached(_posts)), initialTopItem: _posts[1].id);
+
+      await tester.drag(find.byType(CustomScrollView), const Offset(0, 1500));
+      await _settle(tester);
+
+      expect(tester.getTopLeft(find.text('Bar')).dy, greaterThanOrEqualTo(0), reason: 'The bar stays shown');
+      expect(tester.getTopLeft(newest()).dy, topOfList(tester), reason: 'The newest post stays at the top');
+    });
+
+    testWidgets('Should stop where the user takes back a list the tab scrolls up', (tester) async {
+      final scroll = FeedScrollController();
+      final cache = _Cache(_cached(_posts.skip(1).toList()));
+      await _show(tester, cache, scroll: scroll);
+      cache.pages = _cached(_posts);
+      cache.told.add(ChunkStored(flutterDevChunk.hash, {_posts.first.id}, ChunkStoredKind.firstPage));
+      await tester.pump();
+      await tester.drag(find.byType(CustomScrollView), const Offset(0, -600));
+      await _settle(tester);
+      // The pill's way up, stopped by the user, leaves the posts above built at once
+      await tester.tap(find.text('1 new post'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 200));
+      await tester.drag(find.byType(CustomScrollView), const Offset(0, -600));
+      await _settle(tester);
+
+      unawaited(scroll.scrollToTop(animate: true));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 200));
+      await tester.drag(find.byType(CustomScrollView), const Offset(0, -300));
+      await _settle(tester);
+
+      // Far above the screen, the newest post is not even built
+      final newestTop = newest().evaluate().isEmpty ? double.negativeInfinity : tester.getTopLeft(newest()).dy;
+      expect(newestTop, lessThan(topOfList(tester)), reason: 'The list stays where the user took it');
+    });
+
+    testWidgets('Should go on with the same way up on a second tap', (tester) async {
+      final scroll = FeedScrollController();
+      final reported = <String>[];
+      final cache = _Cache(_cached(_posts.skip(1).toList()));
+      await _show(tester, cache, scroll: scroll, onTopItemChanged: reported.add);
+      cache.pages = _cached(_posts);
+      cache.told.add(ChunkStored(flutterDevChunk.hash, {_posts.first.id}, ChunkStoredKind.firstPage));
+      await tester.pump();
+      await tester.drag(find.byType(CustomScrollView), const Offset(0, -900));
+      await _settle(tester);
+      reported.clear();
+
+      unawaited(scroll.scrollToTop(animate: true));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      unawaited(scroll.scrollToTop(animate: true));
+      await _settle(tester);
+
+      expect(reported, [_posts.first.id], reason: 'The position is saved once, at the end of the way up');
+      expect(tester.getTopLeft(newest()).dy, topOfList(tester), reason: 'It ends at the top');
+    });
+
+    testWidgets('Should animate once the list went back to its top', (tester) async {
+      final scroll = FeedScrollController();
+      await _show(tester, _Cache(_cached(_posts)), initialTopItem: _posts[1].id, scroll: scroll);
+      await tester.fling(find.byType(CustomScrollView), const Offset(0, 3000), 3000);
+      await _settle(tester);
+      expect(tester.getTopLeft(newest()).dy, topOfList(tester), reason: 'The user scrolled back to the top');
+      await tester.drag(find.byType(CustomScrollView), const Offset(0, -300));
+      await _settle(tester);
+
+      unawaited(scroll.scrollToTop(animate: true));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(tester.getTopLeft(newest()).dy, lessThan(topOfList(tester)), reason: 'It animates over the whole way');
+
+      await _settle(tester);
+      expect(tester.getTopLeft(newest()).dy, topOfList(tester), reason: 'It ends at the top');
+    });
   });
 
   testWidgets('F46 Should say 20+ past 20 new posts', (tester) async {
@@ -276,7 +609,7 @@ void main() {
     final newest = find.byWidgetPredicate((w) => w is TweetConversation && w.id == _posts.first.id);
     expect(
       tester.getTopLeft(find.byWidgetPredicate((w) => w is TweetConversation && w.id == _posts[5].id)).dy,
-      tester.getTopLeft(find.byType(CustomScrollView)).dy + 4,
+      tester.getTopLeft(find.byType(CustomScrollView)).dy,
       reason: 'The list opened on the post kept',
     );
 

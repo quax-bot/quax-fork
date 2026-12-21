@@ -276,8 +276,9 @@ class _ScaffoldWithBottomNavigationState extends State<ScaffoldWithBottomNavigat
             final tappedId = widget.pages[index].id;
             if (tappedId == "feed" || tappedId.startsWith("group-")) {
               final scrollController = _scrollControllers[_currentPage];
+              final disableAnimations = widget.prefs.get<bool>(optionDisableAnimations) ?? false;
               if (scrollController != null) {
-                await scrollController.scrollToTop(animate: true);
+                await scrollController.scrollToTop(animate: !disableAnimations);
               }
             }
             if (tappedId == "trending") {
