@@ -7,6 +7,8 @@ import 'package:clock/clock.dart';
 import 'package:fake_async/fake_async.dart';
 import 'package:flutter/widgets.dart' show AppLifecycleState;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:quax/catcher/exceptions.dart';
+import 'package:quax/client/account_endpoint_status.dart';
 import 'package:quax/client/client.dart';
 import 'package:quax/database/entities.dart';
 import 'package:quax/group/feed_cache.dart';
@@ -35,6 +37,7 @@ class _Loop {
   final RecordingFeedCache cache;
   final ShownFeedId shown = ShownFeedId()..showHomePage('feed');
   final List<UserWithExtra> authors = [];
+  final accountsChanged = StreamController<void>.broadcast(sync: true);
   Map<String, List<FeedChunk>> feeds;
   // Set to answer the reads of the feeds by hand
   Future<Map<String, List<FeedChunk>>> Function()? readFeeds;
@@ -42,6 +45,7 @@ class _Loop {
     cache: cache,
     fetch: x.fetch,
     accounts: () => x.accounts,
+    accountsChanged: accountsChanged.stream,
     feeds: () => readFeeds?.call() ?? Future.value(feeds),
     shownFeed: shown,
     tabFeeds: () => {followingFeedId},
@@ -50,6 +54,11 @@ class _Loop {
   );
 
   _Loop(this.x, this.cache, this.feeds);
+
+  void setAccounts(List<Account> accounts) {
+    x.accounts = accounts;
+    accountsChanged.add(null);
+  }
 
   List<String> get askedChunks => x.sent.map((request) => request.uri.queryParameters['variables']!).map((variables) {
     final query = jsonDecode(variables)['rawQuery'] as String;
@@ -201,8 +210,11 @@ void main() {
         expect(loop.cache.firstPages.single.page.chains, isNotEmpty, reason: 'The posts go to the cache of the chunk');
         expect(loop.cache.refreshed.map((refresh) => refresh.hash), [_a.hash], reason: 'X answered the chunk');
         expect(loop.authors, isNotEmpty, reason: 'The names and pictures of the subscriptions follow their posts');
-        expect(loop.cache.refreshed.single.hasUnrelatedPosts, isTrue,
-            reason: 'F68: the chunk searches the account a, and X answered posts of other accounts');
+        expect(
+          loop.cache.refreshed.single.hasUnrelatedPosts,
+          isTrue,
+          reason: 'F68: the chunk searches the account a, and X answered posts of other accounts',
+        );
       });
     });
 
@@ -537,5 +549,461 @@ void main() {
       },
       reason: 'A chunk is asked once for all the feeds made of it',
     );
+  });
+
+  group('F34: an account added or deleted counts at once', () {
+    test('Should send with an account added, at once', () {
+      fakeAsync((async) {
+        final loop = _startLoop(
+          async,
+          accounts: [],
+          answer: (_, account) => account == null ? xResponse(401) : xResponse(200, body: _posts),
+        );
+        async.elapse(const Duration(minutes: 1));
+        final asGuest = loop.x.sent.length;
+
+        loop.setAccounts([testAccount('alice')]);
+        async.elapse(const Duration(seconds: 1));
+
+        expect(
+          loop.x.sent.skip(asGuest).map((request) => request.account),
+          contains('alice'),
+          reason: 'F34: the refresh starts as soon as an account is added',
+        );
+      });
+    });
+
+    test('Should no longer send with a deleted account, and forget its quota', () {
+      fakeAsync((async) {
+        final alice = testAccount('alice');
+        final bob = testAccount('bob');
+        final loop = _startLoop(
+          async,
+          accounts: [alice, bob],
+          answer: (_, _) => xResponse(200, body: _posts, remaining: 50, resetIn: const Duration(minutes: 15)),
+        );
+        async.elapse(const Duration(seconds: 1));
+
+        loop.setAccounts([alice]);
+        final sent = loop.x.sent.length;
+        async.elapse(const Duration(minutes: 5));
+
+        expect(loop.x.sent.skip(sent).map((request) => request.account).toSet(), {
+          'alice',
+        }, reason: 'A deleted account leaves the rotation at once');
+        expect(
+          loop.x.fetch.status.limitOf(AccountEndpoint(account: 'bob', endpoint: searchTimelinePath), clock.now()),
+          isNull,
+          reason: 'Nothing is kept of a deleted account',
+        );
+      });
+    });
+
+    test('Should drop the error of an account that logs in again', () {
+      fakeAsync((async) {
+        var failing = true;
+        final loop = _startLoop(
+          async,
+          feeds: {
+            followingFeedId: [_a],
+          },
+          answer: (_, _) => failing ? xResponse(500) : xResponse(200, body: _posts),
+        );
+        async.elapse(const Duration(seconds: 1));
+        expect(loop.model.state.accountErrors.keys, ['alice'], reason: 'F55: X answered an error to alice');
+
+        failing = false;
+        loop.setAccounts([Account(id: 'new-csrf', authHeader: '{}', screenName: 'alice')]);
+
+        expect(loop.model.state.accountErrors, isEmpty, reason: 'Logging in again clears the cards of the account');
+      });
+    });
+  });
+
+  group('F35: without account, one search is tried as a guest', () {
+    test('Should try one guest search each time the app shows, and tell when it fails', () {
+      fakeAsync((async) {
+        final loop = _startLoop(async, accounts: [], answer: (_, _) => xResponse(401));
+        async.elapse(const Duration(minutes: 5));
+        expect(loop.x.sent, hasLength(1), reason: 'One guest search only, when the app shows');
+        expect(
+          loop.model.state.guestError,
+          isA<NoAccountAvailableException>(),
+          reason: 'The feed shows the card that asks for an account',
+        );
+
+        loop.model
+          ..lifecycleChanged(AppLifecycleState.paused)
+          ..lifecycleChanged(AppLifecycleState.resumed);
+        async.elapse(const Duration(seconds: 5));
+
+        expect(loop.x.sent, hasLength(2), reason: 'Coming back to the app tries again');
+      });
+    });
+
+    test('Should store the posts of a guest search that works', () {
+      fakeAsync((async) {
+        final loop = _startLoop(async, accounts: []);
+        async.elapse(const Duration(seconds: 5));
+
+        expect(loop.cache.firstPages.map((page) => page.hash), [_a.hash], reason: 'The first chunk of the feed loads');
+        expect(loop.model.state.guestError, isNull, reason: 'Nothing failed');
+      });
+    });
+  });
+
+  group('F43, F55, F64: what the refresh tells the screens', () {
+    test('Should tell the error of an account, and drop it once the account succeeds', () {
+      fakeAsync((async) {
+        var failing = true;
+        final loop = _startLoop(
+          async,
+          feeds: {
+            followingFeedId: [_a],
+          },
+          answer: (_, _) => failing ? xResponse(503) : xResponse(200, body: _posts),
+        );
+        async.elapse(const Duration(seconds: 1));
+        expect(
+          loop.model.state.accountErrors['alice']?.error,
+          isA<HttpException>(),
+          reason: 'F55: the card of the account shows the error of X',
+        );
+
+        failing = false;
+        async.elapse(const Duration(minutes: 11));
+
+        expect(loop.model.state.accountErrors, isEmpty, reason: 'F57: the card goes once the account succeeds');
+        expect(loop.model.state.lastSuccess.keys, ['alice'], reason: 'The card tells when the account last succeeded');
+      });
+    });
+
+    test('Should tell the error of a chunk apart from those of the accounts', () {
+      fakeAsync((async) {
+        final loop = _startLoop(
+          async,
+          feeds: {
+            followingFeedId: [_a],
+          },
+          answer: (_, _) => xResponse(404),
+        );
+        async.elapse(const Duration(seconds: 1));
+
+        expect(loop.model.state.chunkErrors.keys, [_a.hash], reason: 'A chunk X does not find has its own card');
+        expect(loop.model.state.accountErrors, isEmpty, reason: 'The account is fine');
+      });
+    });
+
+    test('Should tell the chunks never loaded, and those no account can load anymore', () {
+      fakeAsync((async) {
+        final loop = _startLoop(
+          async,
+          feeds: {
+            followingFeedId: [_a],
+          },
+          answer: (_, _) => xResponse(403),
+        );
+        async.elapse(const Duration(seconds: 1));
+
+        expect(loop.model.state.neverLoaded, {_a.hash}, reason: 'X never answered the chunk');
+        expect(loop.model.state.unloadable, {
+          _a.hash,
+        }, reason: 'F43, F64: X refused the only account, so the list shows the cards instead of loading');
+      });
+    });
+  });
+
+  group('F34, F35, F43, F55, F57: the published state, case by case', () {
+    test('Should try the guest search once a feed shows, when the app opened on another page', () {
+      fakeAsync((async) {
+        final loop = _Loop(
+          ScriptedX(accounts: [], answer: (_, _) => xResponse(401), random: Random(2)),
+          RecordingFeedCache(),
+          {
+            followingFeedId: [_a],
+          },
+        );
+        loop.shown.showHomePage('trending');
+        loop.model.start(AppLifecycleState.resumed);
+        addTearDown(loop.model.stop);
+        async.elapse(const Duration(seconds: 5));
+        expect(loop.x.sent, isEmpty, reason: 'No feed shows, so there is nothing to search');
+
+        loop.shown.showHomePage('feed');
+        async.elapse(const Duration(seconds: 5));
+        loop.shown.showHomePage('trending');
+        loop.shown.showHomePage('feed');
+        async.elapse(const Duration(seconds: 5));
+
+        expect(loop.x.sent, hasLength(1), reason: 'F35: one guest search once the feed shows, not one per change');
+        expect(loop.model.state.guestError, isA<NoAccountAvailableException>(), reason: 'X refused the guest');
+      });
+    });
+
+    test('Should drop the card that asks for an account once one is added', () {
+      fakeAsync((async) {
+        final loop = _startLoop(
+          async,
+          accounts: [],
+          answer: (_, account) => account == null ? xResponse(401) : xResponse(200, body: _posts),
+        );
+        async.elapse(const Duration(seconds: 5));
+
+        loop.setAccounts([testAccount('alice')]);
+
+        expect(loop.model.state.guestError, isNull, reason: 'An account is there now');
+      });
+    });
+
+    test('Should tell a request that could not reach X as an error of its account', () {
+      fakeAsync((async) {
+        final loop = _startLoop(
+          async,
+          feeds: {
+            followingFeedId: [_a],
+          },
+          answer: (_, _) => throw const SocketException('No network'),
+        );
+        async.elapse(const Duration(seconds: 1));
+
+        expect(
+          loop.model.state.accountErrors['alice']?.error,
+          isA<SocketException>(),
+          reason: 'F55: the card of the account says the network is down',
+        );
+      });
+    });
+
+    test('Should keep the chunks an account can still load out of those it cannot', () {
+      fakeAsync((async) {
+        final loop = _startLoop(
+          async,
+          feeds: {
+            followingFeedId: [_a],
+          },
+          answer: (_, _) => xResponse(503),
+        );
+        async.elapse(const Duration(seconds: 1));
+
+        expect(loop.model.state.neverLoaded, {_a.hash}, reason: 'X never answered the chunk with posts');
+        expect(loop.model.state.unloadable, isEmpty, reason: 'F43: alice can still load it, so the list keeps loading');
+      });
+    });
+
+    test('Should keep the error of an account until it succeeds on the type of request that failed', () {
+      fakeAsync((async) {
+        final community = CommunityFeedChunk(followedCommunity('dart'));
+        final loop = _startLoop(
+          async,
+          feeds: {
+            followingFeedId: [community, _a],
+          },
+          answer: (uri, _) => uri.path == communityTweetsPath
+              ? xResponse(503)
+              : Future.delayed(const Duration(seconds: 3), () => xResponse(200, body: _posts)),
+        );
+        async.elapse(const Duration(seconds: 20));
+
+        expect(
+          loop.model.state.accountErrors['alice']?.endpoint,
+          communityTweetsPath,
+          reason: 'F57: a search that works says nothing of the posts of a community',
+        );
+      });
+    });
+  });
+
+  group('F34, F55, F57: errors that go, and errors that stay', () {
+    final errorWithoutPosts = jsonEncode({
+      'data': {
+        'search_by_raw_query': {
+          'search_timeline': {
+            'timeline': {'instructions': []},
+          },
+        },
+      },
+      'errors': [
+        {'message': 'Something went wrong'},
+      ],
+    });
+
+    test('Should ask for an account when the guest search gets an error without posts', () {
+      fakeAsync((async) {
+        final loop = _startLoop(
+          async,
+          accounts: [],
+          answer: (_, _) => xResponse(200, body: errorWithoutPosts),
+        );
+        async.elapse(const Duration(seconds: 5));
+
+        expect(loop.model.state.guestError, isA<NoAccountAvailableException>(), reason: 'F35: X sent no posts');
+        expect(loop.model.state.neverLoaded, contains(_a.hash), reason: 'The chunk is still to load');
+      });
+    });
+
+    test('Should drop the error of a chunk once it loads', () {
+      fakeAsync((async) {
+        var missing = true;
+        final loop = _startLoop(
+          async,
+          feeds: {
+            followingFeedId: [_a],
+          },
+          answer: (_, _) => missing ? xResponse(404) : xResponse(200, body: _posts),
+        );
+        async.elapse(const Duration(seconds: 1));
+        expect(loop.model.state.chunkErrors.keys, [_a.hash], reason: 'X did not find the chunk');
+
+        missing = false;
+        async.elapse(const Duration(minutes: 11));
+
+        expect(loop.model.state.chunkErrors, isEmpty, reason: 'The card of a chunk stays until the chunk loads');
+      });
+    });
+
+    test('Should not bring back the error of a login the user replaced since', () {
+      fakeAsync((async) {
+        final loop = _startLoop(
+          async,
+          feeds: {
+            followingFeedId: [_a],
+          },
+          answer: (_, account) => account?.id == 'new-csrf'
+              ? xResponse(200, body: _posts)
+              : Future.delayed(const Duration(seconds: 3), () => xResponse(500)),
+        );
+        async.elapse(const Duration(seconds: 1));
+        loop.setAccounts([Account(id: 'new-csrf', authHeader: '{}', screenName: 'alice')]);
+        async.elapse(const Duration(seconds: 5));
+
+        expect(
+          loop.model.state.accountErrors,
+          isEmpty,
+          reason: 'The error of the old login does not bring the card back',
+        );
+      });
+    });
+
+    test('Should keep the quota and the last success of an account that logs in again', () {
+      fakeAsync((async) {
+        final loop = _startLoop(
+          async,
+          feeds: {
+            followingFeedId: [_a],
+          },
+          answer: (_, _) => xResponse(200, body: _posts, remaining: 50, resetIn: const Duration(minutes: 15)),
+        );
+        async.elapse(const Duration(seconds: 1));
+
+        loop.setAccounts([Account(id: 'new-csrf', authHeader: '{}', screenName: 'alice')]);
+
+        expect(
+          loop.x.fetch.status.limitOf(AccountEndpoint(account: 'alice', endpoint: searchTimelinePath), clock.now()),
+          isNotNull,
+          reason: 'X counts the credits of the account, whatever its login',
+        );
+        expect(loop.model.state.lastSuccess.keys, ['alice'], reason: 'The account still succeeded then');
+      });
+    });
+  });
+
+  group('F34, F35: an account added while the guest search runs', () {
+    _Loop startAsGuest(FakeAsync async, XAnswer answer) => _startLoop(
+      async,
+      accounts: [],
+      feeds: {
+        followingFeedId: [_a],
+      },
+      answer: (uri, account) => account == null
+          ? Future.delayed(const Duration(seconds: 3), () => answer(uri, null))
+          : xResponse(200, body: _posts),
+    );
+
+    test('Should send with the account once the guest search ends, not before', () {
+      fakeAsync((async) {
+        final loop = startAsGuest(async, (_, _) => xResponse(200, body: _posts));
+        async.elapse(const Duration(seconds: 1));
+        loop.setAccounts([testAccount('alice')]);
+        async.elapse(const Duration(seconds: 1));
+        expect(
+          loop.x.sent.where((request) => request.account == 'alice'),
+          isEmpty,
+          reason: 'The chunk is in flight as a guest',
+        );
+
+        async.elapse(const Duration(minutes: 1));
+
+        expect(
+          loop.x.sent.where((request) => request.account == 'alice'),
+          isNotEmpty,
+          reason: 'The chunk is asked again once the guest search ends',
+        );
+      });
+    });
+
+    test('Should not ask for an account when the guest search fails after one was added', () {
+      fakeAsync((async) {
+        final loop = startAsGuest(async, (_, _) => xResponse(401));
+        async.elapse(const Duration(seconds: 1));
+        loop.setAccounts([testAccount('alice')]);
+        async.elapse(const Duration(seconds: 5));
+
+        expect(loop.model.state.guestError, isNull, reason: 'An account was added meanwhile, so no card asks for one');
+      });
+    });
+  });
+
+  group('F55, F57: more errors', () {
+    test('Should not note the success of a login the user replaced since', () {
+      fakeAsync((async) {
+        final loop = _startLoop(
+          async,
+          feeds: {
+            followingFeedId: [_a],
+          },
+          answer: (_, account) =>
+              Future.delayed(Duration(seconds: account?.id == 'new-csrf' ? 60 : 3), () => xResponse(200, body: _posts)),
+        );
+        async.elapse(const Duration(seconds: 1));
+        loop.setAccounts([Account(id: 'new-csrf', authHeader: '{}', screenName: 'alice')]);
+        async.elapse(const Duration(seconds: 5));
+
+        expect(
+          loop.model.state.lastSuccess,
+          isEmpty,
+          reason: 'A success of the login replaced since says nothing of the new one',
+        );
+      });
+    });
+
+    test('Should tell an error of X without posts as an error of the chunk', () {
+      fakeAsync((async) {
+        final errors = jsonEncode({
+          'data': {
+            'search_by_raw_query': {
+              'search_timeline': {
+                'timeline': {'instructions': []},
+              },
+            },
+          },
+          'errors': [
+            {'message': 'Something went wrong'},
+          ],
+        });
+        final loop = _startLoop(
+          async,
+          feeds: {
+            followingFeedId: [_a],
+          },
+          answer: (_, _) => xResponse(200, body: errors),
+        );
+        async.elapse(const Duration(seconds: 1));
+
+        expect(loop.model.state.chunkErrors.keys, [
+          _a.hash,
+        ], reason: 'An error of X without posts comes from the chunk, such as a list deleted');
+        expect(loop.model.state.accountErrors, isEmpty, reason: 'The account is fine');
+      });
+    });
   });
 }

@@ -41,9 +41,15 @@ class ShownFeedId extends Store<({String? id})> {
 
   void _publish() => update((id: _openedGroups.lastOrNull?.id ?? _homeFeedId()));
 
-  String? _homeFeedId() => switch (_homePage) {
-    'feed' => _mainFeedShowsFollowing ? followingFeedId : null,
-    final page? when page.startsWith('group-') => page.substring('group-'.length),
-    _ => null,
-  };
+  String? _homeFeedId() {
+    final page = _homePage;
+    return page == null ? null : feedIdOfHomePage(page, mainFeedShowsFollowing: _mainFeedShowsFollowing);
+  }
 }
+
+/// The feed a page of the home screen shows, if it shows one.
+String? feedIdOfHomePage(String pageId, {bool mainFeedShowsFollowing = true}) => switch (pageId) {
+  'feed' => mainFeedShowsFollowing ? followingFeedId : null,
+  _ when pageId.startsWith('group-') => pageId.substring('group-'.length),
+  _ => null,
+};

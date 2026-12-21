@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/widgets.dart' show AppLifecycleState;
-import 'package:flutter_triple/flutter_triple.dart' show Disposer;
+import 'package:flutter_triple/flutter_triple.dart';
 import 'package:logging/logging.dart';
 import 'package:quax/catcher/exceptions.dart';
 import 'package:quax/client/account_endpoint_status.dart';
@@ -16,18 +16,20 @@ import 'package:quax/group/feed_chunk_page.dart';
 import 'package:quax/group/feed_chunks_changed.dart';
 import 'package:quax/group/refresh/background_refresh_pacer.dart';
 import 'package:quax/group/refresh/background_refresh_scheduler.dart';
+import 'package:quax/group/refresh/background_refresh_state.dart';
 import 'package:quax/group/refresh/shown_feed_id.dart';
 import 'package:quax/subscriptions/refreshed_profiles.dart';
 import 'package:quax/user.dart';
 import 'package:quax/utils/iterables.dart';
 
-/// Keeps the first page of every chunk of the feeds up to date while the app is on screen.
-class BackgroundRefreshModel {
+/// Keeps the first page of every chunk of the feeds up to date while the app is on screen, and tells what failed.
+class BackgroundRefreshModel extends Store<BackgroundRefreshState> {
   static final _log = Logger('BackgroundRefreshModel');
 
   final FeedCache cache;
   final RegulatedFetch fetch;
   final List<Account> Function() accounts;
+  final Stream<void> accountsChanged;
   final Future<Map<String, List<FeedChunk>>> Function() feeds;
   final ShownFeedId shownFeed;
   final Set<String> Function() tabFeeds;
@@ -50,21 +52,33 @@ class BackgroundRefreshModel {
   // Set when a request could not reach X: no catch-up until X answers again
   bool _offline = false;
   Timer? _timer;
+  // The login of each account, by account key, to tell a new login from a deletion
+  Map<String, String> _logins = {};
+  // Without account, one search is tried as a guest each time the app shows
+  bool _guestSearchDue = false;
+  final Map<String, AccountRefreshError> _accountErrors = {};
+  final Map<String, DateTime> _lastSuccess = {};
+  final Map<String, Object> _chunkErrors = {};
+  Object? _guestError;
 
   BackgroundRefreshModel({
     required this.cache,
     required this.fetch,
     required this.accounts,
+    required this.accountsChanged,
     required this.feeds,
     required this.shownFeed,
     required this.tabFeeds,
     required this.onAuthors,
     required this.random,
-  });
+  }) : super(const BackgroundRefreshState());
 
   /// Follows the chunks of the feeds and the shown feed, and runs while [lifecycleState] says the app is on screen.
   Future<void> start(AppLifecycleState? lifecycleState) async {
-    _subscriptions.add(FeedChunksChanged.changes.listen((_) => _reloadChunks()));
+    _logins = _loginsOf(accounts());
+    _subscriptions
+      ..add(FeedChunksChanged.changes.listen((_) => _reloadChunks()))
+      ..add(accountsChanged.listen((_) => _onAccountsChanged()));
     _stopObservingShownFeed = shownFeed.observer(onState: (_) => _catchUp());
     lifecycleChanged(lifecycleState);
     await _reloadChunks();
@@ -86,7 +100,12 @@ class BackgroundRefreshModel {
     final running = !_stopped && (state == AppLifecycleState.resumed || state == AppLifecycleState.inactive);
     if (running == _running) return;
     _running = running;
-    running ? _catchUp() : _timer?.cancel();
+    if (running) {
+      _guestSearchDue = true;
+      _catchUp();
+    } else {
+      _timer?.cancel();
+    }
   }
 
   Future<void> _reloadChunks() async {
@@ -115,6 +134,48 @@ class BackgroundRefreshModel {
     final open = {?shownFeed.id, ...tabFeeds()};
     _catchUpChunks = {..._catchUpChunks, ...lateChunksOf(_chunks, _times, open, _now())};
     _replan();
+    _publish();
+    final shownChunk = _chunks.firstWhereOrNull((chunk) => chunk.feeds.contains(shownFeed.id));
+    if (_running && _guestSearchDue && accounts().isEmpty && shownChunk != null) {
+      _guestSearchDue = false;
+      unawaited(_searchAsGuest(_chunksByHash[shownChunk.hash]!));
+    }
+  }
+
+  /// Takes an added account into the rotation, and forgets what was known of an account deleted or logged in again.
+  void _onAccountsChanged() {
+    final logins = _loginsOf(accounts());
+    final changed = _logins.keys.where((key) => logins[key] != _logins[key]);
+    for (final key in changed) {
+      _accountErrors.remove(key);
+      if (!logins.containsKey(key)) {
+        fetch.status.forget(key);
+        _lastSuccess.remove(key);
+      }
+    }
+    _logins = logins;
+    if (logins.isNotEmpty) _guestError = null;
+    _catchUp();
+  }
+
+  /// Searches [chunk] as a guest, and tells when it fails that an account is needed.
+  Future<void> _searchAsGuest(FeedChunk chunk) async {
+    _chunksInFlight.add(chunk.hash);
+    try {
+      final page = await fetchChunkPage(chunk, null, send: (uri) => fetch.get(uri).then(checkStatusCode));
+      if (page.chains.isEmpty && page.error != null) throw page.error!;
+      _guestError = null;
+      await _noteAnswer(chunk, page, _now());
+    } catch (_) {
+      // An account added meanwhile makes the guest search pointless
+      if (accounts().isNotEmpty) return;
+      _guestError = NoAccountAvailableException();
+      _publish();
+    } finally {
+      _chunksInFlight.remove(chunk.hash);
+      // An account added meanwhile can now ask the chunk
+      _replan();
+    }
   }
 
   void _replan() {
@@ -198,8 +259,22 @@ class BackgroundRefreshModel {
     final now = _now();
     _spend(plan, accountEndpoint, now);
     _answered(chunk.hash);
-    _times[chunk.hash] = (refreshedAt: now, attemptedAt: now);
+    // A login replaced since tells nothing of the new one
+    final currentLogin = _logins[accountEndpoint.account] == plan.account.id;
+    if (currentLogin) _lastSuccess[accountEndpoint.account] = now;
+    if (currentLogin && _accountErrors[accountEndpoint.account]?.endpoint == accountEndpoint.endpoint) {
+      _accountErrors.remove(accountEndpoint.account);
+    }
+    final stored = _noteAnswer(chunk, page, now);
     _replan();
+    await stored;
+  }
+
+  /// Notes the answer of X to [chunk] in memory at once, then in the cache.
+  Future<void> _noteAnswer(FeedChunk chunk, TweetStatus page, DateTime now) async {
+    _times[chunk.hash] = (refreshedAt: now, attemptedAt: now);
+    _chunkErrors.remove(chunk.hash);
+    _publish();
     onAuthors(authorsOf(page.chains));
     await cache.storeFirstPage(chunk.hash, page);
     await cache.recordRefreshed(chunk.hash, now, hasUnrelatedPosts: containsUnrelatedTweets(chunk, page));
@@ -213,9 +288,10 @@ class BackgroundRefreshModel {
   }) async {
     if (error is AccountGoneException) return;
     final timedOut = error is TimeoutException;
-    // The request could not leave: nothing is noted, and the budget is kept
+    // The request could not leave: no attempt is noted and the budget is kept, but the account shows the error
     if (!reachedX && !timedOut) {
       _offline = true;
+      _noteError(plan.chunk.hash, accountEndpoint, error, loginId: plan.account.id);
       return _replan();
     }
     final now = _now();
@@ -226,9 +302,43 @@ class BackgroundRefreshModel {
     if (rateLimited) return _replan();
     final hash = plan.chunk.hash;
     _times[hash] = (refreshedAt: _times[hash]?.refreshedAt, attemptedAt: now);
+    _noteError(hash, accountEndpoint, error, loginId: plan.account.id);
     _replan();
     await cache.recordFailedAttempt(hash, now);
   }
+
+  void _noteError(String hash, AccountEndpoint accountEndpoint, Object error, {required String loginId}) {
+    // The error of a login the user replaced since would bring back a card just dropped
+    if (_logins[accountEndpoint.account] != loginId) return;
+    if (isChunkError(error)) {
+      _chunkErrors[hash] = error;
+    } else {
+      _accountErrors[accountEndpoint.account] = (error: error, endpoint: accountEndpoint.endpoint);
+    }
+    _publish();
+  }
+
+  void _publish() {
+    final neverLoaded = _chunks.where((chunk) => _times[chunk.hash]?.refreshedAt == null).toList();
+    update(
+      BackgroundRefreshState(
+        accountErrors: Map.of(_accountErrors),
+        lastSuccess: Map.of(_lastSuccess),
+        chunkErrors: Map.of(_chunkErrors),
+        guestError: _guestError,
+        neverLoaded: neverLoaded.map((chunk) => chunk.hash).toSet(),
+        unloadable: neverLoaded.where((chunk) => !_canLoad(chunk)).map((chunk) => chunk.hash).toSet(),
+      ),
+    );
+  }
+
+  /// Whether an account can still load [chunk]: one X did not refuse on its endpoint.
+  bool _canLoad(RefreshChunk chunk) => accounts().any(
+    (account) => !fetch.status.isRefused(
+      AccountEndpoint(account: accountKey(account), endpoint: chunk.endpoint),
+      loginId: account.id,
+    ),
+  );
 
   /// Notes that X answered: catch-ups go on again, without the chunk unless X only said to wait.
   void _answered(String hash, {bool rateLimited = false}) {
@@ -243,6 +353,13 @@ class BackgroundRefreshModel {
 
   DateTime _now() => fetch.now();
 }
+
+Map<String, String> _loginsOf(List<Account> accounts) => {
+  for (final account in accounts) accountKey(account): account.id,
+};
+
+/// Whether [error] comes from the chunk rather than from the account, such as a list or a community deleted.
+bool isChunkError(Object error) => error is XApiError || error is NotFoundException;
 
 /// Each chunk of [byFeed] by its hash, once.
 Map<String, FeedChunk> chunksByHash(Map<String, List<FeedChunk>> byFeed) => {

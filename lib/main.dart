@@ -2,14 +2,18 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
+import 'dart:math' show Random;
 
 import 'package:dynamic_color/dynamic_color.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_portal/flutter_portal.dart';
 import 'package:quax/client/accounts.dart';
+import 'package:quax/client/regulated_fetch.dart';
+import 'package:quax/client/request_regulator.dart';
 
 import 'package:quax/constants.dart';
+import 'package:quax/database/entities.dart';
 import 'package:quax/database/repository.dart';
 import 'package:quax/generated/l10n.dart';
 import 'package:quax/ui/locale_fallback.dart';
@@ -21,8 +25,11 @@ import 'package:quax/tweet/video_controller_pool.dart';
 import 'package:quax/tweet/video_player_budget.dart';
 import 'package:quax/group/feed_cache.dart';
 import 'package:quax/group/feed_chunks_changed.dart';
+import 'package:quax/group/feed_limit.dart';
+import 'package:quax/group/feed_source.dart';
 import 'package:quax/group/group_model.dart';
 import 'package:quax/group/group_screen.dart';
+import 'package:quax/group/refresh/background_refresh_model.dart';
 import 'package:quax/group/refresh/shown_feed_id.dart';
 import 'package:quax/home/_feed.dart';
 import 'package:quax/home/home_model.dart';
@@ -198,6 +205,40 @@ Future<void> _decideOnboarding(BasePrefService prefs, SubscriptionsModel subscri
   await prefs.set(optionOnboardingDone, setUp);
 }
 
+BackgroundRefreshModel _backgroundRefresh(
+  FeedCache feedCache,
+  ShownFeedId shownFeedId,
+  HomeModel homeModel,
+  SubscriptionsModel subscriptionsModel,
+  BasePrefService prefs,
+) {
+  final mockX = mockXServer.isNotEmpty;
+  final mockAccount = Account(id: 'mock', authHeader: '{}', screenName: 'mock');
+  return BackgroundRefreshModel(
+    cache: feedCache,
+    // The mock of X answers at once and sends no quota
+    fetch: mockX
+        ? RegulatedFetch(
+            accounts: () async => [mockAccount],
+            send: RegulatedFetch.instance.send,
+            regulator: RequestRegulator.unthrottled(),
+            now: appTime,
+          )
+        : RegulatedFetch.instance,
+    accounts: mockX ? () => [mockAccount] : () => knownAccounts,
+    accountsChanged: accountsChanged,
+    feeds: () async => readLoadedChunks(await Repository.readOnly(), limitLifted: feedLimitLifted(prefs)),
+    shownFeed: shownFeedId,
+    tabFeeds: () => homeModel.state
+        .where((page) => page.selected)
+        .map((page) => feedIdOfHomePage(page.id))
+        .nonNulls
+        .toSet(),
+    onAuthors: (authors) => unawaited(subscriptionsModel.refreshSubscriptions(authors)),
+    random: Random(),
+  );
+}
+
 Future<void> main() async {
   Logger.root.onRecord.listen((event) async {
     log(event.message, error: event.error, stackTrace: event.stackTrace);
@@ -292,6 +333,9 @@ Future<void> main() async {
     final feedCache = FeedCache(Repository.writable);
     FeedChunksChanged.changes.listen((_) => feedCache.purgeOrphans());
     unawaited(feedCache.purgeOrphans());
+    final shownFeedId = ShownFeedId();
+    // Not started yet: the feeds still load themselves
+    final backgroundRefresh = _backgroundRefresh(feedCache, shownFeedId, homeModel, subscriptionsModel, prefService);
 
     await _decideOnboarding(prefService, subscriptionsModel);
 
@@ -308,7 +352,8 @@ Future<void> main() async {
           providers: [
             Provider(create: (context) => groupsModel),
             Provider(create: (context) => feedCache),
-            Provider(create: (context) => ShownFeedId()),
+            Provider(create: (context) => shownFeedId),
+            Provider(create: (context) => backgroundRefresh),
             Provider(create: (context) => groupMembershipsModel),
             Provider(create: (context) => BackInterceptors()),
             Provider(create: (context) => releaseNotesModel),
