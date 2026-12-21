@@ -208,7 +208,6 @@ Future<void> _decideOnboarding(BasePrefService prefs, SubscriptionsModel subscri
 BackgroundRefreshModel _backgroundRefresh(
   FeedCache feedCache,
   ShownFeedId shownFeedId,
-  HomeModel homeModel,
   SubscriptionsModel subscriptionsModel,
 ) {
   final mockX = mockXServer.isNotEmpty;
@@ -228,11 +227,6 @@ BackgroundRefreshModel _backgroundRefresh(
     accountsChanged: accountsChanged,
     feeds: () async => readFeedChunks(await Repository.readOnly()),
     shownFeed: shownFeedId,
-    tabFeeds: () => homeModel.state
-        .where((page) => page.selected)
-        .map((page) => feedIdOfHomePage(page.id))
-        .nonNulls
-        .toSet(),
     onAuthors: (authors) => unawaited(subscriptionsModel.refreshSubscriptions(authors)),
     random: Random(),
   );
@@ -333,7 +327,7 @@ Future<void> main() async {
     FeedChunksChanged.changes.listen((_) => feedCache.purgeOrphans());
     unawaited(feedCache.purgeOrphans());
     final shownFeedId = ShownFeedId();
-    final backgroundRefresh = _backgroundRefresh(feedCache, shownFeedId, homeModel, subscriptionsModel);
+    final backgroundRefresh = _backgroundRefresh(feedCache, shownFeedId, subscriptionsModel);
     // Starts the loop once the accounts are read, without making the launch wait for them
     unawaited(
       getAccounts()
@@ -355,7 +349,11 @@ Future<void> main() async {
 
     var videoPlayerBudget = await loadVideoPlayerBudget();
 
-    runApp(PrefService(
+    // Every touch of the screen tells the background refresh that someone is reading
+    runApp(Listener(
+      behavior: HitTestBehavior.translucent,
+      onPointerDown: (_) => backgroundRefresh.userActive(),
+      child: PrefService(
         service: prefService,
         child: MultiProvider(
           providers: [
@@ -381,7 +379,7 @@ Future<void> main() async {
             ChangeNotifierProvider(create: (_) => VideoContextState(prefService.get(optionMediaDefaultMute))),
           ],
           child: FritterApp(onboarding: !prefService.get<bool>(optionOnboardingDone)!),
-        )));
+        ))));
   } catch (e, stackTrace) {
     log('Unable to start Fritter', error: e, stackTrace: stackTrace);
   }

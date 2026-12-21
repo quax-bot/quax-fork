@@ -48,7 +48,6 @@ class _Loop {
     accountsChanged: accountsChanged.stream,
     feeds: () => readFeeds?.call() ?? Future.value(feeds),
     shownFeed: shown,
-    tabFeeds: () => {followingFeedId},
     onAuthors: authors.addAll,
     random: Random(1),
   );
@@ -92,12 +91,16 @@ _Loop _startLoop(
   return loop;
 }
 
-RefreshTimes _refreshedAgo(Duration ago) {
-  final at = clock.now().subtract(ago);
-  return (refreshedAt: at, attemptedAt: at);
-}
-
 Duration _gap(_Loop loop, int first, int second) => loop.x.sent[second].at.difference(loop.x.sent[first].at);
+
+/// Elapses [duration] while the user touches the screen every 30 s, so that the loop does not stop for idleness.
+void _elapseActive(FakeAsync async, _Loop loop, Duration duration) {
+  const step = Duration(seconds: 30);
+  for (var left = duration; left > Duration.zero; left -= step) {
+    loop.model.userActive();
+    async.elapse(left < step ? left : step);
+  }
+}
 
 void main() {
   group('F10 to F12: the refresh runs while the app is on screen', () {
@@ -136,24 +139,6 @@ void main() {
       });
     });
 
-    test('Should catch up the chunks that became late while the app was in the background', () {
-      fakeAsync((async) {
-        final fresh = _refreshedAgo(Duration.zero);
-        final loop = _startLoop(async, times: {_a.hash: fresh, _b.hash: fresh});
-        loop.model.lifecycleChanged(AppLifecycleState.paused);
-        async.elapse(const Duration(minutes: 20));
-        expect(loop.x.sent, isEmpty, reason: 'Nothing is sent in the background');
-
-        loop.model.lifecycleChanged(AppLifecycleState.resumed);
-        async.elapse(const Duration(seconds: 15));
-
-        expect(loop.askedChunks.toSet(), {
-          _a.hash,
-          _b.hash,
-        }, reason: 'F12: the chunks late on return are asked at once, not at the normal rhythm');
-      });
-    });
-
     test('Should stop when told, and still store the answer on its way', () {
       fakeAsync((async) {
         final loop = _startLoop(
@@ -179,16 +164,17 @@ void main() {
       fakeAsync((async) {
         final loop = _startLoop(
           async,
-          answer: (_, _) => Future.delayed(const Duration(seconds: 60), () => xResponse(200, body: _posts)),
+          answer: (_, _) => Future.delayed(const Duration(minutes: 4), () => xResponse(200, body: _posts)),
         );
         async.elapse(const Duration(seconds: 45));
-
-        expect(loop.x.sent, hasLength(1), reason: 'The request that timed out is still on its way to X');
         expect(loop.cache.failedAttempts.map((attempt) => attempt.hash), [
           loop.askedChunks.first,
         ], reason: 'F20: a timeout counts as a failed attempt');
 
-        async.elapse(const Duration(seconds: 30));
+        _elapseActive(async, loop, const Duration(minutes: 3));
+        expect(loop.x.sent, hasLength(1), reason: 'The request that timed out is still on its way to X');
+
+        _elapseActive(async, loop, const Duration(seconds: 30));
 
         expect(loop.x.sent, hasLength(2), reason: 'The next request leaves once X answered the first');
         expect(loop.cache.firstPages, isEmpty, reason: 'An answer that came after the timeout is not stored');
@@ -239,7 +225,7 @@ void main() {
     test('F20 Should note a failed attempt when X answers an error, and ask the other chunks first', () {
       fakeAsync((async) {
         final loop = _startLoop(async, answer: (_, _) => xResponse(500));
-        async.elapse(const Duration(seconds: 15));
+        _elapseActive(async, loop, const Duration(minutes: 4));
 
         expect(
           loop.cache.failedAttempts.first.hash,
@@ -263,18 +249,13 @@ void main() {
         );
         async.elapse(const Duration(seconds: 1));
         offline = false;
-        async.elapse(const Duration(minutes: 2));
+        _elapseActive(async, loop, const Duration(minutes: 4));
 
         expect(loop.cache.failedAttempts, isEmpty, reason: 'A request that never reached X is not an attempt');
         expect(
           _gap(loop, 0, 1),
           greaterThanOrEqualTo(normalRhythmFloor),
-          reason: 'Without network, the refresh stops catching up until X answers again',
-        );
-        expect(
-          _gap(loop, 1, 2),
-          lessThan(normalRhythmFloor),
-          reason: 'Once X answered again, the late chunk is caught up at the pace of the regulator',
+          reason: 'A request that could not leave still counts for the rhythm of the account',
         );
       });
     });
@@ -344,7 +325,7 @@ void main() {
       });
     });
 
-    test('Should write nothing for an account deleted before X answered, and go on catching up', () {
+    test('Should write nothing for an account deleted before X answered, and go on with the others', () {
       fakeAsync((async) {
         final alice = testAccount('alice');
         final loop = _startLoop(
@@ -356,17 +337,13 @@ void main() {
         );
         async.elapse(const Duration(seconds: 1));
         loop.x.accounts = [testAccount('bob')];
-        async.elapse(const Duration(seconds: 15));
+        _elapseActive(async, loop, const Duration(minutes: 4));
 
         expect(loop.cache.firstPages, hasLength(2), reason: 'Only the answers of bob are stored');
         expect(loop.cache.failedAttempts, isEmpty, reason: 'The answer of a deleted account is not a failure');
+        expect(loop.x.sent, hasLength(3), reason: 'Bob goes on at his rhythm');
         expect(loop.x.sent.last.account, 'bob', reason: 'Bob takes the chunk alice was asking');
         expect(_gap(loop, 0, 1), Duration.zero, reason: 'F9: each account sends its own request, together');
-        expect(
-          _gap(loop, 0, 2),
-          lessThan(normalRhythmFloor),
-          reason: 'A deleted account does not stop the catch-up, as a request that never left would',
-        );
       });
     });
   });
@@ -451,7 +428,7 @@ void main() {
             followingFeedId: [_a],
           },
         );
-        async.elapse(const Duration(seconds: 28));
+        _elapseActive(async, loop, normalRhythmFloor - const Duration(seconds: 1));
         expect(loop.x.sent, hasLength(1), reason: 'The next request of the refresh waits for the normal rhythm');
 
         loop.x.fetch.get(Uri.https('x.com', '/i/api/graphql/q/SearchTimeline'));
@@ -461,75 +438,6 @@ void main() {
           _gap(loop, 1, 2),
           greaterThanOrEqualTo(const Duration(seconds: 2)),
           reason: 'The request of the user pushed the refresh back, as two searches of an account are spaced',
-        );
-      });
-    });
-  });
-
-  group('F23: a feed that shows or changes is caught up', () {
-    test('Should catch up a group when it opens', () {
-      fakeAsync((async) {
-        final loop = _startLoop(
-          async,
-          feeds: {
-            followingFeedId: [_a],
-            'group': [_b],
-          },
-          times: {_b.hash: _refreshedAgo(const Duration(minutes: 20))},
-        );
-        async.elapse(const Duration(seconds: 1));
-        expect(loop.askedChunks, [_a.hash], reason: 'The shown feed was never loaded, so it goes first');
-
-        loop.shown.openGroup('group');
-        async.elapse(const Duration(seconds: 12));
-
-        expect(loop.askedChunks, [
-          _a.hash,
-          _b.hash,
-        ], reason: 'The late group opened is asked at once, not 29 s after the last request');
-      });
-    });
-
-    test('Should catch up a chunk added to the shown feed', () {
-      fakeAsync((async) {
-        final loop = _startLoop(
-          async,
-          feeds: {
-            followingFeedId: [_a],
-          },
-        );
-        async.elapse(const Duration(seconds: 1));
-
-        loop.feeds = {
-          followingFeedId: [_a, _b],
-        };
-        FeedChunksChanged.emit();
-        async.elapse(const Duration(seconds: 12));
-
-        expect(loop.askedChunks, [
-          _a.hash,
-          _b.hash,
-        ], reason: 'A subscription just added loads at once, not 29 s after the last request');
-      });
-    });
-  });
-
-  group('F25: a catch-up goes on while its budget lasts', () {
-    test('Should send 15 catch-up requests of an account, then go on at the normal rhythm', () {
-      fakeAsync((async) {
-        final loop = _startLoop(async, feeds: {followingFeedId: List.generate(17, (i) => _chunkOf('c$i'))});
-        async.elapse(const Duration(minutes: 5));
-
-        final gaps = List.generate(16, (i) => _gap(loop, i, i + 1));
-        expect(
-          gaps.take(14),
-          everyElement(lessThan(normalRhythmFloor)),
-          reason: 'The first 15 requests catch up at the pace of the regulator',
-        );
-        expect(
-          gaps[14],
-          greaterThanOrEqualTo(normalRhythmFloor),
-          reason: 'Past 15 catch-up requests in the window, the refresh goes back to the normal rhythm',
         );
       });
     });
@@ -586,7 +494,7 @@ void main() {
 
         loop.setAccounts([alice]);
         final sent = loop.x.sent.length;
-        async.elapse(const Duration(minutes: 5));
+        _elapseActive(async, loop, const Duration(minutes: 5));
 
         expect(loop.x.sent.skip(sent).map((request) => request.account).toSet(), {
           'alice',
@@ -680,7 +588,7 @@ void main() {
         );
 
         failing = false;
-        async.elapse(const Duration(minutes: 11));
+        _elapseActive(async, loop, const Duration(minutes: 11));
 
         expect(loop.model.state.accountErrors, isEmpty, reason: 'F57: the card goes once the account succeeds');
         expect(loop.model.state.lastSuccess.keys, ['alice'], reason: 'The card tells when the account last succeeded');
@@ -864,7 +772,7 @@ void main() {
         expect(loop.model.state.chunkErrors.keys, [_a.hash], reason: 'X did not find the chunk');
 
         missing = false;
-        async.elapse(const Duration(minutes: 11));
+        _elapseActive(async, loop, const Duration(minutes: 11));
 
         expect(loop.model.state.chunkErrors, isEmpty, reason: 'The card of a chunk stays until the chunk loads');
       });
@@ -985,7 +893,7 @@ void main() {
       });
     });
 
-    test('Should tell an error of X without posts as an error of the chunk', () {
+    test('Should tell an error of X without posts as an error of the account', () {
       fakeAsync((async) {
         final errors = jsonEncode({
           'data': {
@@ -1008,10 +916,12 @@ void main() {
         );
         async.elapse(const Duration(seconds: 1));
 
-        expect(loop.model.state.chunkErrors.keys, [
-          _a.hash,
-        ], reason: 'An error of X without posts comes from the chunk, such as a list deleted');
-        expect(loop.model.state.accountErrors, isEmpty, reason: 'The account is fine');
+        expect(
+          loop.model.state.accountErrors.keys,
+          ['alice'],
+          reason: 'An error X writes in its answer may come from the account, so its one card names it',
+        );
+        expect(loop.model.state.chunkErrors, isEmpty, reason: 'Nothing says the chunk is at fault');
       });
     });
   });
@@ -1100,7 +1010,8 @@ void main() {
         );
         async.elapse(const Duration(seconds: 1));
         final failure = loop.model.state.accountErrors['alice']!;
-        async.elapse(const Duration(minutes: 11));
+        _elapseActive(async, loop, normalRhythmFloor + const Duration(seconds: 10));
+        expect(loop.x.sent, hasLength(2), reason: 'The refresh is asking the chunk again');
         final sent = loop.x.sent.length;
 
         loop.model.retry(failure);
@@ -1123,12 +1034,13 @@ void main() {
               slow ? Future.delayed(const Duration(seconds: 28), () => xResponse(503)) : xResponse(503),
         );
         async.elapse(const Duration(seconds: 1));
+        _elapseActive(async, loop, normalRhythmFloor - const Duration(seconds: 10));
         final sent = loop.x.sent.length;
 
         slow = true;
         loop.model.retry(loop.model.state.accountErrors['alice']!);
-        // The refresh would ask the chunk again 29 s after its first request, while the retry waits for X
-        async.elapse(const Duration(seconds: 29));
+        // The refresh would ask the chunk again 3 min after its first request, while the retry waits for X
+        async.elapse(const Duration(seconds: 27));
 
         expect(loop.model.state.retrying, isNotEmpty, reason: 'X has not answered the retry yet');
         expect(loop.x.sent.length, sent + 1, reason: 'Only the retry asks the chunk until it is answered');
@@ -1173,6 +1085,84 @@ void main() {
 
         expect(loop.model.state.accountErrors.keys, ['alice'],
             reason: 'The search of the user left before the refresh failed, so it says nothing of that failure');
+      });
+    });
+  });
+
+  group('X suspends accounts that search too often', () {
+    test('Should send at most one request of an account every 3 minutes, even with a cold cache', () {
+      fakeAsync((async) {
+        final loop = _startLoop(async, feeds: {followingFeedId: List.generate(10, (i) => _chunkOf('c$i'))});
+        _elapseActive(async, loop, const Duration(minutes: 15));
+
+        expect(loop.x.sent.length, greaterThan(1), reason: 'The refresh goes on while the user reads');
+        expect(loop.x.sent.length, lessThanOrEqualTo(5), reason: 'No burst catches up the chunks never loaded');
+        expect(
+          List.generate(loop.x.sent.length - 1, (i) => _gap(loop, i, i + 1)),
+          everyElement(greaterThanOrEqualTo(normalRhythmFloor)),
+          reason: 'Two background requests of an account are 3 minutes apart',
+        );
+      });
+    });
+
+    test('Should send nothing for the chunks of a feed that is not shown', () {
+      fakeAsync((async) {
+        final loop = _startLoop(
+          async,
+          feeds: {
+            followingFeedId: [_a],
+            'group': [_b],
+          },
+        );
+        _elapseActive(async, loop, const Duration(minutes: 15));
+
+        expect(loop.askedChunks, contains(_a.hash), reason: 'The shown feed is refreshed');
+        expect(loop.askedChunks, isNot(contains(_b.hash)), reason: 'A feed in another tab or closed waits to show');
+      });
+    });
+
+    test('Should send nothing once the screen was not touched for 2 minutes, and send again on a touch', () {
+      fakeAsync((async) {
+        final loop = _startLoop(async);
+        async.elapse(const Duration(minutes: 15));
+        expect(loop.x.sent, hasLength(1), reason: 'Nobody touched the screen since the app showed');
+
+        loop.model.userActive();
+        async.elapse(const Duration(seconds: 1));
+
+        expect(loop.x.sent, hasLength(2), reason: 'A touch says someone reads again, and the next request is due');
+      });
+    });
+
+    test('Should tell an error X writes in its answer as an error of the account, as for a suspended one', () {
+      fakeAsync((async) {
+        final suspended = jsonEncode({
+          'data': {
+            'search_by_raw_query': {
+              'search_timeline': {
+                'timeline': {'instructions': []},
+              },
+            },
+          },
+          'errors': [
+            {'message': 'ProductDisabled'},
+          ],
+        });
+        final loop = _startLoop(
+          async,
+          feeds: {
+            followingFeedId: [_a],
+          },
+          answer: (_, _) => xResponse(200, body: suspended),
+        );
+        async.elapse(const Duration(seconds: 1));
+
+        expect(
+          loop.model.state.accountErrors['alice']?.error,
+          isA<XApiError>(),
+          reason: 'X answers ProductDisabled to every search of a suspended account',
+        );
+        expect(loop.model.state.chunkErrors, isEmpty, reason: 'The chunk is not at fault');
       });
     });
   });

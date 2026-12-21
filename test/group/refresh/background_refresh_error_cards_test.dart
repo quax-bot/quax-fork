@@ -31,7 +31,6 @@ Future<void> _pump(WidgetTester tester, BackgroundRefreshState state) {
     accountsChanged: const Stream.empty(),
     feeds: () async => const {},
     shownFeed: ShownFeedId(),
-    tabFeeds: () => const {},
     onAuthors: (_) {},
     random: Random(1),
   )..update(state);

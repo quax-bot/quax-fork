@@ -23,6 +23,9 @@ import 'package:quax/user.dart';
 import 'package:quax/utils/iterables.dart';
 
 /// Keeps the first page of every chunk of the feeds up to date while the app is on screen, and tells what failed.
+/// The loop sends nothing once the screen was not touched for this long.
+const idleAfter = Duration(minutes: 2);
+
 class BackgroundRefreshModel extends Store<BackgroundRefreshState> {
   static final _log = Logger('BackgroundRefreshModel');
 
@@ -32,11 +35,9 @@ class BackgroundRefreshModel extends Store<BackgroundRefreshState> {
   final Stream<void> accountsChanged;
   final Future<Map<String, List<FeedChunk>>> Function() feeds;
   final ShownFeedId shownFeed;
-  final Set<String> Function() tabFeeds;
   final void Function(Iterable<UserWithExtra> authors) onAuthors;
   final Random random;
 
-  final _catchUpBudget = CatchUpBudget();
   final Set<String> _chunksInFlight = {};
   final Set<String> _accountsInFlight = {};
   final List<StreamSubscription<void>> _subscriptions = [];
@@ -44,13 +45,12 @@ class BackgroundRefreshModel extends Store<BackgroundRefreshState> {
   Map<String, FeedChunk> _chunksByHash = {};
   List<RefreshChunk> _chunks = [];
   Map<String, RefreshTimes> _times = {};
-  Set<String> _catchUpChunks = {};
   bool _loaded = false;
   int _reloads = 0;
   bool _running = false;
   bool _stopped = false;
-  // Set when a request could not reach X: no catch-up until X answers again
-  bool _offline = false;
+  // The last touch of the screen: the loop sends nothing once the user left the app on screen alone
+  DateTime? _lastActivity;
   Timer? _timer;
   // The login of each account, by account key, to tell a new login from a deletion
   Map<String, String> _logins = {};
@@ -69,7 +69,6 @@ class BackgroundRefreshModel extends Store<BackgroundRefreshState> {
     required this.accountsChanged,
     required this.feeds,
     required this.shownFeed,
-    required this.tabFeeds,
     required this.onAuthors,
     required this.random,
   }) : super(const BackgroundRefreshState());
@@ -81,7 +80,7 @@ class BackgroundRefreshModel extends Store<BackgroundRefreshState> {
       ..add(FeedChunksChanged.changes.listen((_) => _reloadChunks()))
       ..add(accountsChanged.listen((_) => _onAccountsChanged()))
       ..add(fetch.successes.listen(_onSuccess));
-    _stopObservingShownFeed = shownFeed.observer(onState: (_) => _catchUp());
+    _stopObservingShownFeed = shownFeed.observer(onState: (_) => _planAgain());
     lifecycleChanged(lifecycleState);
     await _reloadChunks();
   }
@@ -104,7 +103,8 @@ class BackgroundRefreshModel extends Store<BackgroundRefreshState> {
     _running = running;
     if (running) {
       _guestSearchDue = true;
-      _catchUp();
+      _lastActivity = _now();
+      _planAgain();
     } else {
       _timer?.cancel();
     }
@@ -127,14 +127,21 @@ class BackgroundRefreshModel extends Store<BackgroundRefreshState> {
     // The times known here may be newer than the ones written
     _times = {...times, ..._times}..removeWhere((hash, _) => !_chunksByHash.containsKey(hash));
     _loaded = true;
-    _catchUp();
+    _planAgain();
   }
 
-  /// Catches up the late chunks of the open feeds, along with those of the catch-ups still going on.
-  void _catchUp() {
+  /// Notes that the user touched the screen, which plans the next request when none was planned: one past the idle
+  /// time of the previous touch was left without timer.
+  void userActive() {
+    _lastActivity = _now();
+    if (!(_timer?.isActive ?? false)) _replan();
+  }
+
+  bool _isIdle(DateTime now) => _lastActivity == null || now.difference(_lastActivity!) >= idleAfter;
+
+  /// Plans the next request again, and searches as a guest when that is due.
+  void _planAgain() {
     if (!_loaded) return;
-    final open = {?shownFeed.id, ...tabFeeds()};
-    _catchUpChunks = {..._catchUpChunks, ...lateChunksOf(_chunks, _times, open, _now())};
     _replan();
     _publish();
     final shownChunk = _chunks.firstWhereOrNull((chunk) => chunk.feeds.contains(shownFeed.id));
@@ -159,7 +166,7 @@ class BackgroundRefreshModel extends Store<BackgroundRefreshState> {
     }
     _logins = logins;
     if (logins.isNotEmpty) _guestError = null;
-    _catchUp();
+    _planAgain();
   }
 
   /// Searches [chunk] as a guest, and tells when it fails that an account is needed.
@@ -187,6 +194,9 @@ class BackgroundRefreshModel extends Store<BackgroundRefreshState> {
     if (!_running || !_loaded) return;
     final plan = planNextRefresh(_state(), random);
     if (plan == null) return;
+    final idleAt = _lastActivity?.add(idleAfter);
+    // Past it, the next touch plans again
+    if (idleAt == null || !plan.start.isBefore(idleAt)) return;
     final wait = plan.start.difference(_now());
     _timer = Timer(wait.isNegative ? Duration.zero : wait, () => _wake(plan));
   }
@@ -197,12 +207,9 @@ class BackgroundRefreshModel extends Store<BackgroundRefreshState> {
     chunksInFlight: _chunksInFlight,
     accountsInFlight: _accountsInFlight,
     shownFeed: shownFeed.id,
-    tabFeeds: tabFeeds(),
-    catchUpChunks: _offline ? const {} : _catchUpChunks,
     accounts: accounts(),
     endpointStatus: fetch.status,
     regulator: fetch.regulator,
-    catchUpBudget: _catchUpBudget,
     now: _now(),
   );
 
@@ -213,6 +220,7 @@ class BackgroundRefreshModel extends Store<BackgroundRefreshState> {
     final accountEndpoint = AccountEndpoint(account: accountKey(plan.account), endpoint: plan.chunk.endpoint);
     final canSend =
         _running &&
+        !_isIdle(now) &&
         !_chunksInFlight.contains(plan.chunk.hash) &&
         account != null &&
         !fetch.status.isRefused(accountEndpoint, loginId: account.id) &&
@@ -270,8 +278,6 @@ class BackgroundRefreshModel extends Store<BackgroundRefreshState> {
       return _onFailure(plan, accountEndpoint, page.error!, reachedX: true, sent: sent);
     }
     final now = _now();
-    _spend(plan, accountEndpoint, now);
-    _answered(chunk.hash);
     // A login replaced since tells nothing of the new one
     final currentLogin = _logins[accountEndpoint.account] == plan.account.id;
     if (currentLogin) _lastSuccess[accountEndpoint.account] = now;
@@ -304,18 +310,14 @@ class BackgroundRefreshModel extends Store<BackgroundRefreshState> {
   }) async {
     if (error is AccountGoneException) return;
     final timedOut = error is TimeoutException;
-    // The request could not leave: no attempt is noted and the budget is kept, but the account shows the error
+    // The request could not leave: no attempt is noted, but the account shows the error
     if (!reachedX && !timedOut) {
-      _offline = true;
       _noteError(plan.chunk.hash, accountEndpoint, error, loginId: plan.account.id, sent: sent);
       return _replan();
     }
     final now = _now();
-    _spend(plan, accountEndpoint, now);
     // A 429 is not shown, nor noted: the refresh waits for the end of the window
-    final rateLimited = error is HttpException && error.statusCode == 429;
-    if (reachedX) _answered(plan.chunk.hash, rateLimited: rateLimited);
-    if (rateLimited) return _replan();
+    if (error is HttpException && error.statusCode == 429) return _replan();
     final hash = plan.chunk.hash;
     _times[hash] = (refreshedAt: _times[hash]?.refreshedAt, attemptedAt: now);
     _noteError(hash, accountEndpoint, error, loginId: plan.account.id, sent: sent);
@@ -417,17 +419,6 @@ class BackgroundRefreshModel extends Store<BackgroundRefreshState> {
     ),
   );
 
-  /// Notes that X answered: catch-ups go on again, without the chunk unless X only said to wait.
-  void _answered(String hash, {bool rateLimited = false}) {
-    _offline = false;
-    if (!rateLimited) _catchUpChunks = _catchUpChunks.difference({hash});
-  }
-
-  void _spend(PlannedRefresh plan, AccountEndpoint accountEndpoint, DateTime now) {
-    if (plan.mode != RefreshMode.catchUp) return;
-    _catchUpBudget.spend(accountEndpoint, fetch.status.limitOf(accountEndpoint, now), now);
-  }
-
   DateTime _now() => fetch.now();
 }
 
@@ -435,8 +426,9 @@ Map<String, String> _loginsOf(List<Account> accounts) => {
   for (final account in accounts) accountKey(account): account.id,
 };
 
-/// Whether [error] comes from the chunk rather than from the account, such as a list or a community deleted.
-bool isChunkError(Object error) => error is XApiError || error is NotFoundException;
+/// Whether [error] comes from the chunk rather than from the account, such as a list or a community deleted. An error
+/// X writes in its answer may come from the account: X answers `ProductDisabled` to every search of a suspended one.
+bool isChunkError(Object error) => error is NotFoundException;
 
 /// Each chunk of [byFeed] by its hash, once.
 Map<String, FeedChunk> chunksByHash(Map<String, List<FeedChunk>> byFeed) => {

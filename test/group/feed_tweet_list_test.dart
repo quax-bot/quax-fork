@@ -72,7 +72,6 @@ BackgroundRefreshModel _refresh(BackgroundRefreshState state) => BackgroundRefre
   accountsChanged: const Stream.empty(),
   feeds: () async => const {},
   shownFeed: ShownFeedId(),
-  tabFeeds: () => const {},
   onAuthors: (_) {},
   random: Random(1),
 )..update(state);

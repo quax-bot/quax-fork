@@ -25,12 +25,9 @@ RefreshState _state({
   Set<String> chunksInFlight = const {},
   Set<String> accountsInFlight = const {},
   String? shownFeed = '-1',
-  Set<String> tabFeeds = const {'-1'},
-  Set<String> catchUpChunks = const {},
   List<Account>? accounts,
   AccountEndpointStatus? status,
   RequestRegulator? regulator,
-  CatchUpBudget? budget,
   DateTime? now,
 }) => RefreshState(
   chunks: chunks,
@@ -38,12 +35,9 @@ RefreshState _state({
   chunksInFlight: chunksInFlight,
   accountsInFlight: accountsInFlight,
   shownFeed: shownFeed,
-  tabFeeds: tabFeeds,
-  catchUpChunks: catchUpChunks,
   accounts: accounts ?? [_alice],
   endpointStatus: status ?? AccountEndpointStatus(),
   regulator: regulator ?? RequestRegulator.unthrottled(),
-  catchUpBudget: budget ?? CatchUpBudget(),
   now: now ?? _now,
 );
 
@@ -75,30 +69,13 @@ void main() {
       expect(plannedHash(state), 'new', reason: 'A chunk never loaded has nothing to show at all');
     });
 
-    test('Should refresh the late chunks of the shown feed before those of the other tabs', () {
+    test('Should refresh only the chunks of the shown feed', () {
       final state = _state(
-        chunks: [
-          _chunk('tab', {'group'}),
-          _chunk('shown', {'-1'}),
-        ],
-        times: {'tab': _refreshedAgo(const Duration(hours: 2)), 'shown': _refreshedAgo(const Duration(minutes: 20))},
-        tabFeeds: {'-1', 'group'},
+        chunks: [_chunk('other', {'group'})],
+        times: {'other': _refreshedAgo(const Duration(hours: 2))},
       );
 
-      expect(plannedHash(state), 'shown', reason: 'The user reads the shown feed');
-    });
-
-    test('Should refresh the late chunks of the other tabs before the chunks of feeds out of tabs', () {
-      final state = _state(
-        chunks: [
-          _chunk('outside', {'other'}),
-          _chunk('tab', {'group'}),
-        ],
-        times: {'outside': _refreshedAgo(const Duration(hours: 2)), 'tab': _refreshedAgo(const Duration(minutes: 20))},
-        tabFeeds: {'-1', 'group'},
-      );
-
-      expect(plannedHash(state), 'tab', reason: 'The user may switch to a tab at any time');
+      expect(plannedHash(state), isNull, reason: 'A feed the user does not read is not searched');
     });
   });
 
@@ -191,102 +168,6 @@ void main() {
     });
   });
 
-  group('F23, F24, F26: a catch-up refreshes its chunks at the minimal gap, until none is left', () {
-    test('Should catch up at the pace of the regulator, not of the normal rhythm', () {
-      final regulator = RequestRegulator(Random(2));
-      regulator.reserve(const AccountEndpoint(account: 'alice', endpoint: _search), RequestOrigin.background, _now);
-      final state = _state(
-        chunks: [
-          _chunk('late', {'-1'}),
-        ],
-        catchUpChunks: {'late'},
-        regulator: regulator,
-      );
-
-      final plan = planNextRefresh(state, Random(1))!;
-
-      expect(plan.mode, RefreshMode.catchUp, reason: 'The chunk is in the catch-up');
-      expect(
-        plan.start.difference(_now),
-        lessThanOrEqualTo(const Duration(seconds: 10)),
-        reason: 'A catch-up only waits the minimal gap, not 29 s',
-      );
-    });
-
-    test('Should go back to the normal rhythm once the catch-up has no chunk left', () {
-      final state = _state(
-        chunks: [
-          _chunk('late', {'-1'}),
-        ],
-      );
-
-      expect(planNextRefresh(state, Random(1))?.mode, RefreshMode.normal, reason: 'Nothing is left to catch up');
-    });
-
-    test('Should leave out of the catch-up a chunk refreshed meanwhile', () {
-      final state = _state(
-        chunks: [
-          _chunk('done', {'-1'}),
-        ],
-        times: {'done': _refreshedAgo(const Duration(minutes: 1))},
-        catchUpChunks: {'done'},
-      );
-
-      expect(
-        planNextRefresh(state, Random(1))?.mode,
-        RefreshMode.normal,
-        reason: 'A request of the user already brought its posts',
-      );
-    });
-
-    test('Should leave out of the catch-up the chunks of a feed no longer shown nor in a tab', () {
-      final state = _state(
-        chunks: [
-          _chunk('closed', {'group'}),
-        ],
-        catchUpChunks: {'closed'},
-      );
-
-      expect(
-        planNextRefresh(state, Random(1))?.mode,
-        RefreshMode.normal,
-        reason: 'The group was closed, so it is refreshed at the normal rhythm',
-      );
-    });
-
-    test('Should list the late chunks of the feeds a catch-up is for', () {
-      final chunks = [
-        _chunk('late', {'-1'}),
-        _chunk('fresh', {'-1'}),
-        _chunk('elsewhere', {'group'}),
-      ];
-      final times = {'fresh': _refreshedAgo(const Duration(minutes: 1))};
-
-      expect(lateChunksOf(chunks, times, {'-1'}, _now), {
-        'late',
-      }, reason: 'The catch-up targets the late chunks of its feeds only');
-    });
-  });
-
-  group('F25: past 15 catch-up requests, the chunks wait for the normal rhythm', () {
-    test('Should plan at the normal rhythm once the catch-up budget is spent', () {
-      final budget = CatchUpBudget();
-      const accountEndpoint = AccountEndpoint(account: 'alice', endpoint: _search);
-      for (var i = 0; i < catchUpRequestsPerWindow; i++) {
-        budget.spend(accountEndpoint, null, _now);
-      }
-      final state = _state(
-        chunks: [
-          _chunk('late', {'-1'}),
-        ],
-        catchUpChunks: {'late'},
-        budget: budget,
-      );
-
-      expect(planNextRefresh(state, Random(1))?.mode, RefreshMode.normal, reason: 'The catch-up budget is spent');
-    });
-  });
-
   group('F33: the background refresh takes the account that can send first, then the one with most credits', () {
     test('Should take the account that can send first', () {
       final regulator = RequestRegulator(Random(3));
@@ -323,7 +204,6 @@ void main() {
         chunks: [
           _chunk('late', {'-1'}),
         ],
-        catchUpChunks: {'late'},
         accounts: [_alice, _bob],
         status: status,
       );
@@ -344,7 +224,6 @@ void main() {
         chunks: [
           _chunk('late', {'-1'}),
         ],
-        catchUpChunks: {'late'},
         regulator: regulator,
       );
 
@@ -383,75 +262,27 @@ void main() {
     });
   });
 
-  group('F24, F25, F28, F29: over 20 minutes, a feed of 50 chunks with one account', () {
-    test('Should catch up 15 chunks at the minimal gap, then go at the normal rhythm within the quota', () {
+  group('Over 15 minutes, a feed of 50 chunks never loaded with one account', () {
+    test('Should send at most 5 searches, 3 minutes apart at least', () {
       final chunks = List.generate(50, (i) => _chunk('c$i', {'-1'}));
       final times = <String, RefreshTimes>{};
-      final target = chunks.map((chunk) => chunk.hash).toSet();
-      final status = AccountEndpointStatus();
       final regulator = RequestRegulator(Random(5));
-      final budget = CatchUpBudget();
-      final windowEnd = _now.add(const Duration(minutes: 15));
       const accountEndpoint = AccountEndpoint(account: 'alice', endpoint: _search);
-      final sent = <({DateTime at, RefreshMode mode, int remaining})>[];
+      final sent = <DateTime>[];
       var now = _now;
-      var remaining = 50;
 
       while (true) {
-        final state = _state(
-          chunks: chunks,
-          times: times,
-          catchUpChunks: target,
-          status: status,
-          regulator: regulator,
-          budget: budget,
-          now: now,
-        );
-        final plan = planNextRefresh(state, Random(6));
-        if (plan == null || plan.start.isAfter(_now.add(const Duration(minutes: 20)))) break;
+        final plan = planNextRefresh(_state(chunks: chunks, times: times, regulator: regulator, now: now), Random(6));
+        if (plan == null || !plan.start.isBefore(_now.add(const Duration(minutes: 15)))) break;
         now = plan.start;
         regulator.reserve(accountEndpoint, RequestOrigin.background, now);
-        final limit = status.limitOf(accountEndpoint, now);
-        if (plan.mode == RefreshMode.catchUp) budget.spend(accountEndpoint, limit, now);
-        status.consume(accountEndpoint, now);
-        remaining = now.isBefore(windowEnd) ? remaining - 1 : 49;
-        final resetAt = now.isBefore(windowEnd) ? windowEnd : windowEnd.add(const Duration(minutes: 15));
-        sent.add((at: now, mode: plan.mode, remaining: remaining));
-        status.record(
-          accountEndpoint,
-          _answer(200, remaining: remaining, resetAt: resetAt, sentAt: now),
-          sent: sent.length,
-          now: now,
-          loginId: _alice.id,
-        );
+        sent.add(now);
         times[plan.chunk.hash] = (refreshedAt: now, attemptedAt: now);
-        target.remove(plan.chunk.hash);
       }
 
-      final firstWindow = sent.where((request) => request.at.isBefore(windowEnd)).toList();
-      final catchUp = firstWindow.where((request) => request.mode == RefreshMode.catchUp).toList();
-      final gaps = [for (var i = 1; i < firstWindow.length; i++) firstWindow[i].at.difference(firstWindow[i - 1].at)];
-      expect(catchUp, hasLength(catchUpRequestsPerWindow), reason: 'F25: 15 catch-up requests over the window');
-      expect(
-        gaps.take(catchUp.length - 1),
-        everyElement(lessThanOrEqualTo(const Duration(seconds: 10))),
-        reason: 'F24: the catch-up goes at the minimal gap',
-      );
-      expect(
-        gaps.skip(catchUp.length),
-        everyElement(greaterThanOrEqualTo(normalRhythmFloor)),
-        reason: 'F28: then the normal rhythm of 29 s at least',
-      );
-      expect(
-        firstWindow.last.remaining,
-        greaterThanOrEqualTo(reservedCredits),
-        reason: 'F29: the last 10 credits of the window stay with the user',
-      );
-      expect(
-        sent.skip(firstWindow.length).where((request) => request.mode == RefreshMode.catchUp),
-        isNotEmpty,
-        reason: 'F25: a new window gives the catch-up a new budget',
-      );
+      final gaps = [for (var i = 1; i < sent.length; i++) sent[i].difference(sent[i - 1])];
+      expect(sent.length, lessThanOrEqualTo(5), reason: 'X suspends accounts that search much more often');
+      expect(gaps, everyElement(greaterThanOrEqualTo(normalRhythmFloor)), reason: 'No burst, even with a cold cache');
     });
   });
 }
