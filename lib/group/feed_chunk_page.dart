@@ -54,7 +54,7 @@ Future<ChunkPage> loadChunkPage(Database repository, FeedChunk chunk, {required 
       cursor: await readChunkCursor(repository, chunk.hash),
       error: answeredError == null ? null : PagingError(answeredError, StackTrace.current),
       failed: false,
-      unrelated: _containsUnrelatedTweets(chunk, result));
+      unrelated: containsUnrelatedTweets(chunk, result));
 }
 
 /// Asks X for one page of [chunk], without storing it.
@@ -71,7 +71,8 @@ String endpointOf(FeedChunk chunk) => switch (chunk) {
       CommunityFeedChunk() => communityTweetsPath,
     };
 
-bool _containsUnrelatedTweets(FeedChunk chunk, TweetStatus page) => switch (chunk) {
+/// Whether [page] holds posts of accounts the chunk does not search.
+bool containsUnrelatedTweets(FeedChunk chunk, TweetStatus page) => switch (chunk) {
       SharedSearchFeedChunk(:final subscriptions) => feedContainsUnrelatedTweets(page, subscriptions),
       // Anyone in the community can post there
       CommunityFeedChunk() => false,

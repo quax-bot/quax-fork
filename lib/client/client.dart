@@ -26,19 +26,20 @@ class _QuackerTwitterClient extends TwitterClient {
 
   @override
   Future<http.Response> get(Uri uri, {Map<String, String>? headers, Duration? timeout}) =>
-      RegulatedFetch.instance.get(uri, headers: headers, timeout: timeout).then(_checkStatusCode);
+      RegulatedFetch.instance.get(uri, headers: headers, timeout: timeout).then(checkStatusCode);
 
   static Future<http.Response> _withCheckedResponseStatusCode(Future<http.Response> request, {Duration? timeout}) =>
-      request.timeout(timeout ?? requestTimeout).then(_checkStatusCode);
+      request.timeout(timeout ?? requestTimeout).then(checkStatusCode);
+}
 
-  static Future<http.Response> _checkStatusCode(http.Response response) {
-    if (response.statusCode >= 200 && response.statusCode < 300) {
-      return Future.value(response);
-    } else if (response.statusCode == 404) {
-      return Future.error(NotFoundException());
-    } else {
-      return Future.error(HttpException(response));
-    }
+/// The answer of X when it is a success, or the error it stands for.
+Future<http.Response> checkStatusCode(http.Response response) {
+  if (response.statusCode >= 200 && response.statusCode < 300) {
+    return Future.value(response);
+  } else if (response.statusCode == 404) {
+    return Future.error(NotFoundException());
+  } else {
+    return Future.error(HttpException(response));
   }
 }
 
