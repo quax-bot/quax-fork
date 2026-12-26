@@ -120,6 +120,8 @@ final _words = RegExp(r'\p{L}{2,}', unicode: true);
 bool _isSpoken(SemanticsNode node) {
   final data = node.getSemanticsData();
   if (_words.hasMatch('${data.label} ${data.tooltip} ${data.value}')) return true;
+  // The text of a post is read as it is, even when it only holds numbers
+  if (data.flagsCollection.isTextField && data.value.isNotEmpty) return true;
   var spoken = false;
   node.visitChildren((child) => !(spoken = _isSpoken(child)));
   return spoken;
@@ -161,7 +163,7 @@ Map<String, Future<void> Function(WidgetTester tester)> _screens() => {
           Builder(
               builder: (context) => AppBar(
                   actions: defaultGroupActions(context,
-                      model: GroupModel('group'), scrollToTopController: FeedScrollController(), onRefresh: () {})))),
+                      model: GroupModel('group'), scrollToTopController: FeedScrollController())))),
       'the profile header': (tester) => openProfile(tester, 'quax-tests', 'quax_tests', quaxTestsId),
       'the media viewer': (tester) => pumpInApp(
           tester,

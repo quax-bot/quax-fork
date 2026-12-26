@@ -3,11 +3,10 @@ import 'dart:convert';
 import 'package:dart_twitter_api/twitter_api.dart';
 
 import 'package:quax/article/article_entities.dart';
-import 'package:quax/tweet/_video.dart';
 import 'package:quax/utils/iterables.dart';
 
 class EntityMapParser {
-  static Map<int, EntityValue> parse(dynamic json, List<dynamic> mediaEntitiesJson, String tweetIdStr, String user) {
+  static Map<int, EntityValue> parse(dynamic json, List<dynamic> mediaEntitiesJson) {
     final List<dynamic> entityList;
 
     if (json is String) {
@@ -53,40 +52,13 @@ class EntityMapParser {
           break;
 
         case 'MEDIA':
-          final mediaItems = data['mediaItems'];
-          if (mediaItems is List && mediaItems.isNotEmpty) {
-            final firstItem = mediaItems.first;
-            if (firstItem is Map<String, dynamic>) {
-              final mediaId = firstItem['mediaId']?.toString();
-              if (mediaId != null && mediaId.isNotEmpty) {
-                final res = mediaEntitiesJson.firstWhereOrNull((e) => e["media_id"] == mediaId);
-                if (res == null) {
-                  break;
-                }
-                if (res["media_info"]?["__typename"] == "ApiImage") {
-                  final url = res["media_info"]?["original_img_url"] ?? "";
-                  result[key] = ImageEntity(imageUrl: url);
-                } else if (res["media_info"]?["__typename"] == "ApiVideo") {
-                  final variantsJson = res["media_info"]?["variants"];
-                  List<Variant> variants = [];
-                  if (variantsJson is List<dynamic>) {
-                    variants = List.from(variantsJson.map((e) =>
-                      Variant()
-                        ..bitrate = e['bit_rate'] as int?
-                        ..contentType = e['content_type'] as String?
-                        ..url = e['url'] as String?));
-                  }
-                  result[key] = VideoEntity(
-                    metadata: TweetVideoMetadata(
-                      (res["media_info"]?["aspect_ratio"]?["numerator"] ?? 1.0) / (res["media_info"]?["aspect_ratio"]?["denominator"] ?? 1.0),
-                      res["media_info"]?["preview_image"]?["original_img_url"],
-                      TweetVideoMetadata.streamUrlsBuilderFromVariants(variants),
-                    ),
-                  );
-                }
-              }
-            }
-          }
+          final media = _mediaOf(data, mediaEntitiesJson);
+          if (media.isNotEmpty) result[key] = ArticleMediaEntity(media, caption: data['caption'] as String?);
+          break;
+
+        case 'TWEET':
+          final id = data['tweetId']?.toString();
+          if (id != null) result[key] = TweetEntity(id);
           break;
 
         case 'LINK':
@@ -97,10 +69,20 @@ class EntityMapParser {
           break;
 
         case 'DIVIDER':
-          result[key] = DividerEntity();
+          result[key] = const DividerEntity();
       }
     }
 
     return result;
+  }
+
+  static List<Media> _mediaOf(Map<String, dynamic> data, List<dynamic> mediaEntitiesJson) {
+    final items = data['mediaItems'];
+    if (items is! List) return const [];
+    return items
+        .map((item) => mediaEntitiesJson.firstWhereOrNull((media) => media['media_id'] == item['mediaId']))
+        .map((media) => parseArticleMedia(media?['media_info'] as Map<String, dynamic>?))
+        .nonNulls
+        .toList();
   }
 }

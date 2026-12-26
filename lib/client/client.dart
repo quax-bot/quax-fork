@@ -487,6 +487,35 @@ class Twitter {
     return parseTweetDetail(json.decode(response.body) as Map<String, dynamic>);
   }
 
+  /// The posts among [ids] that X still shows, by id.
+  static Future<Map<String, TweetWithCard>> getTweetsByIds(List<String> ids) async {
+    final response = await _twitterApi.client.get(
+      Uri.https('x.com', '/i/api/graphql/yW_CmYWEKwaOpAEHpNSReg/TweetResultsByRestIds', {
+        'variables': jsonEncode({
+          "tweetIds": ids,
+          "includePromotedContent": true,
+          "withBirdwatchNotes": true,
+          "withVoice": true,
+          "withCommunity": true,
+        }),
+        'features': jsonEncode(_timelineFeatures),
+        'fieldToggles': jsonEncode({
+          "withArticleRichContentState": true,
+          "withArticlePlainText": false,
+          "withArticleSummaryText": true,
+          "withArticleVoiceOver": true,
+          "withPayments": false,
+        }),
+      }),
+    );
+    final results = json.decode(response.body)['data']?['tweetResult'] as List<dynamic>? ?? const [];
+    final tweets = results
+        .map((e) => e['result'])
+        .where((result) => (result?['tweet'] ?? result)?['legacy'] != null)
+        .map((result) => TweetWithCard.fromGraphqlJson(result));
+    return {for (final tweet in tweets) tweet.idStr!: tweet};
+  }
+
   /// Reads a TweetDetail body: the focal tweet and the conversation under it.
   static TweetStatus parseTweetDetail(Map<String, dynamic> result) {
     var instructions = List.from(result['data']?['threaded_conversation_with_injections_v2']?['instructions'] ?? []);
@@ -1469,11 +1498,7 @@ class TweetWithCard extends Tweet {
     final article = result['article']?["article_results"]?["result"] ?? result['article']?['article'];
 
     if (article != null) {
-      tweet.article = Article.fromGraphqlJson(
-        article,
-        tweet.idStr ?? "",
-        tweet.user?.screenName ?? "",
-      );
+      tweet.article = Article.fromGraphqlJson(article);
     }
 
     return tweet;

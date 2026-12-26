@@ -33,15 +33,11 @@ class TweetsSkeleton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = tweetCardColor(context);
     return Column(
       children: [
         for (var i = 0; i < count; i++) ...[
           // Not a TweetTile, so slow to build that the page would freeze while it opens
-          Card(
-            color: color,
-            child: _TweetSkeleton(textLength: 20 + 25 * (i % 3), hasPhoto: i % 3 == 1),
-          ),
+          _TweetSkeleton(textLength: 20 + 25 * (i % 3), hasPhoto: i % 3 == 1),
           const TweetSeparator(),
         ],
       ],
@@ -56,32 +52,31 @@ class _TweetSkeleton extends StatelessWidget {
   const _TweetSkeleton({required this.textLength, required this.hasPhoto});
 
   @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      ListTile(
-        leading: const Bone.circle(size: 48),
-        title: Text(BoneMock.name),
-        subtitle: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Flexible(child: Text(BoneMock.name, maxLines: 1)),
-            const SizedBox(width: 24),
-            Flexible(child: Text(BoneMock.date, maxLines: 1, style: Theme.of(context).textTheme.bodySmall)),
-          ],
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Bone.circle(size: 40),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(BoneMock.name, style: const TextStyle(fontSize: 15)),
+              const SizedBox(height: 4),
+              Text(BoneMock.chars(textLength), style: const TextStyle(fontSize: 15, height: 1.5)),
+              if (hasPhoto)
+                const Padding(
+                  padding: EdgeInsets.only(top: 10),
+                  child: AspectRatio(aspectRatio: 16 / 9, child: Bone(uniRadius: 8)),
+                ),
+              const _ActionsSkeleton(),
+            ],
+          ),
         ),
-      ),
-      Padding(
-        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
-        child: Text(BoneMock.chars(textLength)),
-      ),
-      if (hasPhoto)
-        const Padding(
-          padding: EdgeInsets.fromLTRB(16, 8, 16, 0),
-          child: AspectRatio(aspectRatio: 16 / 9, child: Bone(uniRadius: 8)),
-        ),
-      const _ActionsSkeleton(),
-    ],
+      ],
+    ),
   );
 }
 
@@ -93,7 +88,7 @@ class _ActionsSkeleton extends StatelessWidget {
   Widget build(BuildContext context) {
     final actions = parseTweetActions(PrefService.of(context, listen: false).get<String>(optionTweetActions)).enabled;
     return Padding(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.fromLTRB(0, 15, 12, 11),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [for (final action in actions) Icon(tweetActionIcon(action), size: 18)],

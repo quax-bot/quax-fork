@@ -1,7 +1,10 @@
+import 'dart:ui' as ui;
+
 import 'package:material_ui/material_ui.dart';
 import 'package:pref/pref.dart';
 import 'package:quax/constants.dart';
 import 'package:quax/ui/skeleton_light.dart';
+import 'package:quax/ui/snapshot_boundary.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 bool animationsEnabled(BuildContext context) =>
@@ -60,29 +63,79 @@ class _LoadingSkeletonState extends State<LoadingSkeleton> with SingleTickerProv
   }
 }
 
-/// Shows [child], just loaded, while [skeleton] fades out if there was one.
-class FadeFromSkeleton extends StatelessWidget {
-  final Widget? skeleton;
+/// Shows [child] while the skeleton it replaces fades out over it. The skeleton is a picture by then: fading the
+/// widgets themselves is too slow.
+class FadeFromSkeleton extends StatefulWidget {
+  /// Whether [child] shows its skeleton
+  final bool loading;
+
   final Widget child;
 
-  const FadeFromSkeleton({super.key, required this.skeleton, required this.child});
+  const FadeFromSkeleton({super.key, required this.loading, required this.child});
 
   @override
-  Widget build(BuildContext context) {
-    final fades = skeleton != null && animationsEnabled(context);
-    return TweenAnimationBuilder<double>(
-      tween: Tween(begin: 0, end: 1),
-      duration: fades ? const Duration(milliseconds: 250) : Duration.zero,
-      builder: (_, shown, child) => Stack(
-        fit: StackFit.expand,
-        children: [
-          Opacity(opacity: shown, child: child),
-          if (shown < 1) IgnorePointer(child: Opacity(opacity: 1 - shown, child: skeleton)),
-        ],
-      ),
-      child: child,
-    );
+  State<FadeFromSkeleton> createState() => _FadeFromSkeletonState();
+}
+
+class _FadeFromSkeletonState extends State<FadeFromSkeleton> with SingleTickerProviderStateMixin {
+  final _childKey = GlobalKey();
+  late final _skeletonOpacity = AnimationController(vsync: this, duration: const Duration(milliseconds: 250));
+  ui.Image? _skeleton;
+
+  @override
+  void initState() {
+    super.initState();
+    _skeletonOpacity.addStatusListener((status) {
+      if (status.isDismissed) _forgetSkeleton();
+    });
   }
+
+  @override
+  void didUpdateWidget(FadeFromSkeleton old) {
+    super.didUpdateWidget(old);
+    if (old.loading && !widget.loading) _fadeOut();
+  }
+
+  @override
+  void dispose() {
+    _skeletonOpacity.dispose();
+    _forgetSkeleton();
+    super.dispose();
+  }
+
+  void _fadeOut() {
+    if (!animationsEnabled(context)) return;
+    _forgetSkeleton();
+    _skeleton = (_childKey.currentContext?.findRenderObject() as RenderSnapshotBoundary?)?.picture();
+    if (_skeleton != null) _skeletonOpacity.reverse(from: 1);
+  }
+
+  void _forgetSkeleton() {
+    _skeleton?.dispose();
+    _skeleton = null;
+  }
+
+  @override
+  Widget build(BuildContext context) => Stack(
+    fit: StackFit.passthrough,
+    children: [
+      SnapshotBoundary(key: _childKey, child: widget.child),
+      Positioned.fill(
+        child: IgnorePointer(
+          child: AnimatedBuilder(
+            animation: _skeletonOpacity,
+            builder: (context, _) => RawImage(
+              image: _skeleton,
+              scale: MediaQuery.devicePixelRatioOf(context),
+              fit: BoxFit.none,
+              alignment: Alignment.topLeft,
+              opacity: _skeletonOpacity,
+            ),
+          ),
+        ),
+      ),
+    ],
+  );
 }
 
 /// The skeleton of a whole page: [header], then [count] times [item].

@@ -11,7 +11,7 @@ void main() {
       };
 
   Map<int, EntityValue> parse(Object entityMap, {List<dynamic> media = const []}) =>
-      EntityMapParser.parse(entityMap, media, '1729', 'dogs');
+      EntityMapParser.parse(entityMap, media);
 
   group('EntityMapParser.parse()', () {
     test('Should read the entity types that are not media, using their key as a number', () {
@@ -92,6 +92,69 @@ void main() {
           reason: 'A media entity we cannot resolve should be left out of the result');
       expect(result[1], isA<LinkEntity>(),
           reason: 'The entities after the one we cannot read should still be parsed');
+    });
+
+    test('Should read every photo of a group, with its size and its caption', () {
+      Map<String, dynamic> photo(String id, int width) => {
+            'media_id': id,
+            'media_info': {
+              '__typename': 'ApiImage',
+              'original_img_url': 'https://pbs.twimg.com/media/$id.jpg',
+              'original_img_width': width,
+              'original_img_height': 100,
+            }
+          };
+      final result = parse([
+        entity('0', 'MEDIA', {
+          'caption': 'Two dogs',
+          'mediaItems': [
+            {'mediaId': 'a'},
+            {'mediaId': 'b'}
+          ]
+        })
+      ], media: [photo('b', 300), photo('a', 200)]);
+
+      final group = result[0] as ArticleMediaEntity;
+      expect(group.media.map((media) => media.mediaUrlHttps),
+          ['https://pbs.twimg.com/media/a.jpg', 'https://pbs.twimg.com/media/b.jpg'],
+          reason: 'No photo of the group should be lost, and they should keep their order');
+      expect(group.media.map((media) => media.sizes?.large?.w), [200, 300],
+          reason: 'The size X gives keeps the room of a photo while it loads');
+      expect(group.caption, 'Two dogs', reason: 'The caption explains the photos');
+    });
+
+    test('Should read a video with its cover, its streams and its length', () {
+      final result = parse([
+        entity('0', 'MEDIA', {
+          'mediaItems': [
+            {'mediaId': 'v'}
+          ]
+        })
+      ], media: [
+        {
+          'media_id': 'v',
+          'media_info': {
+            '__typename': 'ApiVideo',
+            'aspect_ratio': {'numerator': 16, 'denominator': 9},
+            'duration_millis': 16600,
+            'preview_image': {
+              'original_img_url': 'https://pbs.twimg.com/cover.jpg',
+              'original_img_width': 1920,
+              'original_img_height': 1080,
+            },
+            'variants': [
+              {'bit_rate': 256000, 'content_type': 'video/mp4', 'url': 'https://video.twimg.com/v.mp4'}
+            ],
+          }
+        }
+      ]);
+
+      final video = (result[0] as ArticleMediaEntity).media.single;
+      expect(video.type, 'video', reason: 'A video should be played, not shown as a photo');
+      expect(video.mediaUrlHttps, 'https://pbs.twimg.com/cover.jpg', reason: 'The cover shows before it plays');
+      expect(video.videoInfo?.aspectRatio, [16, 9], reason: 'The player takes the shape of the video');
+      expect(video.videoInfo?.durationMillis, 16600, reason: 'The player shows how long the video is');
+      expect(video.videoInfo?.variants?.single.url, 'https://video.twimg.com/v.mp4', reason: 'The stream is what plays');
     });
   });
 }

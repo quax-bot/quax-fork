@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quax/database/entities.dart';
 import 'package:quax/group/_feed.dart';
+import 'package:quax/ui/errors.dart';
 
 import '../ui/pump_app.dart';
 
@@ -22,5 +23,14 @@ void main() {
     expect(find.text('This group contains no subscriptions!'), findsOneWidget,
         reason: 'With an account, subscribing is all the feed needs');
     expect(find.text('Add account'), findsNothing, reason: 'There is no account problem to report');
+  });
+
+  testWidgets('Should show the card right below the bar of the feed', (tester) async {
+    tester.view.padding = const FakeViewPadding(top: 150);
+    addTearDown(tester.view.reset);
+    await pumpInApp(tester, EmptyGroupFeed(accounts: () async => []));
+
+    expect(tester.getTopLeft(find.byType(ErrorCard)).dy, 0,
+        reason: 'The bar above already leaves room for the status bar');
   });
 }

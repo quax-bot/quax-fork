@@ -118,6 +118,7 @@ class _GrokQuestion extends StatelessWidget {
               textSpans: [TextSpan(text: share.question)],
               onTap: () => openUri(context, share.uri),
               maxLines: 3,
+              background: colors.primaryContainer,
             ),
           ),
         ),
@@ -155,6 +156,7 @@ class _GrokAnswer extends StatelessWidget {
               style: theme.textTheme.bodyMedium,
               child: ExpandableTweetText(
                 textSpans: [TextSpan(text: share.answer)],
+                background: theme.colorScheme.surfaceContainerHigh,
                 onTap: () => openUri(context, share.uri),
               ),
             ),
