@@ -75,7 +75,6 @@ dependencies:
   # Localization & Styling
   intl: any
   flutter_localized_locales: ^2.0.3
-  dynamic_color: ^2.1.0
 
   # State Management & Data
   pref: ^3.0.0

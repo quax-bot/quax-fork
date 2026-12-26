@@ -74,8 +74,6 @@ void main() {
           reason: 'The hashtag, the mention and the link should all be tappable, the link showing its display URL');
       expect(find.text('Flutter - Build apps for any screen'), findsOneWidget,
           reason: 'The summary card should show the page title');
-      expect(find.textContaining('Flutter transforms the entire app development process'), findsOneWidget,
-          reason: 'The summary card should show the page description');
       expect(find.text('flutter.dev'), findsOneWidget, reason: 'The summary card should show the site');
     });
 
@@ -388,7 +386,6 @@ void main() {
       expect(ids.map(visibleText), replies, reason: 'Every remaining reply should show its text');
       final tops = ids.map((id) => tester.getTopLeft(tweetTile(id)).dy).toList();
       expect(tops, orderedEquals([...tops]..sort()), reason: 'The replies should be drawn from oldest to newest');
-      expect(find.textContaining('Thread', findRichText: true), findsOneWidget, reason: 'The replies should be labelled as a thread');
       expect(find.byType(UnavailableTweetCard), findsNothing,
           reason: 'X sends nothing for the deleted reply, so there is nothing to show in its place');
     });

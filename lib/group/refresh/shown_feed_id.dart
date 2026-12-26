@@ -7,10 +7,10 @@ const followingFeedId = '-1';
 // A record, as a store cannot go back to a null state.
 class ShownFeedId extends Store<({String? id})> {
   String? _homePage;
-  bool _mainFeedShowsFollowing;
+  String? _mainFeed;
   final List<({Object token, String id})> _openedGroups = [];
 
-  ShownFeedId({this._mainFeedShowsFollowing = true}) : super((id: null));
+  ShownFeedId({this._mainFeed = followingFeedId}) : super((id: null));
 
   String? get id => state.id;
 
@@ -20,9 +20,9 @@ class ShownFeedId extends Store<({String? id})> {
     _publish();
   }
 
-  /// Sets whether the main feed shows Following, rather than For you.
-  void showInMainFeed({required bool following}) {
-    _mainFeedShowsFollowing = following;
+  /// Sets the feed the home page shows: Following, a group, or null for For you.
+  void showInMainFeed(String? id) {
+    _mainFeed = id;
     _publish();
   }
 
@@ -43,13 +43,13 @@ class ShownFeedId extends Store<({String? id})> {
 
   String? _homeFeedId() {
     final page = _homePage;
-    return page == null ? null : feedIdOfHomePage(page, mainFeedShowsFollowing: _mainFeedShowsFollowing);
+    return page == null ? null : feedIdOfHomePage(page, mainFeed: _mainFeed);
   }
 }
 
 /// The feed a page of the home screen shows, if it shows one.
-String? feedIdOfHomePage(String pageId, {bool mainFeedShowsFollowing = true}) => switch (pageId) {
-  'feed' => mainFeedShowsFollowing ? followingFeedId : null,
+String? feedIdOfHomePage(String pageId, {String? mainFeed = followingFeedId}) => switch (pageId) {
+  'feed' => mainFeed,
   _ when pageId.startsWith('group-') => pageId.substring('group-'.length),
   _ => null,
 };

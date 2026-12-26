@@ -3,7 +3,61 @@ import 'package:quax/utils/urls.dart';
 
 const cardRadius = BorderRadius.all(Radius.circular(8));
 
-/// Outlined frame shared by the cards of a tweet. Tapping it calls [onTap], or else opens [url]
+/// The space between the text of a post and what is attached to it.
+const attachmentMargin = EdgeInsets.only(top: 10);
+
+/// The only box of a post: whatever is attached to it, a quote or a link for instance, sits in one.
+/// In a quote it draws no box of its own, so that boxes never nest.
+class AttachmentBlock extends StatelessWidget {
+  final VoidCallback? onTap;
+  final EdgeInsetsGeometry padding;
+  final Widget child;
+
+  final EdgeInsetsGeometry margin;
+
+  const AttachmentBlock({
+    super.key,
+    this.onTap,
+    this.padding = EdgeInsets.zero,
+    this.margin = attachmentMargin,
+    required this.child,
+  });
+
+  static bool isIn(BuildContext context) => context.dependOnInheritedWidgetOfExactType<_InBlock>() != null;
+
+  /// The color behind the content of a post, quoted or not.
+  static Color backgroundOf(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return isIn(context) ? colors.surfaceContainerLow : colors.surface;
+  }
+
+  @override
+  Widget build(BuildContext context) => Container(
+    width: double.infinity,
+    margin: margin,
+    child: Material(
+      color: isIn(context) ? Colors.transparent : Theme.of(context).colorScheme.surfaceContainerLow,
+      borderRadius: cardRadius,
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: isIn(context) ? EdgeInsets.zero : padding,
+          child: _InBlock(child: child),
+        ),
+      ),
+    ),
+  );
+}
+
+class _InBlock extends InheritedWidget {
+  const _InBlock({required super.child});
+
+  @override
+  bool updateShouldNotify(_InBlock oldWidget) => false;
+}
+
+/// A card of a post. Tapping it calls [onTap], or else opens [url].
 class CardFrame extends StatelessWidget {
   final String? url;
   final VoidCallback? onTap;
@@ -14,100 +68,99 @@ class CardFrame extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final url = this.url;
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 12),
-      width: double.infinity,
-      child: Card(
-        elevation: 0,
-        clipBehavior: Clip.antiAlias,
-        color: Colors.transparent,
-        shape: RoundedRectangleBorder(
-          side: BorderSide(color: Theme.of(context).colorScheme.surfaceBright.withAlpha(180)),
-          borderRadius: cardRadius,
-        ),
-        child: InkWell(onTap: onTap ?? (url == null ? null : () => openUri(context, url)), child: child),
-      ),
-    );
+    return AttachmentBlock(onTap: onTap ?? (url == null ? null : () => openUri(context, url)), child: child);
   }
 }
 
-/// Title, description and link of a card
-class CardDetails extends StatelessWidget {
+/// The media of a small link are laid out at this width, then cut to a square. Pictures are decoded at the width they are
+/// laid out at, so a wide one would be blurry at the width of the square.
+const _thumbnailLayoutWidth = 200.0;
+
+/// A link: its [media] above its title, or beside it when the media is [small] or the link is in a quote.
+class LinkCard extends StatelessWidget {
+  final String? url;
+  final Widget? media;
+  final bool small;
   final String title;
   final String? description;
-  final String? uri;
+  final String? site;
 
-  const CardDetails({super.key, required this.title, this.description, this.uri});
+  const LinkCard({
+    super.key,
+    required this.url,
+    required this.media,
+    this.small = false,
+    required this.title,
+    this.description,
+    this.site,
+  });
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-    final description = this.description;
-    final uri = this.uri;
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(title,
-              overflow: TextOverflow.ellipsis,
-              maxLines: 2,
-              style: theme.textTheme.titleSmall!.copyWith(color: colors.onSurface, fontWeight: FontWeight.w600)),
-          if (description != null)
-            Padding(
-              padding: const EdgeInsets.only(top: 4),
-              child: Text(description,
-                  overflow: TextOverflow.ellipsis,
-                  maxLines: 2,
-                  style: theme.textTheme.bodyMedium!.copyWith(color: colors.onSurfaceVariant)),
-            ),
-          if (uri != null)
-            Padding(
-              padding: const EdgeInsets.only(top: 8),
-              child: Row(
-                children: [
-                  Icon(Icons.link, size: 14, color: colors.primary),
-                  const SizedBox(width: 4),
-                  Flexible(
-                    child: Text(uri,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: theme.textTheme.labelMedium!.copyWith(color: colors.primary)),
+    final media = this.media;
+    final quoted = AttachmentBlock.isIn(context);
+    if (!small && !quoted) {
+      return CardFrame(
+        url: url,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            ?media,
+            Padding(padding: const EdgeInsets.all(12), child: _details(context, description)),
+          ],
+        ),
+      );
+    }
+    return CardFrame(
+      url: url,
+      child: Padding(
+        padding: EdgeInsets.all(quoted ? 0 : 10),
+        child: Row(
+          children: [
+            if (media != null) ...[
+              SizedBox.square(
+                dimension: quoted ? 52 : 64,
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(6),
+                  child: FittedBox(
+                    fit: BoxFit.cover,
+                    clipBehavior: Clip.hardEdge,
+                    child: SizedBox(width: _thumbnailLayoutWidth, child: media),
                   ),
-                ],
+                ),
               ),
-            )
-        ],
+              const SizedBox(width: 12),
+            ],
+            Expanded(child: _details(context, null)),
+          ],
+        ),
       ),
     );
   }
-}
 
-/// A [media] above the title and description of the page the card leads to
-class WebsiteCard extends StatelessWidget {
-  final String uri;
-  final Widget media;
-  final String title;
-  final String? subtitle;
-
-  const WebsiteCard({super.key, required this.uri, required this.media, required this.title, this.subtitle});
-
-  @override
-  Widget build(BuildContext context) {
-    return CardFrame(
-      url: uri,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          media,
+  Widget _details(BuildContext context, String? description) {
+    final muted = TextStyle(fontSize: 13, height: 1.35, color: Theme.of(context).colorScheme.onSurfaceVariant);
+    final site = this.site;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          title,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: const TextStyle(fontSize: 14, height: 1.3, fontWeight: FontWeight.w500),
+        ),
+        if (description != null && description.isNotEmpty)
           Padding(
-            padding: const EdgeInsets.only(top: 8, bottom: 8),
-            child: CardDetails(title: title, description: subtitle),
+            padding: const EdgeInsets.only(top: 3),
+            child: Text(description, maxLines: 2, overflow: TextOverflow.ellipsis, style: muted),
           ),
-        ],
-      ),
+        if (site != null)
+          Padding(
+            padding: const EdgeInsets.only(top: 3),
+            child: Text(site, maxLines: 1, overflow: TextOverflow.ellipsis, style: muted),
+          ),
+      ],
     );
   }
 }

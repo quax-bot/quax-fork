@@ -1,9 +1,7 @@
 import 'package:dart_twitter_api/twitter_api.dart' show User;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:pref/pref.dart';
 import 'package:quax/client/client.dart';
-import 'package:quax/constants.dart';
 import 'package:quax/tweet/conversation.dart';
 import 'package:quax/tweet/tweet_card_style.dart';
 
@@ -27,8 +25,6 @@ final _line = find.descendant(of: find.byType(TweetSeparator), matching: find.by
 Future<void> _pumpPosts(
   WidgetTester tester, {
   Brightness brightness = Brightness.dark,
-  bool trueBlack = false,
-  bool trueBlackCards = false,
   List<String> ids = const ['1'],
 }) => pumpInApp(
   tester,
@@ -41,50 +37,20 @@ Future<void> _pumpPosts(
     ),
   ),
   settle: false,
-  prefs: {optionThemeTrueBlack: trueBlack, optionThemeTrueBlackTweetCards: trueBlackCards},
 );
 
 void main() {
-  for (final ids in const [
-    ['1'],
-    ['1', '2'],
-  ]) {
-    testWidgets('Should draw one line, below the card, for ${ids.length} posts with true black cards', (tester) async {
-      await _pumpPosts(tester, trueBlack: true, trueBlackCards: true, ids: ids);
+  for (final brightness in Brightness.values) {
+    testWidgets('Should draw a line below a post in the ${brightness.name} theme', (tester) async {
+      await _pumpPosts(tester, brightness: brightness);
 
-      expect(_line, findsOneWidget, reason: 'Black cards on a black page have nothing else to tell them apart');
-      expect(
-        find.ancestor(of: _line, matching: find.byType(Card)),
-        findsNothing,
-        reason: 'The line separates two cards, so it should not be inside one',
-      );
+      expect(_line, findsOneWidget, reason: 'Posts have no card, so nothing else tells them apart');
     });
   }
 
-  testWidgets('Should draw the line as soon as true black cards are chosen', (tester) async {
-    await _pumpPosts(tester, trueBlack: true);
+  testWidgets('Should draw one line below a whole thread', (tester) async {
+    await _pumpPosts(tester, ids: ['1', '2']);
 
-    PrefService.of(
-      tester.element(find.byType(TweetConversation)),
-      listen: false,
-    ).set(optionThemeTrueBlackTweetCards, true);
-    await tester.pump();
-
-    expect(_line, findsOneWidget, reason: 'The posts on the screen are now black');
-  });
-
-  testWidgets('Should draw no line in the dark theme', (tester) async {
-    await _pumpPosts(tester);
-    expect(_line, findsNothing, reason: 'The cards already stand out from the page');
-  });
-
-  testWidgets('Should draw no line when only the page is true black', (tester) async {
-    await _pumpPosts(tester, trueBlack: true);
-    expect(_line, findsNothing, reason: 'Grey cards already stand out from a black page');
-  });
-
-  testWidgets('Should draw no line in the light theme, even with true black cards chosen', (tester) async {
-    await _pumpPosts(tester, brightness: Brightness.light, trueBlack: true, trueBlackCards: true);
-    expect(_line, findsNothing, reason: 'True black only applies to the dark theme');
+    expect(_line, findsOneWidget, reason: 'A line inside the thread would split posts that go together');
   });
 }

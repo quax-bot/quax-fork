@@ -9,7 +9,7 @@ void useSkeletonsForImages() {
   ExtendedImage.globalStateWidgetBuilder = (context, state) =>
       state.extendedImageLoadState == LoadState.loading && !state.imageWidget.enableSlideOutPage
       ? const LoadingSkeleton(
-          // The images of an article only know their height once loaded
+          // Some images only know their height once loaded
           child: LimitedBox(maxHeight: 200, child: Bone(width: double.infinity, height: double.infinity)),
         )
       : fallback(context, state);

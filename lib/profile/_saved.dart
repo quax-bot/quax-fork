@@ -2,13 +2,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:quax/database/entities.dart';
 import 'package:quax/generated/l10n.dart';
 import 'package:quax/home/_saved.dart';
-import 'package:quax/profile/profile.dart';
 import 'package:quax/saved/saved_tweet_model.dart';
 import 'package:quax/tweet/tweet_skeleton.dart';
-import 'package:quax/ui/errors.dart';
-import 'package:quax/ui/skeleton.dart';
+import 'package:quax/ui/paged_results.dart';
 import 'package:quax/user.dart';
-import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:quax/utils/paging.dart';
 import 'package:provider/provider.dart';
 
@@ -23,7 +20,6 @@ class ProfileSaved extends StatefulWidget {
 
 class _ProfileSavedState extends State<ProfileSaved> {
   late final CursorPagingController<int, SavedTweet> _paging;
-  PagingController<int, SavedTweet> get _pagingController => _paging.pagingController;
 
   @override
   void initState() {
@@ -47,54 +43,13 @@ class _ProfileSavedState extends State<ProfileSaved> {
   }
 
   @override
-  Widget build(BuildContext context) {
-    return Consumer<TweetContextState>(builder: (context, model, child) {
-      if (model.hideSensitive && (widget.user.possiblySensitive ?? false)) {
-        return EmojiErrorWidget(
-          emoji: '🍆🙈🍆',
-          message: L10n.current.possibly_sensitive,
-          errorMessage: L10n.current.possibly_sensitive_profile,
-          onRetry: () async => model.setHideSensitive(false),
-          retryText: L10n.current.yes_please,
-        );
-      }
-
-      return PagingListener<int, SavedTweet>(
-        controller: _pagingController,
-        builder: (context, state, fetchNextPage) => PagedListView<int, SavedTweet>(
-          padding: EdgeInsets.zero,
-          state: state,
-          fetchNextPage: fetchNextPage,
-          addAutomaticKeepAlives: false,
-          builderDelegate: PagedChildBuilderDelegate(
-            animateTransitions: animationsEnabled(context),
-            itemBuilder: (context, savedTweet, index) => SavedTweetTile(id: savedTweet.id, content: savedTweet.content),
-            firstPageProgressIndicatorBuilder: (_) => const TweetsSkeletonPage(),
-            newPageProgressIndicatorBuilder: (_) => const NextTweetsSkeleton(),
-            firstPageErrorIndicatorBuilder: (context, error) => FullPageErrorWidget(
-              error: pagingErrorOf(error)?.error,
-              stackTrace: pagingErrorOf(error)?.stackTrace,
-              prefix: (l10n) => l10n.unable_to_load_the_tweets,
-              screenName: widget.user.screenName,
-              onRetry: fetchNextPage,
-            ),
-            newPageErrorIndicatorBuilder: (context, error) => ErrorCard(
-              error: pagingErrorOf(error)?.error,
-              stackTrace: pagingErrorOf(error)?.stackTrace,
-              prefix: (l10n) => l10n.unable_to_load_the_next_page_of_tweets,
-              screenName: widget.user.screenName,
-              onRetry: fetchNextPage,
-            ),
-            noItemsFoundIndicatorBuilder: (context) {
-              return Center(
-                child: Text(
-                  L10n.of(context).you_have_not_saved_any_tweets_yet,
-                ),
-              );
-            },
-          ),
-        ),
-      );
-    });
-  }
+  Widget build(BuildContext context) => PagedResults<SavedTweet>(
+    controller: _paging.pagingController,
+    itemBuilder: (_, saved) => SavedTweetTile(id: saved.id, content: saved.content),
+    skeleton: const TweetsSkeleton(count: 2),
+    firstPageSkeleton: const TweetsSkeletonPage(),
+    errorPrefix: (l10n) => l10n.unable_to_load_the_tweets,
+    errorScreenName: widget.user.screenName,
+    emptyMessage: L10n.of(context).you_have_not_saved_any_tweets_yet,
+  );
 }

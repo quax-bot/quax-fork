@@ -1,10 +1,19 @@
+import 'package:dart_twitter_api/twitter_api.dart' show Media;
 import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 import 'package:quax/article/article_parser.dart';
+import 'package:quax/article/embedded_posts.dart';
+import 'package:quax/client/client.dart';
 import 'package:quax/constants.dart';
 import 'package:quax/profile/profile.dart';
+import 'package:quax/tweet/_card_frame.dart';
+import 'package:quax/tweet/_media.dart';
+import 'package:quax/ui/kept_alive.dart';
 import 'package:quax/ui/link_style.dart';
+import 'package:quax/ui/sized_image.dart';
 import 'package:quax/ui/skeleton.dart';
+import 'package:quax/utils/iterables.dart';
 import 'package:quax/utils/urls.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
@@ -12,58 +21,51 @@ class Article {
   final String title;
   final String previewText;
   final List<ArticleTextBlock> textParts;
-  Map<int, EntityValue> entities;
-  ImageEntity? coverMedia;
+  final Map<int, EntityValue> entities;
+  final Media? cover;
 
-  Article(this.title, this.previewText, this.textParts, this.entities, this.coverMedia);
+  late final _inReadingOrder = [
+    for (final part in textParts)
+      for (final range in part.entityRanges) ?entities[range['key']],
+  ];
 
-  Map<String, dynamic> toJson() {
-    return {
-      'title': title,
-      'previewText': previewText,
-      'coverMediaUrl': coverMedia?.imageUrl,
-    };
-  }
+  /// Every photo and video, to go through them full screen.
+  late final List<Media> media = [?cover, ..._inReadingOrder.whereType<ArticleMediaEntity>().expand((entity) => entity.media)];
 
-  factory Article.fromJson(Map<String, dynamic> e) {
-    final coverMediaUrl = e['coverMediaUrl'] as String?;
+  late final List<String> embeddedPostIds = _inReadingOrder
+      .whereType<TweetEntity>()
+      .map((entity) => entity.id)
+      .toList();
+
+  Article(this.title, this.previewText, this.textParts, this.entities, this.cover);
+
+  Map<String, dynamic> toJson() => {'title': title, 'previewText': previewText, 'coverMediaUrl': cover?.mediaUrlHttps};
+
+  factory Article.fromJson(Map<String, dynamic> e) => Article(
+    e['title'] as String? ?? '',
+    e['previewText'] as String? ?? '',
+    [],
+    {},
+    _coverOf(e['coverMediaUrl'] as String?),
+  );
+
+  factory Article.fromGraphqlJson(Map<String, dynamic> articleResult) {
+    final content = articleResult['content_state'] as Map<String, dynamic>?;
     return Article(
-      e['title'] as String? ?? '',
-      e['previewText'] as String? ?? '',
-      [],
-      {},
-      coverMediaUrl == null ? null : ImageEntity(imageUrl: coverMediaUrl),
+      articleResult['title'] as String? ?? '',
+      articleResult['preview_text'] as String? ?? '',
+      (content?['blocks'] as List<dynamic>? ?? []).map((block) => blockToRichText(block)).toList(),
+      EntityMapParser.parse(content?['entityMap'], articleResult['media_entities'] as List<dynamic>? ?? const []),
+      _coverOf(articleResult['cover_media']?['media_info']?['original_img_url'] as String?),
     );
   }
 
-  factory Article.fromGraphqlJson(Map<String, dynamic> articleResult, String tweetIdStr, String user) {
-    final title = articleResult["title"] ?? "";
-    final previewText = articleResult["preview_text"] ?? "";
-
-    Map<int, EntityValue> entities = {};
-    if (articleResult["content_state"]?["entityMap"] != null && articleResult["media_entities"] != null) {
-      entities = EntityMapParser.parse(
-        articleResult["content_state"]["entityMap"] is List<dynamic> ? articleResult["content_state"]["entityMap"] : [],
-        articleResult["media_entities"],
-        tweetIdStr,
-        user,
-      );
-    }
-
-    final blocks = articleResult["content_state"]?["blocks"] ?? [];
-    final coverMediaJson = articleResult["cover_media"]?["media_info"]?["original_img_url"];
-
-    final coverMedia = coverMediaJson == null ? null : ImageEntity(imageUrl: coverMediaJson);
-    return Article(title, previewText, List.from(blocks.map((e) => blockToRichText(e))), entities, coverMedia);
-  }
+  static Media? _coverOf(String? url) => url == null ? null : articleCover(url);
 }
 
 class ArticleWidget extends StatelessWidget {
   final Article article;
-  final EdgeInsetsGeometry padding;
-  final TextStyle? titleStyle;
-  final TextStyle? previewStyle;
-  final TextStyle? contentStyle;
+  final String username;
   final bool expand;
   final bool loading;
   final VoidCallback? onTap;
@@ -72,10 +74,7 @@ class ArticleWidget extends StatelessWidget {
   const ArticleWidget({
     super.key,
     required this.article,
-    this.padding = const EdgeInsets.all(16),
-    this.titleStyle,
-    this.previewStyle,
-    this.contentStyle,
+    required this.username,
     required this.expand,
     this.loading = false,
     required this.onTap,
@@ -87,18 +86,11 @@ class ArticleWidget extends StatelessWidget {
     required String? text,
     required TextStyle? style,
     required VoidCallback onTap,
-    bool underline = true,
-  }) {
-    final link = linkStyle(context);
-    return TextSpan(
-      text: text,
-      style: (style ?? const TextStyle()).merge(link).copyWith(
-        decoration: underline ? TextDecoration.underline : TextDecoration.none,
-        decorationColor: underline ? link.color : null,
-      ),
-      recognizer: TapGestureRecognizer()..onTap = onTap,
-    );
-  }
+  }) => TextSpan(
+    text: text,
+    style: (style ?? const TextStyle()).merge(linkStyle(context)),
+    recognizer: TapGestureRecognizer()..onTap = onTap,
+  );
 
   TextSpan _linkSpan(BuildContext context, {required String? text, required TextStyle? style, required String url}) {
     if (!url.startsWith('https://') && !url.startsWith('http://')) {
@@ -117,7 +109,6 @@ class ArticleWidget extends StatelessWidget {
       context,
       text: text,
       style: style,
-      underline: false,
       onTap: () {
         Navigator.pushNamed(context, routeProfile, arguments: ProfileScreenArguments(null, screenName, null));
       },
@@ -162,177 +153,252 @@ class ArticleWidget extends StatelessWidget {
     return span;
   }
 
-  List<Widget> _buildParagraphSpans(BuildContext context) {
-    final result = <Widget>[];
-
-    int orderedListItemIndex = 0;
-    for (int i = 0; i < article.textParts.length; i++) {
-      EdgeInsets padding;
-      void addListItem(EdgeInsets padding, Widget prefix, InlineSpan textSpan) {
-        result.add(
-          Padding(
-            padding: padding,
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                prefix,
-                Expanded(child: SelectableText.rich(TextSpan(children: [textSpan]))),
-              ],
-            ),
-          ),
-        );
+  List<Widget> _blocks(BuildContext context) {
+    var number = 0;
+    bool isQuote(ArticleTextBlock part) => part.type == ArticleTextBlockType.blockquote;
+    return article.textParts.splitBetween((part, next) => !isQuote(part) || !isQuote(next)).expand((parts) {
+      final part = parts.first;
+      if (isQuote(part)) {
+        number = 0;
+        return [_Quote(paragraphs: parts.map((part) => replacePlaceHolders(context, part.inlineSpan)).toList())];
       }
+      number = part.type == ArticleTextBlockType.orderedListItem ? number + 1 : 0;
+      return [
+        if (part.type != ArticleTextBlockType.atomic)
+          _TextBlock(type: part.type, number: number, text: replacePlaceHolders(context, part.inlineSpan)),
+        for (final range in part.entityRanges) ?_entity(context, article.entities[range['key']]),
+      ];
+    }).toList();
+  }
 
-      final spans = replacePlaceHolders(context, article.textParts[i].inlineSpan);
-
-      switch (article.textParts[i].type) {
-        case ArticleTextBlockType.unorderedListItem:
-          padding = const EdgeInsets.fromLTRB(6.0, 4.0, 0.0, 4.0);
-          addListItem(padding, const Text("• "), spans);
-          orderedListItemIndex = 0;
-          break;
-        case ArticleTextBlockType.orderedListItem:
-          padding = const EdgeInsets.fromLTRB(6.0, 4.0, 0.0, 4.0);
-          addListItem(padding, Text("${orderedListItemIndex + 1}. "), spans);
-          orderedListItemIndex++;
-          break;
-        case ArticleTextBlockType.headerTwo:
-          padding = const EdgeInsets.symmetric(vertical: 16.0);
-          orderedListItemIndex = 0;
-          break;
-        case ArticleTextBlockType.blockquote:
-          final colorScheme = Theme.of(context).colorScheme;
-          padding = const EdgeInsets.symmetric(vertical: 8.0);
-          result.add(
-            Padding(
-              padding: padding,
-              child: Container(
-                padding: const EdgeInsets.fromLTRB(12.0, 8.0, 8.0, 8.0),
-                decoration: BoxDecoration(
-                  border: Border(
-                    left: BorderSide(
-                      color: Color.alphaBlend(
-                        colorScheme.onSurface.withValues(alpha: 0.08),
-                        colorScheme.surfaceContainer,
-                      ),
-                      width: 4.0,
-                    ),
-                  ),
-                  color: Theme.of(context).colorScheme.surfaceContainer,
-                ),
-                child: SelectableText.rich(TextSpan(children: [spans])),
-              ),
-            ),
-          );
-          orderedListItemIndex = 0;
-          break;
-        case ArticleTextBlockType.unstyled:
-        default:
-          padding = const EdgeInsets.symmetric(vertical: 8.0);
-          orderedListItemIndex = 0;
-      }
-
-      if (article.textParts[i].type != ArticleTextBlockType.atomic &&
-          article.textParts[i].type != ArticleTextBlockType.unorderedListItem &&
-          article.textParts[i].type != ArticleTextBlockType.orderedListItem &&
-          article.textParts[i].type != ArticleTextBlockType.blockquote) {
-        result.add(
-          Padding(
-            padding: padding,
-            child: SelectableText.rich(TextSpan(children: [spans])),
-          ),
-        );
-      }
-
-      for (final entityRange in article.textParts[i].entityRanges) {
-        final w = article.entities[entityRange["key"]];
-        if (w == null || w is LinkEntity) continue;
-        result.add(Padding(padding: EdgeInsets.symmetric(vertical: 4.0), child: w.toWidget(context)));
-      }
-    }
-
-    return result;
+  /// Null for an entity that is part of the text.
+  Widget? _entity(BuildContext context, EntityValue? entity) {
+    final child = switch (entity) {
+      null || LinkEntity() => null,
+      ArticleMediaEntity(:final media, :final caption) => _ArticleMedia(
+        media: media,
+        caption: caption,
+        username: username,
+        fullScreenMedia: article.media,
+      ),
+      TweetEntity(:final id) => EmbeddedPost(id),
+      MarkdownEntity() => entity.toWidget(context),
+      DividerEntity() => const Divider(height: 1),
+    };
+    if (child == null) return null;
+    return Padding(
+      // An embedded post has its own margin above
+      padding: EdgeInsets.only(top: entity is TweetEntity ? 0 : 10, bottom: 10),
+      child: SelectionContainer.disabled(child: child),
+    );
   }
 
   Widget _buildCollapsed(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
 
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(12),
-        child: Container(
-          decoration: BoxDecoration(
-            border: Border.all(color: colorScheme.outlineVariant.withValues(alpha: 0.6)),
-            borderRadius: BorderRadius.circular(12),
-          ),
-          clipBehavior: Clip.hardEdge,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              if (article.coverMedia != null) article.coverMedia!.toWidget(context),
-              Padding(
-                padding: const EdgeInsets.all(12),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      article.title,
-                      style: titleStyle ?? theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    if (article.previewText.isNotEmpty) ...[
-                      const SizedBox(height: 4),
-                      Text(
-                        article.previewText,
-                        style: previewStyle ?? theme.textTheme.bodySmall?.copyWith(color: colorScheme.onSurfaceVariant),
-                        maxLines: 3,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ],
-                    const SizedBox(height: 8),
-                  ],
+    return AttachmentBlock(
+      onTap: onTap,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (article.cover case final cover?)
+            AspectRatio(aspectRatio: 5 / 2, child: SizedImage('${cover.mediaUrlHttps}:medium')),
+          Padding(
+            padding: const EdgeInsets.all(12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  article.title,
+                  style: const TextStyle(fontSize: 16, height: 1.3, fontWeight: FontWeight.w700),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
                 ),
-              ),
-            ],
+                if (article.previewText.isNotEmpty) ...[
+                  const SizedBox(height: 4),
+                  Text(
+                    article.previewText,
+                    style: TextStyle(fontSize: 14, height: 1.35, color: colorScheme.onSurfaceVariant),
+                    maxLines: 3,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ],
+              ],
+            ),
           ),
-        ),
+        ],
       ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
     if (!expand) return _buildCollapsed(context);
 
-    return Padding(
-      padding: padding,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          if (article.coverMedia != null) ...[
-            Padding(padding: const EdgeInsets.only(bottom: 16.0), child: article.coverMedia!.toWidget(context)),
-          ],
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 8.0),
-            child: Text(
+    return KeptAlive(
+      child: Padding(
+        padding: const EdgeInsets.only(top: 16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (article.cover case final cover?)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 14),
+                child: _ArticleMedia(media: [cover], username: username, fullScreenMedia: article.media),
+              ),
+            Text(
               article.title,
-              style: titleStyle ?? theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
+              style: const TextStyle(fontSize: 27, height: 1.25, fontWeight: FontWeight.w700, letterSpacing: -0.4),
             ),
-          ),
-          if (bottomBar != null) ...[
-            bottomBar!,
-            Divider(height: 1, color: theme.colorScheme.surfaceBright.withAlpha(150)),
-            const SizedBox(height: 16),
+            const SizedBox(height: 6),
+            if (bottomBar != null) Padding(padding: const EdgeInsets.only(bottom: 6), child: bottomBar),
+            if (loading)
+              const _ArticleTextSkeleton()
+            else
+              Provider(
+                create: (_) => EmbeddedPostsStore(const {}, () => Twitter.getTweetsByIds(article.embeddedPostIds))..load(),
+                dispose: (_, posts) => posts.destroy(),
+                child: SelectionArea(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: _blocks(context)),
+                ),
+              ),
           ],
-          if (loading) const _ArticleTextSkeleton() else ..._buildParagraphSpans(context),
-        ],
+        ),
       ),
+    );
+  }
+}
+
+/// A paragraph, a heading or an item of a list.
+class _TextBlock extends StatelessWidget {
+  final ArticleTextBlockType type;
+
+  /// The place of the item in a numbered list.
+  final int number;
+  final InlineSpan text;
+
+  const _TextBlock({required this.type, required this.number, required this.text});
+
+  @override
+  Widget build(BuildContext context) {
+    final content = Text.rich(text);
+    return switch (type) {
+      ArticleTextBlockType.header => Padding(padding: const EdgeInsets.only(top: 22, bottom: 2), child: content),
+      ArticleTextBlockType.unorderedListItem => _ListItem(marker: const _Bullet(), child: content),
+      ArticleTextBlockType.orderedListItem => _ListItem(marker: _ItemNumber(number), child: content),
+      _ => Padding(padding: const EdgeInsets.symmetric(vertical: 8), child: content),
+    };
+  }
+}
+
+class _ListItem extends StatelessWidget {
+  final Widget marker;
+  final Widget child;
+
+  const _ListItem({required this.marker, required this.child});
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(vertical: 4),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        marker,
+        Expanded(child: child),
+      ],
+    ),
+  );
+}
+
+class _Bullet extends StatelessWidget {
+  const _Bullet();
+
+  @override
+  Widget build(BuildContext context) => Container(
+    width: 18,
+    height: MediaQuery.textScalerOf(context).scale(articleTextStyle.fontSize!) * articleTextStyle.height!,
+    alignment: AlignmentDirectional.centerStart,
+    child: Icon(Icons.circle, size: 6, color: Theme.of(context).colorScheme.onSurface),
+  );
+}
+
+class _ItemNumber extends StatelessWidget {
+  final int number;
+
+  const _ItemNumber(this.number);
+
+  @override
+  Widget build(BuildContext context) => ConstrainedBox(
+    constraints: const BoxConstraints(minWidth: 26),
+    child: Text('$number.', style: articleTextStyle.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant)),
+  );
+}
+
+class _Quote extends StatelessWidget {
+  final List<InlineSpan> paragraphs;
+
+  const _Quote({required this.paragraphs});
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 10),
+      child: IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: 14,
+          children: [
+            Container(
+              width: 3,
+              decoration: BoxDecoration(color: colors.outline, borderRadius: BorderRadius.circular(3)),
+            ),
+            Expanded(
+              child: DefaultTextStyle.merge(
+                style: TextStyle(color: colors.onSurfaceVariant),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  spacing: 12,
+                  children: [for (final paragraph in paragraphs) Text.rich(paragraph)],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ArticleMedia extends StatelessWidget {
+  final List<Media> media;
+  final String? caption;
+  final String username;
+  final List<Media> fullScreenMedia;
+
+  const _ArticleMedia({required this.media, this.caption, required this.username, required this.fullScreenMedia});
+
+  @override
+  Widget build(BuildContext context) {
+    final caption = this.caption;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: 6,
+      children: [
+        TweetMedia(
+          sensitive: false,
+          media: media,
+          username: username,
+          margin: EdgeInsets.zero,
+          fullScreenMedia: fullScreenMedia,
+        ),
+        if (caption != null && caption.isNotEmpty)
+          Text(
+            caption,
+            style: TextStyle(fontSize: 14, height: 1.4, color: Theme.of(context).colorScheme.onSurfaceVariant),
+          ),
+      ],
     );
   }
 }
@@ -347,7 +413,10 @@ class _ArticleTextSkeleton extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         for (final length in const [220, 160, 260, 120])
-          Padding(padding: const EdgeInsets.symmetric(vertical: 8), child: Text(BoneMock.chars(length))),
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            child: Text(BoneMock.chars(length), style: articleTextStyle),
+          ),
       ],
     ),
   );
