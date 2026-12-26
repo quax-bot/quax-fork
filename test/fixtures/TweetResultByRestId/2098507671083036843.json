@@ -64,8 +64,8 @@
  "headers": {
   "x-rate-limit-limit": "500",
   "content-type": "application/json",
-  "x-rate-limit-reset": "1797704091",
-  "x-rate-limit-remaining": "463"
+  "x-rate-limit-reset": "1798292563",
+  "x-rate-limit-remaining": "465"
  },
  "body": {
   "data": {
@@ -114,7 +114,7 @@
        "result": {
         "__typename": "User",
         "action_counts": {
-         "favorites_count": 263545
+         "favorites_count": 264992
         },
         "affiliates_highlighted_label": {
          "label": {
@@ -157,7 +157,7 @@
         "parody_commentary_fan_label": "None",
         "pinned_items": {
          "tweet_ids_str": [
-          "2134322845324808310"
+          "2135465970013499459"
          ]
         },
         "possibly_sensitive": false,
@@ -195,8 +195,8 @@
          "translator_type": "none"
         },
         "relationship_counts": {
-         "followers": 239254071,
-         "following": 1431
+         "followers": 239315932,
+         "following": 1437
         },
         "relationship_perspectives": {
          "blocked_by": false,
@@ -211,8 +211,8 @@
         "super_followed_by": false,
         "super_following": false,
         "tweet_counts": {
-         "media_tweets": 4808,
-         "tweets": 114417
+         "media_tweets": 4815,
+         "tweets": 114950
         },
         "verification": {
          "verified": false
@@ -269,7 +269,7 @@
      "has_birdwatch_notes": false,
      "is_translatable": false,
      "legacy": {
-      "bookmark_count": 203,
+      "bookmark_count": 202,
       "bookmarked": false,
       "conversation_id_str": "2098431955243061341",
       "created_at": "Fri Sep 11 20:23:11 +0000 2026",
@@ -301,7 +301,7 @@
         }
        ]
       },
-      "favorite_count": 13870,
+      "favorite_count": 13849,
       "favorited": false,
       "full_text": "@greg_price11 Troubling \nhttps://t.co/CH5rknAUC4",
       "id_str": "2098507671083036843",
@@ -313,7 +313,7 @@
       "possibly_sensitive": false,
       "possibly_sensitive_editable": true,
       "quote_count": 50,
-      "reply_count": 741,
+      "reply_count": 739,
       "retweet_count": 1089,
       "retweeted": false,
       "user_id_str": "44196397"
@@ -321,7 +321,7 @@
      "rest_id": "2098507671083036843",
      "unmention_data": {},
      "views": {
-      "count": "398835",
+      "count": "398850",
       "state": "EnabledWithCount"
      }
     }

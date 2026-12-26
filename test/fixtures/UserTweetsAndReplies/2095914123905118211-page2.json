@@ -56,7 +56,7 @@
  "variables": {
   "userId": "2095914123905118211",
   "count": 20,
-  "cursor": "DAAHCgABHZ69Z0D__-8LAAIAAAATMjA5NTkxNzYzOTMyMzMwMzk0MwgAAwAAAAIAAA",
+  "cursor": "DAAHCgABHaeCBCi__-8LAAIAAAATMjA5NTkxNzYzOTMyMzMwMzk0MwgAAwAAAAIAAA",
   "includePromotedContent": true,
   "withCommunity": true,
   "withQuickPromoteEligibilityTweetFields": true,
@@ -66,8 +66,8 @@
  "headers": {
   "x-rate-limit-limit": "500",
   "content-type": "application/json",
-  "x-rate-limit-reset": "1797704932",
-  "x-rate-limit-remaining": "498"
+  "x-rate-limit-reset": "1798292752",
+  "x-rate-limit-remaining": "496"
  },
  "body": {
   "data": {
@@ -84,20 +84,20 @@
             "__typename": "TimelineTimelineCursor",
             "cursorType": "Top",
             "entryType": "TimelineTimelineCursor",
-            "value": "DAAHCgABHZ69Z0EAJwALAAIAAAATMjA5NTkxNzYzOTMyMzMwMzk0MwgAAwAAAAEAAA"
+            "value": "DAAHCgABHaeCBCjAJwALAAIAAAATMjA5NTkxNzYzOTMyMzMwMzk0MwgAAwAAAAEAAA"
            },
-           "entryId": "cursor-top-2134351524589993968",
-           "sortIndex": "2134351524589993968"
+           "entryId": "cursor-top-2136819502585741296",
+           "sortIndex": "2136819502585741296"
           },
           {
            "content": {
             "__typename": "TimelineTimelineCursor",
             "cursorType": "Bottom",
             "entryType": "TimelineTimelineCursor",
-            "value": "DAAHCgABHZ69Z0D__-8LAAIAAAATMjA5NTkxNzYzOTMyMzMwMzk0MwgAAwAAAAIAAA"
+            "value": "DAAHCgABHaeCBCi__-8LAAIAAAATMjA5NTkxNzYzOTMyMzMwMzk0MwgAAwAAAAIAAA"
            },
-           "entryId": "cursor-bottom-2134351524589993967",
-           "sortIndex": "2134351524589993967"
+           "entryId": "cursor-bottom-2136819502585741295",
+           "sortIndex": "2136819502585741295"
           }
          ],
          "type": "TimelineAddEntries"

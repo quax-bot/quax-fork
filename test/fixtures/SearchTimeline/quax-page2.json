@@ -54,7 +54,7 @@
  "variables": {
   "rawQuery": "quax",
   "count": 20,
-  "cursor": "DAADDAABCgABHZ2q7WaXcWcKAAIdlcaSghZATQAIAAIAAAACCAADAAAAAAgABAAAAAAKAAUdnr3oj8AnEAoABh2eveiPv9jwCwAHAAAA6EVtUEM2d0FBQWZRL2dHSk4wdkdwL0FBQUFCTWRuUWhFR3BzaHBCMllVeUtpbXNIVEhabXpYT2dhY0JVZG1scHFodG9RS0IyZHF1MW1sM0ZuSFpicDVZYVdzZVVkbVcyWjdkdlJsUjJheEp1Sm12RkFIWnRmZC9XV0FjNGRsY2FTZ2haQVRSMldOWkw5RjhIY0haMkVWNzdYRVdBZG13MG12dGVSeHgyZGtJdEtXakE3SFpzT0JibmJVUHdkbkNFQXFoYXhVaDJiZ2EvL214RlRIWmF0Z0g4YllQMGRtQUpoV0ZyaGZnPT0AAA",
+  "cursor": "DAADDAABCgABHabbwTkXYcEKAAIdmbNc6BpwFQAIAAIAAAACCAADAAAAAAgABAAAAAAKAAUdp4KuVgAnEAoABh2ngq5V_9jwCwAHAAAA6EVtUEM2d0FBQWZRL2dHSk4wdkdwL0FBQUFCTWRwdHZCT1JkaHdSMmo1VDIyMXBENkhabXpYT2dhY0JVZG1scHFodG9RS0IyZHF1MW1sM0ZuSFo5QnVUL2FFVTBkbTE5MzlaWUJ6aDJtYUN4a1c2QmZIYUVLVmh5V2Nmc2RwcU9PanRmQjR4MmZUSlpQMnBENUhhS0JORHFYRUtNZHBTZGdGOW9SVWgyYkRTYSsxNUhISGFUNmhjS2JNZU1kbXc0RnVkdFEvQjJjSVFDcUZyRlNIWnVCci8rYkVWTWRvRmZGWDlaQlVRPT0AAA",
   "querySource": "typed_query",
   "product": "Latest",
   "withGrokTranslatedBio": false,
@@ -64,7 +64,7 @@
  "headers": {
   "x-rate-limit-limit": "50",
   "content-type": "application/json",
-  "x-rate-limit-reset": "1797705064",
+  "x-rate-limit-reset": "1798293518",
   "x-rate-limit-remaining": "48"
  },
  "body": {
@@ -82,7 +82,534 @@
             "component": "latest_nightowl_recency",
             "details": {
              "timelinesDetails": {
-              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAEAAAAAAAAwAAgoAAQAAAAAAAAABCgAC4fB4iIEXsBQLAAMAAAAEcXVheAoABXIncf3nglbcCAAGAAAAAQoAB9fUQNDVWRUeCgAIAAABoo+ErcsAAAAAAA=="
+              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAEAAAAAAAAwAAgoAAQAAAAAAAAABCgACGt/W2r+Dj64LAAMAAAAEcXVheAoABXIncf3nglbcCAAGAAAAAQoAB5ymdgIIdDSBCgAIAAABorKXxlwAAAAAAA=="
+             }
+            },
+            "element": "tweet"
+           },
+           "entryType": "TimelineTimelineItem",
+           "itemContent": {
+            "__typename": "TimelineTweet",
+            "highlights": {
+             "textHighlights": [
+              {
+               "endIndex": 22,
+               "startIndex": 18
+              }
+             ]
+            },
+            "itemType": "TimelineTweet",
+            "tweetDisplayType": "Tweet",
+            "tweet_results": {
+             "result": {
+              "__typename": "Tweet",
+              "cashtag_attachments": [],
+              "core": {
+               "user_results": {
+                "result": {
+                 "__typename": "User",
+                 "action_counts": {
+                  "favorites_count": 1117
+                 },
+                 "affiliates_highlighted_label": {},
+                 "avatar": {
+                  "image_url": "https://pbs.twimg.com/profile_images/2129694751418916864/LQtdRIRp_normal.jpg"
+                 },
+                 "banner": {
+                  "image_url": "https://pbs.twimg.com/profile_banners/1994849741780520963/1796596198"
+                 },
+                 "core": {
+                  "created_at": "Sat Nov 29 19:23:59 +0000 2025",
+                  "name": "Zero Limit TV",
+                  "screen_name": "Z0LimitTV"
+                 },
+                 "follow_request_sent": false,
+                 "has_graduated_access": true,
+                 "id": "VXNlcjoxOTk0ODQ5NzQxNzgwNTIwOTYz",
+                 "is_blue_verified": false,
+                 "location": {
+                  "location": "Paris, France"
+                 },
+                 "media_permissions": {
+                  "can_media_tag": true
+                 },
+                 "notifications_settings": {
+                  "notifications_enabled": false
+                 },
+                 "parody_commentary_fan_label": "None",
+                 "pinned_items": {},
+                 "possibly_sensitive": false,
+                 "privacy": {
+                  "protected": false
+                 },
+                 "professional": {
+                  "category": [],
+                  "professional_type": "Business",
+                  "rest_id": "1994880816359538826"
+                 },
+                 "profile_bio": {
+                  "description": "French Fortnite Media 🇫🇷\n\nPowered by @ZeroLimitDev",
+                  "entities": {
+                   "description": {},
+                   "url": {
+                    "urls": [
+                     {
+                      "display_url": "tiktok.com/@ZeroLimitTV",
+                      "expanded_url": "https://tiktok.com/@ZeroLimitTV",
+                      "indices": [
+                       0,
+                       23
+                      ],
+                      "url": "https://t.co/9B60j7VCwN"
+                     }
+                    ]
+                   }
+                  }
+                 },
+                 "profile_image_shape": "Circle",
+                 "profile_metadata": {
+                  "profile_interstitial_type": ""
+                 },
+                 "profile_translation": {
+                  "translator_type": "none"
+                 },
+                 "relationship_counts": {
+                  "followers": 142,
+                  "following": 159
+                 },
+                 "relationship_perspectives": {
+                  "blocked_by": false,
+                  "blocking": false,
+                  "followed_by": false,
+                  "following": false,
+                  "live_following": false,
+                  "muting": false
+                 },
+                 "rest_id": "1994849741780520963",
+                 "super_follow_eligible": false,
+                 "super_followed_by": false,
+                 "super_following": false,
+                 "tweet_counts": {
+                  "media_tweets": 88,
+                  "tweets": 112
+                 },
+                 "verification": {
+                  "verified": false
+                 },
+                 "website": {
+                  "url": "https://t.co/9B60j7VCwN"
+                 }
+                }
+               }
+              },
+              "edit_control": {
+               "edit_tweet_ids": [
+                "2132082241006428413"
+               ],
+               "editable_until_msecs": "1797166593000",
+               "edits_remaining": "5",
+               "is_edit_eligible": true
+              },
+              "grok_analysis_button": true,
+              "grok_annotations": {
+               "is_image_editable_by_grok": true
+              },
+              "grok_translated_post_with_availability": {
+               "data": {
+                "associated_data": {},
+                "destination_language": "en",
+                "entities": {
+                 "hashtags": [],
+                 "symbols": [],
+                 "urls": [],
+                 "user_mentions": [
+                  {
+                   "id": "1455403217186082817",
+                   "id_str": "1455403217186082817",
+                   "indices": [
+                    26,
+                    34
+                   ],
+                   "name": "dinus",
+                   "screen_name": "DinusFn"
+                  },
+                  {
+                   "id": "1937543612746633216",
+                   "id_str": "1937543612746633216",
+                   "indices": [
+                    57,
+                    66
+                   ],
+                   "name": "TeamQuax",
+                   "screen_name": "TeamQuax"
+                  },
+                  {
+                   "id": "1352676461967192066",
+                   "id_str": "1352676461967192066",
+                   "indices": [
+                    248,
+                    258
+                   ],
+                   "name": "NTX franek",
+                   "screen_name": "franek_fn"
+                  },
+                  {
+                   "id": "1478389588628496384",
+                   "id_str": "1478389588628496384",
+                   "indices": [
+                    263,
+                    270
+                   ],
+                   "name": "pixx",
+                   "screen_name": "p1xxfn"
+                  }
+                 ]
+                },
+                "preview_translation": "DINUS LEAVES TEAM QUAX 💛\n\n@DinusFn 🇵🇱 ends his time with @TeamQuax 🇵🇱 on a strong note to close out the year.\n\nIn late November, the 17-year-old player finished 24th in the FNCS Reload Solo (1,000$), then qualified for the Eval Cup Trio final with @franek_fn and @p1xxfn (top",
+                "source_language": "fr",
+                "translation": "DINUS LEAVES TEAM QUAX 💛\n\n@DinusFn 🇵🇱 ends his time with @TeamQuax 🇵🇱 on a strong note to close out the year.\n\nIn late November, the 17-year-old player finished 24th in the FNCS Reload Solo (1,000$), then qualified for the Eval Cup Trio final with @franek_fn and @p1xxfn (top 10)."
+               },
+               "is_available": true
+              },
+              "is_translatable": true,
+              "legacy": {
+               "bookmark_count": 0,
+               "bookmarked": false,
+               "conversation_id_str": "2132082241006428413",
+               "created_at": "Sun Dec 13 11:56:33 +0000 2026",
+               "display_text_range": [
+                0,
+                274
+               ],
+               "entities": {
+                "media": [
+                 {
+                  "allow_download_status": {
+                   "allow_download": true
+                  },
+                  "display_url": "pic.x.com/B5pXItPBoH",
+                  "expanded_url": "https://x.com/Z0LimitTV/status/2132082241006428413/photo/1",
+                  "ext_media_availability": {
+                   "status": "Available"
+                  },
+                  "features": {
+                   "large": {
+                    "faces": [
+                     {
+                      "h": 750,
+                      "w": 750,
+                      "x": 101,
+                      "y": 191
+                     }
+                    ]
+                   },
+                   "medium": {
+                    "faces": [
+                     {
+                      "h": 468,
+                      "w": 468,
+                      "x": 63,
+                      "y": 119
+                     }
+                    ]
+                   },
+                   "orig": {
+                    "faces": [
+                     {
+                      "h": 750,
+                      "w": 750,
+                      "x": 101,
+                      "y": 191
+                     }
+                    ]
+                   },
+                   "small": {
+                    "faces": [
+                     {
+                      "h": 265,
+                      "w": 265,
+                      "x": 35,
+                      "y": 67
+                     }
+                    ]
+                   }
+                  },
+                  "id_str": "2132082132352651264",
+                  "indices": [
+                   275,
+                   298
+                  ],
+                  "media_key": "3_2132082132352651264",
+                  "media_results": {
+                   "result": {
+                    "media_key": "3_2132082132352651264"
+                   }
+                  },
+                  "media_url_https": "https://pbs.twimg.com/media/HZatZzLWUAAVjAs.jpg",
+                  "original_info": {
+                   "focus_rects": [
+                    {
+                     "h": 1075,
+                     "w": 1920,
+                     "x": 0,
+                     "y": 0
+                    },
+                    {
+                     "h": 1080,
+                     "w": 1080,
+                     "x": 180,
+                     "y": 0
+                    },
+                    {
+                     "h": 1080,
+                     "w": 947,
+                     "x": 247,
+                     "y": 0
+                    },
+                    {
+                     "h": 1080,
+                     "w": 540,
+                     "x": 450,
+                     "y": 0
+                    },
+                    {
+                     "h": 1080,
+                     "w": 1920,
+                     "x": 0,
+                     "y": 0
+                    }
+                   ],
+                   "height": 1080,
+                   "width": 1920
+                  },
+                  "sizes": {
+                   "large": {
+                    "h": 1080,
+                    "resize": "fit",
+                    "w": 1920
+                   },
+                   "medium": {
+                    "h": 675,
+                    "resize": "fit",
+                    "w": 1200
+                   },
+                   "small": {
+                    "h": 383,
+                    "resize": "fit",
+                    "w": 680
+                   },
+                   "thumb": {
+                    "h": 150,
+                    "resize": "crop",
+                    "w": 150
+                   }
+                  },
+                  "type": "photo",
+                  "url": "https://t.co/B5pXItPBoH"
+                 }
+                ],
+                "user_mentions": [
+                 {
+                  "id_str": "1455403217186082817",
+                  "indices": [
+                   26,
+                   34
+                  ],
+                  "name": "dinus",
+                  "screen_name": "DinusFn"
+                 },
+                 {
+                  "id_str": "1937543612746633216",
+                  "indices": [
+                   65,
+                   74
+                  ],
+                  "name": "TeamQuax",
+                  "screen_name": "TeamQuax"
+                 },
+                 {
+                  "id_str": "1352676461967192066",
+                  "indices": [
+                   243,
+                   253
+                  ],
+                  "name": "NTX franek",
+                  "screen_name": "franek_fn"
+                 },
+                 {
+                  "id_str": "1478389588628496384",
+                  "indices": [
+                   257,
+                   264
+                  ],
+                  "name": "pixx",
+                  "screen_name": "p1xxfn"
+                 }
+                ]
+               },
+               "extended_entities": {
+                "media": [
+                 {
+                  "allow_download_status": {
+                   "allow_download": true
+                  },
+                  "display_url": "pic.x.com/B5pXItPBoH",
+                  "expanded_url": "https://x.com/Z0LimitTV/status/2132082241006428413/photo/1",
+                  "ext_media_availability": {
+                   "status": "Available"
+                  },
+                  "features": {
+                   "large": {
+                    "faces": [
+                     {
+                      "h": 750,
+                      "w": 750,
+                      "x": 101,
+                      "y": 191
+                     }
+                    ]
+                   },
+                   "medium": {
+                    "faces": [
+                     {
+                      "h": 468,
+                      "w": 468,
+                      "x": 63,
+                      "y": 119
+                     }
+                    ]
+                   },
+                   "orig": {
+                    "faces": [
+                     {
+                      "h": 750,
+                      "w": 750,
+                      "x": 101,
+                      "y": 191
+                     }
+                    ]
+                   },
+                   "small": {
+                    "faces": [
+                     {
+                      "h": 265,
+                      "w": 265,
+                      "x": 35,
+                      "y": 67
+                     }
+                    ]
+                   }
+                  },
+                  "id_str": "2132082132352651264",
+                  "indices": [
+                   275,
+                   298
+                  ],
+                  "media_key": "3_2132082132352651264",
+                  "media_results": {
+                   "result": {
+                    "media_key": "3_2132082132352651264"
+                   }
+                  },
+                  "media_url_https": "https://pbs.twimg.com/media/HZatZzLWUAAVjAs.jpg",
+                  "original_info": {
+                   "focus_rects": [
+                    {
+                     "h": 1075,
+                     "w": 1920,
+                     "x": 0,
+                     "y": 0
+                    },
+                    {
+                     "h": 1080,
+                     "w": 1080,
+                     "x": 180,
+                     "y": 0
+                    },
+                    {
+                     "h": 1080,
+                     "w": 947,
+                     "x": 247,
+                     "y": 0
+                    },
+                    {
+                     "h": 1080,
+                     "w": 540,
+                     "x": 450,
+                     "y": 0
+                    },
+                    {
+                     "h": 1080,
+                     "w": 1920,
+                     "x": 0,
+                     "y": 0
+                    }
+                   ],
+                   "height": 1080,
+                   "width": 1920
+                  },
+                  "sizes": {
+                   "large": {
+                    "h": 1080,
+                    "resize": "fit",
+                    "w": 1920
+                   },
+                   "medium": {
+                    "h": 675,
+                    "resize": "fit",
+                    "w": 1200
+                   },
+                   "small": {
+                    "h": 383,
+                    "resize": "fit",
+                    "w": 680
+                   },
+                   "thumb": {
+                    "h": 150,
+                    "resize": "crop",
+                    "w": 150
+                   }
+                  },
+                  "type": "photo",
+                  "url": "https://t.co/B5pXItPBoH"
+                 }
+                ]
+               },
+               "favorite_count": 20,
+               "favorited": false,
+               "full_text": "DINUS QUITTE TEAM QUAX 💛\n\n@DinusFn 🇵🇱 met fin à son passage chez @TeamQuax 🇵🇱 sur une solide fin d'année.\n\nFin novembre, le joueur de 17 ans a pris la 24e place des FNCS Reload Solo (1.000$), puis s'est qualifié en finale d'Eval Cup Trio avec @franek_fn et @p1xxfn (top 10). https://t.co/B5pXItPBoH",
+               "id_str": "2132082241006428413",
+               "is_quote_status": false,
+               "lang": "fr",
+               "possibly_sensitive": false,
+               "possibly_sensitive_editable": true,
+               "quote_count": 0,
+               "reply_count": 0,
+               "retweet_count": 2,
+               "retweeted": false,
+               "user_id_str": "1994849741780520963"
+              },
+              "rest_id": "2132082241006428413",
+              "unmention_data": {},
+              "views": {
+               "count": "1237",
+               "state": "EnabledWithCount"
+              }
+             }
+            }
+           }
+          },
+          "entryId": "tweet-2132082241006428413",
+          "sortIndex": "2136820233489340656"
+         },
+         {
+          "content": {
+           "__typename": "TimelineTimelineItem",
+           "clientEventInfo": {
+            "component": "latest_nightowl_recency",
+            "details": {
+             "timelinesDetails": {
+              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAEAAAAAAAAwAAgoAAQAAAAAAAAABCgACGt/W2r+Dj64LAAMAAAAEcXVheAoABXIncf3nglbcCAAGAAAAAQoAB5ymdgIIdDSBCgAIAAABorKXxlwAAAAAAA=="
              }
             },
             "element": "tweet"
@@ -101,7 +628,7 @@
                 "result": {
                  "__typename": "User",
                  "action_counts": {
-                  "favorites_count": 23757
+                  "favorites_count": 23927
                  },
                  "affiliates_highlighted_label": {},
                  "avatar": {
@@ -158,7 +685,7 @@
                   "translator_type": "none"
                  },
                  "relationship_counts": {
-                  "followers": 541,
+                  "followers": 540,
                   "following": 604
                  },
                  "relationship_perspectives": {
@@ -174,8 +701,657 @@
                  "super_followed_by": false,
                  "super_following": false,
                  "tweet_counts": {
-                  "media_tweets": 1084,
-                  "tweets": 5552
+                  "media_tweets": 1089,
+                  "tweets": 5564
+                 },
+                 "verification": {
+                  "verified": false
+                 },
+                 "website": {
+                  "url": ""
+                 }
+                }
+               }
+              },
+              "edit_control": {
+               "edit_tweet_ids": [
+                "2131950379034198492"
+               ],
+               "editable_until_msecs": "1797135154000",
+               "edits_remaining": "5",
+               "is_edit_eligible": false
+              },
+              "grok_analysis_button": true,
+              "grok_annotations": {
+               "is_image_editable_by_grok": true
+              },
+              "grok_translated_post_with_availability": {
+               "is_available": false
+              },
+              "is_translatable": false,
+              "legacy": {
+               "bookmark_count": 0,
+               "bookmarked": false,
+               "conversation_id_str": "2131950379034198492",
+               "created_at": "Sun Dec 13 03:12:34 +0000 2026",
+               "display_text_range": [
+                0,
+                275
+               ],
+               "entities": {
+                "media": [
+                 {
+                  "allow_download_status": {
+                   "allow_download": true
+                  },
+                  "display_url": "pic.x.com/XfUvvNGWHQ",
+                  "expanded_url": "https://x.com/QuaxCasts/status/2131950379034198492/photo/1",
+                  "ext_media_availability": {
+                   "status": "Available"
+                  },
+                  "features": {
+                   "large": {
+                    "faces": [
+                     {
+                      "h": 76,
+                      "w": 76,
+                      "x": 900,
+                      "y": 350
+                     },
+                     {
+                      "h": 84,
+                      "w": 84,
+                      "x": 604,
+                      "y": 360
+                     },
+                     {
+                      "h": 68,
+                      "w": 68,
+                      "x": 1330,
+                      "y": 368
+                     },
+                     {
+                      "h": 76,
+                      "w": 76,
+                      "x": 770,
+                      "y": 388
+                     },
+                     {
+                      "h": 74,
+                      "w": 74,
+                      "x": 1134,
+                      "y": 394
+                     }
+                    ]
+                   },
+                   "medium": {
+                    "faces": [
+                     {
+                      "h": 44,
+                      "w": 44,
+                      "x": 527,
+                      "y": 205
+                     },
+                     {
+                      "h": 49,
+                      "w": 49,
+                      "x": 353,
+                      "y": 210
+                     },
+                     {
+                      "h": 39,
+                      "w": 39,
+                      "x": 779,
+                      "y": 215
+                     },
+                     {
+                      "h": 44,
+                      "w": 44,
+                      "x": 451,
+                      "y": 227
+                     },
+                     {
+                      "h": 43,
+                      "w": 43,
+                      "x": 664,
+                      "y": 230
+                     }
+                    ]
+                   },
+                   "orig": {
+                    "faces": [
+                     {
+                      "h": 76,
+                      "w": 76,
+                      "x": 900,
+                      "y": 350
+                     },
+                     {
+                      "h": 84,
+                      "w": 84,
+                      "x": 604,
+                      "y": 360
+                     },
+                     {
+                      "h": 68,
+                      "w": 68,
+                      "x": 1330,
+                      "y": 368
+                     },
+                     {
+                      "h": 76,
+                      "w": 76,
+                      "x": 770,
+                      "y": 388
+                     },
+                     {
+                      "h": 74,
+                      "w": 74,
+                      "x": 1134,
+                      "y": 394
+                     }
+                    ]
+                   },
+                   "small": {
+                    "faces": [
+                     {
+                      "h": 25,
+                      "w": 25,
+                      "x": 298,
+                      "y": 116
+                     },
+                     {
+                      "h": 27,
+                      "w": 27,
+                      "x": 200,
+                      "y": 119
+                     },
+                     {
+                      "h": 22,
+                      "w": 22,
+                      "x": 441,
+                      "y": 122
+                     },
+                     {
+                      "h": 25,
+                      "w": 25,
+                      "x": 255,
+                      "y": 128
+                     },
+                     {
+                      "h": 24,
+                      "w": 24,
+                      "x": 376,
+                      "y": 130
+                     }
+                    ]
+                   }
+                  },
+                  "id_str": "2131950374198071296",
+                  "indices": [
+                   276,
+                   299
+                  ],
+                  "media_key": "3_2131950374198071296",
+                  "media_results": {
+                   "result": {
+                    "media_key": "3_2131950374198071296"
+                   }
+                  },
+                  "media_url_https": "https://pbs.twimg.com/media/HZY1kdzWUAA_rPU.jpg",
+                  "original_info": {
+                   "focus_rects": [
+                    {
+                     "h": 1147,
+                     "w": 2048,
+                     "x": 0,
+                     "y": 0
+                    },
+                    {
+                     "h": 1152,
+                     "w": 1152,
+                     "x": 806,
+                     "y": 0
+                    },
+                    {
+                     "h": 1152,
+                     "w": 1011,
+                     "x": 877,
+                     "y": 0
+                    },
+                    {
+                     "h": 1152,
+                     "w": 576,
+                     "x": 1094,
+                     "y": 0
+                    },
+                    {
+                     "h": 1152,
+                     "w": 2048,
+                     "x": 0,
+                     "y": 0
+                    }
+                   ],
+                   "height": 1152,
+                   "width": 2048
+                  },
+                  "sizes": {
+                   "large": {
+                    "h": 1152,
+                    "resize": "fit",
+                    "w": 2048
+                   },
+                   "medium": {
+                    "h": 675,
+                    "resize": "fit",
+                    "w": 1200
+                   },
+                   "small": {
+                    "h": 383,
+                    "resize": "fit",
+                    "w": 680
+                   },
+                   "thumb": {
+                    "h": 150,
+                    "resize": "crop",
+                    "w": 150
+                   }
+                  },
+                  "type": "photo",
+                  "url": "https://t.co/XfUvvNGWHQ"
+                 }
+                ],
+                "user_mentions": [
+                 {
+                  "id_str": "2804614488",
+                  "indices": [
+                   259,
+                   271
+                  ],
+                  "name": "St. Cloud State Esports",
+                  "screen_name": "SCSUesports"
+                 }
+                ]
+               },
+               "extended_entities": {
+                "media": [
+                 {
+                  "allow_download_status": {
+                   "allow_download": true
+                  },
+                  "display_url": "pic.x.com/XfUvvNGWHQ",
+                  "expanded_url": "https://x.com/QuaxCasts/status/2131950379034198492/photo/1",
+                  "ext_media_availability": {
+                   "status": "Available"
+                  },
+                  "features": {
+                   "large": {
+                    "faces": [
+                     {
+                      "h": 76,
+                      "w": 76,
+                      "x": 900,
+                      "y": 350
+                     },
+                     {
+                      "h": 84,
+                      "w": 84,
+                      "x": 604,
+                      "y": 360
+                     },
+                     {
+                      "h": 68,
+                      "w": 68,
+                      "x": 1330,
+                      "y": 368
+                     },
+                     {
+                      "h": 76,
+                      "w": 76,
+                      "x": 770,
+                      "y": 388
+                     },
+                     {
+                      "h": 74,
+                      "w": 74,
+                      "x": 1134,
+                      "y": 394
+                     }
+                    ]
+                   },
+                   "medium": {
+                    "faces": [
+                     {
+                      "h": 44,
+                      "w": 44,
+                      "x": 527,
+                      "y": 205
+                     },
+                     {
+                      "h": 49,
+                      "w": 49,
+                      "x": 353,
+                      "y": 210
+                     },
+                     {
+                      "h": 39,
+                      "w": 39,
+                      "x": 779,
+                      "y": 215
+                     },
+                     {
+                      "h": 44,
+                      "w": 44,
+                      "x": 451,
+                      "y": 227
+                     },
+                     {
+                      "h": 43,
+                      "w": 43,
+                      "x": 664,
+                      "y": 230
+                     }
+                    ]
+                   },
+                   "orig": {
+                    "faces": [
+                     {
+                      "h": 76,
+                      "w": 76,
+                      "x": 900,
+                      "y": 350
+                     },
+                     {
+                      "h": 84,
+                      "w": 84,
+                      "x": 604,
+                      "y": 360
+                     },
+                     {
+                      "h": 68,
+                      "w": 68,
+                      "x": 1330,
+                      "y": 368
+                     },
+                     {
+                      "h": 76,
+                      "w": 76,
+                      "x": 770,
+                      "y": 388
+                     },
+                     {
+                      "h": 74,
+                      "w": 74,
+                      "x": 1134,
+                      "y": 394
+                     }
+                    ]
+                   },
+                   "small": {
+                    "faces": [
+                     {
+                      "h": 25,
+                      "w": 25,
+                      "x": 298,
+                      "y": 116
+                     },
+                     {
+                      "h": 27,
+                      "w": 27,
+                      "x": 200,
+                      "y": 119
+                     },
+                     {
+                      "h": 22,
+                      "w": 22,
+                      "x": 441,
+                      "y": 122
+                     },
+                     {
+                      "h": 25,
+                      "w": 25,
+                      "x": 255,
+                      "y": 128
+                     },
+                     {
+                      "h": 24,
+                      "w": 24,
+                      "x": 376,
+                      "y": 130
+                     }
+                    ]
+                   }
+                  },
+                  "id_str": "2131950374198071296",
+                  "indices": [
+                   276,
+                   299
+                  ],
+                  "media_key": "3_2131950374198071296",
+                  "media_results": {
+                   "result": {
+                    "media_key": "3_2131950374198071296"
+                   }
+                  },
+                  "media_url_https": "https://pbs.twimg.com/media/HZY1kdzWUAA_rPU.jpg",
+                  "original_info": {
+                   "focus_rects": [
+                    {
+                     "h": 1147,
+                     "w": 2048,
+                     "x": 0,
+                     "y": 0
+                    },
+                    {
+                     "h": 1152,
+                     "w": 1152,
+                     "x": 806,
+                     "y": 0
+                    },
+                    {
+                     "h": 1152,
+                     "w": 1011,
+                     "x": 877,
+                     "y": 0
+                    },
+                    {
+                     "h": 1152,
+                     "w": 576,
+                     "x": 1094,
+                     "y": 0
+                    },
+                    {
+                     "h": 1152,
+                     "w": 2048,
+                     "x": 0,
+                     "y": 0
+                    }
+                   ],
+                   "height": 1152,
+                   "width": 2048
+                  },
+                  "sizes": {
+                   "large": {
+                    "h": 1152,
+                    "resize": "fit",
+                    "w": 2048
+                   },
+                   "medium": {
+                    "h": 675,
+                    "resize": "fit",
+                    "w": 1200
+                   },
+                   "small": {
+                    "h": 383,
+                    "resize": "fit",
+                    "w": 680
+                   },
+                   "thumb": {
+                    "h": 150,
+                    "resize": "crop",
+                    "w": 150
+                   }
+                  },
+                  "type": "photo",
+                  "url": "https://t.co/XfUvvNGWHQ"
+                 }
+                ]
+               },
+               "favorite_count": 48,
+               "favorited": false,
+               "full_text": "🏆 LAN CHAMPIONS 🏆 \n\nParticipating in a LAN has been a dream of mine since middle school. For the last few years I thought my participation would be as a caster if anything, but today I got to attend and win as a player which felt very rewarding.\n\nShoutout to @SCSUesports for https://t.co/XfUvvNGWHQ",
+               "id_str": "2131950379034198492",
+               "is_quote_status": false,
+               "lang": "en",
+               "possibly_sensitive": false,
+               "possibly_sensitive_editable": true,
+               "quote_count": 0,
+               "reply_count": 4,
+               "retweet_count": 3,
+               "retweeted": false,
+               "user_id_str": "1039163381033394177"
+              },
+              "note_tweet": {
+               "is_expandable": true,
+               "note_tweet_results": {
+                "result": {
+                 "entity_set": {
+                  "hashtags": [],
+                  "smarttags": [],
+                  "symbols": [],
+                  "timestamps": [],
+                  "urls": [],
+                  "user_mentions": [
+                   {
+                    "id_str": "2804614488",
+                    "indices": [
+                     259,
+                     271
+                    ],
+                    "name": "St. Cloud State Esports",
+                    "screen_name": "SCSUesports"
+                   }
+                  ]
+                 },
+                 "id": "Tm90ZVR3ZWV0OjIxMzE5NTAzNzg5NDE4OTQ2NTY=",
+                 "text": "🏆 LAN CHAMPIONS 🏆 \n\nParticipating in a LAN has been a dream of mine since middle school. For the last few years I thought my participation would be as a caster if anything, but today I got to attend and win as a player which felt very rewarding.\n\nShoutout to @SCSUesports for asking me to come on the team for this event. Was truly an experience I will never forget!"
+                }
+               }
+              },
+              "rest_id": "2131950379034198492",
+              "unmention_data": {},
+              "views": {
+               "count": "1832",
+               "state": "EnabledWithCount"
+              }
+             }
+            }
+           }
+          },
+          "entryId": "tweet-2131950379034198492",
+          "sortIndex": "2136820233489340646"
+         },
+         {
+          "content": {
+           "__typename": "TimelineTimelineItem",
+           "clientEventInfo": {
+            "component": "latest_nightowl_recency",
+            "details": {
+             "timelinesDetails": {
+              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAEAAAAAAAAwAAgoAAQAAAAAAAAABCgACGt/W2r+Dj64LAAMAAAAEcXVheAoABXIncf3nglbcCAAGAAAAAQoAB5ymdgIIdDSBCgAIAAABorKXxlwAAAAAAA=="
+             }
+            },
+            "element": "tweet"
+           },
+           "entryType": "TimelineTimelineItem",
+           "itemContent": {
+            "__typename": "TimelineTweet",
+            "itemType": "TimelineTweet",
+            "tweetDisplayType": "Tweet",
+            "tweet_results": {
+             "result": {
+              "__typename": "Tweet",
+              "cashtag_attachments": [],
+              "core": {
+               "user_results": {
+                "result": {
+                 "__typename": "User",
+                 "action_counts": {
+                  "favorites_count": 23927
+                 },
+                 "affiliates_highlighted_label": {},
+                 "avatar": {
+                  "image_url": "https://pbs.twimg.com/profile_images/1669796635411349505/hwI31BrI_normal.jpg"
+                 },
+                 "banner": {
+                  "image_url": "https://pbs.twimg.com/profile_banners/1039163381033394177/1795027722"
+                 },
+                 "core": {
+                  "created_at": "Mon Sep 10 14:47:11 +0000 2018",
+                  "name": "Gavin “Quax” Hung",
+                  "screen_name": "QuaxCasts"
+                 },
+                 "follow_request_sent": false,
+                 "has_graduated_access": true,
+                 "id": "VXNlcjoxMDM5MTYzMzgxMDMzMzk0MTc3",
+                 "is_blue_verified": true,
+                 "location": {
+                  "location": "Minnesota "
+                 },
+                 "media_permissions": {
+                  "can_media_tag": true
+                 },
+                 "notifications_settings": {
+                  "notifications_enabled": false
+                 },
+                 "parody_commentary_fan_label": "None",
+                 "pinned_items": {
+                  "tweet_ids_str": [
+                   "2018899118312292785"
+                  ]
+                 },
+                 "possibly_sensitive": false,
+                 "privacy": {
+                  "protected": false
+                 },
+                 "professional": {
+                  "category": [],
+                  "professional_type": "Business",
+                  "rest_id": "1706417428865990973"
+                 },
+                 "profile_bio": {
+                  "description": "Color Caster For @LPL_english| If You've Seen Me, It's Probably In A Suit lol| | Co-Host of @TheSaltMinePod| hungx020@gmail.com",
+                  "entities": {
+                   "description": {}
+                  }
+                 },
+                 "profile_description_language": "en",
+                 "profile_image_shape": "Circle",
+                 "profile_metadata": {
+                  "profile_interstitial_type": ""
+                 },
+                 "profile_translation": {
+                  "translator_type": "none"
+                 },
+                 "relationship_counts": {
+                  "followers": 540,
+                  "following": 604
+                 },
+                 "relationship_perspectives": {
+                  "blocked_by": false,
+                  "blocking": false,
+                  "followed_by": false,
+                  "following": false,
+                  "live_following": false,
+                  "muting": false
+                 },
+                 "rest_id": "1039163381033394177",
+                 "super_follow_eligible": false,
+                 "super_followed_by": false,
+                 "super_following": false,
+                 "tweet_counts": {
+                  "media_tweets": 1089,
+                  "tweets": 5564
                  },
                  "verification": {
                   "verified": false
@@ -494,7 +1670,7 @@
               "rest_id": "2131193401483698587",
               "unmention_data": {},
               "views": {
-               "count": "802",
+               "count": "817",
                "state": "EnabledWithCount"
               }
              }
@@ -502,7 +1678,7 @@
            }
           },
           "entryId": "tweet-2131193401483698587",
-          "sortIndex": "2134352079961970928"
+          "sortIndex": "2136820233489340636"
          },
          {
           "content": {
@@ -511,7 +1687,7 @@
             "component": "latest_nightowl_recency",
             "details": {
              "timelinesDetails": {
-              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAEAAAAAAAAwAAgoAAQAAAAAAAAABCgAC4fB4iIEXsBQLAAMAAAAEcXVheAoABXIncf3nglbcCAAGAAAAAQoAB9fUQNDVWRUeCgAIAAABoo+ErcsAAAAAAA=="
+              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAEAAAAAAAAwAAgoAAQAAAAAAAAABCgACGt/W2r+Dj64LAAMAAAAEcXVheAoABXIncf3nglbcCAAGAAAAAQoAB5ymdgIIdDSBCgAIAAABorKXxlwAAAAAAA=="
              }
             },
             "element": "tweet"
@@ -533,7 +1709,7 @@
                 "result": {
                  "__typename": "User",
                  "action_counts": {
-                  "favorites_count": 2414
+                  "favorites_count": 2445
                  },
                  "affiliates_highlighted_label": {},
                  "avatar": {
@@ -585,8 +1761,8 @@
                   "translator_type": "none"
                  },
                  "relationship_counts": {
-                  "followers": 535,
-                  "following": 377
+                  "followers": 536,
+                  "following": 381
                  },
                  "relationship_perspectives": {
                   "blocked_by": false,
@@ -601,8 +1777,8 @@
                  "super_followed_by": false,
                  "super_following": false,
                  "tweet_counts": {
-                  "media_tweets": 163,
-                  "tweets": 1011
+                  "media_tweets": 164,
+                  "tweets": 1018
                  },
                  "verification": {
                   "verified": false
@@ -668,7 +1844,7 @@
               "rest_id": "2131147206820507820",
               "unmention_data": {},
               "views": {
-               "count": "2374",
+               "count": "2430",
                "state": "EnabledWithCount"
               }
              }
@@ -676,7 +1852,7 @@
            }
           },
           "entryId": "tweet-2131147206820507820",
-          "sortIndex": "2134352079961970918"
+          "sortIndex": "2136820233489340626"
          },
          {
           "content": {
@@ -685,7 +1861,7 @@
             "component": "latest_nightowl_recency",
             "details": {
              "timelinesDetails": {
-              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAEAAAAAAAAwAAgoAAQAAAAAAAAABCgAC4fB4iIEXsBQLAAMAAAAEcXVheAoABXIncf3nglbcCAAGAAAAAQoAB9fUQNDVWRUeCgAIAAABoo+ErcsAAAAAAA=="
+              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAEAAAAAAAAwAAgoAAQAAAAAAAAABCgACGt/W2r+Dj64LAAMAAAAEcXVheAoABXIncf3nglbcCAAGAAAAAQoAB5ymdgIIdDSBCgAIAAABorKXxlwAAAAAAA=="
              }
             },
             "element": "tweet"
@@ -704,7 +1880,7 @@
                 "result": {
                  "__typename": "User",
                  "action_counts": {
-                  "favorites_count": 23757
+                  "favorites_count": 23927
                  },
                  "affiliates_highlighted_label": {},
                  "avatar": {
@@ -761,7 +1937,7 @@
                   "translator_type": "none"
                  },
                  "relationship_counts": {
-                  "followers": 541,
+                  "followers": 540,
                   "following": 604
                  },
                  "relationship_perspectives": {
@@ -777,8 +1953,8 @@
                  "super_followed_by": false,
                  "super_following": false,
                  "tweet_counts": {
-                  "media_tweets": 1084,
-                  "tweets": 5552
+                  "media_tweets": 1089,
+                  "tweets": 5564
                  },
                  "verification": {
                   "verified": false
@@ -1042,7 +2218,7 @@
                   "result": {
                    "__typename": "User",
                    "action_counts": {
-                    "favorites_count": 46562
+                    "favorites_count": 46709
                    },
                    "affiliates_highlighted_label": {},
                    "avatar": {
@@ -1094,8 +2270,8 @@
                     "translator_type": "none"
                    },
                    "relationship_counts": {
-                    "followers": 2565,
-                    "following": 717
+                    "followers": 2567,
+                    "following": 721
                    },
                    "relationship_perspectives": {
                     "blocked_by": false,
@@ -1110,8 +2286,8 @@
                    "super_followed_by": false,
                    "super_following": false,
                    "tweet_counts": {
-                    "media_tweets": 6685,
-                    "tweets": 36107
+                    "media_tweets": 6718,
+                    "tweets": 36218
                    },
                    "verification": {
                     "verified": false
@@ -1653,7 +2829,7 @@
                 "rest_id": "2130607626685686258",
                 "unmention_data": {},
                 "views": {
-                 "count": "5644",
+                 "count": "5663",
                  "state": "EnabledWithCount"
                 }
                }
@@ -1661,7 +2837,7 @@
               "rest_id": "2130700376844222551",
               "unmention_data": {},
               "views": {
-               "count": "429",
+               "count": "433",
                "state": "EnabledWithCount"
               }
              }
@@ -1669,7 +2845,7 @@
            }
           },
           "entryId": "tweet-2130700376844222551",
-          "sortIndex": "2134352079961970908"
+          "sortIndex": "2136820233489340616"
          },
          {
           "content": {
@@ -1678,7 +2854,7 @@
             "component": "latest_nightowl_recency",
             "details": {
              "timelinesDetails": {
-              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAEAAAAAAAAwAAgoAAQAAAAAAAAABCgAC4fB4iIEXsBQLAAMAAAAEcXVheAoABXIncf3nglbcCAAGAAAAAQoAB9fUQNDVWRUeCgAIAAABoo+ErcsAAAAAAA=="
+              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAEAAAAAAAAwAAgoAAQAAAAAAAAABCgACGt/W2r+Dj64LAAMAAAAEcXVheAoABXIncf3nglbcCAAGAAAAAQoAB5ymdgIIdDSBCgAIAAABorKXxlwAAAAAAA=="
              }
             },
             "element": "tweet"
@@ -1705,7 +2881,7 @@
                 "result": {
                  "__typename": "User",
                  "action_counts": {
-                  "favorites_count": 69275
+                  "favorites_count": 69314
                  },
                  "affiliates_highlighted_label": {},
                  "avatar": {
@@ -1758,7 +2934,7 @@
                  },
                  "relationship_counts": {
                   "followers": 1056,
-                  "following": 4881
+                  "following": 4882
                  },
                  "relationship_perspectives": {
                   "blocked_by": false,
@@ -1773,8 +2949,8 @@
                  "super_followed_by": false,
                  "super_following": false,
                  "tweet_counts": {
-                  "media_tweets": 22274,
-                  "tweets": 126772
+                  "media_tweets": 22330,
+                  "tweets": 126953
                  },
                  "verification": {
                   "verified": false
@@ -2035,7 +3211,7 @@
            }
           },
           "entryId": "tweet-2130614478580629990",
-          "sortIndex": "2134352079961970898"
+          "sortIndex": "2136820233489340606"
          },
          {
           "content": {
@@ -2044,7 +3220,7 @@
             "component": "latest_nightowl_recency",
             "details": {
              "timelinesDetails": {
-              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAEAAAAAAAAwAAgoAAQAAAAAAAAABCgAC4fB4iIEXsBQLAAMAAAAEcXVheAoABXIncf3nglbcCAAGAAAAAQoAB9fUQNDVWRUeCgAIAAABoo+ErcsAAAAAAA=="
+              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAEAAAAAAAAwAAgoAAQAAAAAAAAABCgACGt/W2r+Dj64LAAMAAAAEcXVheAoABXIncf3nglbcCAAGAAAAAQoAB5ymdgIIdDSBCgAIAAABorKXxlwAAAAAAA=="
              }
             },
             "element": "tweet"
@@ -2063,7 +3239,7 @@
                 "result": {
                  "__typename": "User",
                  "action_counts": {
-                  "favorites_count": 23757
+                  "favorites_count": 23927
                  },
                  "affiliates_highlighted_label": {},
                  "avatar": {
@@ -2120,7 +3296,7 @@
                   "translator_type": "none"
                  },
                  "relationship_counts": {
-                  "followers": 541,
+                  "followers": 540,
                   "following": 604
                  },
                  "relationship_perspectives": {
@@ -2136,8 +3312,8 @@
                  "super_followed_by": false,
                  "super_following": false,
                  "tweet_counts": {
-                  "media_tweets": 1084,
-                  "tweets": 5552
+                  "media_tweets": 1089,
+                  "tweets": 5564
                  },
                  "verification": {
                   "verified": false
@@ -2977,7 +4153,7 @@
                   "result": {
                    "__typename": "User",
                    "action_counts": {
-                    "favorites_count": 20369
+                    "favorites_count": 20388
                    },
                    "affiliates_highlighted_label": {
                     "label": {
@@ -3066,7 +4242,7 @@
                     "translator_type": "regular"
                    },
                    "relationship_counts": {
-                    "followers": 4729557,
+                    "followers": 4728461,
                     "following": 541
                    },
                    "relationship_perspectives": {
@@ -3082,8 +4258,8 @@
                    "super_followed_by": false,
                    "super_following": false,
                    "tweet_counts": {
-                    "media_tweets": 6516,
-                    "tweets": 34667
+                    "media_tweets": 6517,
+                    "tweets": 34680
                    },
                    "verification": {
                     "verified": false,
@@ -3109,7 +4285,7 @@
                 },
                 "is_translatable": false,
                 "legacy": {
-                 "bookmark_count": 593,
+                 "bookmark_count": 590,
                  "bookmarked": false,
                  "conversation_id_str": "2130350503280226592",
                  "created_at": "Tue Dec 08 17:15:14 +0000 2026",
@@ -3313,7 +4489,7 @@
                    }
                   ]
                  },
-                 "favorite_count": 15221,
+                 "favorite_count": 15217,
                  "favorited": false,
                  "full_text": "There is no escape from his twisted web.\n\nVilemaw Cho’Gath is available on Patch 27.1. https://t.co/Ta8hH165UJ",
                  "id_str": "2130350503280226592",
@@ -3322,15 +4498,15 @@
                  "possibly_sensitive": false,
                  "possibly_sensitive_editable": true,
                  "quote_count": 175,
-                 "reply_count": 141,
-                 "retweet_count": 444,
+                 "reply_count": 142,
+                 "retweet_count": 442,
                  "retweeted": false,
                  "user_id_str": "577401044"
                 },
                 "rest_id": "2130350503280226592",
                 "unmention_data": {},
                 "views": {
-                 "count": "635852",
+                 "count": "637808",
                  "state": "EnabledWithCount"
                 }
                }
@@ -3338,7 +4514,7 @@
               "rest_id": "2130365686627107098",
               "unmention_data": {},
               "views": {
-               "count": "964",
+               "count": "967",
                "state": "EnabledWithCount"
               }
              }
@@ -3346,7 +4522,7 @@
            }
           },
           "entryId": "tweet-2130365686627107098",
-          "sortIndex": "2134352079961970888"
+          "sortIndex": "2136820233489340596"
          },
          {
           "content": {
@@ -3355,7 +4531,7 @@
             "component": "latest_nightowl_recency",
             "details": {
              "timelinesDetails": {
-              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAEAAAAAAAAwAAgoAAQAAAAAAAAABCgAC4fB4iIEXsBQLAAMAAAAEcXVheAoABXIncf3nglbcCAAGAAAAAQoAB9fUQNDVWRUeCgAIAAABoo+ErcsAAAAAAA=="
+              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAEAAAAAAAAwAAgoAAQAAAAAAAAABCgACGt/W2r+Dj64LAAMAAAAEcXVheAoABXIncf3nglbcCAAGAAAAAQoAB5ymdgIIdDSBCgAIAAABorKXxlwAAAAAAA=="
              }
             },
             "element": "tweet"
@@ -3374,7 +4550,7 @@
                 "result": {
                  "__typename": "User",
                  "action_counts": {
-                  "favorites_count": 23757
+                  "favorites_count": 23927
                  },
                  "affiliates_highlighted_label": {},
                  "avatar": {
@@ -3431,7 +4607,7 @@
                   "translator_type": "none"
                  },
                  "relationship_counts": {
-                  "followers": 541,
+                  "followers": 540,
                   "following": 604
                  },
                  "relationship_perspectives": {
@@ -3447,8 +4623,8 @@
                  "super_followed_by": false,
                  "super_following": false,
                  "tweet_counts": {
-                  "media_tweets": 1084,
-                  "tweets": 5552
+                  "media_tweets": 1089,
+                  "tweets": 5564
                  },
                  "verification": {
                   "verified": false
@@ -3768,7 +4944,7 @@
                   "result": {
                    "__typename": "User",
                    "action_counts": {
-                    "favorites_count": 60473
+                    "favorites_count": 60779
                    },
                    "affiliates_highlighted_label": {},
                    "avatar": {
@@ -3844,7 +5020,7 @@
                     "translator_type": "none"
                    },
                    "relationship_counts": {
-                    "followers": 1575,
+                    "followers": 1578,
                     "following": 602
                    },
                    "relationship_perspectives": {
@@ -3860,8 +5036,8 @@
                    "super_followed_by": false,
                    "super_following": false,
                    "tweet_counts": {
-                    "media_tweets": 3069,
-                    "tweets": 55273
+                    "media_tweets": 3135,
+                    "tweets": 55562
                    },
                    "verification": {
                     "verified": false
@@ -3886,7 +5062,7 @@
                 },
                 "is_translatable": false,
                 "legacy": {
-                 "bookmark_count": 2183,
+                 "bookmark_count": 2167,
                  "bookmarked": false,
                  "conversation_id_str": "2129484113988239734",
                  "created_at": "Sun Dec 06 07:52:31 +0000 2026",
@@ -3895,22 +5071,22 @@
                   68
                  ],
                  "entities": {},
-                 "favorite_count": 40145,
+                 "favorite_count": 40118,
                  "favorited": false,
                  "full_text": "To all the 23 year olds right now, what the actual fuck is going on.",
                  "id_str": "2129484113988239734",
                  "is_quote_status": false,
                  "lang": "en",
                  "quote_count": 822,
-                 "reply_count": 960,
-                 "retweet_count": 5357,
+                 "reply_count": 958,
+                 "retweet_count": 5349,
                  "retweeted": false,
                  "user_id_str": "1446418352121937922"
                 },
                 "rest_id": "2129484113988239734",
                 "unmention_data": {},
                 "views": {
-                 "count": "1002486",
+                 "count": "1007069",
                  "state": "EnabledWithCount"
                 }
                }
@@ -3918,7 +5094,7 @@
               "rest_id": "2129608766819815840",
               "unmention_data": {},
               "views": {
-               "count": "608",
+               "count": "610",
                "state": "EnabledWithCount"
               }
              }
@@ -3926,7 +5102,7 @@
            }
           },
           "entryId": "tweet-2129608766819815840",
-          "sortIndex": "2134352079961970878"
+          "sortIndex": "2136820233489340586"
          },
          {
           "content": {
@@ -3935,7 +5111,7 @@
             "component": "latest_nightowl_recency",
             "details": {
              "timelinesDetails": {
-              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAEAAAAAAAAwAAgoAAQAAAAAAAAABCgAC4fB4iIEXsBQLAAMAAAAEcXVheAoABXIncf3nglbcCAAGAAAAAQoAB9fUQNDVWRUeCgAIAAABoo+ErcsAAAAAAA=="
+              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAEAAAAAAAAwAAgoAAQAAAAAAAAABCgACGt/W2r+Dj64LAAMAAAAEcXVheAoABXIncf3nglbcCAAGAAAAAQoAB5ymdgIIdDSBCgAIAAABorKXxlwAAAAAAA=="
              }
             },
             "element": "tweet"
@@ -3954,7 +5130,7 @@
                 "result": {
                  "__typename": "User",
                  "action_counts": {
-                  "favorites_count": 23757
+                  "favorites_count": 23927
                  },
                  "affiliates_highlighted_label": {},
                  "avatar": {
@@ -4011,7 +5187,7 @@
                   "translator_type": "none"
                  },
                  "relationship_counts": {
-                  "followers": 541,
+                  "followers": 540,
                   "following": 604
                  },
                  "relationship_perspectives": {
@@ -4027,8 +5203,8 @@
                  "super_followed_by": false,
                  "super_following": false,
                  "tweet_counts": {
-                  "media_tweets": 1084,
-                  "tweets": 5552
+                  "media_tweets": 1089,
+                  "tweets": 5564
                  },
                  "verification": {
                   "verified": false
@@ -4593,10 +5769,9 @@
               },
               "quoted_status_result": {},
               "rest_id": "2129065294681305484",
-              "source": "<a href=\"https://mobile.twitter.com\" rel=\"nofollow\">Twitter Web App</a>",
               "unmention_data": {},
               "views": {
-               "count": "1016",
+               "count": "1024",
                "state": "EnabledWithCount"
               }
              }
@@ -4604,7 +5779,7 @@
            }
           },
           "entryId": "tweet-2129065294681305484",
-          "sortIndex": "2134352079961970868"
+          "sortIndex": "2136820233489340576"
          },
          {
           "content": {
@@ -4613,7 +5788,7 @@
             "component": "latest_nightowl_recency",
             "details": {
              "timelinesDetails": {
-              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAEAAAAAAAAwAAgoAAQAAAAAAAAABCgAC4fB4iIEXsBQLAAMAAAAEcXVheAoABXIncf3nglbcCAAGAAAAAQoAB9fUQNDVWRUeCgAIAAABoo+ErcsAAAAAAA=="
+              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAEAAAAAAAAwAAgoAAQAAAAAAAAABCgACGt/W2r+Dj64LAAMAAAAEcXVheAoABXIncf3nglbcCAAGAAAAAQoAB5ymdgIIdDSBCgAIAAABorKXxlwAAAAAAA=="
              }
             },
             "element": "tweet"
@@ -4632,7 +5807,7 @@
                 "result": {
                  "__typename": "User",
                  "action_counts": {
-                  "favorites_count": 23757
+                  "favorites_count": 23927
                  },
                  "affiliates_highlighted_label": {},
                  "avatar": {
@@ -4689,7 +5864,7 @@
                   "translator_type": "none"
                  },
                  "relationship_counts": {
-                  "followers": 541,
+                  "followers": 540,
                   "following": 604
                  },
                  "relationship_perspectives": {
@@ -4705,8 +5880,8 @@
                  "super_followed_by": false,
                  "super_following": false,
                  "tweet_counts": {
-                  "media_tweets": 1084,
-                  "tweets": 5552
+                  "media_tweets": 1089,
+                  "tweets": 5564
                  },
                  "verification": {
                   "verified": false
@@ -5111,7 +6286,7 @@
            }
           },
           "entryId": "tweet-2129009194393047109",
-          "sortIndex": "2134352079961970858"
+          "sortIndex": "2136820233489340566"
          },
          {
           "content": {
@@ -5120,7 +6295,7 @@
             "component": "latest_nightowl_recency",
             "details": {
              "timelinesDetails": {
-              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAEAAAAAAAAwAAgoAAQAAAAAAAAABCgAC4fB4iIEXsBQLAAMAAAAEcXVheAoABXIncf3nglbcCAAGAAAAAQoAB9fUQNDVWRUeCgAIAAABoo+ErcsAAAAAAA=="
+              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAEAAAAAAAAwAAgoAAQAAAAAAAAABCgACGt/W2r+Dj64LAAMAAAAEcXVheAoABXIncf3nglbcCAAGAAAAAQoAB5ymdgIIdDSBCgAIAAABorKXxlwAAAAAAA=="
              }
             },
             "element": "tweet"
@@ -5139,7 +6314,7 @@
                 "result": {
                  "__typename": "User",
                  "action_counts": {
-                  "favorites_count": 23757
+                  "favorites_count": 23927
                  },
                  "affiliates_highlighted_label": {},
                  "avatar": {
@@ -5196,7 +6371,7 @@
                   "translator_type": "none"
                  },
                  "relationship_counts": {
-                  "followers": 541,
+                  "followers": 540,
                   "following": 604
                  },
                  "relationship_perspectives": {
@@ -5212,8 +6387,8 @@
                  "super_followed_by": false,
                  "super_following": false,
                  "tweet_counts": {
-                  "media_tweets": 1084,
-                  "tweets": 5552
+                  "media_tweets": 1089,
+                  "tweets": 5564
                  },
                  "verification": {
                   "verified": false
@@ -5322,7 +6497,7 @@
                    "variants": [
                     {
                      "content_type": "application/x-mpegURL",
-                     "url": "https://video.twimg.com/amplify_video/2128702722404704256/pl/4XkpiBN9wRUCLMaC.m3u8?tag=29"
+                     "url": "https://video.twimg.com/amplify_video/2128702722404704256/pl/4XkpiBN9wRUCLMaC.m3u8?tag=29&tp=1"
                     },
                     {
                      "bitrate": 632000,
@@ -5413,7 +6588,7 @@
                    "variants": [
                     {
                      "content_type": "application/x-mpegURL",
-                     "url": "https://video.twimg.com/amplify_video/2128702722404704256/pl/4XkpiBN9wRUCLMaC.m3u8?tag=29"
+                     "url": "https://video.twimg.com/amplify_video/2128702722404704256/pl/4XkpiBN9wRUCLMaC.m3u8?tag=29&tp=1"
                     },
                     {
                      "bitrate": 632000,
@@ -5455,10 +6630,9 @@
                "user_id_str": "1039163381033394177"
               },
               "rest_id": "2128702834644242777",
-              "source": "<a href=\"http://twitter.com/download/iphone\" rel=\"nofollow\">Twitter for iPhone</a>",
               "unmention_data": {},
               "views": {
-               "count": "2374",
+               "count": "2488",
                "state": "EnabledWithCount"
               }
              }
@@ -5466,7 +6640,7 @@
            }
           },
           "entryId": "tweet-2128702834644242777",
-          "sortIndex": "2134352079961970848"
+          "sortIndex": "2136820233489340556"
          },
          {
           "content": {
@@ -5475,7 +6649,7 @@
             "component": "latest_nightowl_recency",
             "details": {
              "timelinesDetails": {
-              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAEAAAAAAAAwAAgoAAQAAAAAAAAABCgAC4fB4iIEXsBQLAAMAAAAEcXVheAoABXIncf3nglbcCAAGAAAAAQoAB9fUQNDVWRUeCgAIAAABoo+ErcsAAAAAAA=="
+              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAEAAAAAAAAwAAgoAAQAAAAAAAAABCgACGt/W2r+Dj64LAAMAAAAEcXVheAoABXIncf3nglbcCAAGAAAAAQoAB5ymdgIIdDSBCgAIAAABorKXxlwAAAAAAA=="
              }
             },
             "element": "tweet"
@@ -5494,7 +6668,7 @@
                 "result": {
                  "__typename": "User",
                  "action_counts": {
-                  "favorites_count": 23757
+                  "favorites_count": 23927
                  },
                  "affiliates_highlighted_label": {},
                  "avatar": {
@@ -5551,7 +6725,7 @@
                   "translator_type": "none"
                  },
                  "relationship_counts": {
-                  "followers": 541,
+                  "followers": 540,
                   "following": 604
                  },
                  "relationship_perspectives": {
@@ -5567,8 +6741,8 @@
                  "super_followed_by": false,
                  "super_following": false,
                  "tweet_counts": {
-                  "media_tweets": 1084,
-                  "tweets": 5552
+                  "media_tweets": 1089,
+                  "tweets": 5564
                  },
                  "verification": {
                   "verified": false
@@ -6013,7 +7187,7 @@
               "rest_id": "2128209108167962943",
               "unmention_data": {},
               "views": {
-               "count": "344",
+               "count": "345",
                "state": "EnabledWithCount"
               }
              }
@@ -6021,7 +7195,7 @@
            }
           },
           "entryId": "tweet-2128209108167962943",
-          "sortIndex": "2134352079961970838"
+          "sortIndex": "2136820233489340546"
          },
          {
           "content": {
@@ -6030,7 +7204,7 @@
             "component": "latest_nightowl_recency",
             "details": {
              "timelinesDetails": {
-              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAEAAAAAAAAwAAgoAAQAAAAAAAAABCgAC4fB4iIEXsBQLAAMAAAAEcXVheAoABXIncf3nglbcCAAGAAAAAQoAB9fUQNDVWRUeCgAIAAABoo+ErcsAAAAAAA=="
+              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAEAAAAAAAAwAAgoAAQAAAAAAAAABCgACGt/W2r+Dj64LAAMAAAAEcXVheAoABXIncf3nglbcCAAGAAAAAQoAB5ymdgIIdDSBCgAIAAABorKXxlwAAAAAAA=="
              }
             },
             "element": "tweet"
@@ -6049,7 +7223,7 @@
                 "result": {
                  "__typename": "User",
                  "action_counts": {
-                  "favorites_count": 23757
+                  "favorites_count": 23927
                  },
                  "affiliates_highlighted_label": {},
                  "avatar": {
@@ -6106,7 +7280,7 @@
                   "translator_type": "none"
                  },
                  "relationship_counts": {
-                  "followers": 541,
+                  "followers": 540,
                   "following": 604
                  },
                  "relationship_perspectives": {
@@ -6122,8 +7296,8 @@
                  "super_followed_by": false,
                  "super_following": false,
                  "tweet_counts": {
-                  "media_tweets": 1084,
-                  "tweets": 5552
+                  "media_tweets": 1089,
+                  "tweets": 5564
                  },
                  "verification": {
                   "verified": false
@@ -6447,7 +7621,7 @@
            }
           },
           "entryId": "tweet-2128158158631690368",
-          "sortIndex": "2134352079961970828"
+          "sortIndex": "2136820233489340536"
          },
          {
           "content": {
@@ -6456,7 +7630,7 @@
             "component": "latest_nightowl_recency",
             "details": {
              "timelinesDetails": {
-              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAEAAAAAAAAwAAgoAAQAAAAAAAAABCgAC4fB4iIEXsBQLAAMAAAAEcXVheAoABXIncf3nglbcCAAGAAAAAQoAB9fUQNDVWRUeCgAIAAABoo+ErcsAAAAAAA=="
+              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAEAAAAAAAAwAAgoAAQAAAAAAAAABCgACGt/W2r+Dj64LAAMAAAAEcXVheAoABXIncf3nglbcCAAGAAAAAQoAB5ymdgIIdDSBCgAIAAABorKXxlwAAAAAAA=="
              }
             },
             "element": "tweet"
@@ -6475,7 +7649,7 @@
                 "result": {
                  "__typename": "User",
                  "action_counts": {
-                  "favorites_count": 23757
+                  "favorites_count": 23927
                  },
                  "affiliates_highlighted_label": {},
                  "avatar": {
@@ -6532,7 +7706,7 @@
                   "translator_type": "none"
                  },
                  "relationship_counts": {
-                  "followers": 541,
+                  "followers": 540,
                   "following": 604
                  },
                  "relationship_perspectives": {
@@ -6548,8 +7722,8 @@
                  "super_followed_by": false,
                  "super_following": false,
                  "tweet_counts": {
-                  "media_tweets": 1084,
-                  "tweets": 5552
+                  "media_tweets": 1089,
+                  "tweets": 5564
                  },
                  "verification": {
                   "verified": false
@@ -6814,7 +7988,7 @@
               "rest_id": "2127547551947587971",
               "unmention_data": {},
               "views": {
-               "count": "495",
+               "count": "497",
                "state": "EnabledWithCount"
               }
              }
@@ -6822,7 +7996,7 @@
            }
           },
           "entryId": "tweet-2127547551947587971",
-          "sortIndex": "2134352079961970818"
+          "sortIndex": "2136820233489340526"
          },
          {
           "content": {
@@ -6831,7 +8005,7 @@
             "component": "latest_nightowl_recency",
             "details": {
              "timelinesDetails": {
-              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAEAAAAAAAAwAAgoAAQAAAAAAAAABCgAC4fB4iIEXsBQLAAMAAAAEcXVheAoABXIncf3nglbcCAAGAAAAAQoAB9fUQNDVWRUeCgAIAAABoo+ErcsAAAAAAA=="
+              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAEAAAAAAAAwAAgoAAQAAAAAAAAABCgACGt/W2r+Dj64LAAMAAAAEcXVheAoABXIncf3nglbcCAAGAAAAAQoAB5ymdgIIdDSBCgAIAAABorKXxlwAAAAAAA=="
              }
             },
             "element": "tweet"
@@ -6861,7 +8035,7 @@
                 "result": {
                  "__typename": "User",
                  "action_counts": {
-                  "favorites_count": 8282
+                  "favorites_count": 8283
                  },
                  "affiliates_highlighted_label": {},
                  "avatar": {
@@ -6937,8 +8111,8 @@
                   "translator_type": "none"
                  },
                  "relationship_counts": {
-                  "followers": 5797,
-                  "following": 2147
+                  "followers": 5796,
+                  "following": 2148
                  },
                  "relationship_perspectives": {
                   "blocked_by": false,
@@ -6954,7 +8128,7 @@
                  "super_following": false,
                  "tweet_counts": {
                   "media_tweets": 670,
-                  "tweets": 4177
+                  "tweets": 4180
                  },
                  "verification": {
                   "verified": false
@@ -7031,7 +8205,7 @@
               "rest_id": "2127302680007872755",
               "unmention_data": {},
               "views": {
-               "count": "152",
+               "count": "154",
                "state": "EnabledWithCount"
               }
              }
@@ -7039,7 +8213,7 @@
            }
           },
           "entryId": "tweet-2127302680007872755",
-          "sortIndex": "2134352079961970808"
+          "sortIndex": "2136820233489340516"
          },
          {
           "content": {
@@ -7048,7 +8222,7 @@
             "component": "latest_nightowl_recency",
             "details": {
              "timelinesDetails": {
-              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAEAAAAAAAAwAAgoAAQAAAAAAAAABCgAC4fB4iIEXsBQLAAMAAAAEcXVheAoABXIncf3nglbcCAAGAAAAAQoAB9fUQNDVWRUeCgAIAAABoo+ErcsAAAAAAA=="
+              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAEAAAAAAAAwAAgoAAQAAAAAAAAABCgACGt/W2r+Dj64LAAMAAAAEcXVheAoABXIncf3nglbcCAAGAAAAAQoAB5ymdgIIdDSBCgAIAAABorKXxlwAAAAAAA=="
              }
             },
             "element": "tweet"
@@ -7067,7 +8241,7 @@
                 "result": {
                  "__typename": "User",
                  "action_counts": {
-                  "favorites_count": 23757
+                  "favorites_count": 23927
                  },
                  "affiliates_highlighted_label": {},
                  "avatar": {
@@ -7124,7 +8298,7 @@
                   "translator_type": "none"
                  },
                  "relationship_counts": {
-                  "followers": 541,
+                  "followers": 540,
                   "following": 604
                  },
                  "relationship_perspectives": {
@@ -7140,8 +8314,8 @@
                  "super_followed_by": false,
                  "super_following": false,
                  "tweet_counts": {
-                  "media_tweets": 1084,
-                  "tweets": 5552
+                  "media_tweets": 1089,
+                  "tweets": 5564
                  },
                  "verification": {
                   "verified": false
@@ -7461,7 +8635,7 @@
                   "result": {
                    "__typename": "User",
                    "action_counts": {
-                    "favorites_count": 104522
+                    "favorites_count": 104595
                    },
                    "affiliates_highlighted_label": {},
                    "avatar": {
@@ -7512,8 +8686,8 @@
                     "translator_type": "none"
                    },
                    "relationship_counts": {
-                    "followers": 17369,
-                    "following": 759
+                    "followers": 17350,
+                    "following": 760
                    },
                    "relationship_perspectives": {
                     "blocked_by": false,
@@ -7528,8 +8702,8 @@
                    "super_followed_by": false,
                    "super_following": false,
                    "tweet_counts": {
-                    "media_tweets": 9097,
-                    "tweets": 56438
+                    "media_tweets": 9099,
+                    "tweets": 56484
                    },
                    "verification": {
                     "verified": false
@@ -8015,7 +9189,7 @@
                 "rest_id": "2126884219624505487",
                 "unmention_data": {},
                 "views": {
-                 "count": "30847",
+                 "count": "30872",
                  "state": "EnabledWithCount"
                 }
                }
@@ -8023,7 +9197,7 @@
               "rest_id": "2126895776609521806",
               "unmention_data": {},
               "views": {
-               "count": "480",
+               "count": "482",
                "state": "EnabledWithCount"
               }
              }
@@ -8031,7 +9205,7 @@
            }
           },
           "entryId": "tweet-2126895776609521806",
-          "sortIndex": "2134352079961970798"
+          "sortIndex": "2136820233489340506"
          },
          {
           "content": {
@@ -8040,7 +9214,7 @@
             "component": "latest_nightowl_recency",
             "details": {
              "timelinesDetails": {
-              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAEAAAAAAAAwAAgoAAQAAAAAAAAABCgAC4fB4iIEXsBQLAAMAAAAEcXVheAoABXIncf3nglbcCAAGAAAAAQoAB9fUQNDVWRUeCgAIAAABoo+ErcsAAAAAAA=="
+              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAEAAAAAAAAwAAgoAAQAAAAAAAAABCgACGt/W2r+Dj64LAAMAAAAEcXVheAoABXIncf3nglbcCAAGAAAAAQoAB5ymdgIIdDSBCgAIAAABorKXxlwAAAAAAA=="
              }
             },
             "element": "tweet"
@@ -8410,7 +9584,7 @@
            }
           },
           "entryId": "tweet-2125912737830351328",
-          "sortIndex": "2134352079961970788"
+          "sortIndex": "2136820233489340496"
          },
          {
           "content": {
@@ -8419,7 +9593,7 @@
             "component": "latest_nightowl_recency",
             "details": {
              "timelinesDetails": {
-              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAEAAAAAAAAwAAgoAAQAAAAAAAAABCgAC4fB4iIEXsBQLAAMAAAAEcXVheAoABXIncf3nglbcCAAGAAAAAQoAB9fUQNDVWRUeCgAIAAABoo+ErcsAAAAAAA=="
+              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAEAAAAAAAAwAAgoAAQAAAAAAAAABCgACGt/W2r+Dj64LAAMAAAAEcXVheAoABXIncf3nglbcCAAGAAAAAQoAB5ymdgIIdDSBCgAIAAABorKXxlwAAAAAAA=="
              }
             },
             "element": "tweet"
@@ -8446,7 +9620,7 @@
                 "result": {
                  "__typename": "User",
                  "action_counts": {
-                  "favorites_count": 710
+                  "favorites_count": 712
                  },
                  "affiliates_highlighted_label": {},
                  "avatar": {
@@ -8525,7 +9699,7 @@
                  "super_following": false,
                  "tweet_counts": {
                   "media_tweets": 79,
-                  "tweets": 506
+                  "tweets": 508
                  },
                  "verification": {
                   "verified": false
@@ -8607,7 +9781,7 @@
            }
           },
           "entryId": "tweet-2125773530180849991",
-          "sortIndex": "2134352079961970778"
+          "sortIndex": "2136820233489340486"
          },
          {
           "content": {
@@ -8616,7 +9790,7 @@
             "component": "latest_nightowl_recency",
             "details": {
              "timelinesDetails": {
-              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAEAAAAAAAAwAAgoAAQAAAAAAAAABCgAC4fB4iIEXsBQLAAMAAAAEcXVheAoABXIncf3nglbcCAAGAAAAAQoAB9fUQNDVWRUeCgAIAAABoo+ErcsAAAAAAA=="
+              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAEAAAAAAAAwAAgoAAQAAAAAAAAABCgACGt/W2r+Dj64LAAMAAAAEcXVheAoABXIncf3nglbcCAAGAAAAAQoAB5ymdgIIdDSBCgAIAAABorKXxlwAAAAAAA=="
              }
             },
             "element": "tweet"
@@ -8643,7 +9817,7 @@
                 "result": {
                  "__typename": "User",
                  "action_counts": {
-                  "favorites_count": 10602
+                  "favorites_count": 10603
                  },
                  "affiliates_highlighted_label": {},
                  "avatar": {
@@ -8719,7 +9893,7 @@
                   "translator_type": "none"
                  },
                  "relationship_counts": {
-                  "followers": 15454,
+                  "followers": 15457,
                   "following": 955
                  },
                  "relationship_perspectives": {
@@ -8735,8 +9909,8 @@
                  "super_followed_by": false,
                  "super_following": false,
                  "tweet_counts": {
-                  "media_tweets": 5718,
-                  "tweets": 80138
+                  "media_tweets": 5719,
+                  "tweets": 80139
                  },
                  "verification": {
                   "verified": false
@@ -9063,6 +10237,7 @@
                "user_id_str": "14804878"
               },
               "rest_id": "2125696535765868919",
+              "source": "<a href=\"https://mobile.twitter.com\" rel=\"nofollow\">Twitter Web App</a>",
               "unmention_data": {},
               "views": {
                "count": "142",
@@ -9073,7 +10248,7 @@
            }
           },
           "entryId": "tweet-2125696535765868919",
-          "sortIndex": "2134352079961970768"
+          "sortIndex": "2136820233489340476"
          },
          {
           "content": {
@@ -9082,7 +10257,7 @@
             "component": "latest_nightowl_recency",
             "details": {
              "timelinesDetails": {
-              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAEAAAAAAAAwAAgoAAQAAAAAAAAABCgAC4fB4iIEXsBQLAAMAAAAEcXVheAoABXIncf3nglbcCAAGAAAAAQoAB9fUQNDVWRUeCgAIAAABoo+ErcsAAAAAAA=="
+              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAEAAAAAAAAwAAgoAAQAAAAAAAAABCgACGt/W2r+Dj64LAAMAAAAEcXVheAoABXIncf3nglbcCAAGAAAAAQoAB5ymdgIIdDSBCgAIAAABorKXxlwAAAAAAA=="
              }
             },
             "element": "tweet"
@@ -9101,7 +10276,7 @@
                 "result": {
                  "__typename": "User",
                  "action_counts": {
-                  "favorites_count": 23757
+                  "favorites_count": 23927
                  },
                  "affiliates_highlighted_label": {},
                  "avatar": {
@@ -9158,7 +10333,7 @@
                   "translator_type": "none"
                  },
                  "relationship_counts": {
-                  "followers": 541,
+                  "followers": 540,
                   "following": 604
                  },
                  "relationship_perspectives": {
@@ -9174,8 +10349,8 @@
                  "super_followed_by": false,
                  "super_following": false,
                  "tweet_counts": {
-                  "media_tweets": 1084,
-                  "tweets": 5552
+                  "media_tweets": 1089,
+                  "tweets": 5564
                  },
                  "verification": {
                   "verified": false
@@ -9543,7 +10718,7 @@
                   "result": {
                    "__typename": "User",
                    "action_counts": {
-                    "favorites_count": 7948
+                    "favorites_count": 7949
                    },
                    "affiliates_highlighted_label": {
                     "label": {
@@ -9621,7 +10796,7 @@
                     "translator_type": "regular"
                    },
                    "relationship_counts": {
-                    "followers": 2588171,
+                    "followers": 2587553,
                     "following": 612
                    },
                    "relationship_perspectives": {
@@ -9638,7 +10813,7 @@
                    "super_following": false,
                    "tweet_counts": {
                     "media_tweets": 42008,
-                    "tweets": 78597
+                    "tweets": 78596
                    },
                    "verification": {
                     "verified": false,
@@ -9879,7 +11054,7 @@
                    }
                   ]
                  },
-                 "favorite_count": 1476,
+                 "favorite_count": 1475,
                  "favorited": false,
                  "full_text": "#Worlds2026 was so much more than just a series of matches.\n\nLet's look back on the community moments that made this year truly unforgettable! https://t.co/CWAe9LGAEW",
                  "id_str": "2125001698913751296",
@@ -9888,7 +11063,7 @@
                  "possibly_sensitive": false,
                  "possibly_sensitive_editable": true,
                  "quote_count": 71,
-                 "reply_count": 32,
+                 "reply_count": 33,
                  "retweet_count": 167,
                  "retweeted": false,
                  "user_id_str": "614754689"
@@ -9896,7 +11071,7 @@
                 "rest_id": "2125001698913751296",
                 "unmention_data": {},
                 "views": {
-                 "count": "211020",
+                 "count": "212071",
                  "state": "EnabledWithCount"
                 }
                }
@@ -9904,7 +11079,7 @@
               "rest_id": "2125009589989249108",
               "unmention_data": {},
               "views": {
-               "count": "456",
+               "count": "459",
                "state": "EnabledWithCount"
               }
              }
@@ -9912,1835 +11087,7 @@
            }
           },
           "entryId": "tweet-2125009589989249108",
-          "sortIndex": "2134352079961970758"
-         },
-         {
-          "content": {
-           "__typename": "TimelineTimelineItem",
-           "clientEventInfo": {
-            "component": "latest_nightowl_recency",
-            "details": {
-             "timelinesDetails": {
-              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAEAAAAAAAAwAAgoAAQAAAAAAAAABCgAC4fB4iIEXsBQLAAMAAAAEcXVheAoABXIncf3nglbcCAAGAAAAAQoAB9fUQNDVWRUeCgAIAAABoo+ErcsAAAAAAA=="
-             }
-            },
-            "element": "tweet"
-           },
-           "entryType": "TimelineTimelineItem",
-           "itemContent": {
-            "__typename": "TimelineTweet",
-            "itemType": "TimelineTweet",
-            "tweetDisplayType": "Tweet",
-            "tweet_results": {
-             "result": {
-              "__typename": "Tweet",
-              "cashtag_attachments": [],
-              "core": {
-               "user_results": {
-                "result": {
-                 "__typename": "User",
-                 "action_counts": {
-                  "favorites_count": 23757
-                 },
-                 "affiliates_highlighted_label": {},
-                 "avatar": {
-                  "image_url": "https://pbs.twimg.com/profile_images/1669796635411349505/hwI31BrI_normal.jpg"
-                 },
-                 "banner": {
-                  "image_url": "https://pbs.twimg.com/profile_banners/1039163381033394177/1795027722"
-                 },
-                 "core": {
-                  "created_at": "Mon Sep 10 14:47:11 +0000 2018",
-                  "name": "Gavin “Quax” Hung",
-                  "screen_name": "QuaxCasts"
-                 },
-                 "follow_request_sent": false,
-                 "has_graduated_access": true,
-                 "id": "VXNlcjoxMDM5MTYzMzgxMDMzMzk0MTc3",
-                 "is_blue_verified": true,
-                 "location": {
-                  "location": "Minnesota "
-                 },
-                 "media_permissions": {
-                  "can_media_tag": true
-                 },
-                 "notifications_settings": {
-                  "notifications_enabled": false
-                 },
-                 "parody_commentary_fan_label": "None",
-                 "pinned_items": {
-                  "tweet_ids_str": [
-                   "2018899118312292785"
-                  ]
-                 },
-                 "possibly_sensitive": false,
-                 "privacy": {
-                  "protected": false
-                 },
-                 "professional": {
-                  "category": [],
-                  "professional_type": "Business",
-                  "rest_id": "1706417428865990973"
-                 },
-                 "profile_bio": {
-                  "description": "Color Caster For @LPL_english| If You've Seen Me, It's Probably In A Suit lol| | Co-Host of @TheSaltMinePod| hungx020@gmail.com",
-                  "entities": {
-                   "description": {}
-                  }
-                 },
-                 "profile_description_language": "en",
-                 "profile_image_shape": "Circle",
-                 "profile_metadata": {
-                  "profile_interstitial_type": ""
-                 },
-                 "profile_translation": {
-                  "translator_type": "none"
-                 },
-                 "relationship_counts": {
-                  "followers": 541,
-                  "following": 604
-                 },
-                 "relationship_perspectives": {
-                  "blocked_by": false,
-                  "blocking": false,
-                  "followed_by": false,
-                  "following": false,
-                  "live_following": false,
-                  "muting": false
-                 },
-                 "rest_id": "1039163381033394177",
-                 "super_follow_eligible": false,
-                 "super_followed_by": false,
-                 "super_following": false,
-                 "tweet_counts": {
-                  "media_tweets": 1084,
-                  "tweets": 5552
-                 },
-                 "verification": {
-                  "verified": false
-                 },
-                 "website": {
-                  "url": ""
-                 }
-                }
-               }
-              },
-              "edit_control": {
-               "edit_tweet_ids": [
-                "2124972622358396943"
-               ],
-               "editable_until_msecs": "1795471527000",
-               "edits_remaining": "5",
-               "is_edit_eligible": true
-              },
-              "grok_analysis_button": true,
-              "grok_annotations": {
-               "is_image_editable_by_grok": false
-              },
-              "grok_translated_post_with_availability": {
-               "is_available": false
-              },
-              "is_translatable": false,
-              "legacy": {
-               "bookmark_count": 2,
-               "bookmarked": false,
-               "conversation_id_str": "2124972622358396943",
-               "created_at": "Mon Nov 23 21:05:27 +0000 2026",
-               "display_text_range": [
-                0,
-                0
-               ],
-               "entities": {
-                "media": [
-                 {
-                  "allow_download_status": {
-                   "allow_download": true
-                  },
-                  "display_url": "pic.x.com/eeurwpT7nm",
-                  "expanded_url": "https://x.com/QuaxCasts/status/2124972622358396943/photo/1",
-                  "ext_media_availability": {
-                   "status": "Available"
-                  },
-                  "features": {
-                   "large": {
-                    "faces": [
-                     {
-                      "h": 62,
-                      "w": 62,
-                      "x": 173,
-                      "y": 255
-                     }
-                    ]
-                   },
-                   "medium": {
-                    "faces": [
-                     {
-                      "h": 62,
-                      "w": 62,
-                      "x": 173,
-                      "y": 255
-                     }
-                    ]
-                   },
-                   "orig": {
-                    "faces": [
-                     {
-                      "h": 62,
-                      "w": 62,
-                      "x": 173,
-                      "y": 255
-                     }
-                    ]
-                   },
-                   "small": {
-                    "faces": [
-                     {
-                      "h": 36,
-                      "w": 36,
-                      "x": 102,
-                      "y": 151
-                     }
-                    ]
-                   }
-                  },
-                  "id_str": "2124972617530519552",
-                  "indices": [
-                   0,
-                   23
-                  ],
-                  "media_key": "3_2124972617530519552",
-                  "media_results": {
-                   "result": {
-                    "media_key": "3_2124972617530519552"
-                   }
-                  },
-                  "media_url_https": "https://pbs.twimg.com/media/HX1rVklWsAA5gD-.jpg",
-                  "original_info": {
-                   "focus_rects": [
-                    {
-                     "h": 640,
-                     "w": 1143,
-                     "x": 0,
-                     "y": 337
-                    },
-                    {
-                     "h": 1109,
-                     "w": 1109,
-                     "x": 0,
-                     "y": 0
-                    },
-                    {
-                     "h": 1109,
-                     "w": 973,
-                     "x": 0,
-                     "y": 0
-                    },
-                    {
-                     "h": 1109,
-                     "w": 555,
-                     "x": 94,
-                     "y": 0
-                    },
-                    {
-                     "h": 1109,
-                     "w": 1143,
-                     "x": 0,
-                     "y": 0
-                    }
-                   ],
-                   "height": 1109,
-                   "width": 1143
-                  },
-                  "sizes": {
-                   "large": {
-                    "h": 1109,
-                    "resize": "fit",
-                    "w": 1143
-                   },
-                   "medium": {
-                    "h": 1109,
-                    "resize": "fit",
-                    "w": 1143
-                   },
-                   "small": {
-                    "h": 660,
-                    "resize": "fit",
-                    "w": 680
-                   },
-                   "thumb": {
-                    "h": 150,
-                    "resize": "crop",
-                    "w": 150
-                   }
-                  },
-                  "type": "photo",
-                  "url": "https://t.co/eeurwpT7nm"
-                 }
-                ]
-               },
-               "extended_entities": {
-                "media": [
-                 {
-                  "allow_download_status": {
-                   "allow_download": true
-                  },
-                  "display_url": "pic.x.com/eeurwpT7nm",
-                  "expanded_url": "https://x.com/QuaxCasts/status/2124972622358396943/photo/1",
-                  "ext_media_availability": {
-                   "status": "Available"
-                  },
-                  "features": {
-                   "large": {
-                    "faces": [
-                     {
-                      "h": 62,
-                      "w": 62,
-                      "x": 173,
-                      "y": 255
-                     }
-                    ]
-                   },
-                   "medium": {
-                    "faces": [
-                     {
-                      "h": 62,
-                      "w": 62,
-                      "x": 173,
-                      "y": 255
-                     }
-                    ]
-                   },
-                   "orig": {
-                    "faces": [
-                     {
-                      "h": 62,
-                      "w": 62,
-                      "x": 173,
-                      "y": 255
-                     }
-                    ]
-                   },
-                   "small": {
-                    "faces": [
-                     {
-                      "h": 36,
-                      "w": 36,
-                      "x": 102,
-                      "y": 151
-                     }
-                    ]
-                   }
-                  },
-                  "id_str": "2124972617530519552",
-                  "indices": [
-                   0,
-                   23
-                  ],
-                  "media_key": "3_2124972617530519552",
-                  "media_results": {
-                   "result": {
-                    "media_key": "3_2124972617530519552"
-                   }
-                  },
-                  "media_url_https": "https://pbs.twimg.com/media/HX1rVklWsAA5gD-.jpg",
-                  "original_info": {
-                   "focus_rects": [
-                    {
-                     "h": 640,
-                     "w": 1143,
-                     "x": 0,
-                     "y": 337
-                    },
-                    {
-                     "h": 1109,
-                     "w": 1109,
-                     "x": 0,
-                     "y": 0
-                    },
-                    {
-                     "h": 1109,
-                     "w": 973,
-                     "x": 0,
-                     "y": 0
-                    },
-                    {
-                     "h": 1109,
-                     "w": 555,
-                     "x": 94,
-                     "y": 0
-                    },
-                    {
-                     "h": 1109,
-                     "w": 1143,
-                     "x": 0,
-                     "y": 0
-                    }
-                   ],
-                   "height": 1109,
-                   "width": 1143
-                  },
-                  "sizes": {
-                   "large": {
-                    "h": 1109,
-                    "resize": "fit",
-                    "w": 1143
-                   },
-                   "medium": {
-                    "h": 1109,
-                    "resize": "fit",
-                    "w": 1143
-                   },
-                   "small": {
-                    "h": 660,
-                    "resize": "fit",
-                    "w": 680
-                   },
-                   "thumb": {
-                    "h": 150,
-                    "resize": "crop",
-                    "w": 150
-                   }
-                  },
-                  "type": "photo",
-                  "url": "https://t.co/eeurwpT7nm"
-                 }
-                ]
-               },
-               "favorite_count": 37,
-               "favorited": false,
-               "full_text": "https://t.co/eeurwpT7nm",
-               "id_str": "2124972622358396943",
-               "is_quote_status": true,
-               "lang": "zxx",
-               "possibly_sensitive": false,
-               "possibly_sensitive_editable": true,
-               "quote_count": 0,
-               "quoted_status_id_str": "2124939960944074844",
-               "quoted_status_permalink": {
-                "display": "x.com/tttttyuc/statu…",
-                "expanded": "https://twitter.com/tttttyuc/status/2124939960944074844",
-                "url": "https://t.co/E6GE6B7tPQ"
-               },
-               "reply_count": 1,
-               "retweet_count": 1,
-               "retweeted": false,
-               "user_id_str": "1039163381033394177"
-              },
-              "quoted_status_result": {
-               "result": {
-                "__typename": "Tweet",
-                "core": {
-                 "user_results": {
-                  "result": {
-                   "__typename": "User",
-                   "action_counts": {
-                    "favorites_count": 104522
-                   },
-                   "affiliates_highlighted_label": {},
-                   "avatar": {
-                    "image_url": "https://pbs.twimg.com/profile_images/1987675060681973760/peun9lwj_normal.jpg"
-                   },
-                   "banner": {
-                    "image_url": "https://pbs.twimg.com/profile_banners/1443345798402506756/1780187682"
-                   },
-                   "core": {
-                    "created_at": "Wed Sep 29 22:44:04 +0000 2021",
-                    "name": "Yuuu",
-                    "screen_name": "tttttyuc"
-                   },
-                   "follow_request_sent": false,
-                   "has_graduated_access": true,
-                   "id": "VXNlcjoxNDQzMzQ1Nzk4NDAyNTA2NzU2",
-                   "is_blue_verified": false,
-                   "location": {
-                    "location": ""
-                   },
-                   "media_permissions": {
-                    "can_media_tag": false
-                   },
-                   "notifications_settings": {
-                    "notifications_enabled": false
-                   },
-                   "parody_commentary_fan_label": "None",
-                   "pinned_items": {
-                    "tweet_ids_str": [
-                     "2128745104617939449"
-                    ]
-                   },
-                   "possibly_sensitive": false,
-                   "privacy": {
-                    "protected": false
-                   },
-                   "profile_bio": {
-                    "description": "CN/EN, 22JDG/23BLG/ZOFGK/TESWIN/WEWIN, LEC LCS enjoyer, She/her/hers\n\nYapping sessions @kkccqhh",
-                    "entities": {
-                     "description": {}
-                    }
-                   },
-                   "profile_image_shape": "Circle",
-                   "profile_metadata": {
-                    "profile_interstitial_type": ""
-                   },
-                   "profile_translation": {
-                    "translator_type": "none"
-                   },
-                   "relationship_counts": {
-                    "followers": 17369,
-                    "following": 759
-                   },
-                   "relationship_perspectives": {
-                    "blocked_by": false,
-                    "blocking": false,
-                    "followed_by": false,
-                    "following": false,
-                    "live_following": false,
-                    "muting": false
-                   },
-                   "rest_id": "1443345798402506756",
-                   "super_follow_eligible": false,
-                   "super_followed_by": false,
-                   "super_following": false,
-                   "tweet_counts": {
-                    "media_tweets": 9097,
-                    "tweets": 56438
-                   },
-                   "verification": {
-                    "verified": false
-                   },
-                   "website": {
-                    "url": ""
-                   }
-                  }
-                 }
-                },
-                "edit_control": {
-                 "edit_tweet_ids": [
-                  "2124939960944074844"
-                 ],
-                 "editable_until_msecs": "1795463740000",
-                 "edits_remaining": "5",
-                 "is_edit_eligible": false
-                },
-                "grok_analysis_button": true,
-                "grok_translated_post_with_availability": {
-                 "is_available": false
-                },
-                "is_translatable": false,
-                "legacy": {
-                 "bookmark_count": 18,
-                 "bookmarked": false,
-                 "conversation_id_str": "2124939960944074844",
-                 "created_at": "Mon Nov 23 18:55:40 +0000 2026",
-                 "display_text_range": [
-                  0,
-                  278
-                 ],
-                 "entities": {
-                  "media": [
-                   {
-                    "display_url": "pic.x.com/I9xQNxBati",
-                    "expanded_url": "https://x.com/tttttyuc/status/2124939960944074844/photo/1",
-                    "ext_media_availability": {
-                     "status": "Available"
-                    },
-                    "features": {
-                     "large": {
-                      "faces": []
-                     },
-                     "medium": {
-                      "faces": []
-                     },
-                     "orig": {
-                      "faces": []
-                     },
-                     "small": {
-                      "faces": []
-                     }
-                    },
-                    "id_str": "2124939943122456576",
-                    "indices": [
-                     279,
-                     302
-                    ],
-                    "media_key": "3_2124939943122456576",
-                    "media_results": {
-                     "result": {
-                      "media_key": "3_2124939943122456576"
-                     }
-                    },
-                    "media_url_https": "https://pbs.twimg.com/media/HX1Nnq7aUAAyf92.jpg",
-                    "original_info": {
-                     "focus_rects": [
-                      {
-                       "h": 675,
-                       "w": 1206,
-                       "x": 0,
-                       "y": 873
-                      },
-                      {
-                       "h": 1206,
-                       "w": 1206,
-                       "x": 0,
-                       "y": 464
-                      },
-                      {
-                       "h": 1375,
-                       "w": 1206,
-                       "x": 0,
-                       "y": 295
-                      },
-                      {
-                       "h": 1670,
-                       "w": 835,
-                       "x": 371,
-                       "y": 0
-                      },
-                      {
-                       "h": 1670,
-                       "w": 1206,
-                       "x": 0,
-                       "y": 0
-                      }
-                     ],
-                     "height": 1670,
-                     "width": 1206
-                    },
-                    "sizes": {
-                     "large": {
-                      "h": 1670,
-                      "resize": "fit",
-                      "w": 1206
-                     },
-                     "medium": {
-                      "h": 1200,
-                      "resize": "fit",
-                      "w": 867
-                     },
-                     "small": {
-                      "h": 680,
-                      "resize": "fit",
-                      "w": 491
-                     },
-                     "thumb": {
-                      "h": 150,
-                      "resize": "crop",
-                      "w": 150
-                     }
-                    },
-                    "type": "photo",
-                    "url": "https://t.co/I9xQNxBati"
-                   },
-                   {
-                    "display_url": "pic.x.com/I9xQNxBati",
-                    "expanded_url": "https://x.com/tttttyuc/status/2124939960944074844/photo/2",
-                    "ext_media_availability": {
-                     "status": "Available"
-                    },
-                    "features": {
-                     "large": {
-                      "faces": []
-                     },
-                     "medium": {
-                      "faces": []
-                     },
-                     "orig": {
-                      "faces": []
-                     },
-                     "small": {
-                      "faces": []
-                     }
-                    },
-                    "id_str": "2124939943151915008",
-                    "indices": [
-                     279,
-                     302
-                    ],
-                    "media_key": "3_2124939943151915008",
-                    "media_results": {
-                     "result": {
-                      "media_key": "3_2124939943151915008"
-                     }
-                    },
-                    "media_url_https": "https://pbs.twimg.com/media/HX1NnrCb0AAH-Rx.jpg",
-                    "original_info": {
-                     "focus_rects": [
-                      {
-                       "h": 675,
-                       "w": 1206,
-                       "x": 0,
-                       "y": 0
-                      },
-                      {
-                       "h": 1174,
-                       "w": 1174,
-                       "x": 0,
-                       "y": 0
-                      },
-                      {
-                       "h": 1174,
-                       "w": 1030,
-                       "x": 0,
-                       "y": 0
-                      },
-                      {
-                       "h": 1174,
-                       "w": 587,
-                       "x": 158,
-                       "y": 0
-                      },
-                      {
-                       "h": 1174,
-                       "w": 1206,
-                       "x": 0,
-                       "y": 0
-                      }
-                     ],
-                     "height": 1174,
-                     "width": 1206
-                    },
-                    "sizes": {
-                     "large": {
-                      "h": 1174,
-                      "resize": "fit",
-                      "w": 1206
-                     },
-                     "medium": {
-                      "h": 1168,
-                      "resize": "fit",
-                      "w": 1200
-                     },
-                     "small": {
-                      "h": 662,
-                      "resize": "fit",
-                      "w": 680
-                     },
-                     "thumb": {
-                      "h": 150,
-                      "resize": "crop",
-                      "w": 150
-                     }
-                    },
-                    "type": "photo",
-                    "url": "https://t.co/I9xQNxBati"
-                   },
-                   {
-                    "display_url": "pic.x.com/I9xQNxBati",
-                    "expanded_url": "https://x.com/tttttyuc/status/2124939960944074844/photo/3",
-                    "ext_media_availability": {
-                     "status": "Available"
-                    },
-                    "features": {
-                     "large": {
-                      "faces": []
-                     },
-                     "medium": {
-                      "faces": []
-                     },
-                     "orig": {
-                      "faces": []
-                     },
-                     "small": {
-                      "faces": []
-                     }
-                    },
-                    "id_str": "2124939943114084352",
-                    "indices": [
-                     279,
-                     302
-                    ],
-                    "media_key": "3_2124939943114084352",
-                    "media_results": {
-                     "result": {
-                      "media_key": "3_2124939943114084352"
-                     }
-                    },
-                    "media_url_https": "https://pbs.twimg.com/media/HX1Nnq5akAAK8xW.jpg",
-                    "original_info": {
-                     "focus_rects": [
-                      {
-                       "h": 675,
-                       "w": 1206,
-                       "x": 0,
-                       "y": 0
-                      },
-                      {
-                       "h": 1206,
-                       "w": 1206,
-                       "x": 0,
-                       "y": 0
-                      },
-                      {
-                       "h": 1338,
-                       "w": 1174,
-                       "x": 0,
-                       "y": 0
-                      },
-                      {
-                       "h": 1338,
-                       "w": 669,
-                       "x": 0,
-                       "y": 0
-                      },
-                      {
-                       "h": 1338,
-                       "w": 1206,
-                       "x": 0,
-                       "y": 0
-                      }
-                     ],
-                     "height": 1338,
-                     "width": 1206
-                    },
-                    "sizes": {
-                     "large": {
-                      "h": 1338,
-                      "resize": "fit",
-                      "w": 1206
-                     },
-                     "medium": {
-                      "h": 1200,
-                      "resize": "fit",
-                      "w": 1082
-                     },
-                     "small": {
-                      "h": 680,
-                      "resize": "fit",
-                      "w": 613
-                     },
-                     "thumb": {
-                      "h": 150,
-                      "resize": "crop",
-                      "w": 150
-                     }
-                    },
-                    "type": "photo",
-                    "url": "https://t.co/I9xQNxBati"
-                   }
-                  ]
-                 },
-                 "extended_entities": {
-                  "media": [
-                   {
-                    "display_url": "pic.x.com/I9xQNxBati",
-                    "expanded_url": "https://x.com/tttttyuc/status/2124939960944074844/photo/1",
-                    "ext_media_availability": {
-                     "status": "Available"
-                    },
-                    "features": {
-                     "large": {
-                      "faces": []
-                     },
-                     "medium": {
-                      "faces": []
-                     },
-                     "orig": {
-                      "faces": []
-                     },
-                     "small": {
-                      "faces": []
-                     }
-                    },
-                    "id_str": "2124939943122456576",
-                    "indices": [
-                     279,
-                     302
-                    ],
-                    "media_key": "3_2124939943122456576",
-                    "media_results": {
-                     "result": {
-                      "media_key": "3_2124939943122456576"
-                     }
-                    },
-                    "media_url_https": "https://pbs.twimg.com/media/HX1Nnq7aUAAyf92.jpg",
-                    "original_info": {
-                     "focus_rects": [
-                      {
-                       "h": 675,
-                       "w": 1206,
-                       "x": 0,
-                       "y": 873
-                      },
-                      {
-                       "h": 1206,
-                       "w": 1206,
-                       "x": 0,
-                       "y": 464
-                      },
-                      {
-                       "h": 1375,
-                       "w": 1206,
-                       "x": 0,
-                       "y": 295
-                      },
-                      {
-                       "h": 1670,
-                       "w": 835,
-                       "x": 371,
-                       "y": 0
-                      },
-                      {
-                       "h": 1670,
-                       "w": 1206,
-                       "x": 0,
-                       "y": 0
-                      }
-                     ],
-                     "height": 1670,
-                     "width": 1206
-                    },
-                    "sizes": {
-                     "large": {
-                      "h": 1670,
-                      "resize": "fit",
-                      "w": 1206
-                     },
-                     "medium": {
-                      "h": 1200,
-                      "resize": "fit",
-                      "w": 867
-                     },
-                     "small": {
-                      "h": 680,
-                      "resize": "fit",
-                      "w": 491
-                     },
-                     "thumb": {
-                      "h": 150,
-                      "resize": "crop",
-                      "w": 150
-                     }
-                    },
-                    "type": "photo",
-                    "url": "https://t.co/I9xQNxBati"
-                   },
-                   {
-                    "display_url": "pic.x.com/I9xQNxBati",
-                    "expanded_url": "https://x.com/tttttyuc/status/2124939960944074844/photo/2",
-                    "ext_media_availability": {
-                     "status": "Available"
-                    },
-                    "features": {
-                     "large": {
-                      "faces": []
-                     },
-                     "medium": {
-                      "faces": []
-                     },
-                     "orig": {
-                      "faces": []
-                     },
-                     "small": {
-                      "faces": []
-                     }
-                    },
-                    "id_str": "2124939943151915008",
-                    "indices": [
-                     279,
-                     302
-                    ],
-                    "media_key": "3_2124939943151915008",
-                    "media_results": {
-                     "result": {
-                      "media_key": "3_2124939943151915008"
-                     }
-                    },
-                    "media_url_https": "https://pbs.twimg.com/media/HX1NnrCb0AAH-Rx.jpg",
-                    "original_info": {
-                     "focus_rects": [
-                      {
-                       "h": 675,
-                       "w": 1206,
-                       "x": 0,
-                       "y": 0
-                      },
-                      {
-                       "h": 1174,
-                       "w": 1174,
-                       "x": 0,
-                       "y": 0
-                      },
-                      {
-                       "h": 1174,
-                       "w": 1030,
-                       "x": 0,
-                       "y": 0
-                      },
-                      {
-                       "h": 1174,
-                       "w": 587,
-                       "x": 158,
-                       "y": 0
-                      },
-                      {
-                       "h": 1174,
-                       "w": 1206,
-                       "x": 0,
-                       "y": 0
-                      }
-                     ],
-                     "height": 1174,
-                     "width": 1206
-                    },
-                    "sizes": {
-                     "large": {
-                      "h": 1174,
-                      "resize": "fit",
-                      "w": 1206
-                     },
-                     "medium": {
-                      "h": 1168,
-                      "resize": "fit",
-                      "w": 1200
-                     },
-                     "small": {
-                      "h": 662,
-                      "resize": "fit",
-                      "w": 680
-                     },
-                     "thumb": {
-                      "h": 150,
-                      "resize": "crop",
-                      "w": 150
-                     }
-                    },
-                    "type": "photo",
-                    "url": "https://t.co/I9xQNxBati"
-                   },
-                   {
-                    "display_url": "pic.x.com/I9xQNxBati",
-                    "expanded_url": "https://x.com/tttttyuc/status/2124939960944074844/photo/3",
-                    "ext_media_availability": {
-                     "status": "Available"
-                    },
-                    "features": {
-                     "large": {
-                      "faces": []
-                     },
-                     "medium": {
-                      "faces": []
-                     },
-                     "orig": {
-                      "faces": []
-                     },
-                     "small": {
-                      "faces": []
-                     }
-                    },
-                    "id_str": "2124939943114084352",
-                    "indices": [
-                     279,
-                     302
-                    ],
-                    "media_key": "3_2124939943114084352",
-                    "media_results": {
-                     "result": {
-                      "media_key": "3_2124939943114084352"
-                     }
-                    },
-                    "media_url_https": "https://pbs.twimg.com/media/HX1Nnq5akAAK8xW.jpg",
-                    "original_info": {
-                     "focus_rects": [
-                      {
-                       "h": 675,
-                       "w": 1206,
-                       "x": 0,
-                       "y": 0
-                      },
-                      {
-                       "h": 1206,
-                       "w": 1206,
-                       "x": 0,
-                       "y": 0
-                      },
-                      {
-                       "h": 1338,
-                       "w": 1174,
-                       "x": 0,
-                       "y": 0
-                      },
-                      {
-                       "h": 1338,
-                       "w": 669,
-                       "x": 0,
-                       "y": 0
-                      },
-                      {
-                       "h": 1338,
-                       "w": 1206,
-                       "x": 0,
-                       "y": 0
-                      }
-                     ],
-                     "height": 1338,
-                     "width": 1206
-                    },
-                    "sizes": {
-                     "large": {
-                      "h": 1338,
-                      "resize": "fit",
-                      "w": 1206
-                     },
-                     "medium": {
-                      "h": 1200,
-                      "resize": "fit",
-                      "w": 1082
-                     },
-                     "small": {
-                      "h": 680,
-                      "resize": "fit",
-                      "w": 613
-                     },
-                     "thumb": {
-                      "h": 150,
-                      "resize": "crop",
-                      "w": 150
-                     }
-                    },
-                    "type": "photo",
-                    "url": "https://t.co/I9xQNxBati"
-                   }
-                  ]
-                 },
-                 "favorite_count": 205,
-                 "favorited": false,
-                 "full_text": "[RUMOR] salary cap changes! \n\n- No auction, no luxury tax, evaluate orgs in more direct ways\n- Every player gets a clear minimum and maximum salary and the contracts submitted by orgs have to be in that range (salary of mid and bottom tier player usually increase but could also https://t.co/I9xQNxBati",
-                 "id_str": "2124939960944074844",
-                 "is_quote_status": false,
-                 "lang": "en",
-                 "possibly_sensitive": false,
-                 "possibly_sensitive_editable": true,
-                 "quote_count": 5,
-                 "reply_count": 5,
-                 "retweet_count": 14,
-                 "retweeted": false,
-                 "user_id_str": "1443345798402506756"
-                },
-                "note_tweet": {
-                 "is_expandable": true,
-                 "note_tweet_results": {
-                  "result": {
-                   "entity_set": {
-                    "hashtags": [],
-                    "smarttags": [],
-                    "symbols": [],
-                    "urls": [],
-                    "user_mentions": []
-                   },
-                   "id": "Tm90ZVR3ZWV0OjIxMjQ5Mzk5NjA4ODUzMzQwMTY=",
-                   "text": "[RUMOR] salary cap changes! \n\n- No auction, no luxury tax, evaluate orgs in more direct ways\n- Every player gets a clear minimum and maximum salary and the contracts submitted by orgs have to be in that range (salary of mid and bottom tier player usually increase but could also drop hugely for some players )\n- A prize pool related to domestic results (incentivize teams to achieve better results and reduce pressure on mid to bottom teams) \n- 14 teams AND 2 guest slots (TE and XLG)"
-                  }
-                 }
-                },
-                "rest_id": "2124939960944074844",
-                "unmention_data": {},
-                "views": {
-                 "count": "24678",
-                 "state": "EnabledWithCount"
-                }
-               }
-              },
-              "rest_id": "2124972622358396943",
-              "unmention_data": {},
-              "views": {
-               "count": "2436",
-               "state": "EnabledWithCount"
-              }
-             }
-            }
-           }
-          },
-          "entryId": "tweet-2124972622358396943",
-          "sortIndex": "2134352079961970748"
-         },
-         {
-          "content": {
-           "__typename": "TimelineTimelineItem",
-           "clientEventInfo": {
-            "component": "latest_nightowl_recency",
-            "details": {
-             "timelinesDetails": {
-              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAAEAAAAAAAAwAAgoAAQAAAAAAAAABCgAC4fB4iIEXsBQLAAMAAAAEcXVheAoABXIncf3nglbcCAAGAAAAAQoAB9fUQNDVWRUeCgAIAAABoo+ErcsAAAAAAA=="
-             }
-            },
-            "element": "tweet"
-           },
-           "entryType": "TimelineTimelineItem",
-           "itemContent": {
-            "__typename": "TimelineTweet",
-            "itemType": "TimelineTweet",
-            "tweetDisplayType": "Tweet",
-            "tweet_results": {
-             "result": {
-              "__typename": "Tweet",
-              "cashtag_attachments": [],
-              "core": {
-               "user_results": {
-                "result": {
-                 "__typename": "User",
-                 "action_counts": {
-                  "favorites_count": 23757
-                 },
-                 "affiliates_highlighted_label": {},
-                 "avatar": {
-                  "image_url": "https://pbs.twimg.com/profile_images/1669796635411349505/hwI31BrI_normal.jpg"
-                 },
-                 "banner": {
-                  "image_url": "https://pbs.twimg.com/profile_banners/1039163381033394177/1795027722"
-                 },
-                 "core": {
-                  "created_at": "Mon Sep 10 14:47:11 +0000 2018",
-                  "name": "Gavin “Quax” Hung",
-                  "screen_name": "QuaxCasts"
-                 },
-                 "follow_request_sent": false,
-                 "has_graduated_access": true,
-                 "id": "VXNlcjoxMDM5MTYzMzgxMDMzMzk0MTc3",
-                 "is_blue_verified": true,
-                 "location": {
-                  "location": "Minnesota "
-                 },
-                 "media_permissions": {
-                  "can_media_tag": true
-                 },
-                 "notifications_settings": {
-                  "notifications_enabled": false
-                 },
-                 "parody_commentary_fan_label": "None",
-                 "pinned_items": {
-                  "tweet_ids_str": [
-                   "2018899118312292785"
-                  ]
-                 },
-                 "possibly_sensitive": false,
-                 "privacy": {
-                  "protected": false
-                 },
-                 "professional": {
-                  "category": [],
-                  "professional_type": "Business",
-                  "rest_id": "1706417428865990973"
-                 },
-                 "profile_bio": {
-                  "description": "Color Caster For @LPL_english| If You've Seen Me, It's Probably In A Suit lol| | Co-Host of @TheSaltMinePod| hungx020@gmail.com",
-                  "entities": {
-                   "description": {}
-                  }
-                 },
-                 "profile_description_language": "en",
-                 "profile_image_shape": "Circle",
-                 "profile_metadata": {
-                  "profile_interstitial_type": ""
-                 },
-                 "profile_translation": {
-                  "translator_type": "none"
-                 },
-                 "relationship_counts": {
-                  "followers": 541,
-                  "following": 604
-                 },
-                 "relationship_perspectives": {
-                  "blocked_by": false,
-                  "blocking": false,
-                  "followed_by": false,
-                  "following": false,
-                  "live_following": false,
-                  "muting": false
-                 },
-                 "rest_id": "1039163381033394177",
-                 "super_follow_eligible": false,
-                 "super_followed_by": false,
-                 "super_following": false,
-                 "tweet_counts": {
-                  "media_tweets": 1084,
-                  "tweets": 5552
-                 },
-                 "verification": {
-                  "verified": false
-                 },
-                 "website": {
-                  "url": ""
-                 }
-                }
-               }
-              },
-              "edit_control": {
-               "edit_tweet_ids": [
-                "2124893701264568454"
-               ],
-               "editable_until_msecs": "1795452711000",
-               "edits_remaining": "5",
-               "is_edit_eligible": false
-              },
-              "grok_analysis_button": true,
-              "grok_annotations": {
-               "is_image_editable_by_grok": false
-              },
-              "grok_translated_post_with_availability": {
-               "is_available": false
-              },
-              "is_translatable": false,
-              "legacy": {
-               "bookmark_count": 1,
-               "bookmarked": false,
-               "conversation_id_str": "2124893701264568454",
-               "created_at": "Mon Nov 23 15:51:51 +0000 2026",
-               "display_text_range": [
-                0,
-                10
-               ],
-               "entities": {
-                "media": [
-                 {
-                  "additional_media_info": {
-                   "monetizable": false
-                  },
-                  "allow_download_status": {
-                   "allow_download": true
-                  },
-                  "display_url": "pic.x.com/ufWpivWgOS",
-                  "expanded_url": "https://x.com/QuaxCasts/status/2124893701264568454/video/1",
-                  "ext_media_availability": {
-                   "status": "Available"
-                  },
-                  "id_str": "2124893655328518144",
-                  "indices": [
-                   11,
-                   34
-                  ],
-                  "media_key": "13_2124893655328518144",
-                  "media_results": {
-                   "result": {
-                    "media_key": "13_2124893655328518144"
-                   }
-                  },
-                  "media_url_https": "https://pbs.twimg.com/amplify_video_thumb/2124893655328518144/img/8bAOltSFfQTW5Vs6.jpg",
-                  "original_info": {
-                   "focus_rects": [],
-                   "height": 720,
-                   "width": 1280
-                  },
-                  "sizes": {
-                   "large": {
-                    "h": 720,
-                    "resize": "fit",
-                    "w": 1280
-                   },
-                   "medium": {
-                    "h": 675,
-                    "resize": "fit",
-                    "w": 1200
-                   },
-                   "small": {
-                    "h": 383,
-                    "resize": "fit",
-                    "w": 680
-                   },
-                   "thumb": {
-                    "h": 150,
-                    "resize": "crop",
-                    "w": 150
-                   }
-                  },
-                  "type": "video",
-                  "url": "https://t.co/ufWpivWgOS",
-                  "video_info": {
-                   "aspect_ratio": [
-                    16,
-                    9
-                   ],
-                   "duration_millis": 31579,
-                   "variants": [
-                    {
-                     "content_type": "application/x-mpegURL",
-                     "url": "https://video.twimg.com/amplify_video/2124893655328518144/pl/2bgz0opxXGWbUkcV.m3u8?tag=29"
-                    },
-                    {
-                     "bitrate": 256000,
-                     "content_type": "video/mp4",
-                     "url": "https://video.twimg.com/amplify_video/2124893655328518144/vid/avc1/480x270/HrcSU7sZPtGKx0kt.mp4?tag=29"
-                    },
-                    {
-                     "bitrate": 832000,
-                     "content_type": "video/mp4",
-                     "url": "https://video.twimg.com/amplify_video/2124893655328518144/vid/avc1/640x360/-W9LjpzXN7c7XP0h.mp4?tag=29"
-                    },
-                    {
-                     "bitrate": 2176000,
-                     "content_type": "video/mp4",
-                     "url": "https://video.twimg.com/amplify_video/2124893655328518144/vid/avc1/1280x720/RPDFPZ8iAQdPWBWa.mp4?tag=29"
-                    }
-                   ]
-                  }
-                 }
-                ]
-               },
-               "extended_entities": {
-                "media": [
-                 {
-                  "additional_media_info": {
-                   "monetizable": false
-                  },
-                  "allow_download_status": {
-                   "allow_download": true
-                  },
-                  "display_url": "pic.x.com/ufWpivWgOS",
-                  "expanded_url": "https://x.com/QuaxCasts/status/2124893701264568454/video/1",
-                  "ext_media_availability": {
-                   "status": "Available"
-                  },
-                  "id_str": "2124893655328518144",
-                  "indices": [
-                   11,
-                   34
-                  ],
-                  "media_key": "13_2124893655328518144",
-                  "media_results": {
-                   "result": {
-                    "media_key": "13_2124893655328518144"
-                   }
-                  },
-                  "media_url_https": "https://pbs.twimg.com/amplify_video_thumb/2124893655328518144/img/8bAOltSFfQTW5Vs6.jpg",
-                  "original_info": {
-                   "focus_rects": [],
-                   "height": 720,
-                   "width": 1280
-                  },
-                  "sizes": {
-                   "large": {
-                    "h": 720,
-                    "resize": "fit",
-                    "w": 1280
-                   },
-                   "medium": {
-                    "h": 675,
-                    "resize": "fit",
-                    "w": 1200
-                   },
-                   "small": {
-                    "h": 383,
-                    "resize": "fit",
-                    "w": 680
-                   },
-                   "thumb": {
-                    "h": 150,
-                    "resize": "crop",
-                    "w": 150
-                   }
-                  },
-                  "type": "video",
-                  "url": "https://t.co/ufWpivWgOS",
-                  "video_info": {
-                   "aspect_ratio": [
-                    16,
-                    9
-                   ],
-                   "duration_millis": 31579,
-                   "variants": [
-                    {
-                     "content_type": "application/x-mpegURL",
-                     "url": "https://video.twimg.com/amplify_video/2124893655328518144/pl/2bgz0opxXGWbUkcV.m3u8?tag=29"
-                    },
-                    {
-                     "bitrate": 256000,
-                     "content_type": "video/mp4",
-                     "url": "https://video.twimg.com/amplify_video/2124893655328518144/vid/avc1/480x270/HrcSU7sZPtGKx0kt.mp4?tag=29"
-                    },
-                    {
-                     "bitrate": 832000,
-                     "content_type": "video/mp4",
-                     "url": "https://video.twimg.com/amplify_video/2124893655328518144/vid/avc1/640x360/-W9LjpzXN7c7XP0h.mp4?tag=29"
-                    },
-                    {
-                     "bitrate": 2176000,
-                     "content_type": "video/mp4",
-                     "url": "https://video.twimg.com/amplify_video/2124893655328518144/vid/avc1/1280x720/RPDFPZ8iAQdPWBWa.mp4?tag=29"
-                    }
-                   ]
-                  }
-                 }
-                ]
-               },
-               "favorite_count": 6,
-               "favorited": false,
-               "full_text": "NiP roster https://t.co/ufWpivWgOS",
-               "id_str": "2124893701264568454",
-               "is_quote_status": true,
-               "lang": "en",
-               "possibly_sensitive": false,
-               "possibly_sensitive_editable": true,
-               "quote_count": 0,
-               "quoted_status_id_str": "2124725858695053510",
-               "quoted_status_permalink": {
-                "display": "x.com/Fairyuan/statu…",
-                "expanded": "https://twitter.com/Fairyuan/status/2124725858695053510",
-                "url": "https://t.co/Wmi7Tef3jA"
-               },
-               "reply_count": 3,
-               "retweet_count": 0,
-               "retweeted": false,
-               "user_id_str": "1039163381033394177"
-              },
-              "quoted_status_result": {
-               "result": {
-                "__typename": "Tweet",
-                "core": {
-                 "user_results": {
-                  "result": {
-                   "__typename": "User",
-                   "action_counts": {
-                    "favorites_count": 18063
-                   },
-                   "affiliates_highlighted_label": {},
-                   "avatar": {
-                    "image_url": "https://pbs.twimg.com/profile_images/2131643106890321920/4EMGVzoS_normal.jpg"
-                   },
-                   "banner": {
-                    "image_url": "https://pbs.twimg.com/profile_banners/2119675811372699648/1794207436"
-                   },
-                   "core": {
-                    "created_at": "Mon Nov 09 06:19:01 +0000 2026",
-                    "name": "Fairy小姐8964",
-                    "screen_name": "Fairy8964b"
-                   },
-                   "follow_request_sent": false,
-                   "has_graduated_access": true,
-                   "id": "VXNlcjoyMTE5Njc1ODExMzcyNjk5NjQ4",
-                   "is_blue_verified": true,
-                   "location": {
-                    "location": "London, England"
-                   },
-                   "media_permissions": {
-                    "can_media_tag": true
-                   },
-                   "notifications_settings": {
-                    "notifications_enabled": false
-                   },
-                   "parody_commentary_fan_label": "None",
-                   "pinned_items": {
-                    "tweet_ids_str": [
-                     "2130663444059955541"
-                    ]
-                   },
-                   "possibly_sensitive": false,
-                   "privacy": {
-                    "protected": false
-                   },
-                   "profile_bio": {
-                    "description": "此账号发表的所有言论意在取悦自己，如果你拜读之后感到生理不适，那么恭喜你怀上了我的孩子...",
-                    "entities": {
-                     "description": {}
-                    }
-                   },
-                   "profile_description_language": "zh",
-                   "profile_image_shape": "Circle",
-                   "profile_metadata": {
-                    "profile_interstitial_type": ""
-                   },
-                   "profile_translation": {
-                    "translator_type": "none"
-                   },
-                   "relationship_counts": {
-                    "followers": 4575,
-                    "following": 3602
-                   },
-                   "relationship_perspectives": {
-                    "blocked_by": false,
-                    "blocking": false,
-                    "followed_by": false,
-                    "following": false,
-                    "live_following": false,
-                    "muting": false
-                   },
-                   "rest_id": "2119675811372699648",
-                   "super_follow_eligible": false,
-                   "super_followed_by": false,
-                   "super_following": false,
-                   "tweet_counts": {
-                    "media_tweets": 718,
-                    "tweets": 16905
-                   },
-                   "verification": {
-                    "verified": false
-                   },
-                   "website": {
-                    "url": ""
-                   }
-                  }
-                 }
-                },
-                "edit_control": {
-                 "edit_tweet_ids": [
-                  "2124725858695053510"
-                 ],
-                 "editable_until_msecs": "1795412694000",
-                 "edits_remaining": "5",
-                 "is_edit_eligible": true
-                },
-                "grok_analysis_button": true,
-                "grok_translated_post_with_availability": {
-                 "is_available": false
-                },
-                "is_translatable": false,
-                "legacy": {
-                 "bookmark_count": 337,
-                 "bookmarked": false,
-                 "conversation_id_str": "2124725858695053510",
-                 "created_at": "Mon Nov 23 04:44:54 +0000 2026",
-                 "display_text_range": [
-                  0,
-                  256
-                 ],
-                 "entities": {
-                  "media": [
-                   {
-                    "allow_download_status": {
-                     "allow_download": true
-                    },
-                    "display_url": "pic.x.com/2vSdZJkvOK",
-                    "expanded_url": "https://x.com/FairyFairy4ja/status/2124725858695053510/photo/1",
-                    "ext_media_availability": {
-                     "status": "Available"
-                    },
-                    "features": {
-                     "large": {
-                      "faces": []
-                     },
-                     "medium": {
-                      "faces": []
-                     },
-                     "orig": {
-                      "faces": []
-                     },
-                     "small": {
-                      "faces": []
-                     }
-                    },
-                    "id_str": "2124725055439749120",
-                    "indices": [
-                     257,
-                     280
-                    ],
-                    "media_key": "3_2124725055439749120",
-                    "media_results": {
-                     "result": {
-                      "media_key": "3_2124725055439749120"
-                     }
-                    },
-                    "media_url_https": "https://pbs.twimg.com/media/HXyKLj7bwAAeiI9.jpg",
-                    "original_info": {
-                     "focus_rects": [
-                      {
-                       "h": 567,
-                       "w": 1013,
-                       "x": 66,
-                       "y": 0
-                      },
-                      {
-                       "h": 567,
-                       "w": 567,
-                       "x": 499,
-                       "y": 0
-                      },
-                      {
-                       "h": 567,
-                       "w": 497,
-                       "x": 534,
-                       "y": 0
-                      },
-                      {
-                       "h": 567,
-                       "w": 284,
-                       "x": 640,
-                       "y": 0
-                      },
-                      {
-                       "h": 567,
-                       "w": 1079,
-                       "x": 0,
-                       "y": 0
-                      }
-                     ],
-                     "height": 567,
-                     "width": 1079
-                    },
-                    "sizes": {
-                     "large": {
-                      "h": 567,
-                      "resize": "fit",
-                      "w": 1079
-                     },
-                     "medium": {
-                      "h": 567,
-                      "resize": "fit",
-                      "w": 1079
-                     },
-                     "small": {
-                      "h": 357,
-                      "resize": "fit",
-                      "w": 680
-                     },
-                     "thumb": {
-                      "h": 150,
-                      "resize": "crop",
-                      "w": 150
-                     }
-                    },
-                    "type": "photo",
-                    "url": "https://t.co/2vSdZJkvOK"
-                   }
-                  ]
-                 },
-                 "extended_entities": {
-                  "media": [
-                   {
-                    "allow_download_status": {
-                     "allow_download": true
-                    },
-                    "display_url": "pic.x.com/2vSdZJkvOK",
-                    "expanded_url": "https://x.com/FairyFairy4ja/status/2124725858695053510/photo/1",
-                    "ext_media_availability": {
-                     "status": "Available"
-                    },
-                    "features": {
-                     "large": {
-                      "faces": []
-                     },
-                     "medium": {
-                      "faces": []
-                     },
-                     "orig": {
-                      "faces": []
-                     },
-                     "small": {
-                      "faces": []
-                     }
-                    },
-                    "id_str": "2124725055439749120",
-                    "indices": [
-                     257,
-                     280
-                    ],
-                    "media_key": "3_2124725055439749120",
-                    "media_results": {
-                     "result": {
-                      "media_key": "3_2124725055439749120"
-                     }
-                    },
-                    "media_url_https": "https://pbs.twimg.com/media/HXyKLj7bwAAeiI9.jpg",
-                    "original_info": {
-                     "focus_rects": [
-                      {
-                       "h": 567,
-                       "w": 1013,
-                       "x": 66,
-                       "y": 0
-                      },
-                      {
-                       "h": 567,
-                       "w": 567,
-                       "x": 499,
-                       "y": 0
-                      },
-                      {
-                       "h": 567,
-                       "w": 497,
-                       "x": 534,
-                       "y": 0
-                      },
-                      {
-                       "h": 567,
-                       "w": 284,
-                       "x": 640,
-                       "y": 0
-                      },
-                      {
-                       "h": 567,
-                       "w": 1079,
-                       "x": 0,
-                       "y": 0
-                      }
-                     ],
-                     "height": 567,
-                     "width": 1079
-                    },
-                    "sizes": {
-                     "large": {
-                      "h": 567,
-                      "resize": "fit",
-                      "w": 1079
-                     },
-                     "medium": {
-                      "h": 567,
-                      "resize": "fit",
-                      "w": 1079
-                     },
-                     "small": {
-                      "h": 357,
-                      "resize": "fit",
-                      "w": 680
-                     },
-                     "thumb": {
-                      "h": 150,
-                      "resize": "crop",
-                      "w": 150
-                     }
-                    },
-                    "type": "photo",
-                    "url": "https://t.co/2vSdZJkvOK"
-                   }
-                  ]
-                 },
-                 "favorite_count": 1671,
-                 "favorited": false,
-                 "full_text": "最新LPL转会信息汇总：\n\n1. Anyone’s Legend（AL）\n\nBreathe\nMonki\nZinie\nHope\nKael\n\n2. Bilibili Gaming（BLG）\n\nBin\nXUN\nKnight\nJiaQi\nON\n\n3. Edward Gaming（EDG）\n\nZdz\nCroco\nBuLLDoG\nAssum\nParukia\n\n4. Invictus Gaming（IG）\n\nTheShy\nWei\nRookie\nPhotic\nMeiko\n\n5. JD Gaming（JDG）\n\nXiaoxu https://t.co/2vSdZJkvOK",
-                 "id_str": "2124725858695053510",
-                 "is_quote_status": false,
-                 "lang": "in",
-                 "possibly_sensitive": false,
-                 "possibly_sensitive_editable": true,
-                 "quote_count": 126,
-                 "reply_count": 103,
-                 "retweet_count": 109,
-                 "retweeted": false,
-                 "user_id_str": "2119675811372699648"
-                },
-                "note_tweet": {
-                 "is_expandable": true,
-                 "note_tweet_results": {
-                  "result": {
-                   "entity_set": {
-                    "hashtags": [],
-                    "smarttags": [],
-                    "symbols": [],
-                    "timestamps": [],
-                    "urls": [],
-                    "user_mentions": []
-                   },
-                   "id": "Tm90ZVR3ZWV0OjIxMjQ3MjU4NTg1OTQ0MTg2OTA=",
-                   "text": "最新LPL转会信息汇总：\n\n1. Anyone’s Legend（AL）\n\nBreathe\nMonki\nZinie\nHope\nKael\n\n2. Bilibili Gaming（BLG）\n\nBin\nXUN\nKnight\nJiaQi\nON\n\n3. Edward Gaming（EDG）\n\nZdz\nCroco\nBuLLDoG\nAssum\nParukia\n\n4. Invictus Gaming（IG）\n\nTheShy\nWei\nRookie\nPhotic\nMeiko\n\n5. JD Gaming（JDG）\n\nXiaoxu\nTarzan\nCreme\nDiable\nVampire\n\n6. LGD Gaming\n\nBurdol\nJunhao\nTangyuan\nShaoye\nCrisp\n\n7. LNG Esports\n\nsheer\nXiaoh ao\nNia\n1xn\nHang\n\n8. Ninjas in Pyjamas（NIP）\n\nPhoton\nTian\nAngel\nAiming\nMISSING\n\n9. Oh My God（OMG）\n\nAlley\nre0\nLinfeng\nWayne\nMoham\n\n10. ThunderTalk Gaming（TT）\n\nAle\nHeng\nHeru\nAhn\nFeather\n\n11. Top Esports（TES）\n\nZUIAN\nShad0w\nCare\nLeave\nFengyue\n\n12. Weibo Gaming（WBG）\n\nHoya\nGuwon\nXiaohu\nGALA\nErha\n\n13. Team WE\n\nCube\nJiejie\nHongQ\nAbout\nZhuo\n\n14. Ultra Prime（UP）\n\nHery\nClimber\nSaber\nLP\nXiaoxia\n\n15. Xi Lai Gaming（XLG）\n\nKeshi\nWiller\nRenard\nStarry\nYcx\n\n16. Trace Esports\n\nFlandre\nSponge\nShanks\nElk\nPeter"
-                  }
-                 }
-                },
-                "rest_id": "2124725858695053510",
-                "unmention_data": {},
-                "views": {
-                 "count": "511347",
-                 "state": "EnabledWithCount"
-                }
-               }
-              },
-              "rest_id": "2124893701264568454",
-              "unmention_data": {},
-              "views": {
-               "count": "596",
-               "state": "EnabledWithCount"
-              }
-             }
-            }
-           }
-          },
-          "entryId": "tweet-2124893701264568454",
-          "sortIndex": "2134352079961970738"
+          "sortIndex": "2136820233489340466"
          }
         ],
         "type": "TimelineAddEntries"
@@ -11751,7 +11098,7 @@
           "__typename": "TimelineTimelineCursor",
           "cursorType": "Top",
           "entryType": "TimelineTimelineCursor",
-          "value": "DAADDAABCgABHZ2q7WaXcWcKAAIdfSOQKVbwhgAIAAIAAAABCAADAAAAAAgABAAAAAEKAAUdnr3oj8AnEAoABh2eveiPv7HgCwAHAAABvEVtUEM2d0FBQWZRL2dHSk4wdkdwL0FBQUFDY2RmLzI4b3BwaGR4MktxL01qVmxGWkhaTmJGK0thTUt3ZGtYYVViUnBCNWgyYVdtcUcyaEFvSFphdGdIOGJZUDBka0pST0NSY0JHaDJaYlpudDI5R1ZIWnRmZC9XV0FjNGRnRVBEUzF1UlJ4MkF3bDhaMnpIZ0haWEdrb0lXUUUwZGs0VWJheGVobXgyTHdwVVRWcEJGSFoyRVY3N1hFV0FkbGpXUy9SZkIzQjJSeExRc2wwQlhIWWpxNkh3YU1UOGRtdzBtdnRlUnh4MmRrSXRLV2pBN0hZaThrZDhYWUlBZG00R3YvNXNSVXgxOWExZHBHa0FQSFl2MW12RVhjWXdkblFoRUdwc2hwQjJaczF6b0duQVZIWmhUSXFLYXdkTWRtQUpoV0ZyaGZoMmRxdTFtbDNGbkhaYnA1WWFXc2VVZG1zU2JpWnJ4UUIyR2tUbnNsb0dESFlXeWhEdWJFUE1kbXc0RnVkdFEvQjJFUUhDbkZ0Q09IWndoQUtvV3NWSWRqZVBqNk5wUm9CMTlJNUFwVnZDR0hYMk05cHVia0ZRPQAA"
+          "value": "DAADDAABCgABHabbwTkXYcEKAAIdfYz2m5uQVAAIAAIAAAABCAADAAAAAAgABAAAAAEKAAUdp4KuVgAnEAoABh2ngq5V_7HgCwAHAAABvEVtUEM2d0FBQWZRL2dHSk4wdkdwL0FBQUFDY2RwdHZCT1JkaHdSMmo1VDIyMXBENkhaTmJGK0thTUt3ZGtYYVViUnBCNWgyYVdtcUcyaEFvSFpDVVRna1hBUm9kcG1nc1pGdWdYeDJiWDNmMWxnSE9IWmF0Z0g4YllQMGRmWXoybTV1UVZCMkFROE5MVzVGSEhaOU1say9ha1BrZGs0VWJheGVobXgyQXdsOFoyekhnSFl2Q2xSTldrRVVkbGpXUy9SZkIzQjJSeExRc2wwQlhIWWpxNkh3YU1UOGRtdzBtdnRlUnh4Mmsrb1hDbXpIakhZaThrZDhYWUlBZG00R3YvNXNSVXgyZ1Y4VmYxa0ZSSFptelhPZ2FjQlVkaS9XYThSZHhqQjJkcXUxbWwzRm5IWjlCdVQvYUVVMGRocEU1N0phQmd4MmhDbFljbG5IN0hhYWpqbzdYd2VNZG9vRTBPcGNRb3gyRnNvUTdteER6SGFVbllCZmFFVklkbXc0RnVkdFEvQjJFUUhDbkZ0Q09IWndoQUtvV3NWSWRqZVBqNk5wUm9CMS8vYnlpbW1GM0hZcXI4eU5XVVZrPQAA"
          },
          "entryId": "cursor-top-9223372036854775807",
          "sortIndex": "9223372036854775807"
@@ -11765,7 +11112,7 @@
           "__typename": "TimelineTimelineCursor",
           "cursorType": "Bottom",
           "entryType": "TimelineTimelineCursor",
-          "value": "DAADDAABCgABHZ2q7WaXcWcKAAIdfSOQKVbwhgAIAAIAAAACCAADAAAAAAgABAAAAAEKAAUdnr3oj8AnEAoABh2eveiPv7HgCwAHAAABvEVtUEM2d0FBQWZRL2dHSk4wdkdwL0FBQUFDY2RmLzI4b3BwaGR4MktxL01qVmxGWkhaTmJGK0thTUt3ZGtYYVViUnBCNWgyYVdtcUcyaEFvSFphdGdIOGJZUDBka0pST0NSY0JHaDJaYlpudDI5R1ZIWnRmZC9XV0FjNGRnRVBEUzF1UlJ4MkF3bDhaMnpIZ0haWEdrb0lXUUUwZGs0VWJheGVobXgyTHdwVVRWcEJGSFoyRVY3N1hFV0FkbGpXUy9SZkIzQjJSeExRc2wwQlhIWWpxNkh3YU1UOGRtdzBtdnRlUnh4MmRrSXRLV2pBN0hZaThrZDhYWUlBZG00R3YvNXNSVXgxOWExZHBHa0FQSFl2MW12RVhjWXdkblFoRUdwc2hwQjJaczF6b0duQVZIWmhUSXFLYXdkTWRtQUpoV0ZyaGZoMmRxdTFtbDNGbkhaYnA1WWFXc2VVZG1zU2JpWnJ4UUIyR2tUbnNsb0dESFlXeWhEdWJFUE1kbXc0RnVkdFEvQjJFUUhDbkZ0Q09IWndoQUtvV3NWSWRqZVBqNk5wUm9CMTlJNUFwVnZDR0hYMk05cHVia0ZRPQAA"
+          "value": "DAADDAABCgABHabbwTkXYcEKAAIdfYz2m5uQVAAIAAIAAAACCAADAAAAAAgABAAAAAEKAAUdp4KuVgAnEAoABh2ngq5V_7HgCwAHAAABvEVtUEM2d0FBQWZRL2dHSk4wdkdwL0FBQUFDY2RwdHZCT1JkaHdSMmo1VDIyMXBENkhaTmJGK0thTUt3ZGtYYVViUnBCNWgyYVdtcUcyaEFvSFpDVVRna1hBUm9kcG1nc1pGdWdYeDJiWDNmMWxnSE9IWmF0Z0g4YllQMGRmWXoybTV1UVZCMkFROE5MVzVGSEhaOU1say9ha1BrZGs0VWJheGVobXgyQXdsOFoyekhnSFl2Q2xSTldrRVVkbGpXUy9SZkIzQjJSeExRc2wwQlhIWWpxNkh3YU1UOGRtdzBtdnRlUnh4Mmsrb1hDbXpIakhZaThrZDhYWUlBZG00R3YvNXNSVXgyZ1Y4VmYxa0ZSSFptelhPZ2FjQlVkaS9XYThSZHhqQjJkcXUxbWwzRm5IWjlCdVQvYUVVMGRocEU1N0phQmd4MmhDbFljbG5IN0hhYWpqbzdYd2VNZG9vRTBPcGNRb3gyRnNvUTdteER6SGFVbllCZmFFVklkbXc0RnVkdFEvQjJFUUhDbkZ0Q09IWndoQUtvV3NWSWRqZVBqNk5wUm9CMS8vYnlpbW1GM0hZcXI4eU5XVVZrPQAA"
          },
          "entryId": "cursor-bottom-0",
          "sortIndex": "0"

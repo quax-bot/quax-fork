@@ -73,8 +73,8 @@
  "headers": {
   "x-rate-limit-limit": "300",
   "content-type": "application/json",
-  "x-rate-limit-reset": "1797704091",
-  "x-rate-limit-remaining": "262"
+  "x-rate-limit-reset": "1798292563",
+  "x-rate-limit-remaining": "264"
  },
  "body": {
   "data": {
@@ -142,7 +142,7 @@
               "result": {
                "__typename": "User",
                "action_counts": {
-                "favorites_count": 7144
+                "favorites_count": 7146
                },
                "affiliates_highlighted_label": {},
                "avatar": {
@@ -212,7 +212,7 @@
                 "translator_type": "none"
                },
                "relationship_counts": {
-                "followers": 2496091,
+                "followers": 2495720,
                 "following": 1048
                },
                "relationship_perspectives": {
@@ -228,8 +228,8 @@
                "super_followed_by": false,
                "super_following": false,
                "tweet_counts": {
-                "media_tweets": 5638,
-                "tweets": 17428
+                "media_tweets": 5643,
+                "tweets": 17435
                },
                "verification": {
                 "verified": false,
@@ -259,7 +259,7 @@
             "has_birdwatch_notes": true,
             "is_translatable": false,
             "legacy": {
-             "bookmark_count": 17387,
+             "bookmark_count": 17355,
              "bookmarked": false,
              "conversation_id_str": "2082854732020760880",
              "created_at": "Thu Jul 30 15:44:00 +0000 2026",
@@ -268,15 +268,15 @@
               60
              ],
              "entities": {},
-             "favorite_count": 396597,
+             "favorite_count": 396318,
              "favorited": false,
              "full_text": "Statement on behalf of UEFA and its 55 National Associations",
              "id_str": "2082854732020760880",
              "is_quote_status": false,
              "lang": "en",
              "quote_count": 11669,
-             "reply_count": 8060,
-             "retweet_count": 73156,
+             "reply_count": 8055,
+             "retweet_count": 73107,
              "retweeted": false,
              "user_id_str": "2326857668"
             },
@@ -286,7 +286,7 @@
             "rest_id": "2082854732020760880",
             "unmention_data": {},
             "views": {
-             "count": "44538036",
+             "count": "44541370",
              "state": "EnabledWithCount"
             }
            }
@@ -294,7 +294,7 @@
          }
         },
         "entryId": "tweet-2082854732020760880",
-        "sortIndex": "2134351692802555904"
+        "sortIndex": "2136819679463735296"
        },
        {
         "content": {
@@ -306,7 +306,7 @@
             "conversationSection": "HighQuality"
            },
            "timelinesDetails": {
-            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
            }
           }
          },
@@ -323,7 +323,7 @@
                "conversationSection": "HighQuality"
               },
               "timelinesDetails": {
-               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
               }
              },
              "element": "tweet"
@@ -341,7 +341,7 @@
                  "result": {
                   "__typename": "User",
                   "action_counts": {
-                   "favorites_count": 16282
+                   "favorites_count": 16585
                   },
                   "affiliates_highlighted_label": {},
                   "avatar": {
@@ -390,7 +390,7 @@
                   },
                   "relationship_counts": {
                    "followers": 37,
-                   "following": 108
+                   "following": 109
                   },
                   "relationship_perspectives": {
                    "blocked_by": false,
@@ -405,8 +405,8 @@
                   "super_followed_by": false,
                   "super_following": false,
                   "tweet_counts": {
-                   "media_tweets": 132,
-                   "tweets": 838
+                   "media_tweets": 133,
+                   "tweets": 841
                   },
                   "verification": {
                    "verified": false
@@ -646,7 +646,7 @@
                   }
                  ]
                 },
-                "favorite_count": 29945,
+                "favorite_count": 29931,
                 "favorited": false,
                 "full_text": "@UEFA https://t.co/tZPrRQgHZC",
                 "id_str": "2082861331259019679",
@@ -669,7 +669,7 @@
                "rest_id": "2082861331259019679",
                "unmention_data": {},
                "views": {
-                "count": "669472",
+                "count": "669509",
                 "state": "EnabledWithCount"
                }
               }
@@ -688,7 +688,7 @@
          }
         },
         "entryId": "conversationthread-2082861331259019679",
-        "sortIndex": "2134351692802555894"
+        "sortIndex": "2136819679463735286"
        },
        {
         "content": {
@@ -700,7 +700,7 @@
             "conversationSection": "HighQuality"
            },
            "timelinesDetails": {
-            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
            }
           }
          },
@@ -717,7 +717,7 @@
                "conversationSection": "HighQuality"
               },
               "timelinesDetails": {
-               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
               }
              },
              "element": "tweet"
@@ -735,7 +735,7 @@
                  "result": {
                   "__typename": "User",
                   "action_counts": {
-                   "favorites_count": 64174
+                   "favorites_count": 64289
                   },
                   "affiliates_highlighted_label": {},
                   "avatar": {
@@ -805,8 +805,8 @@
                    "translator_type": "none"
                   },
                   "relationship_counts": {
-                   "followers": 155575,
-                   "following": 515
+                   "followers": 155888,
+                   "following": 514
                   },
                   "relationship_perspectives": {
                    "blocked_by": false,
@@ -821,8 +821,8 @@
                   "super_followed_by": false,
                   "super_following": false,
                   "tweet_counts": {
-                   "media_tweets": 5944,
-                   "tweets": 48978
+                   "media_tweets": 5961,
+                   "tweets": 49056
                   },
                   "verification": {
                    "verified": false
@@ -1124,7 +1124,7 @@
                   }
                  ]
                 },
-                "favorite_count": 27954,
+                "favorite_count": 27935,
                 "favorited": false,
                 "full_text": "@UEFA https://t.co/WAEN9VKdg1",
                 "id_str": "2082859703550267492",
@@ -1147,7 +1147,7 @@
                "rest_id": "2082859703550267492",
                "unmention_data": {},
                "views": {
-                "count": "692416",
+                "count": "692434",
                 "state": "EnabledWithCount"
                }
               }
@@ -1166,7 +1166,7 @@
          }
         },
         "entryId": "conversationthread-2082859703550267492",
-        "sortIndex": "2134351692802555884"
+        "sortIndex": "2136819679463735276"
        },
        {
         "content": {
@@ -1178,7 +1178,7 @@
             "conversationSection": "HighQuality"
            },
            "timelinesDetails": {
-            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
            }
           }
          },
@@ -1195,7 +1195,7 @@
                "conversationSection": "HighQuality"
               },
               "timelinesDetails": {
-               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
               }
              },
              "element": "tweet"
@@ -1213,7 +1213,7 @@
                  "result": {
                   "__typename": "User",
                   "action_counts": {
-                   "favorites_count": 19655
+                   "favorites_count": 19682
                   },
                   "affiliates_highlighted_label": {},
                   "avatar": {
@@ -1269,8 +1269,8 @@
                    "translator_type": "none"
                   },
                   "relationship_counts": {
-                   "followers": 5965,
-                   "following": 6646
+                   "followers": 5973,
+                   "following": 6644
                   },
                   "relationship_perspectives": {
                    "blocked_by": false,
@@ -1285,8 +1285,8 @@
                   "super_followed_by": false,
                   "super_following": false,
                   "tweet_counts": {
-                   "media_tweets": 817,
-                   "tweets": 12785
+                   "media_tweets": 821,
+                   "tweets": 12807
                   },
                   "verification": {
                    "verified": false
@@ -1582,7 +1582,7 @@
                   }
                  ]
                 },
-                "favorite_count": 25712,
+                "favorite_count": 25694,
                 "favorited": false,
                 "full_text": "@UEFA Amazing 👍\n\nIt's time to resign now. https://t.co/2ph2Q8QehS",
                 "id_str": "2082855733821870303",
@@ -1605,7 +1605,7 @@
                "rest_id": "2082855733821870303",
                "unmention_data": {},
                "views": {
-                "count": "490113",
+                "count": "490120",
                 "state": "EnabledWithCount"
                }
               }
@@ -1624,7 +1624,7 @@
          }
         },
         "entryId": "conversationthread-2082855733821870303",
-        "sortIndex": "2134351692802555874"
+        "sortIndex": "2136819679463735266"
        },
        {
         "content": {
@@ -1636,7 +1636,7 @@
             "conversationSection": "HighQuality"
            },
            "timelinesDetails": {
-            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
            }
           }
          },
@@ -1653,7 +1653,7 @@
                "conversationSection": "HighQuality"
               },
               "timelinesDetails": {
-               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
               }
              },
              "element": "tweet"
@@ -1671,7 +1671,7 @@
                  "result": {
                   "__typename": "User",
                   "action_counts": {
-                   "favorites_count": 30816
+                   "favorites_count": 31004
                   },
                   "affiliates_highlighted_label": {},
                   "avatar": {
@@ -1699,11 +1699,7 @@
                    "notifications_enabled": false
                   },
                   "parody_commentary_fan_label": "None",
-                  "pinned_items": {
-                   "tweet_ids_str": [
-                    "2081652571635118123"
-                   ]
-                  },
+                  "pinned_items": {},
                   "possibly_sensitive": false,
                   "privacy": {
                    "protected": false
@@ -1723,8 +1719,8 @@
                    "translator_type": "none"
                   },
                   "relationship_counts": {
-                   "followers": 1812,
-                   "following": 1603
+                   "followers": 1802,
+                   "following": 584
                   },
                   "relationship_perspectives": {
                    "blocked_by": false,
@@ -1739,8 +1735,8 @@
                   "super_followed_by": false,
                   "super_following": false,
                   "tweet_counts": {
-                   "media_tweets": 2342,
-                   "tweets": 13207
+                   "media_tweets": 2239,
+                   "tweets": 12896
                   },
                   "verification": {
                    "verified": false
@@ -1980,7 +1976,7 @@
                   }
                  ]
                 },
-                "favorite_count": 13313,
+                "favorite_count": 13301,
                 "favorited": false,
                 "full_text": "@UEFA My most favorite part of this statement, from the pointless hydration breaks to the culture forced halftime show, FIFA clearly showed how much joke of an association they were during the world cup. https://t.co/Fj4gxK5vBV",
                 "id_str": "2082858297829302456",
@@ -1991,7 +1987,7 @@
                 "lang": "en",
                 "possibly_sensitive": false,
                 "possibly_sensitive_editable": true,
-                "quote_count": 5,
+                "quote_count": 4,
                 "reply_count": 36,
                 "retweet_count": 619,
                 "retweeted": false,
@@ -2003,7 +1999,7 @@
                "rest_id": "2082858297829302456",
                "unmention_data": {},
                "views": {
-                "count": "402356",
+                "count": "402374",
                 "state": "EnabledWithCount"
                }
               }
@@ -2022,7 +2018,7 @@
          }
         },
         "entryId": "conversationthread-2082858297829302456",
-        "sortIndex": "2134351692802555864"
+        "sortIndex": "2136819679463735256"
        },
        {
         "content": {
@@ -2034,7 +2030,7 @@
             "conversationSection": "HighQuality"
            },
            "timelinesDetails": {
-            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
            }
           }
          },
@@ -2051,7 +2047,7 @@
                "conversationSection": "HighQuality"
               },
               "timelinesDetails": {
-               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
               }
              },
              "element": "tweet"
@@ -2069,7 +2065,7 @@
                  "result": {
                   "__typename": "User",
                   "action_counts": {
-                   "favorites_count": 3309
+                   "favorites_count": 3307
                   },
                   "affiliates_highlighted_label": {},
                   "avatar": {
@@ -2121,7 +2117,7 @@
                   },
                   "relationship_counts": {
                    "followers": 1163,
-                   "following": 57
+                   "following": 58
                   },
                   "relationship_perspectives": {
                    "blocked_by": false,
@@ -2137,7 +2133,7 @@
                   "super_following": false,
                   "tweet_counts": {
                    "media_tweets": 555,
-                   "tweets": 3095
+                   "tweets": 3094
                   },
                   "verification": {
                    "verified": false
@@ -2185,7 +2181,7 @@
                   }
                  ]
                 },
-                "favorite_count": 12782,
+                "favorite_count": 12780,
                 "favorited": false,
                 "full_text": "@UEFA \"Some things are simply too important to sell. The FIFA World Cup belongs to football. It always will. And so long as Europe has a voice, it will never be for sale.\"\n\nI love this line, whoevever wrote this, you did well!",
                 "id_str": "2082856535198408879",
@@ -2206,7 +2202,7 @@
                "rest_id": "2082856535198408879",
                "unmention_data": {},
                "views": {
-                "count": "375642",
+                "count": "375649",
                 "state": "EnabledWithCount"
                }
               }
@@ -2225,7 +2221,7 @@
          }
         },
         "entryId": "conversationthread-2082856535198408879",
-        "sortIndex": "2134351692802555854"
+        "sortIndex": "2136819679463735246"
        },
        {
         "content": {
@@ -2237,7 +2233,7 @@
             "conversationSection": "HighQuality"
            },
            "timelinesDetails": {
-            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
            }
           }
          },
@@ -2254,7 +2250,7 @@
                "conversationSection": "HighQuality"
               },
               "timelinesDetails": {
-               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
               }
              },
              "element": "tweet"
@@ -2272,7 +2268,7 @@
                  "result": {
                   "__typename": "User",
                   "action_counts": {
-                   "favorites_count": 205975
+                   "favorites_count": 206350
                   },
                   "affiliates_highlighted_label": {},
                   "avatar": {
@@ -2302,7 +2298,7 @@
                   "parody_commentary_fan_label": "None",
                   "pinned_items": {
                    "tweet_ids_str": [
-                    "2133787784284401804"
+                    "2136629794791911613"
                    ]
                   },
                   "possibly_sensitive": false,
@@ -2335,8 +2331,8 @@
                    "translator_type": "none"
                   },
                   "relationship_counts": {
-                   "followers": 81626,
-                   "following": 1000
+                   "followers": 82042,
+                   "following": 1001
                   },
                   "relationship_perspectives": {
                    "blocked_by": false,
@@ -2351,8 +2347,8 @@
                   "super_followed_by": false,
                   "super_following": false,
                   "tweet_counts": {
-                   "media_tweets": 12354,
-                   "tweets": 104301
+                   "media_tweets": 12386,
+                   "tweets": 104500
                   },
                   "verification": {
                    "verified": false
@@ -2592,7 +2588,7 @@
                   }
                  ]
                 },
-                "favorite_count": 12051,
+                "favorite_count": 12048,
                 "favorited": false,
                 "full_text": "@UEFA Thank you! https://t.co/MNIlskDFlH",
                 "id_str": "2082868635148619871",
@@ -2615,7 +2611,7 @@
                "rest_id": "2082868635148619871",
                "unmention_data": {},
                "views": {
-                "count": "496708",
+                "count": "496725",
                 "state": "EnabledWithCount"
                }
               }
@@ -2634,7 +2630,7 @@
          }
         },
         "entryId": "conversationthread-2082868635148619871",
-        "sortIndex": "2134351692802555844"
+        "sortIndex": "2136819679463735236"
        },
        {
         "content": {
@@ -2646,7 +2642,7 @@
             "conversationSection": "HighQuality"
            },
            "timelinesDetails": {
-            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
            }
           }
          },
@@ -2663,7 +2659,7 @@
                "conversationSection": "HighQuality"
               },
               "timelinesDetails": {
-               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
               }
              },
              "element": "tweet"
@@ -2681,7 +2677,7 @@
                  "result": {
                   "__typename": "User",
                   "action_counts": {
-                   "favorites_count": 5458
+                   "favorites_count": 5462
                   },
                   "affiliates_highlighted_label": {},
                   "avatar": {
@@ -2741,7 +2737,7 @@
                   },
                   "relationship_counts": {
                    "followers": 975,
-                   "following": 994
+                   "following": 993
                   },
                   "relationship_perspectives": {
                    "blocked_by": false,
@@ -2756,8 +2752,8 @@
                   "super_followed_by": false,
                   "super_following": false,
                   "tweet_counts": {
-                   "media_tweets": 1253,
-                   "tweets": 6189
+                   "media_tweets": 1255,
+                   "tweets": 6200
                   },
                   "verification": {
                    "verified": false
@@ -2965,7 +2961,7 @@
                "rest_id": "2082855358746292484",
                "unmention_data": {},
                "views": {
-                "count": "177340",
+                "count": "177342",
                 "state": "EnabledWithCount"
                }
               }
@@ -2984,7 +2980,7 @@
          }
         },
         "entryId": "conversationthread-2082855358746292484",
-        "sortIndex": "2134351692802555834"
+        "sortIndex": "2136819679463735226"
        },
        {
         "content": {
@@ -2996,7 +2992,7 @@
             "conversationSection": "HighQuality"
            },
            "timelinesDetails": {
-            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
            }
           }
          },
@@ -3013,7 +3009,7 @@
                "conversationSection": "HighQuality"
               },
               "timelinesDetails": {
-               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
               }
              },
              "element": "tweet"
@@ -3031,7 +3027,7 @@
                  "result": {
                   "__typename": "User",
                   "action_counts": {
-                   "favorites_count": 1751
+                   "favorites_count": 1752
                   },
                   "affiliates_highlighted_label": {},
                   "avatar": {
@@ -3082,7 +3078,7 @@
                    "translator_type": "none"
                   },
                   "relationship_counts": {
-                   "followers": 1035,
+                   "followers": 1033,
                    "following": 839
                   },
                   "relationship_perspectives": {
@@ -3098,8 +3094,8 @@
                   "super_followed_by": false,
                   "super_following": false,
                   "tweet_counts": {
-                   "media_tweets": 1591,
-                   "tweets": 4142
+                   "media_tweets": 1593,
+                   "tweets": 4144
                   },
                   "verification": {
                    "verified": false
@@ -3443,7 +3439,7 @@
                   }
                  ]
                 },
-                "favorite_count": 8056,
+                "favorite_count": 8051,
                 "favorited": false,
                 "full_text": "@UEFA Congrats to this guy for bringing Europe together....... against him https://t.co/PpIVuZD4jN",
                 "id_str": "2082869207268466931",
@@ -3464,9 +3460,10 @@
                 "eligibility": "IneligibleNotVerified"
                },
                "rest_id": "2082869207268466931",
+               "source": "<a href=\"http://twitter.com/download/android\" rel=\"nofollow\">Twitter for Android</a>",
                "unmention_data": {},
                "views": {
-                "count": "137637",
+                "count": "137639",
                 "state": "EnabledWithCount"
                }
               }
@@ -3485,7 +3482,7 @@
          }
         },
         "entryId": "conversationthread-2082869207268466931",
-        "sortIndex": "2134351692802555824"
+        "sortIndex": "2136819679463735216"
        },
        {
         "content": {
@@ -3497,7 +3494,7 @@
             "conversationSection": "HighQuality"
            },
            "timelinesDetails": {
-            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
            }
           }
          },
@@ -3514,7 +3511,7 @@
                "conversationSection": "HighQuality"
               },
               "timelinesDetails": {
-               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
               }
              },
              "element": "tweet"
@@ -3532,7 +3529,7 @@
                  "result": {
                   "__typename": "User",
                   "action_counts": {
-                   "favorites_count": 45075
+                   "favorites_count": 46259
                   },
                   "affiliates_highlighted_label": {},
                   "avatar": {
@@ -3580,8 +3577,8 @@
                    "translator_type": "none"
                   },
                   "relationship_counts": {
-                   "followers": 392,
-                   "following": 998
+                   "followers": 394,
+                   "following": 999
                   },
                   "relationship_perspectives": {
                    "blocked_by": false,
@@ -3596,8 +3593,8 @@
                   "super_followed_by": false,
                   "super_following": false,
                   "tweet_counts": {
-                   "media_tweets": 4009,
-                   "tweets": 22926
+                   "media_tweets": 4087,
+                   "tweets": 23327
                   },
                   "verification": {
                    "verified": false
@@ -3791,7 +3788,7 @@
                   }
                  ]
                 },
-                "favorite_count": 3153,
+                "favorite_count": 3152,
                 "favorited": false,
                 "full_text": "@UEFA @FansAgainstVAR_ 🚨 Papa NewGuinea after beating @SanMarino_FA in the World Cup final in 2030!\n\n*only two teams entered https://t.co/DszHiSQPi7",
                 "id_str": "2082873048999330297",
@@ -3814,7 +3811,7 @@
                "rest_id": "2082873048999330297",
                "unmention_data": {},
                "views": {
-                "count": "136722",
+                "count": "136723",
                 "state": "EnabledWithCount"
                }
               }
@@ -3833,7 +3830,7 @@
          }
         },
         "entryId": "conversationthread-2082873048999330297",
-        "sortIndex": "2134351692802555814"
+        "sortIndex": "2136819679463735206"
        },
        {
         "content": {
@@ -3845,7 +3842,7 @@
             "conversationSection": "HighQuality"
            },
            "timelinesDetails": {
-            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
            }
           }
          },
@@ -3862,7 +3859,7 @@
                "conversationSection": "HighQuality"
               },
               "timelinesDetails": {
-               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
               }
              },
              "element": "tweet"
@@ -3880,18 +3877,18 @@
                  "result": {
                   "__typename": "User",
                   "action_counts": {
-                   "favorites_count": 25594
+                   "favorites_count": 25830
                   },
                   "affiliates_highlighted_label": {},
                   "avatar": {
-                   "image_url": "https://pbs.twimg.com/profile_images/2133100916974690304/xZpXHmFI_normal.jpg"
+                   "image_url": "https://pbs.twimg.com/profile_images/2136475203769147392/elPyqSCo_normal.jpg"
                   },
                   "banner": {
-                   "image_url": "https://pbs.twimg.com/profile_banners/1408665890045022209/1797439890"
+                   "image_url": ""
                   },
                   "core": {
                    "created_at": "Sat Jun 26 05:58:26 +0000 2021",
-                   "name": "S C O F I E L D",
+                   "name": "BAGWELL",
                    "screen_name": "ScofieldSteven2"
                   },
                   "follow_request_sent": false,
@@ -3899,7 +3896,7 @@
                   "id": "VXNlcjoxNDA4NjY1ODkwMDQ1MDIyMjA5",
                   "is_blue_verified": false,
                   "location": {
-                   "location": "Bayelsa, Nigeria"
+                   "location": ""
                   },
                   "media_permissions": {
                    "can_media_tag": true
@@ -3918,12 +3915,11 @@
                    "protected": false
                   },
                   "profile_bio": {
-                   "description": "Bsc. Computer Science, a Teacher, @Chelseafc 💙 @burnaboy 🦍 @KAKA 🐐 Jose Mourinho Stan 💯 4th account 😞",
+                   "description": "",
                    "entities": {
                     "description": {}
                    }
                   },
-                  "profile_description_language": "en",
                   "profile_image_shape": "Circle",
                   "profile_metadata": {
                    "profile_interstitial_type": ""
@@ -3932,8 +3928,8 @@
                    "translator_type": "none"
                   },
                   "relationship_counts": {
-                   "followers": 1930,
-                   "following": 1718
+                   "followers": 1933,
+                   "following": 1741
                   },
                   "relationship_perspectives": {
                    "blocked_by": false,
@@ -3948,8 +3944,8 @@
                   "super_followed_by": false,
                   "super_following": false,
                   "tweet_counts": {
-                   "media_tweets": 1392,
-                   "tweets": 20928
+                   "media_tweets": 1401,
+                   "tweets": 21112
                   },
                   "verification": {
                    "verified": false
@@ -4134,7 +4130,7 @@
                   }
                  ]
                 },
-                "favorite_count": 2554,
+                "favorite_count": 2556,
                 "favorited": false,
                 "full_text": "@UEFA @Erhauyi5 CAF somewhere waiting for their $40m https://t.co/l4IoFfPjrJ",
                 "id_str": "2082860545334456362",
@@ -4157,7 +4153,7 @@
                "rest_id": "2082860545334456362",
                "unmention_data": {},
                "views": {
-                "count": "138868",
+                "count": "138870",
                 "state": "EnabledWithCount"
                }
               }
@@ -4176,7 +4172,7 @@
          }
         },
         "entryId": "conversationthread-2082860545334456362",
-        "sortIndex": "2134351692802555804"
+        "sortIndex": "2136819679463735196"
        },
        {
         "content": {
@@ -4188,7 +4184,7 @@
             "conversationSection": "HighQuality"
            },
            "timelinesDetails": {
-            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
            }
           }
          },
@@ -4205,7 +4201,7 @@
                "conversationSection": "HighQuality"
               },
               "timelinesDetails": {
-               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
               }
              },
              "element": "tweet"
@@ -4223,7 +4219,7 @@
                  "result": {
                   "__typename": "User",
                   "action_counts": {
-                   "favorites_count": 37456
+                   "favorites_count": 37909
                   },
                   "affiliates_highlighted_label": {},
                   "avatar": {
@@ -4271,8 +4267,8 @@
                    "translator_type": "none"
                   },
                   "relationship_counts": {
-                   "followers": 9234,
-                   "following": 2925
+                   "followers": 9938,
+                   "following": 3260
                   },
                   "relationship_perspectives": {
                    "blocked_by": false,
@@ -4287,8 +4283,8 @@
                   "super_followed_by": false,
                   "super_following": false,
                   "tweet_counts": {
-                   "media_tweets": 1145,
-                   "tweets": 23996
+                   "media_tweets": 1186,
+                   "tweets": 24468
                   },
                   "verification": {
                    "verified": false
@@ -4549,9 +4545,10 @@
                 "eligibility": "IneligibleNotVerified"
                },
                "rest_id": "2082862201463886090",
+               "source": "<a href=\"http://twitter.com/download/android\" rel=\"nofollow\">Twitter for Android</a>",
                "unmention_data": {},
                "views": {
-                "count": "106522",
+                "count": "106523",
                 "state": "EnabledWithCount"
                }
               }
@@ -4570,7 +4567,7 @@
          }
         },
         "entryId": "conversationthread-2082862201463886090",
-        "sortIndex": "2134351692802555794"
+        "sortIndex": "2136819679463735186"
        },
        {
         "content": {
@@ -4582,7 +4579,7 @@
             "conversationSection": "HighQuality"
            },
            "timelinesDetails": {
-            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
            }
           }
          },
@@ -4599,7 +4596,7 @@
                "conversationSection": "HighQuality"
               },
               "timelinesDetails": {
-               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
               }
              },
              "element": "tweet"
@@ -4620,7 +4617,7 @@
                  "result": {
                   "__typename": "User",
                   "action_counts": {
-                   "favorites_count": 35199
+                   "favorites_count": 35237
                   },
                   "affiliates_highlighted_label": {},
                   "avatar": {
@@ -4681,8 +4678,8 @@
                    "translator_type": "none"
                   },
                   "relationship_counts": {
-                   "followers": 155847,
-                   "following": 131
+                   "followers": 155896,
+                   "following": 128
                   },
                   "relationship_perspectives": {
                    "blocked_by": false,
@@ -4697,8 +4694,8 @@
                   "super_followed_by": false,
                   "super_following": false,
                   "tweet_counts": {
-                   "media_tweets": 10302,
-                   "tweets": 23106
+                   "media_tweets": 10314,
+                   "tweets": 23118
                   },
                   "verification": {
                    "verified": false
@@ -4801,7 +4798,7 @@
                     "result": {
                      "__typename": "User",
                      "action_counts": {
-                      "favorites_count": 17098
+                      "favorites_count": 17097
                      },
                      "affiliates_highlighted_label": {},
                      "avatar": {
@@ -4975,7 +4972,7 @@
                     "result": {
                      "__typename": "User",
                      "action_counts": {
-                      "favorites_count": 17098
+                      "favorites_count": 17097
                      },
                      "affiliates_highlighted_label": {},
                      "avatar": {
@@ -5082,7 +5079,7 @@
                   }
                  ]
                 },
-                "favorite_count": 2182,
+                "favorite_count": 2180,
                 "favorited": false,
                 "full_text": "@UEFA La UEFA llegando a salvar el fútbol: https://t.co/oJUVlAnni9",
                 "id_str": "2082863579112394767",
@@ -5105,7 +5102,7 @@
                "rest_id": "2082863579112394767",
                "unmention_data": {},
                "views": {
-                "count": "27657",
+                "count": "27664",
                 "state": "EnabledWithCount"
                }
               }
@@ -5124,7 +5121,7 @@
          }
         },
         "entryId": "conversationthread-2082863579112394767",
-        "sortIndex": "2134351692802555784"
+        "sortIndex": "2136819679463735176"
        },
        {
         "content": {
@@ -5136,7 +5133,7 @@
             "conversationSection": "HighQuality"
            },
            "timelinesDetails": {
-            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
            }
           }
          },
@@ -5153,7 +5150,7 @@
                "conversationSection": "HighQuality"
               },
               "timelinesDetails": {
-               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
               }
              },
              "element": "tweet"
@@ -5171,7 +5168,7 @@
                  "result": {
                   "__typename": "User",
                   "action_counts": {
-                   "favorites_count": 30537
+                   "favorites_count": 30741
                   },
                   "affiliates_highlighted_label": {},
                   "avatar": {
@@ -5244,7 +5241,7 @@
                    "translator_type": "none"
                   },
                   "relationship_counts": {
-                   "followers": 1196,
+                   "followers": 1191,
                    "following": 506
                   },
                   "relationship_perspectives": {
@@ -5260,8 +5257,8 @@
                   "super_followed_by": false,
                   "super_following": false,
                   "tweet_counts": {
-                   "media_tweets": 16413,
-                   "tweets": 36534
+                   "media_tweets": 16442,
+                   "tweets": 36638
                   },
                   "verification": {
                    "verified": false
@@ -5501,7 +5498,7 @@
                   }
                  ]
                 },
-                "favorite_count": 2228,
+                "favorite_count": 2226,
                 "favorited": false,
                 "full_text": "@UEFA Inbecile Infantino better step down. \nWe have already seen too many of his moronic ideas. https://t.co/oUZSAXRUEz",
                 "id_str": "2082857728536359391",
@@ -5524,7 +5521,7 @@
                "rest_id": "2082857728536359391",
                "unmention_data": {},
                "views": {
-                "count": "56424",
+                "count": "56425",
                 "state": "EnabledWithCount"
                }
               }
@@ -5543,7 +5540,7 @@
          }
         },
         "entryId": "conversationthread-2082857728536359391",
-        "sortIndex": "2134351692802555774"
+        "sortIndex": "2136819679463735166"
        },
        {
         "content": {
@@ -5555,7 +5552,7 @@
             "conversationSection": "HighQuality"
            },
            "timelinesDetails": {
-            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
            }
           }
          },
@@ -5572,7 +5569,7 @@
                "conversationSection": "HighQuality"
               },
               "timelinesDetails": {
-               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
               }
              },
              "element": "tweet"
@@ -5590,7 +5587,7 @@
                  "result": {
                   "__typename": "User",
                   "action_counts": {
-                   "favorites_count": 61460
+                   "favorites_count": 61512
                   },
                   "affiliates_highlighted_label": {},
                   "avatar": {
@@ -5641,8 +5638,8 @@
                    "translator_type": "none"
                   },
                   "relationship_counts": {
-                   "followers": 14799,
-                   "following": 8268
+                   "followers": 14792,
+                   "following": 8265
                   },
                   "relationship_perspectives": {
                    "blocked_by": false,
@@ -5657,8 +5654,8 @@
                   "super_followed_by": false,
                   "super_following": false,
                   "tweet_counts": {
-                   "media_tweets": 3052,
-                   "tweets": 58415
+                   "media_tweets": 3056,
+                   "tweets": 58487
                   },
                   "verification": {
                    "verified": false
@@ -5907,7 +5904,7 @@
                   }
                  ]
                 },
-                "favorite_count": 2005,
+                "favorite_count": 2000,
                 "favorited": false,
                 "full_text": "@UEFA @BashirAhmaad UEFA knows FIFA could bribe its way into getting its demands approved if it came down to a vote. That’s why they dropped this disclaimer. I love this. https://t.co/5wjoBUuy6U",
                 "id_str": "2082868246688989377",
@@ -5928,9 +5925,10 @@
                 "eligibility": "IneligibleNotVerified"
                },
                "rest_id": "2082868246688989377",
+               "source": "<a href=\"http://twitter.com/download/iphone\" rel=\"nofollow\">Twitter for iPhone</a>",
                "unmention_data": {},
                "views": {
-                "count": "73751",
+                "count": "73752",
                 "state": "EnabledWithCount"
                }
               }
@@ -5949,7 +5947,7 @@
          }
         },
         "entryId": "conversationthread-2082868246688989377",
-        "sortIndex": "2134351692802555764"
+        "sortIndex": "2136819679463735156"
        },
        {
         "content": {
@@ -5961,7 +5959,7 @@
             "conversationSection": "HighQuality"
            },
            "timelinesDetails": {
-            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
            }
           }
          },
@@ -5978,7 +5976,7 @@
                "conversationSection": "HighQuality"
               },
               "timelinesDetails": {
-               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
               }
              },
              "element": "tweet"
@@ -6295,7 +6293,7 @@
                "rest_id": "2082871053399777412",
                "unmention_data": {},
                "views": {
-                "count": "51232",
+                "count": "51234",
                 "state": "EnabledWithCount"
                }
               }
@@ -6314,7 +6312,7 @@
          }
         },
         "entryId": "conversationthread-2082871053399777412",
-        "sortIndex": "2134351692802555754"
+        "sortIndex": "2136819679463735146"
        },
        {
         "content": {
@@ -6326,7 +6324,7 @@
             "conversationSection": "HighQuality"
            },
            "timelinesDetails": {
-            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
            }
           }
          },
@@ -6343,7 +6341,7 @@
                "conversationSection": "HighQuality"
               },
               "timelinesDetails": {
-               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
               }
              },
              "element": "tweet"
@@ -6361,11 +6359,11 @@
                  "result": {
                   "__typename": "User",
                   "action_counts": {
-                   "favorites_count": 134471
+                   "favorites_count": 135235
                   },
                   "affiliates_highlighted_label": {},
                   "avatar": {
-                   "image_url": "https://pbs.twimg.com/profile_images/2124118366960934912/0t4gFcNK_normal.jpg"
+                   "image_url": "https://pbs.twimg.com/profile_images/2136658794964791296/pgimXDm9_normal.jpg"
                   },
                   "banner": {
                    "image_url": "https://pbs.twimg.com/profile_banners/98189473/1584301218"
@@ -6391,7 +6389,7 @@
                   "parody_commentary_fan_label": "None",
                   "pinned_items": {
                    "tweet_ids_str": [
-                    "2133629423559807015"
+                    "2135861786607747237"
                    ]
                   },
                   "possibly_sensitive": false,
@@ -6413,8 +6411,8 @@
                    "translator_type": "none"
                   },
                   "relationship_counts": {
-                   "followers": 28060,
-                   "following": 13284
+                   "followers": 28399,
+                   "following": 13277
                   },
                   "relationship_perspectives": {
                    "blocked_by": false,
@@ -6429,8 +6427,8 @@
                   "super_followed_by": false,
                   "super_following": false,
                   "tweet_counts": {
-                   "media_tweets": 13658,
-                   "tweets": 69065
+                   "media_tweets": 13722,
+                   "tweets": 69352
                   },
                   "verification": {
                    "verified": false
@@ -6606,7 +6604,7 @@
                   }
                  ]
                 },
-                "favorite_count": 1792,
+                "favorite_count": 1793,
                 "favorited": false,
                 "full_text": "@UEFA From football fans around the world....\nTHANK YOU https://t.co/txbB2PbJvG",
                 "id_str": "2082860260285706651",
@@ -6629,7 +6627,7 @@
                "rest_id": "2082860260285706651",
                "unmention_data": {},
                "views": {
-                "count": "64934",
+                "count": "64935",
                 "state": "EnabledWithCount"
                }
               }
@@ -6648,7 +6646,7 @@
          }
         },
         "entryId": "conversationthread-2082860260285706651",
-        "sortIndex": "2134351692802555744"
+        "sortIndex": "2136819679463735136"
        },
        {
         "content": {
@@ -6660,7 +6658,7 @@
             "conversationSection": "HighQuality"
            },
            "timelinesDetails": {
-            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
            }
           }
          },
@@ -6677,7 +6675,7 @@
                "conversationSection": "HighQuality"
               },
               "timelinesDetails": {
-               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
               }
              },
              "element": "tweet"
@@ -6695,7 +6693,7 @@
                  "result": {
                   "__typename": "User",
                   "action_counts": {
-                   "favorites_count": 5101
+                   "favorites_count": 5108
                   },
                   "affiliates_highlighted_label": {},
                   "avatar": {
@@ -6743,7 +6741,7 @@
                    "translator_type": "none"
                   },
                   "relationship_counts": {
-                   "followers": 383,
+                   "followers": 382,
                    "following": 503
                   },
                   "relationship_perspectives": {
@@ -6760,7 +6758,7 @@
                   "super_following": false,
                   "tweet_counts": {
                    "media_tweets": 258,
-                   "tweets": 3426
+                   "tweets": 3430
                   },
                   "verification": {
                    "verified": false
@@ -6817,7 +6815,7 @@
                   }
                  ]
                 },
-                "favorite_count": 1320,
+                "favorite_count": 1318,
                 "favorited": false,
                 "full_text": "@UEFA @JBCOYS99 I don't want to pay $1000+ for a ticket, at the stadium a pretzel is $16, a hot dog $18, a bottle of water $8, a beer is $20.\n\nI don't want \"refreshment breaks\", I don't want a half-hour halftime show, I don't want to see Justin Bieber's corpse and a rejuvenated Tom Cruise. I",
                 "id_str": "2082878567122080015",
@@ -6854,7 +6852,7 @@
                "rest_id": "2082878567122080015",
                "unmention_data": {},
                "views": {
-                "count": "119908",
+                "count": "119910",
                 "state": "EnabledWithCount"
                }
               }
@@ -6873,7 +6871,7 @@
          }
         },
         "entryId": "conversationthread-2082878567122080015",
-        "sortIndex": "2134351692802555734"
+        "sortIndex": "2136819679463735126"
        },
        {
         "content": {
@@ -6885,7 +6883,7 @@
             "conversationSection": "HighQuality"
            },
            "timelinesDetails": {
-            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
            }
           }
          },
@@ -6902,7 +6900,7 @@
                "conversationSection": "HighQuality"
               },
               "timelinesDetails": {
-               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
               }
              },
              "element": "tweet"
@@ -6920,7 +6918,7 @@
                  "result": {
                   "__typename": "User",
                   "action_counts": {
-                   "favorites_count": 90221
+                   "favorites_count": 90388
                   },
                   "affiliates_highlighted_label": {},
                   "avatar": {
@@ -6996,7 +6994,7 @@
                    "translator_type": "regular"
                   },
                   "relationship_counts": {
-                   "followers": 3202,
+                   "followers": 3203,
                    "following": 421
                   },
                   "relationship_perspectives": {
@@ -7012,8 +7010,8 @@
                   "super_followed_by": false,
                   "super_following": false,
                   "tweet_counts": {
-                   "media_tweets": 7495,
-                   "tweets": 57478
+                   "media_tweets": 7498,
+                   "tweets": 57502
                   },
                   "verification": {
                    "verified": false
@@ -7357,7 +7355,7 @@
                   }
                  ]
                 },
-                "favorite_count": 1416,
+                "favorite_count": 1418,
                 "favorited": false,
                 "full_text": "@UEFA Ceferin saved football twice! 👑 https://t.co/kQr5HiBw2U",
                 "id_str": "2082862022719312055",
@@ -7380,7 +7378,7 @@
                "rest_id": "2082862022719312055",
                "unmention_data": {},
                "views": {
-                "count": "72324",
+                "count": "72333",
                 "state": "EnabledWithCount"
                }
               }
@@ -7399,7 +7397,7 @@
          }
         },
         "entryId": "conversationthread-2082862022719312055",
-        "sortIndex": "2134351692802555724"
+        "sortIndex": "2136819679463735116"
        },
        {
         "content": {
@@ -7411,7 +7409,7 @@
             "conversationSection": "HighQuality"
            },
            "timelinesDetails": {
-            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
            }
           }
          },
@@ -7428,7 +7426,7 @@
                "conversationSection": "HighQuality"
               },
               "timelinesDetails": {
-               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
               }
              },
              "element": "tweet"
@@ -7446,7 +7444,7 @@
                  "result": {
                   "__typename": "User",
                   "action_counts": {
-                   "favorites_count": 7229
+                   "favorites_count": 7343
                   },
                   "affiliates_highlighted_label": {},
                   "avatar": {
@@ -7511,7 +7509,7 @@
                    "translator_type": "none"
                   },
                   "relationship_counts": {
-                   "followers": 58,
+                   "followers": 57,
                    "following": 32
                   },
                   "relationship_perspectives": {
@@ -7528,7 +7526,7 @@
                   "super_following": false,
                   "tweet_counts": {
                    "media_tweets": 309,
-                   "tweets": 1484
+                   "tweets": 1504
                   },
                   "verification": {
                    "verified": false
@@ -7830,7 +7828,7 @@
                   }
                  ]
                 },
-                "favorite_count": 1259,
+                "favorite_count": 1257,
                 "favorited": false,
                 "full_text": "@UEFA https://t.co/MKOzYnn3YN",
                 "id_str": "2082872468214038943",
@@ -7853,7 +7851,7 @@
                "rest_id": "2082872468214038943",
                "unmention_data": {},
                "views": {
-                "count": "45685",
+                "count": "45686",
                 "state": "EnabledWithCount"
                }
               }
@@ -7872,7 +7870,7 @@
          }
         },
         "entryId": "conversationthread-2082872468214038943",
-        "sortIndex": "2134351692802555714"
+        "sortIndex": "2136819679463735106"
        },
        {
         "content": {
@@ -7884,7 +7882,7 @@
             "conversationSection": "HighQuality"
            },
            "timelinesDetails": {
-            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
            }
           }
          },
@@ -7901,7 +7899,7 @@
                "conversationSection": "HighQuality"
               },
               "timelinesDetails": {
-               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
               }
              },
              "element": "tweet"
@@ -7919,7 +7917,7 @@
                  "result": {
                   "__typename": "User",
                   "action_counts": {
-                   "favorites_count": 1505
+                   "favorites_count": 1504
                   },
                   "affiliates_highlighted_label": {},
                   "avatar": {
@@ -7970,7 +7968,7 @@
                    "translator_type": "none"
                   },
                   "relationship_counts": {
-                   "followers": 15,
+                   "followers": 14,
                    "following": 110
                   },
                   "relationship_perspectives": {
@@ -8035,7 +8033,7 @@
                   }
                  ]
                 },
-                "favorite_count": 1119,
+                "favorite_count": 1121,
                 "favorited": false,
                 "full_text": "@UEFA Brilliant.  Well done UEFA, and well done all 55 associations - that is quite some thing for them all to agree!",
                 "id_str": "2082859437803352518",
@@ -8075,7 +8073,7 @@
          }
         },
         "entryId": "conversationthread-2082859437803352518",
-        "sortIndex": "2134351692802555704"
+        "sortIndex": "2136819679463735096"
        },
        {
         "content": {
@@ -8087,7 +8085,7 @@
             "conversationSection": "HighQuality"
            },
            "timelinesDetails": {
-            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
            }
           }
          },
@@ -8104,7 +8102,7 @@
                "conversationSection": "HighQuality"
               },
               "timelinesDetails": {
-               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
               }
              },
              "element": "tweet"
@@ -8122,7 +8120,7 @@
                  "result": {
                   "__typename": "User",
                   "action_counts": {
-                   "favorites_count": 46599
+                   "favorites_count": 46719
                   },
                   "affiliates_highlighted_label": {},
                   "avatar": {
@@ -8186,8 +8184,8 @@
                    "translator_type": "none"
                   },
                   "relationship_counts": {
-                   "followers": 890728,
-                   "following": 2645
+                   "followers": 890901,
+                   "following": 2660
                   },
                   "relationship_perspectives": {
                    "blocked_by": false,
@@ -8202,8 +8200,8 @@
                   "super_followed_by": false,
                   "super_following": false,
                   "tweet_counts": {
-                   "media_tweets": 5491,
-                   "tweets": 146564
+                   "media_tweets": 5504,
+                   "tweets": 146727
                   },
                   "verification": {
                    "verified": false
@@ -8260,7 +8258,7 @@
                   }
                  ]
                 },
-                "favorite_count": 895,
+                "favorite_count": 896,
                 "favorited": false,
                 "full_text": "@UEFA @donaldcclarke Excellent statement",
                 "id_str": "2082870066220282218",
@@ -8300,7 +8298,7 @@
          }
         },
         "entryId": "conversationthread-2082870066220282218",
-        "sortIndex": "2134351692802555694"
+        "sortIndex": "2136819679463735086"
        },
        {
         "content": {
@@ -8312,7 +8310,7 @@
             "conversationSection": "HighQuality"
            },
            "timelinesDetails": {
-            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
            }
           }
          },
@@ -8329,7 +8327,7 @@
                "conversationSection": "HighQuality"
               },
               "timelinesDetails": {
-               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
               }
              },
              "element": "tweet"
@@ -8347,7 +8345,7 @@
                  "result": {
                   "__typename": "User",
                   "action_counts": {
-                   "favorites_count": 24397
+                   "favorites_count": 24673
                   },
                   "affiliates_highlighted_label": {},
                   "avatar": {
@@ -8395,8 +8393,8 @@
                    "translator_type": "none"
                   },
                   "relationship_counts": {
-                   "followers": 320,
-                   "following": 513
+                   "followers": 315,
+                   "following": 512
                   },
                   "relationship_perspectives": {
                    "blocked_by": false,
@@ -8412,7 +8410,7 @@
                   "super_following": false,
                   "tweet_counts": {
                    "media_tweets": 666,
-                   "tweets": 11461
+                   "tweets": 11544
                   },
                   "verification": {
                    "verified": false
@@ -8694,7 +8692,7 @@
          }
         },
         "entryId": "conversationthread-2082876757443502250",
-        "sortIndex": "2134351692802555684"
+        "sortIndex": "2136819679463735076"
        },
        {
         "content": {
@@ -8706,7 +8704,7 @@
             "conversationSection": "HighQuality"
            },
            "timelinesDetails": {
-            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
            }
           }
          },
@@ -8723,7 +8721,7 @@
                "conversationSection": "HighQuality"
               },
               "timelinesDetails": {
-               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
               }
              },
              "element": "tweet"
@@ -8741,7 +8739,7 @@
                  "result": {
                   "__typename": "User",
                   "action_counts": {
-                   "favorites_count": 11935
+                   "favorites_count": 11954
                   },
                   "affiliates_highlighted_label": {},
                   "avatar": {
@@ -8789,8 +8787,8 @@
                    "translator_type": "regular"
                   },
                   "relationship_counts": {
-                   "followers": 1982,
-                   "following": 556
+                   "followers": 1979,
+                   "following": 555
                   },
                   "relationship_perspectives": {
                    "blocked_by": false,
@@ -8805,8 +8803,8 @@
                   "super_followed_by": false,
                   "super_following": false,
                   "tweet_counts": {
-                   "media_tweets": 7557,
-                   "tweets": 216416
+                   "media_tweets": 7560,
+                   "tweets": 216582
                   },
                   "verification": {
                    "verified": false
@@ -8854,7 +8852,7 @@
                   }
                  ]
                 },
-                "favorite_count": 852,
+                "favorite_count": 855,
                 "favorited": false,
                 "full_text": "@UEFA Gianni Infantino OUT. There’s no other way. \n\nHe’s a rat for trump \n\nA money-hungry stooge set to ruin the beautiful game \n\nNever thought that someone can be worse than SEPP-BLATTER in my life \n\nWe need him out since yesterday",
                 "id_str": "2082857108148556022",
@@ -8894,7 +8892,7 @@
          }
         },
         "entryId": "conversationthread-2082857108148556022",
-        "sortIndex": "2134351692802555674"
+        "sortIndex": "2136819679463735066"
        },
        {
         "content": {
@@ -8906,7 +8904,7 @@
             "conversationSection": "HighQuality"
            },
            "timelinesDetails": {
-            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
            }
           }
          },
@@ -8923,7 +8921,7 @@
                "conversationSection": "HighQuality"
               },
               "timelinesDetails": {
-               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
               }
              },
              "element": "tweet"
@@ -8941,7 +8939,7 @@
                  "result": {
                   "__typename": "User",
                   "action_counts": {
-                   "favorites_count": 165895
+                   "favorites_count": 166495
                   },
                   "affiliates_highlighted_label": {},
                   "avatar": {
@@ -9002,8 +9000,8 @@
                    "translator_type": "none"
                   },
                   "relationship_counts": {
-                   "followers": 167256,
-                   "following": 7559
+                   "followers": 168045,
+                   "following": 7563
                   },
                   "relationship_perspectives": {
                    "blocked_by": false,
@@ -9018,8 +9016,8 @@
                   "super_followed_by": false,
                   "super_following": false,
                   "tweet_counts": {
-                   "media_tweets": 17020,
-                   "tweets": 82655
+                   "media_tweets": 17119,
+                   "tweets": 82903
                   },
                   "verification": {
                    "verified": false
@@ -9107,7 +9105,7 @@
          }
         },
         "entryId": "conversationthread-2082912764385808389",
-        "sortIndex": "2134351692802555664"
+        "sortIndex": "2136819679463735056"
        },
        {
         "content": {
@@ -9119,7 +9117,7 @@
             "conversationSection": "HighQuality"
            },
            "timelinesDetails": {
-            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
            }
           }
          },
@@ -9136,7 +9134,7 @@
                "conversationSection": "HighQuality"
               },
               "timelinesDetails": {
-               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
               }
              },
              "element": "tweet"
@@ -9154,7 +9152,7 @@
                  "result": {
                   "__typename": "User",
                   "action_counts": {
-                   "favorites_count": 6689
+                   "favorites_count": 6688
                   },
                   "affiliates_highlighted_label": {},
                   "avatar": {
@@ -9202,8 +9200,8 @@
                    "translator_type": "none"
                   },
                   "relationship_counts": {
-                   "followers": 2085,
-                   "following": 2197
+                   "followers": 2080,
+                   "following": 2191
                   },
                   "relationship_perspectives": {
                    "blocked_by": false,
@@ -9323,7 +9321,7 @@
          }
         },
         "entryId": "conversationthread-2082867679749386481",
-        "sortIndex": "2134351692802555654"
+        "sortIndex": "2136819679463735046"
        },
        {
         "content": {
@@ -9335,7 +9333,7 @@
             "conversationSection": "HighQuality"
            },
            "timelinesDetails": {
-            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
            }
           }
          },
@@ -9352,7 +9350,7 @@
                "conversationSection": "HighQuality"
               },
               "timelinesDetails": {
-               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
               }
              },
              "element": "tweet"
@@ -9370,7 +9368,7 @@
                  "result": {
                   "__typename": "User",
                   "action_counts": {
-                   "favorites_count": 120833
+                   "favorites_count": 120898
                   },
                   "affiliates_highlighted_label": {},
                   "avatar": {
@@ -9398,7 +9396,11 @@
                    "notifications_enabled": false
                   },
                   "parody_commentary_fan_label": "None",
-                  "pinned_items": {},
+                  "pinned_items": {
+                   "tweet_ids_str": [
+                    "2135852739435401503"
+                   ]
+                  },
                   "possibly_sensitive": false,
                   "privacy": {
                    "protected": false
@@ -9423,8 +9425,8 @@
                    "translator_type": "none"
                   },
                   "relationship_counts": {
-                   "followers": 408314,
-                   "following": 670
+                   "followers": 408447,
+                   "following": 672
                   },
                   "relationship_perspectives": {
                    "blocked_by": false,
@@ -9439,8 +9441,8 @@
                   "super_followed_by": false,
                   "super_following": false,
                   "tweet_counts": {
-                   "media_tweets": 16830,
-                   "tweets": 71956
+                   "media_tweets": 16877,
+                   "tweets": 72110
                   },
                   "verification": {
                    "verified": false
@@ -9537,7 +9539,7 @@
          }
         },
         "entryId": "conversationthread-2082860282100015549",
-        "sortIndex": "2134351692802555644"
+        "sortIndex": "2136819679463735036"
        },
        {
         "content": {
@@ -9549,7 +9551,7 @@
             "conversationSection": "HighQuality"
            },
            "timelinesDetails": {
-            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
            }
           }
          },
@@ -9566,7 +9568,7 @@
                "conversationSection": "HighQuality"
               },
               "timelinesDetails": {
-               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
               }
              },
              "element": "tweet"
@@ -9656,8 +9658,8 @@
                    "translator_type": "none"
                   },
                   "relationship_counts": {
-                   "followers": 110158,
-                   "following": 934
+                   "followers": 110182,
+                   "following": 936
                   },
                   "relationship_perspectives": {
                    "blocked_by": false,
@@ -9672,8 +9674,8 @@
                   "super_followed_by": false,
                   "super_following": false,
                   "tweet_counts": {
-                   "media_tweets": 18789,
-                   "tweets": 107334
+                   "media_tweets": 18794,
+                   "tweets": 107353
                   },
                   "verification": {
                    "verified": false
@@ -9771,7 +9773,7 @@
                "rest_id": "2082861747254296626",
                "unmention_data": {},
                "views": {
-                "count": "204066",
+                "count": "204071",
                 "state": "EnabledWithCount"
                }
               }
@@ -9790,7 +9792,7 @@
          }
         },
         "entryId": "conversationthread-2082861747254296626",
-        "sortIndex": "2134351692802555634"
+        "sortIndex": "2136819679463735026"
        },
        {
         "content": {
@@ -9802,7 +9804,7 @@
             "conversationSection": "HighQuality"
            },
            "timelinesDetails": {
-            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
            }
           }
          },
@@ -9819,7 +9821,7 @@
                "conversationSection": "HighQuality"
               },
               "timelinesDetails": {
-               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
               }
              },
              "element": "tweet"
@@ -9837,7 +9839,7 @@
                  "result": {
                   "__typename": "User",
                   "action_counts": {
-                   "favorites_count": 9347
+                   "favorites_count": 9306
                   },
                   "affiliates_highlighted_label": {},
                   "avatar": {
@@ -9889,8 +9891,8 @@
                    "translator_type": "none"
                   },
                   "relationship_counts": {
-                   "followers": 1279,
-                   "following": 890
+                   "followers": 1278,
+                   "following": 888
                   },
                   "relationship_perspectives": {
                    "blocked_by": false,
@@ -9906,7 +9908,7 @@
                   "super_following": false,
                   "tweet_counts": {
                    "media_tweets": 1443,
-                   "tweets": 5721
+                   "tweets": 5707
                   },
                   "verification": {
                    "verified": false
@@ -9954,7 +9956,7 @@
                   }
                  ]
                 },
-                "favorite_count": 595,
+                "favorite_count": 596,
                 "favorited": false,
                 "full_text": "@UEFA Cant believe there are people in this comments trolling UEFA for this. What are you even thinking ? If private investors comes to FIFA, they will 100% influence FIFA’s decisions. It will not improve football in any ways, but it will make the World Cup way worse, everything will",
                 "id_str": "2082871408519196791",
@@ -10010,7 +10012,7 @@
          }
         },
         "entryId": "conversationthread-2082871408519196791",
-        "sortIndex": "2134351692802555624"
+        "sortIndex": "2136819679463735016"
        },
        {
         "content": {
@@ -10022,7 +10024,7 @@
             "conversationSection": "HighQuality"
            },
            "timelinesDetails": {
-            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
            }
           }
          },
@@ -10039,7 +10041,7 @@
                "conversationSection": "HighQuality"
               },
               "timelinesDetails": {
-               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
               }
              },
              "element": "tweet"
@@ -10121,7 +10123,7 @@
                    "translator_type": "regular"
                   },
                   "relationship_counts": {
-                   "followers": 433251,
+                   "followers": 440310,
                    "following": 128
                   },
                   "relationship_perspectives": {
@@ -10137,8 +10139,8 @@
                   "super_followed_by": false,
                   "super_following": false,
                   "tweet_counts": {
-                   "media_tweets": 2180,
-                   "tweets": 20497
+                   "media_tweets": 2187,
+                   "tweets": 20504
                   },
                   "verification": {
                    "verified": false
@@ -10207,7 +10209,7 @@
                   }
                  ]
                 },
-                "favorite_count": 388,
+                "favorite_count": 389,
                 "favorited": false,
                 "full_text": "@UEFA @anavaleero Mira el tamaño de esos huevotes",
                 "id_str": "2082870312782160020",
@@ -10247,7 +10249,7 @@
          }
         },
         "entryId": "conversationthread-2082870312782160020",
-        "sortIndex": "2134351692802555614"
+        "sortIndex": "2136819679463735006"
        },
        {
         "content": {
@@ -10259,7 +10261,7 @@
             "conversationSection": "HighQuality"
            },
            "timelinesDetails": {
-            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
            }
           }
          },
@@ -10276,7 +10278,7 @@
                "conversationSection": "HighQuality"
               },
               "timelinesDetails": {
-               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
               }
              },
              "element": "tweet"
@@ -10294,7 +10296,7 @@
                  "result": {
                   "__typename": "User",
                   "action_counts": {
-                   "favorites_count": 30690
+                   "favorites_count": 30807
                   },
                   "affiliates_highlighted_label": {},
                   "avatar": {
@@ -10346,8 +10348,8 @@
                    "translator_type": "none"
                   },
                   "relationship_counts": {
-                   "followers": 2124,
-                   "following": 4153
+                   "followers": 2125,
+                   "following": 4159
                   },
                   "relationship_perspectives": {
                    "blocked_by": false,
@@ -10362,8 +10364,8 @@
                   "super_followed_by": false,
                   "super_following": false,
                   "tweet_counts": {
-                   "media_tweets": 2511,
-                   "tweets": 14893
+                   "media_tweets": 2519,
+                   "tweets": 14940
                   },
                   "verification": {
                    "verified": false
@@ -10581,7 +10583,7 @@
          }
         },
         "entryId": "conversationthread-2082855623549501833",
-        "sortIndex": "2134351692802555604"
+        "sortIndex": "2136819679463734996"
        },
        {
         "content": {
@@ -10593,7 +10595,7 @@
             "conversationSection": "HighQuality"
            },
            "timelinesDetails": {
-            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
            }
           }
          },
@@ -10610,7 +10612,7 @@
                "conversationSection": "HighQuality"
               },
               "timelinesDetails": {
-               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
               }
              },
              "element": "tweet"
@@ -10628,7 +10630,7 @@
                  "result": {
                   "__typename": "User",
                   "action_counts": {
-                   "favorites_count": 263008
+                   "favorites_count": 262970
                   },
                   "affiliates_highlighted_label": {},
                   "avatar": {
@@ -10693,8 +10695,8 @@
                    "translator_type": "none"
                   },
                   "relationship_counts": {
-                   "followers": 103442,
-                   "following": 5105
+                   "followers": 103393,
+                   "following": 5104
                   },
                   "relationship_perspectives": {
                    "blocked_by": false,
@@ -10710,7 +10712,7 @@
                   "super_following": false,
                   "tweet_counts": {
                    "media_tweets": 2830,
-                   "tweets": 83336
+                   "tweets": 83335
                   },
                   "verification": {
                    "verified": false
@@ -10928,7 +10930,7 @@
          }
         },
         "entryId": "conversationthread-2082867640922484912",
-        "sortIndex": "2134351692802555594"
+        "sortIndex": "2136819679463734986"
        },
        {
         "content": {
@@ -10940,7 +10942,7 @@
             "conversationSection": "HighQuality"
            },
            "timelinesDetails": {
-            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
            }
           }
          },
@@ -10957,7 +10959,7 @@
                "conversationSection": "HighQuality"
               },
               "timelinesDetails": {
-               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
               }
              },
              "element": "tweet"
@@ -10975,7 +10977,7 @@
                  "result": {
                   "__typename": "User",
                   "action_counts": {
-                   "favorites_count": 4042
+                   "favorites_count": 4048
                   },
                   "affiliates_highlighted_label": {},
                   "avatar": {
@@ -11023,8 +11025,8 @@
                    "translator_type": "none"
                   },
                   "relationship_counts": {
-                   "followers": 82388,
-                   "following": 247
+                   "followers": 82387,
+                   "following": 242
                   },
                   "relationship_perspectives": {
                    "blocked_by": false,
@@ -11039,8 +11041,8 @@
                   "super_followed_by": false,
                   "super_following": false,
                   "tweet_counts": {
-                   "media_tweets": 1136,
-                   "tweets": 5618
+                   "media_tweets": 1139,
+                   "tweets": 5638
                   },
                   "verification": {
                    "verified": false
@@ -11432,7 +11434,7 @@
          }
         },
         "entryId": "conversationthread-2082867663064187361",
-        "sortIndex": "2134351692802555584"
+        "sortIndex": "2136819679463734976"
        },
        {
         "content": {
@@ -11444,7 +11446,7 @@
             "conversationSection": "HighQuality"
            },
            "timelinesDetails": {
-            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
            }
           }
          },
@@ -11461,7 +11463,7 @@
                "conversationSection": "HighQuality"
               },
               "timelinesDetails": {
-               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
               }
              },
              "element": "tweet"
@@ -11479,7 +11481,7 @@
                  "result": {
                   "__typename": "User",
                   "action_counts": {
-                   "favorites_count": 25589
+                   "favorites_count": 25669
                   },
                   "affiliates_highlighted_label": {},
                   "avatar": {
@@ -11545,7 +11547,7 @@
                    "translator_type": "none"
                   },
                   "relationship_counts": {
-                   "followers": 86909,
+                   "followers": 86969,
                    "following": 348
                   },
                   "relationship_perspectives": {
@@ -11561,8 +11563,8 @@
                   "super_followed_by": false,
                   "super_following": false,
                   "tweet_counts": {
-                   "media_tweets": 1573,
-                   "tweets": 37989
+                   "media_tweets": 1582,
+                   "tweets": 38083
                   },
                   "verification": {
                    "verified": false
@@ -11621,7 +11623,7 @@
                 "lang": "en",
                 "quote_count": 0,
                 "reply_count": 1,
-                "retweet_count": 4,
+                "retweet_count": 3,
                 "retweeted": false,
                 "user_id_str": "1225930531"
                },
@@ -11650,7 +11652,7 @@
          }
         },
         "entryId": "conversationthread-2082875597747859810",
-        "sortIndex": "2134351692802555574"
+        "sortIndex": "2136819679463734966"
        },
        {
         "content": {
@@ -11662,7 +11664,7 @@
             "conversationSection": "HighQuality"
            },
            "timelinesDetails": {
-            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
            }
           }
          },
@@ -11679,7 +11681,7 @@
                "conversationSection": "HighQuality"
               },
               "timelinesDetails": {
-               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
               }
              },
              "element": "tweet"
@@ -11697,7 +11699,7 @@
                  "result": {
                   "__typename": "User",
                   "action_counts": {
-                   "favorites_count": 59579
+                   "favorites_count": 59620
                   },
                   "affiliates_highlighted_label": {},
                   "avatar": {
@@ -11727,7 +11729,7 @@
                   "parody_commentary_fan_label": "None",
                   "pinned_items": {
                    "tweet_ids_str": [
-                    "2134329754023264369"
+                    "2136125252513972722"
                    ]
                   },
                   "possibly_sensitive": false,
@@ -11773,8 +11775,8 @@
                    "translator_type": "none"
                   },
                   "relationship_counts": {
-                   "followers": 57056,
-                   "following": 9208
+                   "followers": 57157,
+                   "following": 9204
                   },
                   "relationship_perspectives": {
                    "blocked_by": false,
@@ -11789,8 +11791,8 @@
                   "super_followed_by": false,
                   "super_following": false,
                   "tweet_counts": {
-                   "media_tweets": 18458,
-                   "tweets": 36904
+                   "media_tweets": 18529,
+                   "tweets": 37033
                   },
                   "verification": {
                    "verified": false
@@ -11878,7 +11880,7 @@
          }
         },
         "entryId": "conversationthread-2082859915723383175",
-        "sortIndex": "2134351692802555564"
+        "sortIndex": "2136819679463734956"
        },
        {
         "content": {
@@ -11890,7 +11892,7 @@
             "conversationSection": "HighQuality"
            },
            "timelinesDetails": {
-            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
            }
           }
          },
@@ -11907,7 +11909,7 @@
                "conversationSection": "HighQuality"
               },
               "timelinesDetails": {
-               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
               }
              },
              "element": "tweet"
@@ -11925,7 +11927,7 @@
                  "result": {
                   "__typename": "User",
                   "action_counts": {
-                   "favorites_count": 3860
+                   "favorites_count": 3867
                   },
                   "affiliates_highlighted_label": {},
                   "avatar": {
@@ -11944,7 +11946,7 @@
                   "id": "VXNlcjoxMjIzMzY2NDY5NjQ5NjAwNTEy",
                   "is_blue_verified": true,
                   "location": {
-                   "location": "📊Datos 📣Aficiones "
+                   "location": "ESTADIO"
                   },
                   "media_permissions": {
                    "can_media_tag": false
@@ -11959,7 +11961,7 @@
                    "protected": false
                   },
                   "profile_bio": {
-                   "description": "📩 gradabpro@gmail.com\n\n Instagram➡️ GradaBpro \n\nTikTok➡️ GradaBproOficial",
+                   "description": "📣 Support Your Local Team\n\nInstagram ➤ GradaBpro\nTikTok ➤ GradaBproOficial",
                    "entities": {
                     "description": {},
                     "url": {
@@ -11985,8 +11987,8 @@
                    "translator_type": "none"
                   },
                   "relationship_counts": {
-                   "followers": 114858,
-                   "following": 879
+                   "followers": 115211,
+                   "following": 880
                   },
                   "relationship_perspectives": {
                    "blocked_by": false,
@@ -12001,8 +12003,8 @@
                   "super_followed_by": false,
                   "super_following": false,
                   "tweet_counts": {
-                   "media_tweets": 54735,
-                   "tweets": 71250
+                   "media_tweets": 54836,
+                   "tweets": 71403
                   },
                   "verification": {
                    "verified": false
@@ -12071,7 +12073,7 @@
                "rest_id": "2082868017369620848",
                "unmention_data": {},
                "views": {
-                "count": "9504",
+                "count": "9505",
                 "state": "EnabledWithCount"
                }
               }
@@ -12090,7 +12092,7 @@
          }
         },
         "entryId": "conversationthread-2082868017369620848",
-        "sortIndex": "2134351692802555554"
+        "sortIndex": "2136819679463734946"
        },
        {
         "content": {
@@ -12102,7 +12104,7 @@
             "conversationSection": "HighQuality"
            },
            "timelinesDetails": {
-            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
            }
           }
          },
@@ -12119,7 +12121,7 @@
                "conversationSection": "HighQuality"
               },
               "timelinesDetails": {
-               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPgz1qAAAAAA=="
+               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKylbkcAAAAAA=="
               }
              },
              "element": "tweet"
@@ -12137,7 +12139,7 @@
                  "result": {
                   "__typename": "User",
                   "action_counts": {
-                   "favorites_count": 13747
+                   "favorites_count": 13926
                   },
                   "affiliates_highlighted_label": {},
                   "avatar": {
@@ -12188,8 +12190,8 @@
                    "translator_type": "none"
                   },
                   "relationship_counts": {
-                   "followers": 2943,
-                   "following": 6169
+                   "followers": 2941,
+                   "following": 6203
                   },
                   "relationship_perspectives": {
                    "blocked_by": false,
@@ -12204,8 +12206,8 @@
                   "super_followed_by": false,
                   "super_following": false,
                   "tweet_counts": {
-                   "media_tweets": 370,
-                   "tweets": 5488
+                   "media_tweets": 373,
+                   "tweets": 5718
                   },
                   "verification": {
                    "verified": false
@@ -12404,7 +12406,7 @@
                "rest_id": "2082861944566939812",
                "unmention_data": {},
                "views": {
-                "count": "13091",
+                "count": "13092",
                 "state": "EnabledWithCount"
                }
               }
@@ -12423,17 +12425,17 @@
          }
         },
         "entryId": "conversationthread-2082861944566939812",
-        "sortIndex": "2134351692802555544"
+        "sortIndex": "2136819679463734936"
        },
        {
         "content": {
          "__typename": "TimelineTimelineCursor",
          "cursorType": "Bottom",
          "entryType": "TimelineTimelineCursor",
-         "value": "DAAKCgABHZ69jms__pULAAIAAAGoRW1QQzZ3QUFBZlEvZ0dKTjB2R3AvQUFBQUNVYzU4LzVaRllRdHh6bjJYbHNWc0dmSE9mY1VoTVhNV0ljNTkxZ0ZsWmdxaHpuMTBvcVdyRnFIT2ZObjR0V3NjWWM1ODVrSDFkaHZSem4yZ0NsMXdINUhPZk1FWk1XTWQ4YzU4bnAwSmR4QkJ6bi9oK2JWOUFGSE9mVkdxTVd3ZUVjNTllRGtwWmdsQnpuMFdQRWw5QVBIT2ZWb29YV2dNRWM1OC9uTWhlQXBCem56ZzdSbDZHSEhPZlFJd0pYMFFvYzU5WDg5OVlRWHh6bjJJS3htckIzSE9mVkhvV2FzUEVjNTgrNVFWZUFNaHpuMVJWN1Z6Q3dIT2ZNbGgrWElMZ2M1ODVmQ3h0eG14em56ZDFyRnRCa0hPZllNQUxXWUlRYzU4cEJKTmFRM3h6bjN3VnZsaEVQSE9mSys3cWFJSzhjNTh1QklSZVE5aHpuejFobUYxR2ZIT2ZWYlNGV29YQWM1OWFDTE5ZZzh4em55aWQ0RjhHSkhPZkpWK1RXd1RBYzU4NmhhVll3S2c9PQgAAwAAAAILAAQAAAAGQm90dG9tAAA"
+         "value": "DAAKCgABHaeCLVd__pULAAIAAAGoRW1QQzZ3QUFBZlEvZ0dKTjB2R3AvQUFBQUNVYzU4LzVaRllRdHh6bjJYbHNWc0dmSE9mY1VoTVhNV0ljNTkxZ0ZsWmdxaHpuMTBvcVdyRnFIT2ZObjR0V3NjWWM1ODVrSDFkaHZSem4yZ0NsMXdINUhPZk1FWk1XTWQ4YzU4bnAwSmR4QkJ6bi9oK2JWOUFGSE9mVkdxTVd3ZUVjNTllRGtwWmdsQnpuMFdQRWw5QVBIT2ZWb29YV2dNRWM1OC9uTWhlQXBCem56ZzdSbDZHSEhPZlFJd0pYMFFvYzU5WDg5OVlRWHh6bjJJS3htckIzSE9mVkhvV2FzUEVjNTgrNVFWZUFNaHpuMVJWN1Z6Q3dIT2ZNbGgrWElMZ2M1ODVmQ3h0eG14em56ZDFyRnRCa0hPZllNQUxXWUlRYzU4cEJKTmFRM3h6bjN3VnZsaEVQSE9mSys3cWFJSzhjNTh1QklSZVE5aHpuejFobUYxR2ZIT2ZWYlNGV29YQWM1OWFDTE5ZZzh4em55aWQ0RjhHSkhPZkpWK1RXd1RBYzU4NmhhVll3S2c9PQgAAwAAAAILAAQAAAAGQm90dG9tAAA"
         },
-        "entryId": "cursor-bottom-2134351692802555543",
-        "sortIndex": "2134351692802555543"
+        "entryId": "cursor-bottom-2136819679463734935",
+        "sortIndex": "2136819679463734935"
        }
       ],
       "type": "TimelineAddEntries"

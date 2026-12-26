@@ -11,7 +11,7 @@
  "headers": {
   "x-rate-limit-limit": "50",
   "content-type": "application/json",
-  "x-rate-limit-reset": "1797703973",
+  "x-rate-limit-reset": "1798292441",
   "x-rate-limit-remaining": "48"
  },
  "body": {
@@ -23,7 +23,7 @@
       "badge_counts": {
        "dm_unread_count": 0,
        "grok_bot_primary_unread_count": 0,
-       "grok_bot_unread_conversations": 0,
+       "grok_bot_unread_conversations": 1,
        "is_from_urt": true,
        "ntab_unread_count": 0,
        "total_unread_count": 0,

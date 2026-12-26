@@ -73,8 +73,8 @@
  "headers": {
   "x-rate-limit-limit": "300",
   "content-type": "application/json",
-  "x-rate-limit-reset": "1797704993",
-  "x-rate-limit-remaining": "290"
+  "x-rate-limit-reset": "1798293463",
+  "x-rate-limit-remaining": "293"
  },
  "body": {
   "data": {
@@ -175,14 +175,14 @@
                 "translator_type": "none"
                },
                "relationship_counts": {
-                "followers": 0,
+                "followers": 1,
                 "following": 0
                },
                "relationship_perspectives": {
                 "blocked_by": false,
                 "blocking": false,
                 "followed_by": false,
-                "following": false,
+                "following": true,
                 "live_following": false,
                 "muting": false
                },
@@ -246,7 +246,7 @@
             "rest_id": "2095915980287349182",
             "unmention_data": {},
             "views": {
-             "count": "33",
+             "count": "36",
              "state": "EnabledWithCount"
             }
            }
@@ -254,7 +254,7 @@
          }
         },
         "entryId": "tweet-2095915980287349182",
-        "sortIndex": "2134351972952702976"
+        "sortIndex": "2136820128996655104"
        },
        {
         "content": {
@@ -346,14 +346,14 @@
                 "translator_type": "none"
                },
                "relationship_counts": {
-                "followers": 0,
+                "followers": 1,
                 "following": 0
                },
                "relationship_perspectives": {
                 "blocked_by": false,
                 "blocking": false,
                 "followed_by": false,
-                "following": false,
+                "following": true,
                 "live_following": false,
                 "muting": false
                },
@@ -421,7 +421,7 @@
             "source": "<a href=\"https://mobile.twitter.com\" rel=\"nofollow\">Twitter Web App</a>",
             "unmention_data": {},
             "views": {
-             "count": "18",
+             "count": "20",
              "state": "EnabledWithCount"
             }
            }
@@ -429,7 +429,7 @@
          }
         },
         "entryId": "tweet-2095915982933950725",
-        "sortIndex": "2134351972952702966"
+        "sortIndex": "2136820128996655094"
        },
        {
         "content": {
@@ -521,14 +521,14 @@
                 "translator_type": "none"
                },
                "relationship_counts": {
-                "followers": 0,
+                "followers": 1,
                 "following": 0
                },
                "relationship_perspectives": {
                 "blocked_by": false,
                 "blocking": false,
                 "followed_by": false,
-                "following": false,
+                "following": true,
                 "live_following": false,
                 "muting": false
                },
@@ -596,7 +596,7 @@
             "source": "<a href=\"https://mobile.twitter.com\" rel=\"nofollow\">Twitter Web App</a>",
             "unmention_data": {},
             "views": {
-             "count": "24",
+             "count": "27",
              "state": "EnabledWithCount"
             }
            }
@@ -604,7 +604,7 @@
          }
         },
         "entryId": "tweet-2095915984624275852",
-        "sortIndex": "2134351972952702956"
+        "sortIndex": "2136820128996655084"
        },
        {
         "content": {
@@ -616,7 +616,7 @@
             "conversationSection": "HighQuality"
            },
            "timelinesDetails": {
-            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPhEJXAAAAAA=="
+            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKyl1vHAAAAAA=="
            }
           }
          },
@@ -633,7 +633,7 @@
                "conversationSection": "HighQuality"
               },
               "timelinesDetails": {
-               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPhEJXAAAAAA=="
+               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKyl1vHAAAAAA=="
               }
              },
              "element": "tweet"
@@ -720,14 +720,14 @@
                    "translator_type": "none"
                   },
                   "relationship_counts": {
-                   "followers": 0,
+                   "followers": 1,
                    "following": 0
                   },
                   "relationship_perspectives": {
                    "blocked_by": false,
                    "blocking": false,
                    "followed_by": false,
-                   "following": false,
+                   "following": true,
                    "live_following": false,
                    "muting": false
                   },
@@ -795,7 +795,7 @@
                "source": "<a href=\"https://mobile.twitter.com\" rel=\"nofollow\">Twitter Web App</a>",
                "unmention_data": {},
                "views": {
-                "count": "38",
+                "count": "42",
                 "state": "EnabledWithCount"
                }
               }
@@ -813,7 +813,7 @@
                "conversationSection": "HighQuality"
               },
               "timelinesDetails": {
-               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPhEJXAAAAAA=="
+               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKyl1vHAAAAAA=="
               }
              },
              "element": "tweet"
@@ -900,14 +900,14 @@
                    "translator_type": "none"
                   },
                   "relationship_counts": {
-                   "followers": 0,
+                   "followers": 1,
                    "following": 0
                   },
                   "relationship_perspectives": {
                    "blocked_by": false,
                    "blocking": false,
                    "followed_by": false,
-                   "following": false,
+                   "following": true,
                    "live_following": false,
                    "muting": false
                   },
@@ -975,7 +975,7 @@
                "source": "<a href=\"https://mobile.twitter.com\" rel=\"nofollow\">Twitter Web App</a>",
                "unmention_data": {},
                "views": {
-                "count": "47",
+                "count": "52",
                 "state": "EnabledWithCount"
                }
               }
@@ -994,17 +994,17 @@
          }
         },
         "entryId": "conversationthread-2095915986998194320",
-        "sortIndex": "2134351972952702946"
+        "sortIndex": "2136820128996655074"
        },
        {
         "content": {
          "__typename": "TimelineTimelineCursor",
          "cursorType": "Bottom",
          "entryType": "TimelineTimelineCursor",
-         "value": "DAAKCgABHZ69z6V__98LAAIAAABQRW1QQzZ3QUFBZlEvZ0dKTjB2R3AvQUFBQUFVZEZqQjd2cGZSakIwV01IeXNGekJVSFJZd2ZFd1c4SkFkRmpCN1dkZUJCUjBXTUhxOEY1RysIAAMAAAACCwAEAAAABkJvdHRvbQAA"
+         "value": "DAAKCgABHaeClgG__98LAAIAAABQRW1QQzZ3QUFBZlEvZ0dKTjB2R3AvQUFBQUFVZEZqQjd2cGZSakIwV01IeXNGekJVSFJZd2ZFd1c4SkFkRmpCN1dkZUJCUjBXTUhxOEY1RysIAAMAAAACCwAEAAAABkJvdHRvbQAA"
         },
-        "entryId": "cursor-bottom-2134351972952702945",
-        "sortIndex": "2134351972952702945"
+        "entryId": "cursor-bottom-2136820128996655073",
+        "sortIndex": "2136820128996655073"
        }
       ],
       "type": "TimelineAddEntries"

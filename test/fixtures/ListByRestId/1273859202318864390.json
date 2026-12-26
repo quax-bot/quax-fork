@@ -20,7 +20,7 @@
  "headers": {
   "x-rate-limit-limit": "500",
   "content-type": "application/json",
-  "x-rate-limit-reset": "1797706149",
+  "x-rate-limit-reset": "1798294611",
   "x-rate-limit-remaining": "499"
  },
  "body": {
@@ -160,7 +160,7 @@
     "muting": false,
     "name": "Flutter updates",
     "pinning": false,
-    "subscriber_count": 4921,
+    "subscriber_count": 4920,
     "user_results": {
      "result": {
       "__typename": "User",

@@ -15,8 +15,8 @@
  "headers": {
   "x-rate-limit-limit": "500",
   "content-type": "application/json",
-  "x-rate-limit-reset": "1797706086",
-  "x-rate-limit-remaining": "497"
+  "x-rate-limit-reset": "1798294518",
+  "x-rate-limit-remaining": "495"
  },
  "body": {
   "data": {
@@ -145,7 +145,7 @@
          "follow_request_sent": false,
          "id": "VXNlcjozMjk1NjU0OA==",
          "identity_profile_labels_highlighted_label": {},
-         "is_blue_verified": false,
+         "is_blue_verified": true,
          "privacy": {
           "protected": false
          },

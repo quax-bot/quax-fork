@@ -64,7 +64,7 @@
  "headers": {
   "x-rate-limit-limit": "500",
   "content-type": "application/json",
-  "x-rate-limit-reset": "1797704091",
+  "x-rate-limit-reset": "1798292563",
   "x-rate-limit-remaining": "499"
  },
  "body": {
@@ -132,7 +132,7 @@
         "result": {
          "__typename": "User",
          "action_counts": {
-          "favorites_count": 66756
+          "favorites_count": 66750
          },
          "affiliates_highlighted_label": {},
          "avatar": {
@@ -183,8 +183,8 @@
           "translator_type": "none"
          },
          "relationship_counts": {
-          "followers": 21349,
-          "following": 36
+          "followers": 21328,
+          "following": 35
          },
          "relationship_perspectives": {
           "blocked_by": false,
@@ -199,8 +199,8 @@
          "super_followed_by": false,
          "super_following": false,
          "tweet_counts": {
-          "media_tweets": 10213,
-          "tweets": 42314
+          "media_tweets": 10224,
+          "tweets": 42335
          },
          "verification": {
           "verified": false
@@ -220,7 +220,7 @@
       "retweet_count": 1,
       "text": "I know I've written about this for you guys, but c…",
       "view_count": {
-       "count": "671"
+       "count": "677"
       }
      }
     }

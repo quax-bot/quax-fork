@@ -74,7 +74,7 @@
  "headers": {
   "x-rate-limit-limit": "300",
   "content-type": "application/json",
-  "x-rate-limit-reset": "1797708375",
+  "x-rate-limit-reset": "1798294664",
   "x-rate-limit-remaining": "299"
  },
  "body": {
@@ -143,7 +143,7 @@
               "result": {
                "__typename": "User",
                "action_counts": {
-                "favorites_count": 7982
+                "favorites_count": 7981
                },
                "affiliates_highlighted_label": {},
                "avatar": {
@@ -219,7 +219,7 @@
                 "translator_type": "none"
                },
                "relationship_counts": {
-                "followers": 215883,
+                "followers": 215921,
                 "following": 67
                },
                "relationship_perspectives": {
@@ -235,8 +235,8 @@
                "super_followed_by": false,
                "super_following": false,
                "tweet_counts": {
-                "media_tweets": 1285,
-                "tweets": 15062
+                "media_tweets": 1291,
+                "tweets": 15069
                },
                "verification": {
                 "verified": false,
@@ -296,7 +296,7 @@
             "rest_id": "2117668796538167536",
             "unmention_data": {},
             "views": {
-             "count": "826529",
+             "count": "826530",
              "state": "EnabledWithCount"
             }
            }
@@ -304,7 +304,7 @@
          }
         },
         "entryId": "tweet-2117668796538167536",
-        "sortIndex": "2134365966581104640"
+        "sortIndex": "2136825039998156800"
        },
        {
         "content": {
@@ -316,7 +316,7 @@
             "conversationSection": "HighQuality"
            },
            "timelinesDetails": {
-            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPtyrrAAAAAA=="
+            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKyqTmBAAAAAA=="
            }
           }
          },
@@ -333,7 +333,7 @@
                "conversationSection": "HighQuality"
               },
               "timelinesDetails": {
-               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPtyrrAAAAAA=="
+               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKyqTmBAAAAAA=="
               }
              },
              "element": "tweet"
@@ -398,7 +398,7 @@
                    "translator_type": "none"
                   },
                   "relationship_counts": {
-                   "followers": 1,
+                   "followers": 2,
                    "following": 5
                   },
                   "relationship_perspectives": {
@@ -484,7 +484,7 @@
                "rest_id": "2119082317838680111",
                "unmention_data": {},
                "views": {
-                "count": "159",
+                "count": "160",
                 "state": "EnabledWithCount"
                }
               }
@@ -503,7 +503,7 @@
          }
         },
         "entryId": "conversationthread-2119082317838680111",
-        "sortIndex": "2134365966581104630"
+        "sortIndex": "2136825039998156790"
        },
        {
         "content": {
@@ -515,7 +515,7 @@
             "conversationSection": "HighQuality"
            },
            "timelinesDetails": {
-            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPtyrrAAAAAA=="
+            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKyqTmBAAAAAA=="
            }
           }
          },
@@ -532,7 +532,7 @@
                "conversationSection": "HighQuality"
               },
               "timelinesDetails": {
-               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPtyrrAAAAAA=="
+               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKyqTmBAAAAAA=="
               }
              },
              "element": "tweet"
@@ -598,7 +598,7 @@
                   },
                   "relationship_counts": {
                    "followers": 7,
-                   "following": 42
+                   "following": 43
                   },
                   "relationship_perspectives": {
                    "blocked_by": false,
@@ -614,7 +614,7 @@
                   "super_following": false,
                   "tweet_counts": {
                    "media_tweets": 0,
-                   "tweets": 236
+                   "tweets": 242
                   },
                   "verification": {
                    "verified": false
@@ -684,7 +684,7 @@
                "source": "<a href=\"http://twitter.com/download/android\" rel=\"nofollow\">Twitter for Android</a>",
                "unmention_data": {},
                "views": {
-                "count": "149",
+                "count": "150",
                 "state": "EnabledWithCount"
                }
               }
@@ -703,26 +703,27 @@
          }
         },
         "entryId": "conversationthread-2118956132743999530",
-        "sortIndex": "2134365966581104620"
+        "sortIndex": "2136825039998156780"
        },
        {
         "content": {
          "__typename": "TimelineTimelineCursor",
-         "cursorType": "ShowMoreThreads",
-         "displayTreatment": {
-          "actionText": "Show probable spam"
-         },
+         "cursorType": "Bottom",
          "entryType": "TimelineTimelineCursor",
-         "value": "DAAKCgABHZ7Kicq__-kLAAIAAAA8RW1QQzZ3QUFBZlEvZ0dKTjB2R3AvQUFBQUFNZGFBdGdRdGR3S2gxamVJenhsaUR3SFdoK0pBU1dBQzg9CAADAAAABwsABAAAAA9TaG93TW9yZVRocmVhZHMAAA"
+         "value": "DAAKCgABHaeHDXA__-kLAAIAAAA8RW1QQzZ3QUFBZlEvZ0dKTjB2R3AvQUFBQUFNZGFBdGdRdGR3S2gxamVJenhsaUR3SFdoK0pBU1dBQzg9CAADAAAAAgsABAAAAAZCb3R0b20AAA"
         },
-        "entryId": "cursor-showmorethreads-2134365966581104619",
-        "sortIndex": "2134365966581104619"
+        "entryId": "cursor-bottom-2136825039998156779",
+        "sortIndex": "2136825039998156779"
        }
       ],
       "type": "TimelineAddEntries"
      },
      {
       "direction": "Top",
+      "type": "TimelineTerminateTimeline"
+     },
+     {
+      "direction": "Bottom",
       "type": "TimelineTerminateTimeline"
      }
     ],

@@ -59,7 +59,7 @@
  "headers": {
   "x-rate-limit-limit": "500",
   "content-type": "application/json",
-  "x-rate-limit-reset": "1797706170",
+  "x-rate-limit-reset": "1798294632",
   "x-rate-limit-remaining": "499"
  },
  "body": {
@@ -93,7 +93,7 @@
              "result": {
               "__typename": "User",
               "action_counts": {
-               "favorites_count": 405
+               "favorites_count": 449
               },
               "affiliates_highlighted_label": {},
               "avatar": {
@@ -141,7 +141,7 @@
               },
               "relationship_counts": {
                "followers": 7,
-               "following": 807
+               "following": 896
               },
               "relationship_perspectives": {
                "blocked_by": false,
@@ -170,7 +170,7 @@
            }
           },
           "entryId": "user-2124011174484221952",
-          "sortIndex": "2134356717666828288"
+          "sortIndex": "2136824907974049792"
          },
          {
           "content": {
@@ -246,7 +246,7 @@
                "translator_type": "none"
               },
               "relationship_counts": {
-               "followers": 0,
+               "followers": 2,
                "following": 56
               },
               "relationship_perspectives": {
@@ -276,7 +276,7 @@
            }
           },
           "entryId": "user-1904248433252184064",
-          "sortIndex": "2134356717666828287"
+          "sortIndex": "2136824907974049791"
          },
          {
           "content": {
@@ -342,7 +342,7 @@
               },
               "relationship_counts": {
                "followers": 0,
-               "following": 12
+               "following": 14
               },
               "relationship_perspectives": {
                "blocked_by": false,
@@ -371,7 +371,7 @@
            }
           },
           "entryId": "user-2018668506972381184",
-          "sortIndex": "2134356717666828286"
+          "sortIndex": "2136824907974049790"
          },
          {
           "content": {
@@ -466,7 +466,7 @@
            }
           },
           "entryId": "user-2123764310643970048",
-          "sortIndex": "2134356717666828285"
+          "sortIndex": "2136824907974049789"
          },
          {
           "content": {
@@ -486,7 +486,37 @@
               "action_counts": {
                "favorites_count": 279
               },
-              "affiliates_highlighted_label": {},
+              "affiliates_highlighted_label": {
+               "label": {
+                "badge": {
+                 "url": "https://pbs.twimg.com/semantic_core_img/1428827730364096519/4ZXpTBhS?format=png&name=orig"
+                },
+                "description": "Automated",
+                "longDescription": {
+                 "entities": [
+                  {
+                   "fromIndex": 13,
+                   "ref": {
+                    "mention_results": {
+                     "result": {
+                      "__typename": "User",
+                      "core": {
+                       "screen_name": "boyka10_10"
+                      },
+                      "rest_id": "1786421836575571969"
+                     }
+                    },
+                    "screen_name": "boyka10_10",
+                    "type": "TimelineRichTextMention"
+                   },
+                   "toIndex": 24
+                  }
+                 ],
+                 "text": "Automated by @boyka10_10"
+                },
+                "userLabelType": "AutomatedLabel"
+               }
+              },
               "avatar": {
                "image_url": "https://pbs.twimg.com/profile_images/2126981529465163776/3WL9eBvu_normal.jpg"
               },
@@ -560,8 +590,8 @@
                "translator_type": "none"
               },
               "relationship_counts": {
-               "followers": 840,
-               "following": 7477
+               "followers": 842,
+               "following": 7500
               },
               "relationship_perspectives": {
                "blocked_by": false,
@@ -577,7 +607,7 @@
               "super_following": false,
               "tweet_counts": {
                "media_tweets": 4,
-               "tweets": 23614
+               "tweets": 23832
               },
               "verification": {
                "verified": false
@@ -590,7 +620,7 @@
            }
           },
           "entryId": "user-1122418636717731840",
-          "sortIndex": "2134356717666828284"
+          "sortIndex": "2136824907974049788"
          },
          {
           "content": {
@@ -685,7 +715,7 @@
            }
           },
           "entryId": "user-2123355322974605313",
-          "sortIndex": "2134356717666828283"
+          "sortIndex": "2136824907974049787"
          },
          {
           "content": {
@@ -781,7 +811,7 @@
            }
           },
           "entryId": "user-1580403461123874817",
-          "sortIndex": "2134356717666828282"
+          "sortIndex": "2136824907974049786"
          },
          {
           "content": {
@@ -799,7 +829,7 @@
              "result": {
               "__typename": "User",
               "action_counts": {
-               "favorites_count": 493
+               "favorites_count": 488
               },
               "affiliates_highlighted_label": {},
               "avatar": {
@@ -876,7 +906,7 @@
            }
           },
           "entryId": "user-2117098482020265984",
-          "sortIndex": "2134356717666828281"
+          "sortIndex": "2136824907974049785"
          },
          {
           "content": {
@@ -971,7 +1001,7 @@
            }
           },
           "entryId": "user-2118538488169541632",
-          "sortIndex": "2134356717666828280"
+          "sortIndex": "2136824907974049784"
          },
          {
           "content": {
@@ -1037,7 +1067,7 @@
               },
               "relationship_counts": {
                "followers": 1,
-               "following": 87
+               "following": 88
               },
               "relationship_perspectives": {
                "blocked_by": false,
@@ -1066,7 +1096,7 @@
            }
           },
           "entryId": "user-2117392881736450049",
-          "sortIndex": "2134356717666828279"
+          "sortIndex": "2136824907974049783"
          },
          {
           "content": {
@@ -1132,7 +1162,7 @@
               },
               "relationship_counts": {
                "followers": 6,
-               "following": 271
+               "following": 272
               },
               "relationship_perspectives": {
                "blocked_by": false,
@@ -1161,7 +1191,7 @@
            }
           },
           "entryId": "user-1720041382742720512",
-          "sortIndex": "2134356717666828278"
+          "sortIndex": "2136824907974049782"
          },
          {
           "content": {
@@ -1179,7 +1209,7 @@
              "result": {
               "__typename": "User",
               "action_counts": {
-               "favorites_count": 17
+               "favorites_count": 19
               },
               "affiliates_highlighted_label": {},
               "avatar": {
@@ -1227,7 +1257,7 @@
               },
               "relationship_counts": {
                "followers": 4,
-               "following": 91
+               "following": 92
               },
               "relationship_perspectives": {
                "blocked_by": false,
@@ -1243,7 +1273,7 @@
               "super_following": false,
               "tweet_counts": {
                "media_tweets": 0,
-               "tweets": 11
+               "tweets": 13
               },
               "verification": {
                "verified": false
@@ -1256,7 +1286,7 @@
            }
           },
           "entryId": "user-2011989038283309058",
-          "sortIndex": "2134356717666828277"
+          "sortIndex": "2136824907974049781"
          },
          {
           "content": {
@@ -1274,7 +1304,7 @@
              "result": {
               "__typename": "User",
               "action_counts": {
-               "favorites_count": 403
+               "favorites_count": 421
               },
               "affiliates_highlighted_label": {},
               "avatar": {
@@ -1289,7 +1319,7 @@
                "screen_name": "PixelTheBunny"
               },
               "follow_request_sent": false,
-              "has_graduated_access": true,
+              "has_graduated_access": false,
               "id": "VXNlcjoyMTAzNzUzNTIzNjUzNzUwNzg0",
               "is_blue_verified": false,
               "location": {
@@ -1335,8 +1365,8 @@
                "translator_type": "none"
               },
               "relationship_counts": {
-               "followers": 19,
-               "following": 517
+               "followers": 21,
+               "following": 530
               },
               "relationship_perspectives": {
                "blocked_by": false,
@@ -1351,8 +1381,8 @@
               "super_followed_by": false,
               "super_following": false,
               "tweet_counts": {
-               "media_tweets": 1,
-               "tweets": 62
+               "media_tweets": 2,
+               "tweets": 63
               },
               "verification": {
                "verified": false
@@ -1365,7 +1395,7 @@
            }
           },
           "entryId": "user-2103753523653750784",
-          "sortIndex": "2134356717666828276"
+          "sortIndex": "2136824907974049780"
          },
          {
           "content": {
@@ -1460,7 +1490,7 @@
            }
           },
           "entryId": "user-2105233150532042752",
-          "sortIndex": "2134356717666828275"
+          "sortIndex": "2136824907974049779"
          },
          {
           "content": {
@@ -1525,8 +1555,8 @@
                "translator_type": "none"
               },
               "relationship_counts": {
-               "followers": 297,
-               "following": 7489
+               "followers": 311,
+               "following": 7496
               },
               "relationship_perspectives": {
                "blocked_by": false,
@@ -1555,7 +1585,7 @@
            }
           },
           "entryId": "user-2041574520989929472",
-          "sortIndex": "2134356717666828274"
+          "sortIndex": "2136824907974049778"
          },
          {
           "content": {
@@ -1650,7 +1680,7 @@
            }
           },
           "entryId": "user-1729537063710564352",
-          "sortIndex": "2134356717666828273"
+          "sortIndex": "2136824907974049777"
          },
          {
           "content": {
@@ -1763,7 +1793,7 @@
            }
           },
           "entryId": "user-1289174517424615424",
-          "sortIndex": "2134356717666828272"
+          "sortIndex": "2136824907974049776"
          },
          {
           "content": {
@@ -1781,7 +1811,7 @@
              "result": {
               "__typename": "User",
               "action_counts": {
-               "favorites_count": 6189
+               "favorites_count": 6215
               },
               "affiliates_highlighted_label": {},
               "avatar": {
@@ -1853,8 +1883,8 @@
                "translator_type": "none"
               },
               "relationship_counts": {
-               "followers": 97975,
-               "following": 2247
+               "followers": 98000,
+               "following": 2249
               },
               "relationship_perspectives": {
                "blocked_by": false,
@@ -1869,8 +1899,8 @@
               "super_followed_by": false,
               "super_following": false,
               "tweet_counts": {
-               "media_tweets": 1840,
-               "tweets": 19559
+               "media_tweets": 1845,
+               "tweets": 19589
               },
               "verification": {
                "verified": false
@@ -1883,7 +1913,7 @@
            }
           },
           "entryId": "user-1081457598447214596",
-          "sortIndex": "2134356717666828271"
+          "sortIndex": "2136824907974049775"
          },
          {
           "content": {
@@ -1901,7 +1931,7 @@
              "result": {
               "__typename": "User",
               "action_counts": {
-               "favorites_count": 2809
+               "favorites_count": 2819
               },
               "affiliates_highlighted_label": {},
               "avatar": {
@@ -1979,7 +2009,7 @@
            }
           },
           "entryId": "user-1478152568627134464",
-          "sortIndex": "2134356717666828270"
+          "sortIndex": "2136824907974049774"
          },
          {
           "content": {
@@ -2079,27 +2109,27 @@
            }
           },
           "entryId": "user-486649705",
-          "sortIndex": "2134356717666828269"
+          "sortIndex": "2136824907974049773"
          },
          {
           "content": {
            "__typename": "TimelineTimelineCursor",
            "cursorType": "Bottom",
            "entryType": "TimelineTimelineCursor",
-           "value": "1833137645988855855|2134356717666828266"
+           "value": "1833137645988855855|2136824907974049770"
           },
-          "entryId": "cursor-bottom-2134356717666828268",
-          "sortIndex": "2134356717666828268"
+          "entryId": "cursor-bottom-2136824907974049772",
+          "sortIndex": "2136824907974049772"
          },
          {
           "content": {
            "__typename": "TimelineTimelineCursor",
            "cursorType": "Top",
            "entryType": "TimelineTimelineCursor",
-           "value": "-1|2134356717666828289"
+           "value": "-1|2136824907974049793"
           },
-          "entryId": "cursor-top-2134356717666828289",
-          "sortIndex": "2134356717666828289"
+          "entryId": "cursor-top-2136824907974049793",
+          "sortIndex": "2136824907974049793"
          }
         ],
         "type": "TimelineAddEntries"

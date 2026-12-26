@@ -73,8 +73,8 @@
  "headers": {
   "x-rate-limit-limit": "300",
   "content-type": "application/json",
-  "x-rate-limit-reset": "1797704091",
-  "x-rate-limit-remaining": "289"
+  "x-rate-limit-reset": "1798292563",
+  "x-rate-limit-remaining": "290"
  },
  "body": {
   "data": {
@@ -304,14 +304,14 @@
                   "translator_type": "none"
                  },
                  "relationship_counts": {
-                  "followers": 0,
+                  "followers": 1,
                   "following": 0
                  },
                  "relationship_perspectives": {
                   "blocked_by": false,
                   "blocking": false,
                   "followed_by": false,
-                  "following": false,
+                  "following": true,
                   "live_following": false,
                   "muting": false
                  },
@@ -1026,7 +1026,7 @@
               "rest_id": "2095920215234138129",
               "unmention_data": {},
               "views": {
-               "count": "127",
+               "count": "133",
                "state": "EnabledWithCount"
               }
              }
@@ -1034,7 +1034,7 @@
             "rest_id": "2095923466830553371",
             "unmention_data": {},
             "views": {
-             "count": "74",
+             "count": "77",
              "state": "EnabledWithCount"
             }
            }
@@ -1042,17 +1042,17 @@
          }
         },
         "entryId": "tweet-2095923466830553371",
-        "sortIndex": "2134348248381390848"
+        "sortIndex": "2136816417352187904"
        },
        {
         "content": {
          "__typename": "TimelineTimelineCursor",
          "cursorType": "Bottom",
          "entryType": "TimelineTimelineCursor",
-         "value": "DAAKCgABHZ66bHO___0LAAIAAAAoRW1QQzZ3QUFBZlEvZ0dKTjB2R3AvQUFBQUFFZEZqZEoxTmNoR3c9PQgAAwAAAAILAAQAAAAGQm90dG9tAAA"
+         "value": "DAAKCgABHad_NdJ___0LAAIAAAAoRW1QQzZ3QUFBZlEvZ0dKTjB2R3AvQUFBQUFFZEZqZEoxTmNoR3c9PQgAAwAAAAILAAQAAAAGQm90dG9tAAA"
         },
-        "entryId": "cursor-bottom-2134348248381390847",
-        "sortIndex": "2134348248381390847"
+        "entryId": "cursor-bottom-2136816417352187903",
+        "sortIndex": "2136816417352187903"
        }
       ],
       "type": "TimelineAddEntries"

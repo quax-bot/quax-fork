@@ -64,8 +64,8 @@
  "headers": {
   "x-rate-limit-limit": "500",
   "content-type": "application/json",
-  "x-rate-limit-reset": "1797704091",
-  "x-rate-limit-remaining": "464"
+  "x-rate-limit-reset": "1798292563",
+  "x-rate-limit-remaining": "466"
  },
  "body": {
   "data": {
@@ -114,7 +114,7 @@
        "result": {
         "__typename": "User",
         "action_counts": {
-         "favorites_count": 7144
+         "favorites_count": 7146
         },
         "affiliates_highlighted_label": {},
         "avatar": {
@@ -184,7 +184,7 @@
          "translator_type": "none"
         },
         "relationship_counts": {
-         "followers": 2496091,
+         "followers": 2495720,
          "following": 1048
         },
         "relationship_perspectives": {
@@ -200,8 +200,8 @@
         "super_followed_by": false,
         "super_following": false,
         "tweet_counts": {
-         "media_tweets": 5638,
-         "tweets": 17428
+         "media_tweets": 5643,
+         "tweets": 17435
         },
         "verification": {
          "verified": false,
@@ -231,7 +231,7 @@
      "has_birdwatch_notes": true,
      "is_translatable": false,
      "legacy": {
-      "bookmark_count": 17387,
+      "bookmark_count": 17355,
       "bookmarked": false,
       "conversation_id_str": "2082854732020760880",
       "created_at": "Thu Jul 30 15:44:00 +0000 2026",
@@ -240,22 +240,22 @@
        60
       ],
       "entities": {},
-      "favorite_count": 396597,
+      "favorite_count": 396318,
       "favorited": false,
       "full_text": "Statement on behalf of UEFA and its 55 National Associations",
       "id_str": "2082854732020760880",
       "is_quote_status": false,
       "lang": "en",
       "quote_count": 11669,
-      "reply_count": 8060,
-      "retweet_count": 73156,
+      "reply_count": 8055,
+      "retweet_count": 73107,
       "retweeted": false,
       "user_id_str": "2326857668"
      },
      "rest_id": "2082854732020760880",
      "unmention_data": {},
      "views": {
-      "count": "44538036",
+      "count": "44541370",
       "state": "EnabledWithCount"
      }
     }

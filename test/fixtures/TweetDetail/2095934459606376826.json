@@ -73,8 +73,8 @@
  "headers": {
   "x-rate-limit-limit": "300",
   "content-type": "application/json",
-  "x-rate-limit-reset": "1797704091",
-  "x-rate-limit-remaining": "267"
+  "x-rate-limit-reset": "1798292563",
+  "x-rate-limit-remaining": "269"
  },
  "body": {
   "data": {
@@ -101,17 +101,17 @@
          }
         },
         "entryId": "tweet-2095934459606376826",
-        "sortIndex": "2134348848317857792"
+        "sortIndex": "2136816862275567616"
        },
        {
         "content": {
          "__typename": "TimelineTimelineCursor",
          "cursorType": "Bottom",
          "entryType": "TimelineTimelineCursor",
-         "value": "DAAKCgABHZ66-CK___0LAAIAAAAoRW1QQzZ3QUFBZlEvZ0dKTjB2R3AvQUFBQUFFZEZrRkpTVmFoZWc9PQgAAwAAAAILAAQAAAAGQm90dG9tAAA"
+         "value": "DAAKCgABHad_nWn___0LAAIAAAAoRW1QQzZ3QUFBZlEvZ0dKTjB2R3AvQUFBQUFFZEZrRkpTVmFoZWc9PQgAAwAAAAILAAQAAAAGQm90dG9tAAA"
         },
-        "entryId": "cursor-bottom-2134348848317857791",
-        "sortIndex": "2134348848317857791"
+        "entryId": "cursor-bottom-2136816862275567615",
+        "sortIndex": "2136816862275567615"
        }
       ],
       "type": "TimelineAddEntries"

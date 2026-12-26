@@ -241,7 +241,7 @@ void main() {
 
     testWidgets('Should jump to the top of a list opened on the post kept', (tester) async {
       final scroll = FeedScrollController();
-      await _show(tester, _Cache(_cached(_posts)), initialTopItem: _posts[5].id, scroll: scroll);
+      await _show(tester, _Cache(_cached(_posts)), initialTopItem: _posts[5].tweets.first.idStr, scroll: scroll);
       await tester.drag(find.byType(CustomScrollView), const Offset(0, -300));
       await _settle(tester);
 
@@ -253,7 +253,7 @@ void main() {
     });
 
     testWidgets('Should keep the bar and the posts in place once scrolled back to the top', (tester) async {
-      await _show(tester, _Cache(_cached(_posts)), initialTopItem: _posts[1].id);
+      await _show(tester, _Cache(_cached(_posts)), initialTopItem: _posts[1].tweets.first.idStr);
 
       await tester.drag(find.byType(CustomScrollView), const Offset(0, 1500));
       await _settle(tester);
@@ -264,7 +264,7 @@ void main() {
 
     testWidgets('Should animate once the list went back to its top', (tester) async {
       final scroll = FeedScrollController();
-      await _show(tester, _Cache(_cached(_posts)), initialTopItem: _posts[1].id, scroll: scroll);
+      await _show(tester, _Cache(_cached(_posts)), initialTopItem: _posts[1].tweets.first.idStr, scroll: scroll);
       await tester.fling(find.byType(CustomScrollView), const Offset(0, 3000), 3000);
       await _settle(tester);
       expect(tester.getTopLeft(newest()).dy, topOfList(tester), reason: 'The user scrolled back to the top');
@@ -413,7 +413,7 @@ void main() {
 
   testWidgets('F38 Should end on the newest post at the top, when the list opened lower', (tester) async {
     final button = FeedRefreshController();
-    await _show(tester, _Cache(_cached(_posts)), refreshButton: button, initialTopItem: _posts[5].id);
+    await _show(tester, _Cache(_cached(_posts)), refreshButton: button, initialTopItem: _posts[5].tweets.first.idStr);
     final newest = find.byWidgetPredicate((w) => w is TweetConversation && w.id == _posts.first.id);
     expect(
       tester.getTopLeft(find.byWidgetPredicate((w) => w is TweetConversation && w.id == _posts[5].id)).dy,

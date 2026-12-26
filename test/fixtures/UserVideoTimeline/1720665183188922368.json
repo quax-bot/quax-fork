@@ -66,7 +66,7 @@
  "headers": {
   "x-rate-limit-limit": "50",
   "content-type": "application/json",
-  "x-rate-limit-reset": "1797703995",
+  "x-rate-limit-reset": "1798292463",
   "x-rate-limit-remaining": "47"
  },
  "body": {
@@ -99,7 +99,7 @@
                  "result": {
                   "__typename": "User",
                   "action_counts": {
-                   "favorites_count": 146
+                   "favorites_count": 148
                   },
                   "affiliates_highlighted_label": {
                    "label": {
@@ -172,7 +172,7 @@
                    "translator_type": "none"
                   },
                   "relationship_counts": {
-                   "followers": 9538061,
+                   "followers": 9566270,
                    "following": 4
                   },
                   "relationship_perspectives": {
@@ -188,8 +188,8 @@
                   "super_followed_by": false,
                   "super_following": false,
                   "tweet_counts": {
-                   "media_tweets": 4164808,
-                   "tweets": 158453644
+                   "media_tweets": 4177031,
+                   "tweets": 160275500
                   },
                   "verification": {
                    "verified": false,
@@ -218,7 +218,7 @@
                },
                "is_translatable": false,
                "legacy": {
-                "bookmark_count": 544,
+                "bookmark_count": 546,
                 "bookmarked": false,
                 "conversation_id_str": "2105782433362878757",
                 "created_at": "Thu Oct 01 22:10:30 +0000 2026",
@@ -408,7 +408,7 @@
                   }
                  ]
                 },
-                "favorite_count": 2396,
+                "favorite_count": 2417,
                 "favorited": false,
                 "full_text": "Now in Grok Build: A new Agent Dashboard. All your agents on one screen.\n\nTry it with /dashboard https://t.co/ycsvWoYT0I",
                 "id_str": "2105782433362878757",
@@ -417,15 +417,15 @@
                 "possibly_sensitive": false,
                 "possibly_sensitive_editable": true,
                 "quote_count": 54,
-                "reply_count": 324,
-                "retweet_count": 506,
+                "reply_count": 332,
+                "retweet_count": 511,
                 "retweeted": false,
                 "user_id_str": "1720665183188922368"
                },
                "rest_id": "2105782433362878757",
                "unmention_data": {},
                "views": {
-                "count": "3196857",
+                "count": "3271061",
                 "state": "EnabledWithCount"
                }
               }
@@ -433,7 +433,7 @@
             }
            },
            "entryId": "tweet-2105782433362878757",
-           "sortIndex": "2134347662512619520"
+           "sortIndex": "2136815874802188288"
           },
           {
            "content": {
@@ -452,7 +452,7 @@
                  "result": {
                   "__typename": "User",
                   "action_counts": {
-                   "favorites_count": 146
+                   "favorites_count": 148
                   },
                   "affiliates_highlighted_label": {
                    "label": {
@@ -525,7 +525,7 @@
                    "translator_type": "none"
                   },
                   "relationship_counts": {
-                   "followers": 9538061,
+                   "followers": 9566270,
                    "following": 4
                   },
                   "relationship_perspectives": {
@@ -541,8 +541,8 @@
                   "super_followed_by": false,
                   "super_following": false,
                   "tweet_counts": {
-                   "media_tweets": 4164808,
-                   "tweets": 158453644
+                   "media_tweets": 4177031,
+                   "tweets": 160275500
                   },
                   "verification": {
                    "verified": false,
@@ -571,7 +571,7 @@
                },
                "is_translatable": false,
                "legacy": {
-                "bookmark_count": 371,
+                "bookmark_count": 372,
                 "bookmarked": false,
                 "conversation_id_str": "2100298998649442676",
                 "created_at": "Wed Sep 16 19:01:17 +0000 2026",
@@ -772,7 +772,7 @@
                   }
                  ]
                 },
-                "favorite_count": 2240,
+                "favorite_count": 2241,
                 "favorited": false,
                 "full_text": "Grok Build now gets better the more you use it.\n\nIt remembers conventions, decisions, and project facts across sessions.\n\n/memory to browse\n/dream to organize recent notes into topics\n\nhttps://t.co/A2MMZT5eJX https://t.co/UD8lJGnfOB",
                 "id_str": "2100298998649442676",
@@ -781,7 +781,7 @@
                 "possibly_sensitive": false,
                 "possibly_sensitive_editable": true,
                 "quote_count": 55,
-                "reply_count": 246,
+                "reply_count": 247,
                 "retweet_count": 363,
                 "retweeted": false,
                 "user_id_str": "1720665183188922368"
@@ -789,7 +789,7 @@
                "rest_id": "2100298998649442676",
                "unmention_data": {},
                "views": {
-                "count": "1046378",
+                "count": "1065829",
                 "state": "EnabledWithCount"
                }
               }
@@ -797,7 +797,7 @@
             }
            },
            "entryId": "tweet-2100298998649442676",
-           "sortIndex": "2134347662512619519"
+           "sortIndex": "2136815874802188287"
           },
           {
            "content": {
@@ -816,7 +816,7 @@
                  "result": {
                   "__typename": "User",
                   "action_counts": {
-                   "favorites_count": 146
+                   "favorites_count": 148
                   },
                   "affiliates_highlighted_label": {
                    "label": {
@@ -889,7 +889,7 @@
                    "translator_type": "none"
                   },
                   "relationship_counts": {
-                   "followers": 9538061,
+                   "followers": 9566270,
                    "following": 4
                   },
                   "relationship_perspectives": {
@@ -905,8 +905,8 @@
                   "super_followed_by": false,
                   "super_following": false,
                   "tweet_counts": {
-                   "media_tweets": 4164808,
-                   "tweets": 158453644
+                   "media_tweets": 4177031,
+                   "tweets": 160275500
                   },
                   "verification": {
                    "verified": false,
@@ -935,7 +935,7 @@
                },
                "is_translatable": false,
                "legacy": {
-                "bookmark_count": 2420,
+                "bookmark_count": 2415,
                 "bookmarked": false,
                 "conversation_id_str": "2099876430561632548",
                 "created_at": "Tue Sep 15 15:02:09 +0000 2026",
@@ -1136,7 +1136,7 @@
                   }
                  ]
                 },
-                "favorite_count": 7976,
+                "favorite_count": 7970,
                 "favorited": false,
                 "full_text": "We’re inviting one Grok Bot user to a Starship launch. You could win the invite by sharing the ways you've integrated @Bot into your work. The invite includes a plus one.\n\nHow to submit and some examples we love: https://t.co/t2Mpn7v0bj",
                 "id_str": "2099876430561632548",
@@ -1144,16 +1144,16 @@
                 "lang": "en",
                 "possibly_sensitive": false,
                 "possibly_sensitive_editable": true,
-                "quote_count": 1247,
-                "reply_count": 1581,
-                "retweet_count": 1162,
+                "quote_count": 1246,
+                "reply_count": 1579,
+                "retweet_count": 1164,
                 "retweeted": false,
                 "user_id_str": "1720665183188922368"
                },
                "rest_id": "2099876430561632548",
                "unmention_data": {},
                "views": {
-                "count": "27482024",
+                "count": "27541355",
                 "state": "EnabledWithCount"
                }
               }
@@ -1161,7 +1161,7 @@
             }
            },
            "entryId": "tweet-2099876430561632548",
-           "sortIndex": "2134347662512619518"
+           "sortIndex": "2136815874802188286"
           },
           {
            "content": {
@@ -1180,7 +1180,7 @@
                  "result": {
                   "__typename": "User",
                   "action_counts": {
-                   "favorites_count": 146
+                   "favorites_count": 148
                   },
                   "affiliates_highlighted_label": {
                    "label": {
@@ -1253,7 +1253,7 @@
                    "translator_type": "none"
                   },
                   "relationship_counts": {
-                   "followers": 9538061,
+                   "followers": 9566270,
                    "following": 4
                   },
                   "relationship_perspectives": {
@@ -1269,8 +1269,8 @@
                   "super_followed_by": false,
                   "super_following": false,
                   "tweet_counts": {
-                   "media_tweets": 4164808,
-                   "tweets": 158453644
+                   "media_tweets": 4177031,
+                   "tweets": 160275500
                   },
                   "verification": {
                    "verified": false,
@@ -1299,7 +1299,7 @@
                },
                "is_translatable": false,
                "legacy": {
-                "bookmark_count": 368,
+                "bookmark_count": 366,
                 "bookmarked": false,
                 "conversation_id_str": "2096298105213952178",
                 "created_at": "Sat Sep 05 18:03:10 +0000 2026",
@@ -1499,7 +1499,7 @@
                   }
                  ]
                 },
-                "favorite_count": 3115,
+                "favorite_count": 3110,
                 "favorited": false,
                 "full_text": "Grok Imagine Video 1.5 agent is now available.\n\nPowered by our newest Image 2.0 model, it delivers higher quality, better storytelling from a smarter agent and excels at connecting multiple shots together with greater continuity. https://t.co/Xbu0a2THbS",
                 "id_str": "2096298105213952178",
@@ -1508,7 +1508,7 @@
                 "possibly_sensitive": false,
                 "possibly_sensitive_editable": true,
                 "quote_count": 112,
-                "reply_count": 348,
+                "reply_count": 350,
                 "retweet_count": 471,
                 "retweeted": false,
                 "user_id_str": "1720665183188922368"
@@ -1516,7 +1516,7 @@
                "rest_id": "2096298105213952178",
                "unmention_data": {},
                "views": {
-                "count": "1265907",
+                "count": "1279211",
                 "state": "EnabledWithCount"
                }
               }
@@ -1524,7 +1524,7 @@
             }
            },
            "entryId": "tweet-2096298105213952178",
-           "sortIndex": "2134347662512619517"
+           "sortIndex": "2136815874802188285"
           },
           {
            "content": {
@@ -1543,7 +1543,7 @@
                  "result": {
                   "__typename": "User",
                   "action_counts": {
-                   "favorites_count": 146
+                   "favorites_count": 148
                   },
                   "affiliates_highlighted_label": {
                    "label": {
@@ -1616,7 +1616,7 @@
                    "translator_type": "none"
                   },
                   "relationship_counts": {
-                   "followers": 9538061,
+                   "followers": 9566270,
                    "following": 4
                   },
                   "relationship_perspectives": {
@@ -1632,8 +1632,8 @@
                   "super_followed_by": false,
                   "super_following": false,
                   "tweet_counts": {
-                   "media_tweets": 4164808,
-                   "tweets": 158453644
+                   "media_tweets": 4177031,
+                   "tweets": 160275500
                   },
                   "verification": {
                    "verified": false,
@@ -1662,7 +1662,7 @@
                },
                "is_translatable": false,
                "legacy": {
-                "bookmark_count": 164,
+                "bookmark_count": 163,
                 "bookmarked": false,
                 "conversation_id_str": "2095890439345758669",
                 "created_at": "Fri Sep 04 15:03:15 +0000 2026",
@@ -1863,7 +1863,7 @@
                   }
                  ]
                 },
-                "favorite_count": 1072,
+                "favorite_count": 1070,
                 "favorited": false,
                 "full_text": "Ask Grok where your money went last month, how your investments are doing, or if you can actually afford what’s in your cart.\n\nConnect your financial accounts securely with @Plaid. Available now in the U.S. https://t.co/5ptkfdwmIB",
                 "id_str": "2095890439345758669",
@@ -1873,14 +1873,14 @@
                 "possibly_sensitive_editable": true,
                 "quote_count": 36,
                 "reply_count": 129,
-                "retweet_count": 111,
+                "retweet_count": 112,
                 "retweeted": false,
                 "user_id_str": "1720665183188922368"
                },
                "rest_id": "2095890439345758669",
                "unmention_data": {},
                "views": {
-                "count": "753493",
+                "count": "763905",
                 "state": "EnabledWithCount"
                }
               }
@@ -1888,7 +1888,7 @@
             }
            },
            "entryId": "tweet-2095890439345758669",
-           "sortIndex": "2134347662512619516"
+           "sortIndex": "2136815874802188284"
           },
           {
            "content": {
@@ -1907,7 +1907,7 @@
                  "result": {
                   "__typename": "User",
                   "action_counts": {
-                   "favorites_count": 146
+                   "favorites_count": 148
                   },
                   "affiliates_highlighted_label": {
                    "label": {
@@ -1980,7 +1980,7 @@
                    "translator_type": "none"
                   },
                   "relationship_counts": {
-                   "followers": 9538061,
+                   "followers": 9566270,
                    "following": 4
                   },
                   "relationship_perspectives": {
@@ -1996,8 +1996,8 @@
                   "super_followed_by": false,
                   "super_following": false,
                   "tweet_counts": {
-                   "media_tweets": 4164808,
-                   "tweets": 158453644
+                   "media_tweets": 4177031,
+                   "tweets": 160275500
                   },
                   "verification": {
                    "verified": false,
@@ -2026,7 +2026,7 @@
                },
                "is_translatable": false,
                "legacy": {
-                "bookmark_count": 89,
+                "bookmark_count": 88,
                 "bookmarked": false,
                 "conversation_id_str": "2092699558220644789",
                 "created_at": "Wed Aug 26 19:43:49 +0000 2026",
@@ -2238,7 +2238,7 @@
                   }
                  ]
                 },
-                "favorite_count": 654,
+                "favorite_count": 652,
                 "favorited": false,
                 "full_text": "Linear triggers are now available on https://t.co/ISbWbJTSnF.\n\nConnect @linear to triage issues, track work, and automatically start when an issue is assigned to you. https://t.co/pwvXdEUBQZ",
                 "id_str": "2092699558220644789",
@@ -2248,14 +2248,14 @@
                 "possibly_sensitive_editable": true,
                 "quote_count": 15,
                 "reply_count": 113,
-                "retweet_count": 65,
+                "retweet_count": 67,
                 "retweeted": false,
                 "user_id_str": "1720665183188922368"
                },
                "rest_id": "2092699558220644789",
                "unmention_data": {},
                "views": {
-                "count": "966265",
+                "count": "975301",
                 "state": "EnabledWithCount"
                }
               }
@@ -2263,7 +2263,7 @@
             }
            },
            "entryId": "tweet-2092699558220644789",
-           "sortIndex": "2134347662512619515"
+           "sortIndex": "2136815874802188283"
           },
           {
            "content": {
@@ -2282,7 +2282,7 @@
                  "result": {
                   "__typename": "User",
                   "action_counts": {
-                   "favorites_count": 146
+                   "favorites_count": 148
                   },
                   "affiliates_highlighted_label": {
                    "label": {
@@ -2355,7 +2355,7 @@
                    "translator_type": "none"
                   },
                   "relationship_counts": {
-                   "followers": 9538061,
+                   "followers": 9566270,
                    "following": 4
                   },
                   "relationship_perspectives": {
@@ -2371,8 +2371,8 @@
                   "super_followed_by": false,
                   "super_following": false,
                   "tweet_counts": {
-                   "media_tweets": 4164808,
-                   "tweets": 158453644
+                   "media_tweets": 4177031,
+                   "tweets": 160275500
                   },
                   "verification": {
                    "verified": false,
@@ -2401,7 +2401,7 @@
                },
                "is_translatable": false,
                "legacy": {
-                "bookmark_count": 1303,
+                "bookmark_count": 1301,
                 "bookmarked": false,
                 "conversation_id_str": "2090518541480898973",
                 "created_at": "Thu Aug 20 19:17:14 +0000 2026",
@@ -2602,7 +2602,7 @@
                   }
                  ]
                 },
-                "favorite_count": 3657,
+                "favorite_count": 3655,
                 "favorited": false,
                 "full_text": "Building apps on https://t.co/ISbWbJTky7, iOS, and Android is now available on every SuperGrok and X Premium plan\n\nOne prompt turns an idea into a published product with its own domain. https://t.co/5TxM2pP3V3",
                 "id_str": "2090518541480898973",
@@ -2612,14 +2612,14 @@
                 "possibly_sensitive_editable": true,
                 "quote_count": 160,
                 "reply_count": 336,
-                "retweet_count": 423,
+                "retweet_count": 425,
                 "retweeted": false,
                 "user_id_str": "1720665183188922368"
                },
                "rest_id": "2090518541480898973",
                "unmention_data": {},
                "views": {
-                "count": "3200544",
+                "count": "3216730",
                 "state": "EnabledWithCount"
                }
               }
@@ -2627,7 +2627,7 @@
             }
            },
            "entryId": "tweet-2090518541480898973",
-           "sortIndex": "2134347662512619514"
+           "sortIndex": "2136815874802188282"
           },
           {
            "content": {
@@ -2646,7 +2646,7 @@
                  "result": {
                   "__typename": "User",
                   "action_counts": {
-                   "favorites_count": 146
+                   "favorites_count": 148
                   },
                   "affiliates_highlighted_label": {
                    "label": {
@@ -2719,7 +2719,7 @@
                    "translator_type": "none"
                   },
                   "relationship_counts": {
-                   "followers": 9538061,
+                   "followers": 9566270,
                    "following": 4
                   },
                   "relationship_perspectives": {
@@ -2735,8 +2735,8 @@
                   "super_followed_by": false,
                   "super_following": false,
                   "tweet_counts": {
-                   "media_tweets": 4164808,
-                   "tweets": 158453644
+                   "media_tweets": 4177031,
+                   "tweets": 160275500
                   },
                   "verification": {
                    "verified": false,
@@ -2765,7 +2765,7 @@
                },
                "is_translatable": false,
                "legacy": {
-                "bookmark_count": 2925,
+                "bookmark_count": 2920,
                 "bookmarked": false,
                 "conversation_id_str": "2089443401695470006",
                 "created_at": "Mon Aug 17 20:05:01 +0000 2026",
@@ -2976,7 +2976,7 @@
                   }
                  ]
                 },
-                "favorite_count": 7496,
+                "favorite_count": 7490,
                 "favorited": false,
                 "full_text": "Homer had a lyre. You have Grok Imagine.\n\nCreate a compelling scene from Homer’s The Odyssey that shows what Grok @Imagine’s video and voice capabilities can do. We’re awarding $100K, $50K, and $25K to the top three videos submitted by quoting this post. 🧵 https://t.co/GZpSFEUs7f",
                 "id_str": "2089443401695470006",
@@ -2984,16 +2984,16 @@
                 "lang": "en",
                 "possibly_sensitive": false,
                 "possibly_sensitive_editable": true,
-                "quote_count": 955,
+                "quote_count": 954,
                 "reply_count": 1091,
-                "retweet_count": 1031,
+                "retweet_count": 1033,
                 "retweeted": false,
                 "user_id_str": "1720665183188922368"
                },
                "rest_id": "2089443401695470006",
                "unmention_data": {},
                "views": {
-                "count": "35559446",
+                "count": "35575585",
                 "state": "EnabledWithCount"
                }
               }
@@ -3001,7 +3001,7 @@
             }
            },
            "entryId": "tweet-2089443401695470006",
-           "sortIndex": "2134347662512619513"
+           "sortIndex": "2136815874802188281"
           },
           {
            "content": {
@@ -3020,7 +3020,7 @@
                  "result": {
                   "__typename": "User",
                   "action_counts": {
-                   "favorites_count": 146
+                   "favorites_count": 148
                   },
                   "affiliates_highlighted_label": {
                    "label": {
@@ -3093,7 +3093,7 @@
                    "translator_type": "none"
                   },
                   "relationship_counts": {
-                   "followers": 9538061,
+                   "followers": 9566270,
                    "following": 4
                   },
                   "relationship_perspectives": {
@@ -3109,8 +3109,8 @@
                   "super_followed_by": false,
                   "super_following": false,
                   "tweet_counts": {
-                   "media_tweets": 4164808,
-                   "tweets": 158453644
+                   "media_tweets": 4177031,
+                   "tweets": 160275500
                   },
                   "verification": {
                    "verified": false,
@@ -3139,7 +3139,7 @@
                },
                "is_translatable": false,
                "legacy": {
-                "bookmark_count": 144,
+                "bookmark_count": 143,
                 "bookmarked": false,
                 "conversation_id_str": "2087310458206199832",
                 "created_at": "Tue Aug 11 22:49:28 +0000 2026",
@@ -3203,7 +3203,7 @@
                     "result": {
                      "__typename": "User",
                      "action_counts": {
-                      "favorites_count": 146
+                      "favorites_count": 148
                      },
                      "affiliates_highlighted_label": {
                       "label": {
@@ -3276,7 +3276,7 @@
                       "translator_type": "none"
                      },
                      "relationship_counts": {
-                      "followers": 9538061,
+                      "followers": 9566270,
                       "following": 4
                      },
                      "relationship_perspectives": {
@@ -3292,8 +3292,8 @@
                      "super_followed_by": false,
                      "super_following": false,
                      "tweet_counts": {
-                      "media_tweets": 4164808,
-                      "tweets": 158453644
+                      "media_tweets": 4177031,
+                      "tweets": 160275500
                      },
                      "verification": {
                       "verified": false,
@@ -3414,7 +3414,7 @@
                     "result": {
                      "__typename": "User",
                      "action_counts": {
-                      "favorites_count": 146
+                      "favorites_count": 148
                      },
                      "affiliates_highlighted_label": {
                       "label": {
@@ -3487,7 +3487,7 @@
                       "translator_type": "none"
                      },
                      "relationship_counts": {
-                      "followers": 9538061,
+                      "followers": 9566270,
                       "following": 4
                      },
                      "relationship_perspectives": {
@@ -3503,8 +3503,8 @@
                      "super_followed_by": false,
                      "super_following": false,
                      "tweet_counts": {
-                      "media_tweets": 4164808,
-                      "tweets": 158453644
+                      "media_tweets": 4177031,
+                      "tweets": 160275500
                      },
                      "verification": {
                       "verified": false,
@@ -3558,7 +3558,7 @@
                   }
                  ]
                 },
-                "favorite_count": 886,
+                "favorite_count": 887,
                 "favorited": false,
                 "full_text": "Imagine Image 2.0 now available on our API: precise editing, infographics, ads, game assets, UI/UX mockups, storyboards, and more.\n\nTry it on our playground: https://t.co/u3faJUB79A\n\nhttps://t.co/sIXIWKMw0M",
                 "id_str": "2087310458206199832",
@@ -3568,14 +3568,14 @@
                 "possibly_sensitive_editable": true,
                 "quote_count": 20,
                 "reply_count": 138,
-                "retweet_count": 108,
+                "retweet_count": 110,
                 "retweeted": false,
                 "user_id_str": "1720665183188922368"
                },
                "rest_id": "2087310458206199832",
                "unmention_data": {},
                "views": {
-                "count": "627062",
+                "count": "632536",
                 "state": "EnabledWithCount"
                }
               }
@@ -3583,7 +3583,7 @@
             }
            },
            "entryId": "tweet-2087310458206199832",
-           "sortIndex": "2134347662512619512"
+           "sortIndex": "2136815874802188280"
           },
           {
            "content": {
@@ -3602,7 +3602,7 @@
                  "result": {
                   "__typename": "User",
                   "action_counts": {
-                   "favorites_count": 146
+                   "favorites_count": 148
                   },
                   "affiliates_highlighted_label": {
                    "label": {
@@ -3675,7 +3675,7 @@
                    "translator_type": "none"
                   },
                   "relationship_counts": {
-                   "followers": 9538061,
+                   "followers": 9566270,
                    "following": 4
                   },
                   "relationship_perspectives": {
@@ -3691,8 +3691,8 @@
                   "super_followed_by": false,
                   "super_following": false,
                   "tweet_counts": {
-                   "media_tweets": 4164808,
-                   "tweets": 158453644
+                   "media_tweets": 4177031,
+                   "tweets": 160275500
                   },
                   "verification": {
                    "verified": false,
@@ -3721,7 +3721,7 @@
                },
                "is_translatable": false,
                "legacy": {
-                "bookmark_count": 260,
+                "bookmark_count": 257,
                 "bookmarked": false,
                 "conversation_id_str": "2086910382569066807",
                 "created_at": "Mon Aug 10 20:19:42 +0000 2026",
@@ -3921,14 +3921,14 @@
                 "possibly_sensitive_editable": true,
                 "quote_count": 37,
                 "reply_count": 148,
-                "retweet_count": 151,
+                "retweet_count": 153,
                 "retweeted": false,
                 "user_id_str": "1720665183188922368"
                },
                "rest_id": "2086910382569066807",
                "unmention_data": {},
                "views": {
-                "count": "823725",
+                "count": "828982",
                 "state": "EnabledWithCount"
                }
               }
@@ -3936,7 +3936,7 @@
             }
            },
            "entryId": "tweet-2086910382569066807",
-           "sortIndex": "2134347662512619511"
+           "sortIndex": "2136815874802188279"
           },
           {
            "content": {
@@ -3955,7 +3955,7 @@
                  "result": {
                   "__typename": "User",
                   "action_counts": {
-                   "favorites_count": 146
+                   "favorites_count": 148
                   },
                   "affiliates_highlighted_label": {
                    "label": {
@@ -4028,7 +4028,7 @@
                    "translator_type": "none"
                   },
                   "relationship_counts": {
-                   "followers": 9538061,
+                   "followers": 9566270,
                    "following": 4
                   },
                   "relationship_perspectives": {
@@ -4044,8 +4044,8 @@
                   "super_followed_by": false,
                   "super_following": false,
                   "tweet_counts": {
-                   "media_tweets": 4164808,
-                   "tweets": 158453644
+                   "media_tweets": 4177031,
+                   "tweets": 160275500
                   },
                   "verification": {
                    "verified": false,
@@ -4074,7 +4074,7 @@
                },
                "is_translatable": false,
                "legacy": {
-                "bookmark_count": 119,
+                "bookmark_count": 118,
                 "bookmarked": false,
                 "conversation_id_str": "2085842208414986750",
                 "created_at": "Fri Aug 07 21:35:10 +0000 2026",
@@ -4264,7 +4264,7 @@
                   }
                  ]
                 },
-                "favorite_count": 1137,
+                "favorite_count": 1136,
                 "favorited": false,
                 "full_text": "Meet 21 brand-new voices on Grok. Now available everywhere on iOS, Android, and web. https://t.co/ENm6ma5f5b",
                 "id_str": "2085842208414986750",
@@ -4274,14 +4274,14 @@
                 "possibly_sensitive_editable": true,
                 "quote_count": 30,
                 "reply_count": 190,
-                "retweet_count": 139,
+                "retweet_count": 141,
                 "retweeted": false,
                 "user_id_str": "1720665183188922368"
                },
                "rest_id": "2085842208414986750",
                "unmention_data": {},
                "views": {
-                "count": "858353",
+                "count": "862967",
                 "state": "EnabledWithCount"
                }
               }
@@ -4289,7 +4289,7 @@
             }
            },
            "entryId": "tweet-2085842208414986750",
-           "sortIndex": "2134347662512619510"
+           "sortIndex": "2136815874802188278"
           },
           {
            "content": {
@@ -4308,7 +4308,7 @@
                  "result": {
                   "__typename": "User",
                   "action_counts": {
-                   "favorites_count": 146
+                   "favorites_count": 148
                   },
                   "affiliates_highlighted_label": {
                    "label": {
@@ -4381,7 +4381,7 @@
                    "translator_type": "none"
                   },
                   "relationship_counts": {
-                   "followers": 9538061,
+                   "followers": 9566270,
                    "following": 4
                   },
                   "relationship_perspectives": {
@@ -4397,8 +4397,8 @@
                   "super_followed_by": false,
                   "super_following": false,
                   "tweet_counts": {
-                   "media_tweets": 4164808,
-                   "tweets": 158453644
+                   "media_tweets": 4177031,
+                   "tweets": 160275500
                   },
                   "verification": {
                    "verified": false,
@@ -4427,7 +4427,7 @@
                },
                "is_translatable": false,
                "legacy": {
-                "bookmark_count": 114,
+                "bookmark_count": 113,
                 "bookmarked": false,
                 "conversation_id_str": "2085083115488260175",
                 "created_at": "Wed Aug 05 19:18:48 +0000 2026",
@@ -4627,14 +4627,14 @@
                 "possibly_sensitive_editable": true,
                 "quote_count": 32,
                 "reply_count": 199,
-                "retweet_count": 130,
+                "retweet_count": 132,
                 "retweeted": false,
                 "user_id_str": "1720665183188922368"
                },
                "rest_id": "2085083115488260175",
                "unmention_data": {},
                "views": {
-                "count": "1450657",
+                "count": "1455242",
                 "state": "EnabledWithCount"
                }
               }
@@ -4642,7 +4642,7 @@
             }
            },
            "entryId": "tweet-2085083115488260175",
-           "sortIndex": "2134347662512619509"
+           "sortIndex": "2136815874802188277"
           },
           {
            "content": {
@@ -4661,7 +4661,7 @@
                  "result": {
                   "__typename": "User",
                   "action_counts": {
-                   "favorites_count": 146
+                   "favorites_count": 148
                   },
                   "affiliates_highlighted_label": {
                    "label": {
@@ -4734,7 +4734,7 @@
                    "translator_type": "none"
                   },
                   "relationship_counts": {
-                   "followers": 9538061,
+                   "followers": 9566270,
                    "following": 4
                   },
                   "relationship_perspectives": {
@@ -4750,8 +4750,8 @@
                   "super_followed_by": false,
                   "super_following": false,
                   "tweet_counts": {
-                   "media_tweets": 4164808,
-                   "tweets": 158453644
+                   "media_tweets": 4177031,
+                   "tweets": 160275500
                   },
                   "verification": {
                    "verified": false,
@@ -4780,7 +4780,7 @@
                },
                "is_translatable": false,
                "legacy": {
-                "bookmark_count": 714,
+                "bookmark_count": 715,
                 "bookmarked": false,
                 "conversation_id_str": "2083353607370416632",
                 "created_at": "Sat Aug 01 00:46:21 +0000 2026",
@@ -4990,15 +4990,15 @@
                 "possibly_sensitive": false,
                 "possibly_sensitive_editable": true,
                 "quote_count": 153,
-                "reply_count": 535,
-                "retweet_count": 404,
+                "reply_count": 534,
+                "retweet_count": 405,
                 "retweeted": false,
                 "user_id_str": "1720665183188922368"
                },
                "rest_id": "2083353607370416632",
                "unmention_data": {},
                "views": {
-                "count": "25716080",
+                "count": "25722561",
                 "state": "EnabledWithCount"
                }
               }
@@ -5006,7 +5006,7 @@
             }
            },
            "entryId": "tweet-2083353607370416632",
-           "sortIndex": "2134347662512619508"
+           "sortIndex": "2136815874802188276"
           },
           {
            "content": {
@@ -5025,7 +5025,7 @@
                  "result": {
                   "__typename": "User",
                   "action_counts": {
-                   "favorites_count": 146
+                   "favorites_count": 148
                   },
                   "affiliates_highlighted_label": {
                    "label": {
@@ -5098,7 +5098,7 @@
                    "translator_type": "none"
                   },
                   "relationship_counts": {
-                   "followers": 9538061,
+                   "followers": 9566270,
                    "following": 4
                   },
                   "relationship_perspectives": {
@@ -5114,8 +5114,8 @@
                   "super_followed_by": false,
                   "super_following": false,
                   "tweet_counts": {
-                   "media_tweets": 4164808,
-                   "tweets": 158453644
+                   "media_tweets": 4177031,
+                   "tweets": 160275500
                   },
                   "verification": {
                    "verified": false,
@@ -5144,7 +5144,7 @@
                },
                "is_translatable": false,
                "legacy": {
-                "bookmark_count": 1092,
+                "bookmark_count": 1090,
                 "bookmarked": false,
                 "conversation_id_str": "2082134072793637196",
                 "created_at": "Tue Jul 28 16:00:21 +0000 2026",
@@ -5345,7 +5345,7 @@
                   }
                  ]
                 },
-                "favorite_count": 5005,
+                "favorite_count": 5003,
                 "favorited": false,
                 "full_text": "Build apps from https://t.co/f3u3RwhHjk, iOS, and Android. With one prompt, turn an idea into a published product with its own domain.\n\nNow available for SuperGrok Heavy users. https://t.co/Dg1WyC3qeo",
                 "id_str": "2082134072793637196",
@@ -5355,14 +5355,14 @@
                 "possibly_sensitive_editable": true,
                 "quote_count": 242,
                 "reply_count": 529,
-                "retweet_count": 633,
+                "retweet_count": 632,
                 "retweeted": false,
                 "user_id_str": "1720665183188922368"
                },
                "rest_id": "2082134072793637196",
                "unmention_data": {},
                "views": {
-                "count": "23973253",
+                "count": "23977540",
                 "state": "EnabledWithCount"
                }
               }
@@ -5370,7 +5370,7 @@
             }
            },
            "entryId": "tweet-2082134072793637196",
-           "sortIndex": "2134347662512619507"
+           "sortIndex": "2136815874802188275"
           },
           {
            "content": {
@@ -5389,7 +5389,7 @@
                  "result": {
                   "__typename": "User",
                   "action_counts": {
-                   "favorites_count": 146
+                   "favorites_count": 148
                   },
                   "affiliates_highlighted_label": {
                    "label": {
@@ -5462,7 +5462,7 @@
                    "translator_type": "none"
                   },
                   "relationship_counts": {
-                   "followers": 9538061,
+                   "followers": 9566270,
                    "following": 4
                   },
                   "relationship_perspectives": {
@@ -5478,8 +5478,8 @@
                   "super_followed_by": false,
                   "super_following": false,
                   "tweet_counts": {
-                   "media_tweets": 4164808,
-                   "tweets": 158453644
+                   "media_tweets": 4177031,
+                   "tweets": 160275500
                   },
                   "verification": {
                    "verified": false,
@@ -5508,7 +5508,7 @@
                },
                "is_translatable": false,
                "legacy": {
-                "bookmark_count": 368,
+                "bookmark_count": 367,
                 "bookmarked": false,
                 "conversation_id_str": "2080716512009343207",
                 "created_at": "Fri Jul 24 18:07:28 +0000 2026",
@@ -5719,7 +5719,7 @@
                   }
                  ]
                 },
-                "favorite_count": 2148,
+                "favorite_count": 2145,
                 "favorited": false,
                 "full_text": "Grok is now in Google Workspace.\n\nInstall one add-on for Sheets, Slides, and Docs. Turn research into reports, build decks from outlines, and draft documents in place with Grok.\n\nhttps://t.co/9MJNlpQ17S https://t.co/e9X5v7rIEO",
                 "id_str": "2080716512009343207",
@@ -5729,14 +5729,15 @@
                 "possibly_sensitive_editable": true,
                 "quote_count": 45,
                 "reply_count": 156,
-                "retweet_count": 261,
+                "retweet_count": 260,
                 "retweeted": false,
                 "user_id_str": "1720665183188922368"
                },
                "rest_id": "2080716512009343207",
+               "source": "<a href=\"https://mobile.twitter.com\" rel=\"nofollow\">Twitter Web App</a>",
                "unmention_data": {},
                "views": {
-                "count": "902221",
+                "count": "905370",
                 "state": "EnabledWithCount"
                }
               }
@@ -5744,7 +5745,7 @@
             }
            },
            "entryId": "tweet-2080716512009343207",
-           "sortIndex": "2134347662512619506"
+           "sortIndex": "2136815874802188274"
           },
           {
            "content": {
@@ -5763,7 +5764,7 @@
                  "result": {
                   "__typename": "User",
                   "action_counts": {
-                   "favorites_count": 146
+                   "favorites_count": 148
                   },
                   "affiliates_highlighted_label": {
                    "label": {
@@ -5836,7 +5837,7 @@
                    "translator_type": "none"
                   },
                   "relationship_counts": {
-                   "followers": 9538061,
+                   "followers": 9566270,
                    "following": 4
                   },
                   "relationship_perspectives": {
@@ -5852,8 +5853,8 @@
                   "super_followed_by": false,
                   "super_following": false,
                   "tweet_counts": {
-                   "media_tweets": 4164808,
-                   "tweets": 158453644
+                   "media_tweets": 4177031,
+                   "tweets": 160275500
                   },
                   "verification": {
                    "verified": false,
@@ -5882,7 +5883,7 @@
                },
                "is_translatable": false,
                "legacy": {
-                "bookmark_count": 686,
+                "bookmark_count": 685,
                 "bookmarked": false,
                 "conversation_id_str": "2080428008989729083",
                 "created_at": "Thu Jul 23 23:01:04 +0000 2026",
@@ -6082,7 +6083,7 @@
                   }
                  ]
                 },
-                "favorite_count": 2757,
+                "favorite_count": 2754,
                 "favorited": false,
                 "full_text": "Workflows are now in Grok Build.\n\nHand Grok a task a single conversation can't hold: Triage 100+ issues, or review thousands of lines of code in detail.\n\nBuild plans the work, runs up to hundreds of agents in parallel, and comes back with one report. https://t.co/eNDJmkv07V",
                 "id_str": "2080428008989729083",
@@ -6091,15 +6092,15 @@
                 "possibly_sensitive": false,
                 "possibly_sensitive_editable": true,
                 "quote_count": 70,
-                "reply_count": 253,
-                "retweet_count": 295,
+                "reply_count": 252,
+                "retweet_count": 293,
                 "retweeted": false,
                 "user_id_str": "1720665183188922368"
                },
                "rest_id": "2080428008989729083",
                "unmention_data": {},
                "views": {
-                "count": "1038673",
+                "count": "1041747",
                 "state": "EnabledWithCount"
                }
               }
@@ -6107,7 +6108,7 @@
             }
            },
            "entryId": "tweet-2080428008989729083",
-           "sortIndex": "2134347662512619505"
+           "sortIndex": "2136815874802188273"
           },
           {
            "content": {
@@ -6126,7 +6127,7 @@
                  "result": {
                   "__typename": "User",
                   "action_counts": {
-                   "favorites_count": 146
+                   "favorites_count": 148
                   },
                   "affiliates_highlighted_label": {
                    "label": {
@@ -6199,7 +6200,7 @@
                    "translator_type": "none"
                   },
                   "relationship_counts": {
-                   "followers": 9538061,
+                   "followers": 9566270,
                    "following": 4
                   },
                   "relationship_perspectives": {
@@ -6215,8 +6216,8 @@
                   "super_followed_by": false,
                   "super_following": false,
                   "tweet_counts": {
-                   "media_tweets": 4164808,
-                   "tweets": 158453644
+                   "media_tweets": 4177031,
+                   "tweets": 160275500
                   },
                   "verification": {
                    "verified": false,
@@ -6245,7 +6246,7 @@
                },
                "is_translatable": false,
                "legacy": {
-                "bookmark_count": 572,
+                "bookmark_count": 569,
                 "bookmarked": false,
                 "conversation_id_str": "2080321013565579709",
                 "created_at": "Thu Jul 23 15:55:54 +0000 2026",
@@ -6446,7 +6447,7 @@
                   }
                  ]
                 },
-                "favorite_count": 6068,
+                "favorite_count": 6064,
                 "favorited": false,
                 "full_text": "Grok 4.5, our most capable model yet, is now available across https://t.co/f3u3RwhHjk, X, and the iOS and Android apps. https://t.co/QvkJb7lny0",
                 "id_str": "2080321013565579709",
@@ -6456,14 +6457,14 @@
                 "possibly_sensitive_editable": true,
                 "quote_count": 155,
                 "reply_count": 599,
-                "retweet_count": 561,
+                "retweet_count": 558,
                 "retweeted": false,
                 "user_id_str": "1720665183188922368"
                },
                "rest_id": "2080321013565579709",
                "unmention_data": {},
                "views": {
-                "count": "31322133",
+                "count": "31325099",
                 "state": "EnabledWithCount"
                }
               }
@@ -6471,7 +6472,7 @@
             }
            },
            "entryId": "tweet-2080321013565579709",
-           "sortIndex": "2134347662512619504"
+           "sortIndex": "2136815874802188272"
           },
           {
            "content": {
@@ -6490,7 +6491,7 @@
                  "result": {
                   "__typename": "User",
                   "action_counts": {
-                   "favorites_count": 146
+                   "favorites_count": 148
                   },
                   "affiliates_highlighted_label": {
                    "label": {
@@ -6563,7 +6564,7 @@
                    "translator_type": "none"
                   },
                   "relationship_counts": {
-                   "followers": 9538061,
+                   "followers": 9566270,
                    "following": 4
                   },
                   "relationship_perspectives": {
@@ -6579,8 +6580,8 @@
                   "super_followed_by": false,
                   "super_following": false,
                   "tweet_counts": {
-                   "media_tweets": 4164808,
-                   "tweets": 158453644
+                   "media_tweets": 4177031,
+                   "tweets": 160275500
                   },
                   "verification": {
                    "verified": false,
@@ -6609,7 +6610,7 @@
                },
                "is_translatable": false,
                "legacy": {
-                "bookmark_count": 240,
+                "bookmark_count": 238,
                 "bookmarked": false,
                 "conversation_id_str": "2079609986091778318",
                 "created_at": "Tue Jul 21 16:50:32 +0000 2026",
@@ -6810,7 +6811,7 @@
                   }
                  ]
                 },
-                "favorite_count": 1872,
+                "favorite_count": 1870,
                 "favorited": false,
                 "full_text": "Grok in Outlook is now available. Draft emails, manage your calendar, and use connectors directly from your inbox.\n\nhttps://t.co/0zjQaFZZ6x https://t.co/2Pt128AyZM",
                 "id_str": "2079609986091778318",
@@ -6827,7 +6828,7 @@
                "rest_id": "2079609986091778318",
                "unmention_data": {},
                "views": {
-                "count": "1058352",
+                "count": "1061266",
                 "state": "EnabledWithCount"
                }
               }
@@ -6835,7 +6836,7 @@
             }
            },
            "entryId": "tweet-2079609986091778318",
-           "sortIndex": "2134347662512619503"
+           "sortIndex": "2136815874802188271"
           },
           {
            "content": {
@@ -6854,7 +6855,7 @@
                  "result": {
                   "__typename": "User",
                   "action_counts": {
-                   "favorites_count": 146
+                   "favorites_count": 148
                   },
                   "affiliates_highlighted_label": {
                    "label": {
@@ -6927,7 +6928,7 @@
                    "translator_type": "none"
                   },
                   "relationship_counts": {
-                   "followers": 9538061,
+                   "followers": 9566270,
                    "following": 4
                   },
                   "relationship_perspectives": {
@@ -6943,8 +6944,8 @@
                   "super_followed_by": false,
                   "super_following": false,
                   "tweet_counts": {
-                   "media_tweets": 4164808,
-                   "tweets": 158453644
+                   "media_tweets": 4177031,
+                   "tweets": 160275500
                   },
                   "verification": {
                    "verified": false,
@@ -6973,7 +6974,7 @@
                },
                "is_translatable": false,
                "legacy": {
-                "bookmark_count": 1921,
+                "bookmark_count": 1916,
                 "bookmarked": false,
                 "conversation_id_str": "2079233333893185876",
                 "created_at": "Mon Jul 20 15:53:51 +0000 2026",
@@ -7184,7 +7185,7 @@
                   }
                  ]
                 },
-                "favorite_count": 6949,
+                "favorite_count": 6945,
                 "favorited": false,
                 "full_text": "Grok for Excel is live.\n\nUse Grok 4.5 to build financial models, analyze market data, and generate charts and graphs.\n\nTry it now https://t.co/DeIpX4KkvO https://t.co/0KkyRtOf1D",
                 "id_str": "2079233333893185876",
@@ -7193,7 +7194,7 @@
                 "possibly_sensitive": false,
                 "possibly_sensitive_editable": true,
                 "quote_count": 202,
-                "reply_count": 537,
+                "reply_count": 536,
                 "retweet_count": 757,
                 "retweeted": false,
                 "user_id_str": "1720665183188922368"
@@ -7201,7 +7202,7 @@
                "rest_id": "2079233333893185876",
                "unmention_data": {},
                "views": {
-                "count": "24328051",
+                "count": "24331075",
                 "state": "EnabledWithCount"
                }
               }
@@ -7209,7 +7210,7 @@
             }
            },
            "entryId": "tweet-2079233333893185876",
-           "sortIndex": "2134347662512619502"
+           "sortIndex": "2136815874802188270"
           },
           {
            "content": {
@@ -7228,7 +7229,7 @@
                  "result": {
                   "__typename": "User",
                   "action_counts": {
-                   "favorites_count": 146
+                   "favorites_count": 148
                   },
                   "affiliates_highlighted_label": {
                    "label": {
@@ -7301,7 +7302,7 @@
                    "translator_type": "none"
                   },
                   "relationship_counts": {
-                   "followers": 9538061,
+                   "followers": 9566270,
                    "following": 4
                   },
                   "relationship_perspectives": {
@@ -7317,8 +7318,8 @@
                   "super_followed_by": false,
                   "super_following": false,
                   "tweet_counts": {
-                   "media_tweets": 4164808,
-                   "tweets": 158453644
+                   "media_tweets": 4177031,
+                   "tweets": 160275500
                   },
                   "verification": {
                    "verified": false,
@@ -7347,7 +7348,7 @@
                },
                "is_translatable": false,
                "legacy": {
-                "bookmark_count": 502,
+                "bookmark_count": 501,
                 "bookmarked": false,
                 "conversation_id_str": "2077860594557001813",
                 "created_at": "Thu Jul 16 20:59:05 +0000 2026",
@@ -7548,7 +7549,7 @@
                   }
                  ]
                 },
-                "favorite_count": 2232,
+                "favorite_count": 2230,
                 "favorited": false,
                 "full_text": "Introducing Automations in Grok: https://t.co/oJ7UwFJ8lv\n\nDescribe a job once, set a schedule or a trigger, and Grok runs it and reports back. https://t.co/YRzPdby6wv",
                 "id_str": "2077860594557001813",
@@ -7558,14 +7559,14 @@
                 "possibly_sensitive_editable": true,
                 "quote_count": 79,
                 "reply_count": 156,
-                "retweet_count": 230,
+                "retweet_count": 229,
                 "retweeted": false,
                 "user_id_str": "1720665183188922368"
                },
                "rest_id": "2077860594557001813",
                "unmention_data": {},
                "views": {
-                "count": "843047",
+                "count": "845336",
                 "state": "EnabledWithCount"
                }
               }
@@ -7573,27 +7574,27 @@
             }
            },
            "entryId": "tweet-2077860594557001813",
-           "sortIndex": "2134347662512619501"
+           "sortIndex": "2136815874802188269"
           },
           {
            "content": {
             "__typename": "TimelineTimelineCursor",
             "cursorType": "Top",
             "entryType": "TimelineTimelineCursor",
-            "value": "DAABCgABHZ655AtAJxEKAAIdOT33WtohJQgAAwAAAAEAAA"
+            "value": "DAABCgABHad-t4AAJxEKAAIdOT33WtohJQgAAwAAAAEAAA"
            },
-           "entryId": "cursor-top-2134347662512619521",
-           "sortIndex": "2134347662512619521"
+           "entryId": "cursor-top-2136815874802188289",
+           "sortIndex": "2136815874802188289"
           },
           {
            "content": {
             "__typename": "TimelineTimelineCursor",
             "cursorType": "Bottom",
             "entryType": "TimelineTimelineCursor",
-            "value": "DAABCgABHZ655As__-oKAAIc1gszp1ogVAgAAwAAAAIAAA"
+            "value": "DAABCgABHad-t3___-oKAAIc1gszp1ogVAgAAwAAAAIAAA"
            },
-           "entryId": "cursor-bottom-2134347662512619500",
-           "sortIndex": "2134347662512619500"
+           "entryId": "cursor-bottom-2136815874802188268",
+           "sortIndex": "2136815874802188268"
           }
          ],
          "type": "TimelineAddEntries"

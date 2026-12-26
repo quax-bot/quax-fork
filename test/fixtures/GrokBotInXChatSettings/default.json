@@ -1,0 +1,24 @@
+{
+ "scenario": "Full profile: avatar, banner, bio with two links and a mention that has no entity",
+ "sourceUrl": "https://x.com/quax_tests",
+ "operation": "GrokBotInXChatSettings",
+ "host": "x.com",
+ "queryId": "XtS8EPmt1MhRzzM8qJDkfw",
+ "features": null,
+ "fieldToggles": null,
+ "variables": {},
+ "status": 200,
+ "headers": {
+  "x-rate-limit-limit": "50",
+  "content-type": "application/json",
+  "x-rate-limit-reset": "1798292442",
+  "x-rate-limit-remaining": "48"
+ },
+ "body": {
+  "data": {
+   "grok_bot_in_x_chat_settings": {
+    "all_bots_push_enabled": false
+   }
+  }
+ }
+}

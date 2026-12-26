@@ -13,8 +13,8 @@
  "headers": {
   "x-rate-limit-limit": "500",
   "content-type": "application/json",
-  "x-rate-limit-reset": "1797703655",
-  "x-rate-limit-remaining": "498"
+  "x-rate-limit-reset": "1798292444",
+  "x-rate-limit-remaining": "499"
  },
  "body": {
   "data": {
@@ -38,7 +38,7 @@
       "blocked_by": false,
       "blocking": false,
       "followed_by": false,
-      "following": false
+      "following": true
      },
      "rest_id": "2095909295913103360"
     }

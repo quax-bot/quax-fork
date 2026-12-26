@@ -60,7 +60,7 @@
  "headers": {
   "x-rate-limit-limit": "50",
   "content-type": "application/json",
-  "x-rate-limit-reset": "1797704039",
+  "x-rate-limit-reset": "1798292508",
   "x-rate-limit-remaining": "49"
  },
  "body": {
@@ -86,23 +86,126 @@
          "entries": [
           {
            "content": {
+            "__typename": "TimelineTimelineItem",
+            "clientEventInfo": {
+             "component": "FollowersSgs",
+             "element": "user"
+            },
+            "entryType": "TimelineTimelineItem",
+            "itemContent": {
+             "__typename": "TimelineUser",
+             "itemType": "TimelineUser",
+             "userDisplayType": "User",
+             "user_results": {
+              "result": {
+               "__typename": "User",
+               "action_counts": {
+                "favorites_count": 0
+               },
+               "affiliates_highlighted_label": {},
+               "avatar": {
+                "image_url": "https://abs.twimg.com/sticky/default_profile_images/default_profile_normal.png"
+               },
+               "banner": {
+                "image_url": ""
+               },
+               "core": {
+                "created_at": "Sat Dec 19 17:24:56 +0000 2026",
+                "name": "sacha cap",
+                "screen_name": "sacha_capture"
+               },
+               "follow_request_sent": false,
+               "grok_translated_bio_with_availability": {
+                "is_available": false
+               },
+               "has_graduated_access": false,
+               "id": "VXNlcjoyMTM0MzM5MjA5MTI1MTM0MzM2",
+               "is_blue_verified": false,
+               "location": {
+                "location": ""
+               },
+               "media_permissions": {
+                "can_media_tag": true
+               },
+               "notifications_settings": {
+                "notifications_enabled": false
+               },
+               "parody_commentary_fan_label": "None",
+               "pinned_items": {},
+               "possibly_sensitive": false,
+               "privacy": {
+                "protected": false
+               },
+               "profile_bio": {
+                "description": "",
+                "entities": {
+                 "description": {}
+                }
+               },
+               "profile_image_shape": "Circle",
+               "profile_metadata": {
+                "profile_interstitial_type": ""
+               },
+               "profile_translation": {
+                "translator_type": "none"
+               },
+               "relationship_counts": {
+                "followers": 0,
+                "following": 1
+               },
+               "relationship_perspectives": {
+                "blocked_by": false,
+                "blocking": false,
+                "followed_by": false,
+                "following": false,
+                "live_following": false,
+                "muting": false
+               },
+               "rest_id": "2134339209125134336",
+               "super_follow_eligible": false,
+               "super_followed_by": false,
+               "super_following": false,
+               "tweet_counts": {
+                "media_tweets": 0,
+                "tweets": 0
+               },
+               "verification": {
+                "verified": false
+               },
+               "verified_user_profiles": {
+                "super_follows_user_profile": {
+                 "is_active": false
+                }
+               },
+               "website": {
+                "url": ""
+               }
+              }
+             }
+            }
+           },
+           "entryId": "user-2134339209125134336",
+           "sortIndex": "2136815997552689152"
+          },
+          {
+           "content": {
             "__typename": "TimelineTimelineCursor",
             "cursorType": "Bottom",
             "entryType": "TimelineTimelineCursor",
-            "value": "0|2134347781693767678"
+            "value": "0|2136815997552689149"
            },
-           "entryId": "cursor-bottom-2134347781693767680",
-           "sortIndex": "2134347781693767680"
+           "entryId": "cursor-bottom-2136815997552689151",
+           "sortIndex": "2136815997552689151"
           },
           {
            "content": {
             "__typename": "TimelineTimelineCursor",
             "cursorType": "Top",
             "entryType": "TimelineTimelineCursor",
-            "value": "-1|2134347781693767681"
+            "value": "-1|2136815997552689153"
            },
-           "entryId": "cursor-top-2134347781693767681",
-           "sortIndex": "2134347781693767681"
+           "entryId": "cursor-top-2136815997552689153",
+           "sortIndex": "2136815997552689153"
           }
          ],
          "type": "TimelineAddEntries"

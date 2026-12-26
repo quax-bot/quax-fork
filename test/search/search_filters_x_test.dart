@@ -149,9 +149,10 @@ void main() {
 
   test('Should only find posts that mention the account for @', () {
     _expectEvery('@FlutterDev', 'a post mentioning @FlutterDev', (tweet) {
-      final entities = tweet.noteEntities ?? tweet.entities;
-      return (entities?.userMentions ?? const []).any((m) => m.screenName?.toLowerCase() == 'flutterdev') ||
-          (entities?.hashtags ?? const []).any((hashtag) => hashtag.text?.toLowerCase() == 'flutterdev') ||
+      // The entities of a long reply leave out the accounts it answers, which only those of the short text hold
+      final entities = [tweet.noteEntities, tweet.entities];
+      return entities.expand((e) => e?.userMentions ?? const []).any((m) => m.screenName?.toLowerCase() == 'flutterdev') ||
+          entities.expand((e) => e?.hashtags ?? const []).any((hashtag) => hashtag.text?.toLowerCase() == 'flutterdev') ||
           tweet.inReplyToScreenName?.toLowerCase() == 'flutterdev' ||
           _isFrom(tweet, ['FlutterDev']);
     });

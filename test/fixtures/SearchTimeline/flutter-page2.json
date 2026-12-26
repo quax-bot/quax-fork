@@ -54,7 +54,7 @@
  "variables": {
   "rawQuery": "flutter",
   "count": 20,
-  "cursor": "DAAHCgABHZ7CAcd___8LAAIAAAAsV3pnNUxqWXdOekkxTkN3eE5EazBNREE0T1RVeE5UWTFPVFU1TVRZNVhRPT0IAAMAAAACAAA",
+  "cursor": "DAAHCgABHaeG0A4___8LAAIAAAAoV3pnekxqTXlNREU0TERFME1qSTFOamN4TVRNMU56RTJPRFF6TmpWZAgAAwAAAAIAAA",
   "querySource": "typed_query",
   "product": "Lists",
   "withGrokTranslatedBio": false,
@@ -64,8 +64,8 @@
  "headers": {
   "x-rate-limit-limit": "50",
   "content-type": "application/json",
-  "x-rate-limit-reset": "1797705965",
-  "x-rate-limit-remaining": "20"
+  "x-rate-limit-reset": "1798294419",
+  "x-rate-limit-remaining": "27"
  },
  "body": {
   "data": {
@@ -77,7 +77,7 @@
         "moduleEntryId": "list-search-0",
         "moduleItems": [
          {
-          "entryId": "list-search-0-list-1248804701291909121",
+          "entryId": "list-search-0-list-1277432506518822913",
           "item": {
            "clientEventInfo": {
             "component": "list_search",
@@ -88,176 +88,68 @@
             "displayType": "ListWithSubscribe",
             "itemType": "TimelineTwitterList",
             "list": {
-             "created_at": 1586573217000,
-             "default_banner_media": {
+             "created_at": 1593398617000,
+             "custom_banner_media": {
               "media_info": {
-               "original_img_height": 375,
-               "original_img_url": "https://pbs.twimg.com/media/GkIPtGVXMAAz8Rh.png",
-               "original_img_width": 1125,
+               "original_img_height": 374,
+               "original_img_url": "https://pbs.twimg.com/list_banner_img/1277432507588399110/lktnVgqG?format=jpg&name=orig",
+               "original_img_width": 1123,
                "salient_rect": {
                 "height": 1,
-                "left": 562,
+                "left": 561,
                 "top": 187,
                 "width": 1
                }
               }
              },
-             "default_banner_media_results": {
+             "custom_banner_media_results": {
               "result": {
                "__typename": "ApiMedia",
-               "id": "QXBpTWVkaWE6DAABCgABGkIPtGVXMAAKAAIQF4A+eBQgAAAA",
-               "media_id": "1892092060917772288",
+               "id": "QXBpTWVkaWE6DAAICgABEbpaGPdX0AYAAA==",
+               "media_id": "1277432507588399110",
                "media_info": {
                 "__typename": "ApiImage",
                 "color_info": {
                  "palette": [
                   {
-                   "percentage": 100,
+                   "percentage": 98.76,
                    "rgb": {
-                    "blue": 154,
-                    "green": 78,
-                    "red": 9
+                    "blue": 247,
+                    "green": 248,
+                    "red": 246
+                   }
+                  },
+                  {
+                   "percentage": 0.78,
+                   "rgb": {
+                    "blue": 248,
+                    "green": 202,
+                    "red": 99
+                   }
+                  },
+                  {
+                   "percentage": 0.36,
+                   "rgb": {
+                    "blue": 138,
+                    "green": 139,
+                    "red": 137
                    }
                   }
                  ]
                 },
-                "original_img_height": 375,
-                "original_img_url": "https://pbs.twimg.com/media/GkIPtGVXMAAz8Rh.png",
-                "original_img_width": 1125
-               },
-               "media_key": "3_1892092060917772288"
-              }
-             },
-             "description": "",
-             "facepile_urls": [
-              "https://pbs.twimg.com/profile_images/2059285857455026177/TMuuTYVp_mini.jpg",
-              "https://pbs.twimg.com/profile_images/2032094410796630016/sg_J1BEV_mini.jpg",
-              "https://pbs.twimg.com/profile_images/1857526704509419521/e2YFxLdQ_mini.jpg"
-             ],
-             "followers_context": "39 followers including @_iamEtornam",
-             "following": false,
-             "id": "TGlzdDoxMjQ4ODA0NzAxMjkxOTA5MTIx",
-             "id_str": "1248804701291909121",
-             "is_member": false,
-             "member_count": 90,
-             "members_context": "90 members",
-             "mode": "Public",
-             "muting": false,
-             "name": "Flutter Devs 💙",
-             "pinning": false,
-             "subscriber_count": 39,
-             "user_results": {
-              "result": {
-               "__typename": "User",
-               "action_counts": {
-                "favorites_count": 551
-               },
-               "affiliates_highlighted_label": {},
-               "avatar": {
-                "image_url": "https://pbs.twimg.com/profile_images/1364675285262733321/7Z8H0of3_normal.jpg"
-               },
-               "banner": {
-                "image_url": "https://pbs.twimg.com/profile_banners/1178418714796015616/1614211955"
-               },
-               "core": {
-                "created_at": "Sun Sep 29 21:18:20 +0000 2019",
-                "name": "#Flutter Argentina 💙🇦🇷 #FlutterDev",
-                "screen_name": "FlutterArg"
-               },
-               "follow_request_sent": false,
-               "has_graduated_access": true,
-               "id": "VXNlcjoxMTc4NDE4NzE0Nzk2MDE1NjE2",
-               "is_blue_verified": false,
-               "location": {
-                "location": "Buenos Aires, Argentina"
-               },
-               "media_permissions": {
-                "can_media_tag": false
-               },
-               "notifications_settings": {
-                "notifications_enabled": false
-               },
-               "parody_commentary_fan_label": "None",
-               "pinned_items": {
-                "tweet_ids_str": [
-                 "1298077959002247169"
-                ]
-               },
-               "possibly_sensitive": false,
-               "privacy": {
-                "protected": false
-               },
-               "profile_bio": {
-                "description": "Fluttercommunity 🇦🇷 FlutterDev AskFlutter FlutterEngage FlutterEnEspañol 30daysofflutter Flutter verse festival LearnFlutter FlutterDay FlutterForward Flutter",
-                "entities": {
-                 "description": {},
-                 "url": {
-                  "urls": [
-                   {
-                    "display_url": "esFlutter.dev",
-                    "expanded_url": "https://esFlutter.dev",
-                    "indices": [
-                     0,
-                     23
-                    ],
-                    "url": "https://t.co/OfxGFUrHBo"
-                   }
-                  ]
-                 }
+                "original_img_height": 374,
+                "original_img_url": "https://pbs.twimg.com/list_banner_img/1277432507588399110/lktnVgqG?format=jpg&name=orig",
+                "original_img_width": 1123,
+                "salient_rect": {
+                 "height": 1,
+                 "left": 561,
+                 "top": 187,
+                 "width": 1
                 }
                },
-               "profile_image_shape": "Circle",
-               "profile_metadata": {
-                "profile_interstitial_type": ""
-               },
-               "profile_translation": {
-                "translator_type": "none"
-               },
-               "relationship_counts": {
-                "followers": 2197,
-                "following": 130
-               },
-               "relationship_perspectives": {
-                "blocked_by": false,
-                "blocking": false,
-                "followed_by": false,
-                "following": false,
-                "live_following": false,
-                "muting": false
-               },
-               "rest_id": "1178418714796015616",
-               "super_follow_eligible": false,
-               "super_followed_by": false,
-               "super_following": false,
-               "tweet_counts": {
-                "media_tweets": 69,
-                "tweets": 3848
-               },
-               "verification": {
-                "verified": false
-               },
-               "website": {
-                "url": "https://t.co/OfxGFUrHBo"
-               }
+               "media_key": "32_1277432507588399110"
               }
-             }
-            }
-           }
-          }
-         },
-         {
-          "entryId": "list-search-0-list-1422567113571684365",
-          "item": {
-           "clientEventInfo": {
-            "component": "list_search",
-            "element": "list"
-           },
-           "itemContent": {
-            "__typename": "TimelineTwitterList",
-            "displayType": "ListWithSubscribe",
-            "itemType": "TimelineTwitterList",
-            "list": {
-             "created_at": 1628001404000,
+             },
              "default_banner_media": {
               "media_info": {
                "original_img_height": 375,
@@ -313,76 +205,94 @@
                "media_key": "3_1892093418798546944"
               }
              },
-             "description": "",
+             "description": "People who love Flutter and share good Flutter content.",
              "facepile_urls": [
-              "https://pbs.twimg.com/profile_images/1978541508904062976/gpwHu_MJ_mini.jpg"
+              "https://pbs.twimg.com/profile_images/1750345924558098432/fErAuhYi_mini.jpg",
+              "https://pbs.twimg.com/profile_images/1882336082693357568/nZ71YCV2_mini.jpg",
+              "https://pbs.twimg.com/profile_images/1958339120352186368/oucFGFFf_mini.jpg"
              ],
-             "followers_context": "4 followers including @borisbarthon",
+             "followers_context": "13 followers including @JediPixels",
              "following": false,
-             "id": "TGlzdDoxNDIyNTY3MTEzNTcxNjg0MzY1",
-             "id_str": "1422567113571684365",
+             "id": "TGlzdDoxMjc3NDMyNTA2NTE4ODIyOTEz",
+             "id_str": "1277432506518822913",
              "is_member": false,
-             "member_count": 47,
-             "members_context": "47 members",
+             "member_count": 53,
+             "members_context": "53 members",
              "mode": "Public",
              "muting": false,
-             "name": "FlutterDev",
+             "name": "Flutter Fans",
              "pinning": false,
-             "subscriber_count": 4,
+             "subscriber_count": 13,
              "user_results": {
               "result": {
                "__typename": "User",
                "action_counts": {
-                "favorites_count": 4398
+                "favorites_count": 15345
                },
                "affiliates_highlighted_label": {},
                "avatar": {
-                "image_url": "https://pbs.twimg.com/profile_images/2017989388991426562/tEu2GPQs_normal.jpg"
+                "image_url": "https://pbs.twimg.com/profile_images/2001409528701620226/iFnCVD2r_normal.jpg"
                },
                "banner": {
-                "image_url": "https://pbs.twimg.com/profile_banners/25957629/1769961148"
+                "image_url": "https://pbs.twimg.com/profile_banners/917632981/1685402200"
                },
                "core": {
-                "created_at": "Mon Mar 23 05:09:07 +0000 2009",
-                "name": "Ariel 💻⚙️",
-                "screen_name": "ariellpty"
+                "created_at": "Wed Oct 31 20:40:41 +0000 2012",
+                "name": "Ray",
+                "screen_name": "RayLiVerified"
                },
                "follow_request_sent": false,
                "has_graduated_access": true,
-               "id": "VXNlcjoyNTk1NzYyOQ==",
+               "id": "VXNlcjo5MTc2MzI5ODE=",
                "is_blue_verified": false,
                "location": {
-                "location": "ÜT: 8.962287,-79.536513"
+                "location": "Arcadia"
                },
                "media_permissions": {
-                "can_media_tag": false
+                "can_media_tag": true
                },
                "notifications_settings": {
                 "notifications_enabled": false
                },
                "parody_commentary_fan_label": "None",
-               "pinned_items": {},
+               "pinned_items": {
+                "tweet_ids_str": [
+                 "2019155196723781658"
+                ]
+               },
                "possibly_sensitive": false,
                "privacy": {
                 "protected": false
                },
                "profile_bio": {
-                "description": "Love 2D y 3D design | programming | front-end design | technology | gadgets | Gamer | buena música heals the soul",
+                "description": "Amateur Humanitarian",
                 "entities": {
-                 "description": {}
+                 "description": {},
+                 "url": {
+                  "urls": [
+                   {
+                    "display_url": "codelessly.com",
+                    "expanded_url": "https://codelessly.com",
+                    "indices": [
+                     0,
+                     23
+                    ],
+                    "url": "https://t.co/sUOksth6mT"
+                   }
+                  ]
+                 }
                 }
                },
-               "profile_description_language": "und",
                "profile_image_shape": "Circle",
                "profile_metadata": {
                 "profile_interstitial_type": ""
                },
                "profile_translation": {
-                "translator_type": "regular"
+                "translator_type": "none"
                },
                "relationship_counts": {
-                "followers": 424,
-                "following": 1365
+                "followers": 1958,
+                "following": 979
                },
                "relationship_perspectives": {
                 "blocked_by": false,
@@ -392,19 +302,197 @@
                 "live_following": false,
                 "muting": false
                },
-               "rest_id": "25957629",
+               "rest_id": "917632981",
                "super_follow_eligible": false,
                "super_followed_by": false,
                "super_following": false,
                "tweet_counts": {
-                "media_tweets": 973,
-                "tweets": 8495
+                "media_tweets": 1725,
+                "tweets": 9998
                },
                "verification": {
                 "verified": false
                },
                "website": {
-                "url": ""
+                "url": "https://t.co/sUOksth6mT"
+               }
+              }
+             }
+            }
+           }
+          }
+         },
+         {
+          "entryId": "list-search-0-list-1394860226285875202",
+          "item": {
+           "clientEventInfo": {
+            "component": "list_search",
+            "element": "list"
+           },
+           "itemContent": {
+            "__typename": "TimelineTwitterList",
+            "displayType": "ListWithSubscribe",
+            "itemType": "TimelineTwitterList",
+            "list": {
+             "created_at": 1621395567000,
+             "default_banner_media": {
+              "media_info": {
+               "original_img_height": 375,
+               "original_img_url": "https://pbs.twimg.com/media/GkIQmV7WkAAkThv.png",
+               "original_img_width": 1125,
+               "salient_rect": {
+                "height": 1,
+                "left": 562,
+                "top": 187,
+                "width": 1
+               }
+              }
+             },
+             "default_banner_media_results": {
+              "result": {
+               "__typename": "ApiMedia",
+               "id": "QXBpTWVkaWE6DAABCgABGkIQmV7WkAAKAAIQF4A+eBQgAAAA",
+               "media_id": "1892093044356190208",
+               "media_info": {
+                "__typename": "ApiImage",
+                "color_info": {
+                 "palette": [
+                  {
+                   "percentage": 95.97,
+                   "rgb": {
+                    "blue": 94,
+                    "green": 36,
+                    "red": 224
+                   }
+                  },
+                  {
+                   "percentage": 4.03,
+                   "rgb": {
+                    "blue": 152,
+                    "green": 116,
+                    "red": 232
+                   }
+                  }
+                 ]
+                },
+                "original_img_height": 375,
+                "original_img_url": "https://pbs.twimg.com/media/GkIQmV7WkAAkThv.png",
+                "original_img_width": 1125
+               },
+               "media_key": "3_1892093044356190208"
+              }
+             },
+             "description": "",
+             "facepile_urls": [
+              "https://pbs.twimg.com/profile_images/1911097379165446144/4Vntke1b_mini.jpg",
+              "https://pbs.twimg.com/profile_images/1788695988917379072/-YVblmYm_mini.jpg",
+              "https://pbs.twimg.com/profile_images/1793262731576954882/6zlogaMJ_mini.jpg"
+             ],
+             "followers_context": "126 followers including @DoctorCode2",
+             "following": false,
+             "id": "TGlzdDoxMzk0ODYwMjI2Mjg1ODc1MjAy",
+             "id_str": "1394860226285875202",
+             "is_member": false,
+             "member_count": 57,
+             "members_context": "57 members",
+             "mode": "Public",
+             "muting": false,
+             "name": "Flutter world",
+             "pinning": false,
+             "subscriber_count": 126,
+             "user_results": {
+              "result": {
+               "__typename": "User",
+               "action_counts": {
+                "favorites_count": 16437
+               },
+               "affiliates_highlighted_label": {},
+               "avatar": {
+                "image_url": "https://pbs.twimg.com/profile_images/2056842022779031552/iNXU9i-R_normal.jpg"
+               },
+               "banner": {
+                "image_url": "https://pbs.twimg.com/profile_banners/2853686931/1520878976"
+               },
+               "core": {
+                "created_at": "Fri Oct 31 20:00:15 +0000 2014",
+                "name": "K A J O-👩🏻‍💻'74🇵🇸",
+                "screen_name": "looonerr"
+               },
+               "follow_request_sent": false,
+               "has_graduated_access": true,
+               "id": "VXNlcjoyODUzNjg2OTMx",
+               "is_blue_verified": false,
+               "location": {
+                "location": ""
+               },
+               "media_permissions": {
+                "can_media_tag": false
+               },
+               "notifications_settings": {
+                "notifications_enabled": false
+               },
+               "parody_commentary_fan_label": "None",
+               "pinned_items": {
+                "tweet_ids_str": [
+                 "1310771279398494208"
+                ]
+               },
+               "possibly_sensitive": false,
+               "privacy": {
+                "protected": false
+               },
+               "profile_bio": {
+                "description": "أبو يُونُس\nبتاع موبايل\n#Flutter #JFT74 #Arsenal\nصلي علي النبي",
+                "entities": {
+                 "description": {},
+                 "url": {
+                  "urls": [
+                   {
+                    "display_url": "medium.com/@ahmedtahaelel…",
+                    "expanded_url": "https://medium.com/@ahmedtahaelelemy",
+                    "indices": [
+                     0,
+                     23
+                    ],
+                    "url": "https://t.co/JHyVVrHZtM"
+                   }
+                  ]
+                 }
+                }
+               },
+               "profile_description_language": "ar",
+               "profile_image_shape": "Circle",
+               "profile_metadata": {
+                "profile_interstitial_type": ""
+               },
+               "profile_translation": {
+                "translator_type": "none"
+               },
+               "relationship_counts": {
+                "followers": 2346,
+                "following": 2273
+               },
+               "relationship_perspectives": {
+                "blocked_by": false,
+                "blocking": false,
+                "followed_by": false,
+                "following": false,
+                "live_following": false,
+                "muting": false
+               },
+               "rest_id": "2853686931",
+               "super_follow_eligible": false,
+               "super_followed_by": false,
+               "super_following": false,
+               "tweet_counts": {
+                "media_tweets": 4706,
+                "tweets": 126926
+               },
+               "verification": {
+                "verified": false
+               },
+               "website": {
+                "url": "https://t.co/JHyVVrHZtM"
                }
               }
              }
@@ -650,6 +738,254 @@
           }
          },
          {
+          "entryId": "list-search-0-list-1377337668510552078",
+          "item": {
+           "clientEventInfo": {
+            "component": "list_search",
+            "element": "list"
+           },
+           "itemContent": {
+            "__typename": "TimelineTwitterList",
+            "displayType": "ListWithSubscribe",
+            "itemType": "TimelineTwitterList",
+            "list": {
+             "created_at": 1617217864000,
+             "custom_banner_media": {
+              "media_info": {
+               "original_img_height": 234,
+               "original_img_url": "https://pbs.twimg.com/list_banner_img/1377340095519461376/0udS82-1?format=jpg&name=orig",
+               "original_img_width": 700,
+               "salient_rect": {
+                "height": 1,
+                "left": 117,
+                "top": 117,
+                "width": 1
+               }
+              }
+             },
+             "custom_banner_media_results": {
+              "result": {
+               "__typename": "ApiMedia",
+               "id": "QXBpTWVkaWE6DAAICgABEx1LhPhXEAAAAA==",
+               "media_id": "1377340095519461376",
+               "media_info": {
+                "__typename": "ApiImage",
+                "color_info": {
+                 "palette": [
+                  {
+                   "percentage": 86.61,
+                   "rgb": {
+                    "blue": 255,
+                    "green": 255,
+                    "red": 255
+                   }
+                  },
+                  {
+                   "percentage": 7.34,
+                   "rgb": {
+                    "blue": 249,
+                    "green": 197,
+                    "red": 83
+                   }
+                  },
+                  {
+                   "percentage": 4.02,
+                   "rgb": {
+                    "blue": 121,
+                    "green": 121,
+                    "red": 121
+                   }
+                  },
+                  {
+                   "percentage": 1.45,
+                   "rgb": {
+                    "blue": 157,
+                    "green": 87,
+                    "red": 3
+                   }
+                  },
+                  {
+                   "percentage": 0.47,
+                   "rgb": {
+                    "blue": 248,
+                    "green": 254,
+                    "red": 251
+                   }
+                  }
+                 ]
+                },
+                "original_img_height": 234,
+                "original_img_url": "https://pbs.twimg.com/list_banner_img/1377340095519461376/0udS82-1?format=jpg&name=orig",
+                "original_img_width": 700,
+                "salient_rect": {
+                 "height": 1,
+                 "left": 117,
+                 "top": 117,
+                 "width": 1
+                }
+               },
+               "media_key": "32_1377340095519461376"
+              }
+             },
+             "default_banner_media": {
+              "media_info": {
+               "original_img_height": 375,
+               "original_img_url": "https://pbs.twimg.com/media/GkIQyCGWYAA4UdW.png",
+               "original_img_width": 1125,
+               "salient_rect": {
+                "height": 1,
+                "left": 562,
+                "top": 187,
+                "width": 1
+               }
+              }
+             },
+             "default_banner_media_results": {
+              "result": {
+               "__typename": "ApiMedia",
+               "id": "QXBpTWVkaWE6DAABCgABGkIQyCGWYAAKAAIQF4A+eBQgAAAA",
+               "media_id": "1892093245192036352",
+               "media_info": {
+                "__typename": "ApiImage",
+                "color_info": {
+                 "palette": [
+                  {
+                   "percentage": 95.62,
+                   "rgb": {
+                    "blue": 196,
+                    "green": 75,
+                    "red": 121
+                   }
+                  },
+                  {
+                   "percentage": 4.38,
+                   "rgb": {
+                    "blue": 206,
+                    "green": 126,
+                    "red": 156
+                   }
+                  }
+                 ]
+                },
+                "original_img_height": 375,
+                "original_img_url": "https://pbs.twimg.com/media/GkIQyCGWYAA4UdW.png",
+                "original_img_width": 1125
+               },
+               "media_key": "3_1892093245192036352"
+              }
+             },
+             "description": "Flutter 🌎",
+             "facepile_urls": [
+              "https://pbs.twimg.com/profile_images/1799678763980161024/eYN0RnP7_mini.jpg",
+              "https://pbs.twimg.com/profile_images/1856185621108125696/tfDkPyxL_mini.jpg",
+              "https://pbs.twimg.com/profile_images/1359957036386160651/78Ld3fvZ_mini.jpg"
+             ],
+             "following": false,
+             "id": "TGlzdDoxMzc3MzM3NjY4NTEwNTUyMDc4",
+             "id_str": "1377337668510552078",
+             "is_member": false,
+             "member_count": 163,
+             "members_context": "163 members",
+             "mode": "Public",
+             "muting": false,
+             "name": "Flutter",
+             "pinning": false,
+             "subscriber_count": 15,
+             "user_results": {
+              "result": {
+               "__typename": "User",
+               "action_counts": {
+                "favorites_count": 7877
+               },
+               "affiliates_highlighted_label": {},
+               "avatar": {
+                "image_url": "https://pbs.twimg.com/profile_images/1632490015367348224/1O6lpkLC_normal.jpg"
+               },
+               "banner": {
+                "image_url": "https://pbs.twimg.com/profile_banners/1272321986379878401/1714870413"
+               },
+               "core": {
+                "created_at": "Mon Jun 15 00:16:31 +0000 2020",
+                "name": "Ahmed Raaft",
+                "screen_name": "ARaaft2"
+               },
+               "follow_request_sent": false,
+               "has_graduated_access": true,
+               "id": "VXNlcjoxMjcyMzIxOTg2Mzc5ODc4NDAx",
+               "is_blue_verified": false,
+               "location": {
+                "location": "كفر الشيخ, مصر"
+               },
+               "media_permissions": {
+                "can_media_tag": false
+               },
+               "notifications_settings": {
+                "notifications_enabled": false
+               },
+               "parody_commentary_fan_label": "None",
+               "pinned_items": {},
+               "possibly_sensitive": false,
+               "privacy": {
+                "protected": false
+               },
+               "professional": {
+                "category": [
+                 {
+                  "icon_name": "IconBriefcaseStroke",
+                  "id": 713,
+                  "name": "Science & Technology"
+                 }
+                ],
+                "professional_type": "Business",
+                "rest_id": "1503760331985805314"
+               },
+               "profile_bio": {
+                "description": "سيُنزل لُطفَه يُسراً ونُوراً، سيُؤتينا الكريمُ كما نُحبُّ.",
+                "entities": {
+                 "description": {}
+                }
+               },
+               "profile_description_language": "ar",
+               "profile_image_shape": "Circle",
+               "profile_metadata": {
+                "profile_interstitial_type": ""
+               },
+               "profile_translation": {
+                "translator_type": "none"
+               },
+               "relationship_counts": {
+                "followers": 726,
+                "following": 1116
+               },
+               "relationship_perspectives": {
+                "blocked_by": false,
+                "blocking": false,
+                "followed_by": false,
+                "following": false,
+                "live_following": false,
+                "muting": false
+               },
+               "rest_id": "1272321986379878401",
+               "super_follow_eligible": false,
+               "super_followed_by": false,
+               "super_following": false,
+               "tweet_counts": {
+                "media_tweets": 7,
+                "tweets": 293
+               },
+               "verification": {
+                "verified": false
+               },
+               "website": {
+                "url": ""
+               }
+              }
+             }
+            }
+           }
+          }
+         },
+         {
           "entryId": "list-search-0-list-1293309449398915072",
           "item": {
            "clientEventInfo": {
@@ -786,8 +1122,8 @@
                 "translator_type": "none"
                },
                "relationship_counts": {
-                "followers": 131,
-                "following": 2521
+                "followers": 128,
+                "following": 2522
                },
                "relationship_perspectives": {
                 "blocked_by": false,
@@ -968,7 +1304,7 @@
               "result": {
                "__typename": "User",
                "action_counts": {
-                "favorites_count": 14855
+                "favorites_count": 14911
                },
                "affiliates_highlighted_label": {},
                "avatar": {
@@ -1054,8 +1390,8 @@
                 "translator_type": "none"
                },
                "relationship_counts": {
-                "followers": 10548,
-                "following": 972
+                "followers": 10538,
+                "following": 974
                },
                "relationship_perspectives": {
                 "blocked_by": false,
@@ -1070,14 +1406,169 @@
                "super_followed_by": false,
                "super_following": false,
                "tweet_counts": {
-                "media_tweets": 1610,
-                "tweets": 9994
+                "media_tweets": 1616,
+                "tweets": 10029
                },
                "verification": {
                 "verified": false
                },
                "website": {
                 "url": "https://t.co/ClHIeg7ZYr"
+               }
+              }
+             }
+            }
+           }
+          }
+         },
+         {
+          "entryId": "list-search-0-list-1371940101798948866",
+          "item": {
+           "clientEventInfo": {
+            "component": "list_search",
+            "element": "list"
+           },
+           "itemContent": {
+            "__typename": "TimelineTwitterList",
+            "displayType": "ListWithSubscribe",
+            "itemType": "TimelineTwitterList",
+            "list": {
+             "created_at": 1615930984000,
+             "default_banner_media": {
+              "media_info": {
+               "original_img_height": 375,
+               "original_img_url": "https://pbs.twimg.com/media/GkIQZXyWsAAs-uP.png",
+               "original_img_width": 1125,
+               "salient_rect": {
+                "height": 1,
+                "left": 562,
+                "top": 187,
+                "width": 1
+               }
+              }
+             },
+             "default_banner_media_results": {
+              "result": {
+               "__typename": "ApiMedia",
+               "id": "QXBpTWVkaWE6DAABCgABGkIQZXyWsAAKAAIQF4A+eBQgAAAA",
+               "media_id": "1892092821517021184",
+               "media_info": {
+                "__typename": "ApiImage",
+                "color_info": {
+                 "palette": [
+                  {
+                   "percentage": 100,
+                   "rgb": {
+                    "blue": 188,
+                    "green": 223,
+                    "red": 6
+                   }
+                  }
+                 ]
+                },
+                "original_img_height": 375,
+                "original_img_url": "https://pbs.twimg.com/media/GkIQZXyWsAAs-uP.png",
+                "original_img_width": 1125
+               },
+               "media_key": "3_1892092821517021184"
+              }
+             },
+             "description": "",
+             "facepile_urls": [
+              "https://pbs.twimg.com/profile_images/1698352638797225984/ESUBskR0_mini.jpg",
+              "https://abs.twimg.com/sticky/default_profile_images/default_profile_mini.png"
+             ],
+             "followers_context": "7 followers including @FatimaIqba36330",
+             "following": false,
+             "id": "TGlzdDoxMzcxOTQwMTAxNzk4OTQ4ODY2",
+             "id_str": "1371940101798948866",
+             "is_member": false,
+             "member_count": 126,
+             "members_context": "126 members",
+             "mode": "Public",
+             "muting": false,
+             "name": "Flutter",
+             "pinning": false,
+             "subscriber_count": 7,
+             "user_results": {
+              "result": {
+               "__typename": "User",
+               "action_counts": {
+                "favorites_count": 2021
+               },
+               "affiliates_highlighted_label": {},
+               "avatar": {
+                "image_url": "https://pbs.twimg.com/profile_images/1860268854959538176/ib1TYJ9d_normal.jpg"
+               },
+               "banner": {
+                "image_url": "https://pbs.twimg.com/profile_banners/799978434298519552/1732357567"
+               },
+               "core": {
+                "created_at": "Sat Nov 19 14:11:36 +0000 2016",
+                "name": "Eduardo Vital",
+                "screen_name": "vital_edu"
+               },
+               "follow_request_sent": false,
+               "has_graduated_access": true,
+               "id": "VXNlcjo3OTk5Nzg0MzQyOTg1MTk1NTI=",
+               "is_blue_verified": false,
+               "location": {
+                "location": "Tallinn, Estonia"
+               },
+               "media_permissions": {
+                "can_media_tag": false
+               },
+               "notifications_settings": {
+                "notifications_enabled": false
+               },
+               "parody_commentary_fan_label": "None",
+               "pinned_items": {
+                "tweet_ids_str": [
+                 "1379194664625057803"
+                ]
+               },
+               "possibly_sensitive": false,
+               "privacy": {
+                "protected": false
+               },
+               "profile_bio": {
+                "description": "",
+                "entities": {
+                 "description": {}
+                }
+               },
+               "profile_image_shape": "Circle",
+               "profile_metadata": {
+                "profile_interstitial_type": ""
+               },
+               "profile_translation": {
+                "translator_type": "regular"
+               },
+               "relationship_counts": {
+                "followers": 78,
+                "following": 140
+               },
+               "relationship_perspectives": {
+                "blocked_by": false,
+                "blocking": false,
+                "followed_by": false,
+                "following": false,
+                "live_following": false,
+                "muting": false
+               },
+               "rest_id": "799978434298519552",
+               "super_follow_eligible": false,
+               "super_followed_by": false,
+               "super_following": false,
+               "tweet_counts": {
+                "media_tweets": 3,
+                "tweets": 97
+               },
+               "verification": {
+                "verified": false
+               },
+               "website": {
+                "url": ""
                }
               }
              }
@@ -1159,7 +1650,7 @@
               "result": {
                "__typename": "User",
                "action_counts": {
-                "favorites_count": 29237
+                "favorites_count": 29363
                },
                "affiliates_highlighted_label": {},
                "avatar": {
@@ -1220,8 +1711,8 @@
                 "translator_type": "none"
                },
                "relationship_counts": {
-                "followers": 709,
-                "following": 6613
+                "followers": 712,
+                "following": 6644
                },
                "relationship_perspectives": {
                 "blocked_by": false,
@@ -1236,255 +1727,14 @@
                "super_followed_by": false,
                "super_following": false,
                "tweet_counts": {
-                "media_tweets": 204,
-                "tweets": 5963
+                "media_tweets": 205,
+                "tweets": 5968
                },
                "verification": {
                 "verified": false
                },
                "website": {
                 "url": "https://t.co/K4zOf4MkOO"
-               }
-              }
-             }
-            }
-           }
-          }
-         },
-         {
-          "entryId": "list-search-0-list-1467141908434763783",
-          "item": {
-           "clientEventInfo": {
-            "component": "list_search",
-            "element": "list"
-           },
-           "itemContent": {
-            "__typename": "TimelineTwitterList",
-            "displayType": "ListWithSubscribe",
-            "itemType": "TimelineTwitterList",
-            "list": {
-             "created_at": 1638628863000,
-             "custom_banner_media": {
-              "media_info": {
-               "original_img_height": 390,
-               "original_img_url": "https://pbs.twimg.com/list_banner_img/1537581873165221889/76C48taQ?format=jpg&name=orig",
-               "original_img_width": 1170,
-               "salient_rect": {
-                "height": 1,
-                "left": 612,
-                "top": 195,
-                "width": 1
-               }
-              }
-             },
-             "custom_banner_media_results": {
-              "result": {
-               "__typename": "ApiMedia",
-               "id": "QXBpTWVkaWE6DAAICgABFVaWkTMXwAEAAA==",
-               "media_id": "1537581873165221889",
-               "media_info": {
-                "__typename": "ApiImage",
-                "color_info": {
-                 "palette": [
-                  {
-                   "percentage": 66.22,
-                   "rgb": {
-                    "blue": 222,
-                    "green": 220,
-                    "red": 219
-                   }
-                  },
-                  {
-                   "percentage": 16.86,
-                   "rgb": {
-                    "blue": 40,
-                    "green": 39,
-                    "red": 39
-                   }
-                  },
-                  {
-                   "percentage": 10.03,
-                   "rgb": {
-                    "blue": 106,
-                    "green": 114,
-                    "red": 142
-                   }
-                  },
-                  {
-                   "percentage": 1.58,
-                   "rgb": {
-                    "blue": 41,
-                    "green": 13,
-                    "red": 115
-                   }
-                  },
-                  {
-                   "percentage": 0.49,
-                   "rgb": {
-                    "blue": 39,
-                    "green": 127,
-                    "red": 206
-                   }
-                  }
-                 ]
-                },
-                "original_img_height": 390,
-                "original_img_url": "https://pbs.twimg.com/list_banner_img/1537581873165221889/76C48taQ?format=jpg&name=orig",
-                "original_img_width": 1170,
-                "salient_rect": {
-                 "height": 1,
-                 "left": 612,
-                 "top": 195,
-                 "width": 1
-                }
-               },
-               "media_key": "32_1537581873165221889"
-              }
-             },
-             "default_banner_media": {
-              "media_info": {
-               "original_img_height": 375,
-               "original_img_url": "https://pbs.twimg.com/media/GkIQyCGWYAA4UdW.png",
-               "original_img_width": 1125,
-               "salient_rect": {
-                "height": 1,
-                "left": 562,
-                "top": 187,
-                "width": 1
-               }
-              }
-             },
-             "default_banner_media_results": {
-              "result": {
-               "__typename": "ApiMedia",
-               "id": "QXBpTWVkaWE6DAABCgABGkIQyCGWYAAKAAIQF4A+eBQgAAAA",
-               "media_id": "1892093245192036352",
-               "media_info": {
-                "__typename": "ApiImage",
-                "color_info": {
-                 "palette": [
-                  {
-                   "percentage": 95.62,
-                   "rgb": {
-                    "blue": 196,
-                    "green": 75,
-                    "red": 121
-                   }
-                  },
-                  {
-                   "percentage": 4.38,
-                   "rgb": {
-                    "blue": 206,
-                    "green": 126,
-                    "red": 156
-                   }
-                  }
-                 ]
-                },
-                "original_img_height": 375,
-                "original_img_url": "https://pbs.twimg.com/media/GkIQyCGWYAA4UdW.png",
-                "original_img_width": 1125
-               },
-               "media_key": "3_1892093245192036352"
-              }
-             },
-             "description": "",
-             "facepile_urls": [
-              "https://pbs.twimg.com/profile_images/1534832951191605248/HnvqaumC_mini.jpg",
-              "https://pbs.twimg.com/profile_images/2112591778213941248/BJJw6iXv_mini.jpg",
-              "https://pbs.twimg.com/profile_images/1988349022554251264/L5rinitA_mini.jpg"
-             ],
-             "followers_context": "54 followers including @dotsehyde",
-             "following": false,
-             "id": "TGlzdDoxNDY3MTQxOTA4NDM0NzYzNzgz",
-             "id_str": "1467141908434763783",
-             "is_member": false,
-             "member_count": 150,
-             "members_context": "150 members",
-             "mode": "Public",
-             "muting": false,
-             "name": "Flutter",
-             "pinning": false,
-             "subscriber_count": 54,
-             "user_results": {
-              "result": {
-               "__typename": "User",
-               "action_counts": {
-                "favorites_count": 8908
-               },
-               "affiliates_highlighted_label": {},
-               "avatar": {
-                "image_url": "https://pbs.twimg.com/profile_images/1467144947002482695/ZHLI5T3y_normal.jpg"
-               },
-               "banner": {
-                "image_url": "https://pbs.twimg.com/profile_banners/1389374032877957131/1620088658"
-               },
-               "core": {
-                "created_at": "Tue May 04 00:19:27 +0000 2021",
-                "name": "Mechelle",
-                "screen_name": "nolegirl"
-               },
-               "follow_request_sent": false,
-               "has_graduated_access": true,
-               "id": "VXNlcjoxMzg5Mzc0MDMyODc3OTU3MTMx",
-               "is_blue_verified": false,
-               "location": {
-                "location": "North Carolina, USA"
-               },
-               "media_permissions": {
-                "can_media_tag": false
-               },
-               "notifications_settings": {
-                "notifications_enabled": false
-               },
-               "parody_commentary_fan_label": "None",
-               "pinned_items": {
-                "tweet_ids_str": [
-                 "1489228396521472004"
-                ]
-               },
-               "possibly_sensitive": false,
-               "privacy": {
-                "protected": false
-               },
-               "profile_bio": {
-                "description": "👩🏼‍💻 Flutter and Native iOS developer",
-                "entities": {
-                 "description": {}
-                }
-               },
-               "profile_image_shape": "Circle",
-               "profile_metadata": {
-                "profile_interstitial_type": ""
-               },
-               "profile_translation": {
-                "translator_type": "none"
-               },
-               "relationship_counts": {
-                "followers": 935,
-                "following": 903
-               },
-               "relationship_perspectives": {
-                "blocked_by": false,
-                "blocking": false,
-                "followed_by": false,
-                "following": false,
-                "live_following": false,
-                "muting": false
-               },
-               "rest_id": "1389374032877957131",
-               "super_follow_eligible": false,
-               "super_followed_by": false,
-               "super_following": false,
-               "tweet_counts": {
-                "media_tweets": 311,
-                "tweets": 2913
-               },
-               "verification": {
-                "verified": false
-               },
-               "website": {
-                "url": ""
                }
               }
              }
@@ -1654,6 +1904,180 @@
           }
          },
          {
+          "entryId": "list-search-0-list-1494008951565959169",
+          "item": {
+           "clientEventInfo": {
+            "component": "list_search",
+            "element": "list"
+           },
+           "itemContent": {
+            "__typename": "TimelineTwitterList",
+            "displayType": "ListWithSubscribe",
+            "itemType": "TimelineTwitterList",
+            "list": {
+             "created_at": 1645034466000,
+             "default_banner_media": {
+              "media_info": {
+               "original_img_height": 375,
+               "original_img_url": "https://pbs.twimg.com/media/GkIQyCGWYAA4UdW.png",
+               "original_img_width": 1125,
+               "salient_rect": {
+                "height": 1,
+                "left": 562,
+                "top": 187,
+                "width": 1
+               }
+              }
+             },
+             "default_banner_media_results": {
+              "result": {
+               "__typename": "ApiMedia",
+               "id": "QXBpTWVkaWE6DAABCgABGkIQyCGWYAAKAAIQF4A+eBQgAAAA",
+               "media_id": "1892093245192036352",
+               "media_info": {
+                "__typename": "ApiImage",
+                "color_info": {
+                 "palette": [
+                  {
+                   "percentage": 95.62,
+                   "rgb": {
+                    "blue": 196,
+                    "green": 75,
+                    "red": 121
+                   }
+                  },
+                  {
+                   "percentage": 4.38,
+                   "rgb": {
+                    "blue": 206,
+                    "green": 126,
+                    "red": 156
+                   }
+                  }
+                 ]
+                },
+                "original_img_height": 375,
+                "original_img_url": "https://pbs.twimg.com/media/GkIQyCGWYAA4UdW.png",
+                "original_img_width": 1125
+               },
+               "media_key": "3_1892093245192036352"
+              }
+             },
+             "description": "",
+             "facepile_urls": [
+              "https://pbs.twimg.com/profile_images/1459632299918696448/PjCwcj0I_mini.jpg",
+              "https://pbs.twimg.com/profile_images/1117172512524316672/kj1TWwCJ_mini.png",
+              "https://pbs.twimg.com/profile_images/2135047539535572992/WqhmsqdT_mini.jpg"
+             ],
+             "followers_context": "16 followers including @SiliconIvan",
+             "following": false,
+             "id": "TGlzdDoxNDk0MDA4OTUxNTY1OTU5MTY5",
+             "id_str": "1494008951565959169",
+             "is_member": false,
+             "member_count": 55,
+             "members_context": "55 members",
+             "mode": "Public",
+             "muting": false,
+             "name": "Flutter",
+             "pinning": false,
+             "subscriber_count": 16,
+             "user_results": {
+              "result": {
+               "__typename": "User",
+               "action_counts": {
+                "favorites_count": 191
+               },
+               "affiliates_highlighted_label": {},
+               "avatar": {
+                "image_url": "https://pbs.twimg.com/profile_images/1885427394850279424/uxR70wN8_normal.jpg"
+               },
+               "banner": {
+                "image_url": "https://pbs.twimg.com/profile_banners/2492419223/1738355871"
+               },
+               "core": {
+                "created_at": "Fri Apr 18 15:22:35 +0000 2014",
+                "name": "Gregor Weber",
+                "screen_name": "GregorWeber_"
+               },
+               "follow_request_sent": false,
+               "has_graduated_access": true,
+               "id": "VXNlcjoyNDkyNDE5MjIz",
+               "is_blue_verified": false,
+               "location": {
+                "location": ""
+               },
+               "media_permissions": {
+                "can_media_tag": false
+               },
+               "notifications_settings": {
+                "notifications_enabled": false
+               },
+               "parody_commentary_fan_label": "None",
+               "pinned_items": {},
+               "possibly_sensitive": false,
+               "privacy": {
+                "protected": false
+               },
+               "profile_bio": {
+                "description": "Co-Founder @ Knowunity\n\nBuilding the daily AI Learning companion for 1bn students",
+                "entities": {
+                 "description": {},
+                 "url": {
+                  "urls": [
+                   {
+                    "display_url": "Knowunity.com",
+                    "expanded_url": "https://Knowunity.com",
+                    "indices": [
+                     0,
+                     23
+                    ],
+                    "url": "https://t.co/mNSqFc8DX7"
+                   }
+                  ]
+                 }
+                }
+               },
+               "profile_description_language": "en",
+               "profile_image_shape": "Circle",
+               "profile_metadata": {
+                "profile_interstitial_type": ""
+               },
+               "profile_translation": {
+                "translator_type": "none"
+               },
+               "relationship_counts": {
+                "followers": 125,
+                "following": 681
+               },
+               "relationship_perspectives": {
+                "blocked_by": false,
+                "blocking": false,
+                "followed_by": false,
+                "following": false,
+                "live_following": false,
+                "muting": false
+               },
+               "rest_id": "2492419223",
+               "super_follow_eligible": false,
+               "super_followed_by": false,
+               "super_following": false,
+               "tweet_counts": {
+                "media_tweets": 0,
+                "tweets": 50
+               },
+               "verification": {
+                "verified": false
+               },
+               "website": {
+                "url": "https://t.co/mNSqFc8DX7"
+               }
+              }
+             }
+            }
+           }
+          }
+         },
+         {
           "entryId": "list-search-0-list-1497278795950309381",
           "item": {
            "clientEventInfo": {
@@ -1799,8 +2223,8 @@
                 "translator_type": "none"
                },
                "relationship_counts": {
-                "followers": 427,
-                "following": 2335
+                "followers": 429,
+                "following": 2333
                },
                "relationship_perspectives": {
                 "blocked_by": false,
@@ -1981,7 +2405,7 @@
               "result": {
                "__typename": "User",
                "action_counts": {
-                "favorites_count": 846
+                "favorites_count": 851
                },
                "affiliates_highlighted_label": {},
                "avatar": {
@@ -2057,7 +2481,7 @@
                 "translator_type": "none"
                },
                "relationship_counts": {
-                "followers": 358,
+                "followers": 357,
                 "following": 309
                },
                "relationship_perspectives": {
@@ -2074,7 +2498,7 @@
                "super_following": false,
                "tweet_counts": {
                 "media_tweets": 27,
-                "tweets": 242
+                "tweets": 243
                },
                "verification": {
                 "verified": false
@@ -2162,7 +2586,7 @@
               "https://pbs.twimg.com/profile_images/1994943182891630592/Z19IBQ_y_mini.jpg",
               "https://pbs.twimg.com/profile_images/1937391500431695872/uyiL476l_mini.jpg"
              ],
-             "followers_context": "420 followers including @benfurkankilic",
+             "followers_context": "422 followers including @benfurkankilic",
              "following": false,
              "id": "TGlzdDoxMjY1NzMyODc2MDE4MTAyMjcy",
              "id_str": "1265732876018102272",
@@ -2173,12 +2597,12 @@
              "muting": false,
              "name": "Mobile Development",
              "pinning": false,
-             "subscriber_count": 420,
+             "subscriber_count": 422,
              "user_results": {
               "result": {
                "__typename": "User",
                "action_counts": {
-                "favorites_count": 119137
+                "favorites_count": 118697
                },
                "affiliates_highlighted_label": {},
                "avatar": {
@@ -2264,7 +2688,7 @@
                 "translator_type": "regular"
                },
                "relationship_counts": {
-                "followers": 2975,
+                "followers": 2971,
                 "following": 417
                },
                "relationship_perspectives": {
@@ -2281,7 +2705,7 @@
                "super_following": false,
                "tweet_counts": {
                 "media_tweets": 1144,
-                "tweets": 33378
+                "tweets": 33334
                },
                "verification": {
                 "verified": false
@@ -2433,7 +2857,7 @@
                },
                "relationship_counts": {
                 "followers": 176,
-                "following": 602
+                "following": 603
                },
                "relationship_perspectives": {
                 "blocked_by": false,
@@ -2449,7 +2873,7 @@
                "super_following": false,
                "tweet_counts": {
                 "media_tweets": 25,
-                "tweets": 4000
+                "tweets": 3998
                },
                "verification": {
                 "verified": false
@@ -2637,161 +3061,6 @@
           }
          },
          {
-          "entryId": "list-search-0-list-1371940101798948866",
-          "item": {
-           "clientEventInfo": {
-            "component": "list_search",
-            "element": "list"
-           },
-           "itemContent": {
-            "__typename": "TimelineTwitterList",
-            "displayType": "ListWithSubscribe",
-            "itemType": "TimelineTwitterList",
-            "list": {
-             "created_at": 1615930984000,
-             "default_banner_media": {
-              "media_info": {
-               "original_img_height": 375,
-               "original_img_url": "https://pbs.twimg.com/media/GkIQZXyWsAAs-uP.png",
-               "original_img_width": 1125,
-               "salient_rect": {
-                "height": 1,
-                "left": 562,
-                "top": 187,
-                "width": 1
-               }
-              }
-             },
-             "default_banner_media_results": {
-              "result": {
-               "__typename": "ApiMedia",
-               "id": "QXBpTWVkaWE6DAABCgABGkIQZXyWsAAKAAIQF4A+eBQgAAAA",
-               "media_id": "1892092821517021184",
-               "media_info": {
-                "__typename": "ApiImage",
-                "color_info": {
-                 "palette": [
-                  {
-                   "percentage": 100,
-                   "rgb": {
-                    "blue": 188,
-                    "green": 223,
-                    "red": 6
-                   }
-                  }
-                 ]
-                },
-                "original_img_height": 375,
-                "original_img_url": "https://pbs.twimg.com/media/GkIQZXyWsAAs-uP.png",
-                "original_img_width": 1125
-               },
-               "media_key": "3_1892092821517021184"
-              }
-             },
-             "description": "",
-             "facepile_urls": [
-              "https://pbs.twimg.com/profile_images/1698352638797225984/ESUBskR0_mini.jpg",
-              "https://abs.twimg.com/sticky/default_profile_images/default_profile_mini.png"
-             ],
-             "followers_context": "7 followers including @FatimaIqba36330",
-             "following": false,
-             "id": "TGlzdDoxMzcxOTQwMTAxNzk4OTQ4ODY2",
-             "id_str": "1371940101798948866",
-             "is_member": false,
-             "member_count": 126,
-             "members_context": "126 members",
-             "mode": "Public",
-             "muting": false,
-             "name": "Flutter",
-             "pinning": false,
-             "subscriber_count": 7,
-             "user_results": {
-              "result": {
-               "__typename": "User",
-               "action_counts": {
-                "favorites_count": 2021
-               },
-               "affiliates_highlighted_label": {},
-               "avatar": {
-                "image_url": "https://pbs.twimg.com/profile_images/1860268854959538176/ib1TYJ9d_normal.jpg"
-               },
-               "banner": {
-                "image_url": "https://pbs.twimg.com/profile_banners/799978434298519552/1732357567"
-               },
-               "core": {
-                "created_at": "Sat Nov 19 14:11:36 +0000 2016",
-                "name": "Eduardo Vital",
-                "screen_name": "vital_edu"
-               },
-               "follow_request_sent": false,
-               "has_graduated_access": true,
-               "id": "VXNlcjo3OTk5Nzg0MzQyOTg1MTk1NTI=",
-               "is_blue_verified": false,
-               "location": {
-                "location": "Tallinn, Estonia"
-               },
-               "media_permissions": {
-                "can_media_tag": false
-               },
-               "notifications_settings": {
-                "notifications_enabled": false
-               },
-               "parody_commentary_fan_label": "None",
-               "pinned_items": {
-                "tweet_ids_str": [
-                 "1379194664625057803"
-                ]
-               },
-               "possibly_sensitive": false,
-               "privacy": {
-                "protected": false
-               },
-               "profile_bio": {
-                "description": "",
-                "entities": {
-                 "description": {}
-                }
-               },
-               "profile_image_shape": "Circle",
-               "profile_metadata": {
-                "profile_interstitial_type": ""
-               },
-               "profile_translation": {
-                "translator_type": "regular"
-               },
-               "relationship_counts": {
-                "followers": 78,
-                "following": 140
-               },
-               "relationship_perspectives": {
-                "blocked_by": false,
-                "blocking": false,
-                "followed_by": false,
-                "following": false,
-                "live_following": false,
-                "muting": false
-               },
-               "rest_id": "799978434298519552",
-               "super_follow_eligible": false,
-               "super_followed_by": false,
-               "super_following": false,
-               "tweet_counts": {
-                "media_tweets": 3,
-                "tweets": 97
-               },
-               "verification": {
-                "verified": false
-               },
-               "website": {
-                "url": ""
-               }
-              }
-             }
-            }
-           }
-          }
-         },
-         {
           "entryId": "list-search-0-list-1373940729584623619",
           "item": {
            "clientEventInfo": {
@@ -2872,7 +3141,7 @@
               "result": {
                "__typename": "User",
                "action_counts": {
-                "favorites_count": 1263
+                "favorites_count": 1316
                },
                "affiliates_highlighted_label": {},
                "avatar": {
@@ -2921,7 +3190,7 @@
                },
                "relationship_counts": {
                 "followers": 30,
-                "following": 2334
+                "following": 2339
                },
                "relationship_perspectives": {
                 "blocked_by": false,
@@ -2937,7 +3206,7 @@
                "super_following": false,
                "tweet_counts": {
                 "media_tweets": 8,
-                "tweets": 258
+                "tweets": 267
                },
                "verification": {
                 "verified": false
@@ -3170,7 +3439,7 @@
                 "translator_type": "none"
                },
                "relationship_counts": {
-                "followers": 619,
+                "followers": 620,
                 "following": 410
                },
                "relationship_perspectives": {
@@ -3275,7 +3544,7 @@
               "result": {
                "__typename": "User",
                "action_counts": {
-                "favorites_count": 4911
+                "favorites_count": 4909
                },
                "affiliates_highlighted_label": {},
                "avatar": {
@@ -3327,8 +3596,8 @@
                 "translator_type": "none"
                },
                "relationship_counts": {
-                "followers": 1176,
-                "following": 1580
+                "followers": 1173,
+                "following": 1579
                },
                "relationship_perspectives": {
                 "blocked_by": false,
@@ -3359,7 +3628,7 @@
           }
          },
          {
-          "entryId": "list-search-0-list-1377337668510552078",
+          "entryId": "list-search-0-list-1467141908434763783",
           "item": {
            "clientEventInfo": {
             "component": "list_search",
@@ -3370,16 +3639,16 @@
             "displayType": "ListWithSubscribe",
             "itemType": "TimelineTwitterList",
             "list": {
-             "created_at": 1617217864000,
+             "created_at": 1638628863000,
              "custom_banner_media": {
               "media_info": {
-               "original_img_height": 234,
-               "original_img_url": "https://pbs.twimg.com/list_banner_img/1377340095519461376/0udS82-1?format=jpg&name=orig",
-               "original_img_width": 700,
+               "original_img_height": 390,
+               "original_img_url": "https://pbs.twimg.com/list_banner_img/1537581873165221889/76C48taQ?format=jpg&name=orig",
+               "original_img_width": 1170,
                "salient_rect": {
                 "height": 1,
-                "left": 117,
-                "top": 117,
+                "left": 612,
+                "top": 195,
                 "width": 1
                }
               }
@@ -3387,65 +3656,65 @@
              "custom_banner_media_results": {
               "result": {
                "__typename": "ApiMedia",
-               "id": "QXBpTWVkaWE6DAAICgABEx1LhPhXEAAAAA==",
-               "media_id": "1377340095519461376",
+               "id": "QXBpTWVkaWE6DAAICgABFVaWkTMXwAEAAA==",
+               "media_id": "1537581873165221889",
                "media_info": {
                 "__typename": "ApiImage",
                 "color_info": {
                  "palette": [
                   {
-                   "percentage": 86.61,
+                   "percentage": 66.22,
                    "rgb": {
-                    "blue": 255,
-                    "green": 255,
-                    "red": 255
+                    "blue": 222,
+                    "green": 220,
+                    "red": 219
                    }
                   },
                   {
-                   "percentage": 7.34,
+                   "percentage": 16.86,
                    "rgb": {
-                    "blue": 249,
-                    "green": 197,
-                    "red": 83
+                    "blue": 40,
+                    "green": 39,
+                    "red": 39
                    }
                   },
                   {
-                   "percentage": 4.02,
+                   "percentage": 10.03,
                    "rgb": {
-                    "blue": 121,
-                    "green": 121,
-                    "red": 121
+                    "blue": 106,
+                    "green": 114,
+                    "red": 142
                    }
                   },
                   {
-                   "percentage": 1.45,
+                   "percentage": 1.58,
                    "rgb": {
-                    "blue": 157,
-                    "green": 87,
-                    "red": 3
+                    "blue": 41,
+                    "green": 13,
+                    "red": 115
                    }
                   },
                   {
-                   "percentage": 0.47,
+                   "percentage": 0.49,
                    "rgb": {
-                    "blue": 248,
-                    "green": 254,
-                    "red": 251
+                    "blue": 39,
+                    "green": 127,
+                    "red": 206
                    }
                   }
                  ]
                 },
-                "original_img_height": 234,
-                "original_img_url": "https://pbs.twimg.com/list_banner_img/1377340095519461376/0udS82-1?format=jpg&name=orig",
-                "original_img_width": 700,
+                "original_img_height": 390,
+                "original_img_url": "https://pbs.twimg.com/list_banner_img/1537581873165221889/76C48taQ?format=jpg&name=orig",
+                "original_img_width": 1170,
                 "salient_rect": {
                  "height": 1,
-                 "left": 117,
-                 "top": 117,
+                 "left": 612,
+                 "top": 195,
                  "width": 1
                 }
                },
-               "media_key": "32_1377340095519461376"
+               "media_key": "32_1537581873165221889"
               }
              },
              "default_banner_media": {
@@ -3495,47 +3764,48 @@
                "media_key": "3_1892093245192036352"
               }
              },
-             "description": "Flutter 🌎",
+             "description": "",
              "facepile_urls": [
-              "https://pbs.twimg.com/profile_images/1799678763980161024/eYN0RnP7_mini.jpg",
-              "https://pbs.twimg.com/profile_images/1856185621108125696/tfDkPyxL_mini.jpg",
-              "https://pbs.twimg.com/profile_images/1359957036386160651/78Ld3fvZ_mini.jpg"
+              "https://pbs.twimg.com/profile_images/1534832951191605248/HnvqaumC_mini.jpg",
+              "https://pbs.twimg.com/profile_images/2112591778213941248/BJJw6iXv_mini.jpg",
+              "https://pbs.twimg.com/profile_images/1988349022554251264/L5rinitA_mini.jpg"
              ],
+             "followers_context": "54 followers including @dotsehyde",
              "following": false,
-             "id": "TGlzdDoxMzc3MzM3NjY4NTEwNTUyMDc4",
-             "id_str": "1377337668510552078",
+             "id": "TGlzdDoxNDY3MTQxOTA4NDM0NzYzNzgz",
+             "id_str": "1467141908434763783",
              "is_member": false,
-             "member_count": 163,
-             "members_context": "163 members",
+             "member_count": 150,
+             "members_context": "150 members",
              "mode": "Public",
              "muting": false,
              "name": "Flutter",
              "pinning": false,
-             "subscriber_count": 15,
+             "subscriber_count": 54,
              "user_results": {
               "result": {
                "__typename": "User",
                "action_counts": {
-                "favorites_count": 7874
+                "favorites_count": 8908
                },
                "affiliates_highlighted_label": {},
                "avatar": {
-                "image_url": "https://pbs.twimg.com/profile_images/1632490015367348224/1O6lpkLC_normal.jpg"
+                "image_url": "https://pbs.twimg.com/profile_images/1467144947002482695/ZHLI5T3y_normal.jpg"
                },
                "banner": {
-                "image_url": "https://pbs.twimg.com/profile_banners/1272321986379878401/1714870413"
+                "image_url": "https://pbs.twimg.com/profile_banners/1389374032877957131/1620088658"
                },
                "core": {
-                "created_at": "Mon Jun 15 00:16:31 +0000 2020",
-                "name": "Ahmed Raaft",
-                "screen_name": "ARaaft2"
+                "created_at": "Tue May 04 00:19:27 +0000 2021",
+                "name": "Mechelle",
+                "screen_name": "nolegirl"
                },
                "follow_request_sent": false,
                "has_graduated_access": true,
-               "id": "VXNlcjoxMjcyMzIxOTg2Mzc5ODc4NDAx",
+               "id": "VXNlcjoxMzg5Mzc0MDMyODc3OTU3MTMx",
                "is_blue_verified": false,
                "location": {
-                "location": "كفر الشيخ, مصر"
+                "location": "North Carolina, USA"
                },
                "media_permissions": {
                 "can_media_tag": false
@@ -3544,29 +3814,21 @@
                 "notifications_enabled": false
                },
                "parody_commentary_fan_label": "None",
-               "pinned_items": {},
+               "pinned_items": {
+                "tweet_ids_str": [
+                 "1489228396521472004"
+                ]
+               },
                "possibly_sensitive": false,
                "privacy": {
                 "protected": false
                },
-               "professional": {
-                "category": [
-                 {
-                  "icon_name": "IconBriefcaseStroke",
-                  "id": 713,
-                  "name": "Science & Technology"
-                 }
-                ],
-                "professional_type": "Business",
-                "rest_id": "1503760331985805314"
-               },
                "profile_bio": {
-                "description": "سيُنزل لُطفَه يُسراً ونُوراً، سيُؤتينا الكريمُ كما نُحبُّ.",
+                "description": "👩🏼‍💻 Flutter and Native iOS developer",
                 "entities": {
                  "description": {}
                 }
                },
-               "profile_description_language": "ar",
                "profile_image_shape": "Circle",
                "profile_metadata": {
                 "profile_interstitial_type": ""
@@ -3575,8 +3837,8 @@
                 "translator_type": "none"
                },
                "relationship_counts": {
-                "followers": 726,
-                "following": 1115
+                "followers": 935,
+                "following": 904
                },
                "relationship_perspectives": {
                 "blocked_by": false,
@@ -3586,13 +3848,13 @@
                 "live_following": false,
                 "muting": false
                },
-               "rest_id": "1272321986379878401",
+               "rest_id": "1389374032877957131",
                "super_follow_eligible": false,
                "super_followed_by": false,
                "super_following": false,
                "tweet_counts": {
-                "media_tweets": 7,
-                "tweets": 293
+                "media_tweets": 311,
+                "tweets": 2913
                },
                "verification": {
                 "verified": false
@@ -3675,7 +3937,7 @@
               "result": {
                "__typename": "User",
                "action_counts": {
-                "favorites_count": 62614
+                "favorites_count": 62853
                },
                "affiliates_highlighted_label": {},
                "avatar": {
@@ -3752,8 +4014,8 @@
                 "translator_type": "none"
                },
                "relationship_counts": {
-                "followers": 2104,
-                "following": 5584
+                "followers": 2106,
+                "following": 5607
                },
                "relationship_perspectives": {
                 "blocked_by": false,
@@ -3768,296 +4030,14 @@
                "super_followed_by": false,
                "super_following": false,
                "tweet_counts": {
-                "media_tweets": 2572,
-                "tweets": 32060
+                "media_tweets": 2582,
+                "tweets": 32155
                },
                "verification": {
                 "verified": false
                },
                "website": {
                 "url": "https://t.co/87uAHBUj7y"
-               }
-              }
-             }
-            }
-           }
-          }
-         },
-         {
-          "entryId": "list-search-0-list-1581108553645166593",
-          "item": {
-           "clientEventInfo": {
-            "component": "list_search",
-            "element": "list"
-           },
-           "itemContent": {
-            "__typename": "TimelineTwitterList",
-            "displayType": "ListWithSubscribe",
-            "itemType": "TimelineTwitterList",
-            "list": {
-             "created_at": 1665800629000,
-             "custom_banner_media": {
-              "media_info": {
-               "original_img_height": 400,
-               "original_img_url": "https://pbs.twimg.com/list_banner_img/1581109066692448256/aFpAh1p7?format=jpg&name=orig",
-               "original_img_width": 1200,
-               "salient_rect": {
-                "height": 1,
-                "left": 558,
-                "top": 200,
-                "width": 1
-               }
-              }
-             },
-             "custom_banner_media_results": {
-              "result": {
-               "__typename": "ApiMedia",
-               "id": "QXBpTWVkaWE6DAAICgABFfE6Ua9aUAAAAA==",
-               "media_id": "1581109066692448256",
-               "media_info": {
-                "__typename": "ApiImage",
-                "color_info": {
-                 "palette": [
-                  {
-                   "percentage": 55.41,
-                   "rgb": {
-                    "blue": 253,
-                    "green": 221,
-                    "red": 118
-                   }
-                  },
-                  {
-                   "percentage": 17.86,
-                   "rgb": {
-                    "blue": 255,
-                    "green": 255,
-                    "red": 255
-                   }
-                  },
-                  {
-                   "percentage": 11.88,
-                   "rgb": {
-                    "blue": 248,
-                    "green": 182,
-                    "red": 60
-                   }
-                  },
-                  {
-                   "percentage": 5.01,
-                   "rgb": {
-                    "blue": 151,
-                    "green": 217,
-                    "red": 4
-                   }
-                  },
-                  {
-                   "percentage": 4.18,
-                   "rgb": {
-                    "blue": 198,
-                    "green": 227,
-                    "red": 139
-                   }
-                  }
-                 ]
-                },
-                "original_img_height": 400,
-                "original_img_url": "https://pbs.twimg.com/list_banner_img/1581109066692448256/aFpAh1p7?format=jpg&name=orig",
-                "original_img_width": 1200,
-                "salient_rect": {
-                 "height": 1,
-                 "left": 558,
-                 "top": 200,
-                 "width": 1
-                }
-               },
-               "media_key": "32_1581109066692448256"
-              }
-             },
-             "default_banner_media": {
-              "media_info": {
-               "original_img_height": 375,
-               "original_img_url": "https://pbs.twimg.com/media/GkIQyCGWYAA4UdW.png",
-               "original_img_width": 1125,
-               "salient_rect": {
-                "height": 1,
-                "left": 562,
-                "top": 187,
-                "width": 1
-               }
-              }
-             },
-             "default_banner_media_results": {
-              "result": {
-               "__typename": "ApiMedia",
-               "id": "QXBpTWVkaWE6DAABCgABGkIQyCGWYAAKAAIQF4A+eBQgAAAA",
-               "media_id": "1892093245192036352",
-               "media_info": {
-                "__typename": "ApiImage",
-                "color_info": {
-                 "palette": [
-                  {
-                   "percentage": 95.62,
-                   "rgb": {
-                    "blue": 196,
-                    "green": 75,
-                    "red": 121
-                   }
-                  },
-                  {
-                   "percentage": 4.38,
-                   "rgb": {
-                    "blue": 206,
-                    "green": 126,
-                    "red": 156
-                   }
-                  }
-                 ]
-                },
-                "original_img_height": 375,
-                "original_img_url": "https://pbs.twimg.com/media/GkIQyCGWYAA4UdW.png",
-                "original_img_width": 1125
-               },
-               "media_key": "3_1892093245192036352"
-              }
-             },
-             "description": "Come to the (Dart 🎯) side because it makes the heart (Flutter 💙)!",
-             "facepile_urls": [
-              "https://pbs.twimg.com/profile_images/2086509735713427456/ZnKGtQe1_mini.jpg",
-              "https://pbs.twimg.com/profile_images/1740660595399987200/Pelo9N_m_mini.jpg",
-              "https://pbs.twimg.com/profile_images/2121649931765059584/ZKsRe_JN_mini.jpg"
-             ],
-             "followers_context": "31 followers including @philipcodes_",
-             "following": false,
-             "id": "TGlzdDoxNTgxMTA4NTUzNjQ1MTY2NTkz",
-             "id_str": "1581108553645166593",
-             "is_member": false,
-             "member_count": 55,
-             "members_context": "55 members",
-             "mode": "Public",
-             "muting": false,
-             "name": "Flutterfly 💙",
-             "pinning": false,
-             "subscriber_count": 31,
-             "user_results": {
-              "result": {
-               "__typename": "User",
-               "action_counts": {
-                "favorites_count": 94
-               },
-               "affiliates_highlighted_label": {},
-               "avatar": {
-                "image_url": "https://pbs.twimg.com/profile_images/2119819921685458945/TiHO9yfK_normal.jpg"
-               },
-               "banner": {
-                "image_url": "https://pbs.twimg.com/profile_banners/949490307690737664/1625562556"
-               },
-               "core": {
-                "created_at": "Sat Jan 06 03:58:24 +0000 2018",
-                "name": "Jeevan Joshi",
-                "screen_name": "G1Joshii"
-               },
-               "follow_request_sent": false,
-               "has_graduated_access": true,
-               "id": "VXNlcjo5NDk0OTAzMDc2OTA3Mzc2NjQ=",
-               "is_blue_verified": false,
-               "location": {
-                "location": "Mukteshwar, Nainital, India"
-               },
-               "media_permissions": {
-                "can_media_tag": true
-               },
-               "notifications_settings": {
-                "notifications_enabled": false
-               },
-               "parody_commentary_fan_label": "None",
-               "pinned_items": {},
-               "possibly_sensitive": false,
-               "privacy": {
-                "protected": false
-               },
-               "professional": {
-                "category": [
-                 {
-                  "icon_name": "IconBriefcaseStroke",
-                  "id": 1055,
-                  "name": "Software developer/Programmer/Software engineer"
-                 }
-                ],
-                "professional_type": "Creator",
-                "rest_id": "1493053572279578624"
-               },
-               "profile_bio": {
-                "description": "#Flutter #SwiftUI Developer 💙 Software Engineer @WalmartTech 👩🏻‍💻 Building Design System 🚀 https://t.co/mYvNBHXZum 🔗 https://t.co/ew7e780rn5",
-                "entities": {
-                 "description": {
-                  "urls": [
-                   {
-                    "display_url": "linkedin.com/in/G1Joshi",
-                    "expanded_url": "http://linkedin.com/in/G1Joshi",
-                    "indices": [
-                     91,
-                     114
-                    ],
-                    "url": "https://t.co/mYvNBHXZum"
-                   },
-                   {
-                    "display_url": "github.com/G1Joshi",
-                    "expanded_url": "http://github.com/G1Joshi",
-                    "indices": [
-                     117,
-                     140
-                    ],
-                    "url": "https://t.co/ew7e780rn5"
-                   }
-                  ]
-                 },
-                 "url": {
-                  "urls": [
-                   {
-                    "display_url": "G1Joshi.dev",
-                    "expanded_url": "https://G1Joshi.dev",
-                    "indices": [
-                     0,
-                     23
-                    ],
-                    "url": "https://t.co/JN7UBNwkCJ"
-                   }
-                  ]
-                 }
-                }
-               },
-               "profile_image_shape": "Circle",
-               "profile_metadata": {
-                "profile_interstitial_type": ""
-               },
-               "profile_translation": {
-                "translator_type": "none"
-               },
-               "relationship_counts": {
-                "followers": 229,
-                "following": 288
-               },
-               "relationship_perspectives": {
-                "blocked_by": false,
-                "blocking": false,
-                "followed_by": false,
-                "following": false,
-                "live_following": false,
-                "muting": false
-               },
-               "rest_id": "949490307690737664",
-               "super_follow_eligible": false,
-               "super_followed_by": false,
-               "super_following": false,
-               "tweet_counts": {
-                "media_tweets": 70,
-                "tweets": 265
-               },
-               "verification": {
-                "verified": false
-               },
-               "website": {
-                "url": "https://t.co/JN7UBNwkCJ"
                }
               }
              }
@@ -4075,10 +4055,10 @@
            "__typename": "TimelineTimelineCursor",
            "cursorType": "Bottom",
            "entryType": "TimelineTimelineCursor",
-           "value": "DAAHCgABHZ7CAcd___4LAAIAAAAkV3pBdU1Dd3hOVGd4TVRBNE5UVXpOalExTVRZMk5Ua3pYUT09CAADAAAAAgAA"
+           "value": "DAAHCgABHaeG0A4___4LAAIAAAAkV3pBdU1Dd3hORGsyT0RnNE16RXdNamN3TVRVMk9EQXdYUT09CAADAAAAAgAA"
           },
-          "entryId": "cursor-bottom-2134356586318004222",
-          "sortIndex": "2134356586318004222"
+          "entryId": "cursor-bottom-2136824776360984574",
+          "sortIndex": "2136824776360984574"
          }
         ],
         "type": "TimelineAddEntries"

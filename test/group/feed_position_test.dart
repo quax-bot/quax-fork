@@ -93,7 +93,7 @@ void main() {
   });
 
   testWidgets('Should scroll back to the newest tweet from the tweet the feed opened on', (tester) async {
-    await _storeFeed(tester, position: _stored[5].id);
+    await _storeFeed(tester, position: _stored[5].tweets.first.idStr);
     final scrollController = FeedScrollController();
     await openFeed(tester, FixtureTwitterClient({}), keepPosition: true, scrollController: scrollController);
 

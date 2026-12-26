@@ -39,7 +39,7 @@ void main() {
       final hash = feedChunksOf(await readSubscriptionGroup(repository, '-1')).single.hash;
       await FeedCache(Repository.writable)
           .storeFirstPage(hash, TweetStatus(chains: _stored, cursorBottom: 'stored', cursorTop: null));
-      await storeFeedPosition(repository, '-1', _stored[5].id);
+      await storeFeedPosition(repository, '-1', _stored[5].tweets.first.idStr!);
     });
     final sent = <Uri>[];
     Twitter.client = FixtureTwitterClient({}, requestedUris: sent);

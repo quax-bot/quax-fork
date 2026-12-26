@@ -73,8 +73,8 @@
  "headers": {
   "x-rate-limit-limit": "300",
   "content-type": "application/json",
-  "x-rate-limit-reset": "1797704091",
-  "x-rate-limit-remaining": "271"
+  "x-rate-limit-reset": "1798292563",
+  "x-rate-limit-remaining": "273"
  },
  "body": {
   "data": {
@@ -610,14 +610,14 @@
                 "translator_type": "none"
                },
                "relationship_counts": {
-                "followers": 0,
+                "followers": 1,
                 "following": 0
                },
                "relationship_perspectives": {
                 "blocked_by": false,
                 "blocking": false,
                 "followed_by": false,
-                "following": false,
+                "following": true,
                 "live_following": false,
                 "muting": false
                },
@@ -691,7 +691,7 @@
             "rest_id": "2109301223363064091",
             "unmention_data": {},
             "views": {
-             "count": "9",
+             "count": "12",
              "state": "EnabledWithCount"
             }
            }
@@ -699,17 +699,17 @@
          }
         },
         "entryId": "tweet-2109301223363064091",
-        "sortIndex": "2134348765354524672"
+        "sortIndex": "2136816779320623104"
        },
        {
         "content": {
          "__typename": "TimelineTimelineCursor",
          "cursorType": "Bottom",
          "entryType": "TimelineTimelineCursor",
-         "value": "DAAKCgABHZ665NG___0LAAIAAAAoRW1QQzZ3QUFBZlEvZ0dKTjB2R3AvQUFBQUFFZFJiNUpmdG94R3c9PQgAAwAAAAILAAQAAAAGQm90dG9tAAA"
+         "value": "DAAKCgABHad_ihl___0LAAIAAAAoRW1QQzZ3QUFBZlEvZ0dKTjB2R3AvQUFBQUFFZFJiNUpmdG94R3c9PQgAAwAAAAILAAQAAAAGQm90dG9tAAA"
         },
-        "entryId": "cursor-bottom-2134348765354524671",
-        "sortIndex": "2134348765354524671"
+        "entryId": "cursor-bottom-2136816779320623103",
+        "sortIndex": "2136816779320623103"
        }
       ],
       "type": "TimelineAddEntries"

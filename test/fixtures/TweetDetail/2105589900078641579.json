@@ -73,7 +73,7 @@
  "headers": {
   "x-rate-limit-limit": "300",
   "content-type": "application/json",
-  "x-rate-limit-reset": "1797704091",
+  "x-rate-limit-reset": "1798292563",
   "x-rate-limit-remaining": "299"
  },
  "body": {
@@ -160,7 +160,7 @@
                "result": {
                 "__typename": "User",
                 "action_counts": {
-                 "favorites_count": 66756
+                 "favorites_count": 66750
                 },
                 "affiliates_highlighted_label": {},
                 "avatar": {
@@ -211,8 +211,8 @@
                  "translator_type": "none"
                 },
                 "relationship_counts": {
-                 "followers": 21349,
-                 "following": 36
+                 "followers": 21328,
+                 "following": 35
                 },
                 "relationship_perspectives": {
                  "blocked_by": false,
@@ -227,8 +227,8 @@
                 "super_followed_by": false,
                 "super_following": false,
                 "tweet_counts": {
-                 "media_tweets": 10213,
-                 "tweets": 42314
+                 "media_tweets": 10224,
+                 "tweets": 42335
                 },
                 "verification": {
                  "verified": false
@@ -248,7 +248,7 @@
              "retweet_count": 1,
              "text": "I know I've written about this for you guys, but c…",
              "view_count": {
-              "count": "671"
+              "count": "677"
              }
             }
            }
@@ -256,7 +256,7 @@
          }
         },
         "entryId": "tweet-2105589900078641579",
-        "sortIndex": "2134347996651847680"
+        "sortIndex": "2136816228180688896"
        },
        {
         "content": {
@@ -268,7 +268,7 @@
             "conversationSection": "HighQuality"
            },
            "timelinesDetails": {
-            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPdcsfAAAAAA=="
+            "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKyiSrdAAAAAA=="
            }
           }
          },
@@ -285,7 +285,7 @@
                "conversationSection": "HighQuality"
               },
               "timelinesDetails": {
-               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKPdcsfAAAAAA=="
+               "controllerData": "DAACDAAEDAABCgABAAAAAAAAAAEKAAIAAAAAAAAAAAoAAwAAAaKyiSrdAAAAAA=="
               }
              },
              "element": "tweet"
@@ -314,17 +314,17 @@
          }
         },
         "entryId": "conversationthread-2105590666927513924",
-        "sortIndex": "2134347996651847670"
+        "sortIndex": "2136816228180688886"
        },
        {
         "content": {
          "__typename": "TimelineTimelineCursor",
          "cursorType": "Bottom",
          "entryType": "TimelineTimelineCursor",
-         "value": "DAAKCgABHZ66Mdd___MLAAIAAAAwRW1QQzZ3QUFBZlEvZ0dKTjB2R3AvQUFBQUFJZE9JN2J0Tlp4cXgwNGo0NUFsNkZFCAADAAAAAgsABAAAAAZCb3R0b20AAA"
+         "value": "DAAKCgABHad_Ccb___MLAAIAAAAwRW1QQzZ3QUFBZlEvZ0dKTjB2R3AvQUFBQUFJZE9JN2J0Tlp4cXgwNGo0NUFsNkZFCAADAAAAAgsABAAAAAZCb3R0b20AAA"
         },
-        "entryId": "cursor-bottom-2134347996651847669",
-        "sortIndex": "2134347996651847669"
+        "entryId": "cursor-bottom-2136816228180688885",
+        "sortIndex": "2136816228180688885"
        }
       ],
       "type": "TimelineAddEntries"

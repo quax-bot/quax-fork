@@ -64,7 +64,7 @@
  "headers": {
   "x-rate-limit-limit": "500",
   "content-type": "application/json",
-  "x-rate-limit-reset": "1797704091",
+  "x-rate-limit-reset": "1798292563",
   "x-rate-limit-remaining": "498"
  },
  "body": {
@@ -142,7 +142,7 @@
          "result": {
           "__typename": "User",
           "action_counts": {
-           "favorites_count": 3228
+           "favorites_count": 3227
           },
           "affiliates_highlighted_label": {
            "label": {
@@ -220,8 +220,8 @@
            "translator_type": "none"
           },
           "relationship_counts": {
-           "followers": 278921,
-           "following": 65
+           "followers": 278969,
+           "following": 66
           },
           "relationship_perspectives": {
            "blocked_by": false,
@@ -236,8 +236,8 @@
           "super_followed_by": false,
           "super_following": false,
           "tweet_counts": {
-           "media_tweets": 2048,
-           "tweets": 4055
+           "media_tweets": 2053,
+           "tweets": 4065
           },
           "verification": {
            "verified": false,
@@ -327,14 +327,14 @@
          "translator_type": "none"
         },
         "relationship_counts": {
-         "followers": 0,
+         "followers": 1,
          "following": 0
         },
         "relationship_perspectives": {
          "blocked_by": false,
          "blocking": false,
          "followed_by": false,
-         "following": false,
+         "following": true,
          "live_following": false,
          "muting": false
         },
@@ -427,9 +427,10 @@
       "user_id_str": "2095909295913103360"
      },
      "rest_id": "2095921351106146703",
+     "source": "<a href=\"https://mobile.twitter.com\" rel=\"nofollow\">Twitter Web App</a>",
      "unmention_data": {},
      "views": {
-      "count": "28",
+      "count": "29",
       "state": "EnabledWithCount"
      }
     }

@@ -64,8 +64,8 @@
  "headers": {
   "x-rate-limit-limit": "500",
   "content-type": "application/json",
-  "x-rate-limit-reset": "1797704993",
-  "x-rate-limit-remaining": "496"
+  "x-rate-limit-reset": "1798293463",
+  "x-rate-limit-remaining": "499"
  },
  "body": {
   "data": {
@@ -81,7 +81,7 @@
        "result": {
         "__typename": "User",
         "action_counts": {
-         "favorites_count": 146
+         "favorites_count": 148
         },
         "affiliates_highlighted_label": {
          "label": {
@@ -154,7 +154,7 @@
          "translator_type": "none"
         },
         "relationship_counts": {
-         "followers": 9538112,
+         "followers": 9566337,
          "following": 4
         },
         "relationship_perspectives": {
@@ -170,8 +170,8 @@
         "super_followed_by": false,
         "super_following": false,
         "tweet_counts": {
-         "media_tweets": 4164827,
-         "tweets": 158457210
+         "media_tweets": 4177045,
+         "tweets": 160279178
         },
         "verification": {
          "verified": false,
@@ -238,7 +238,7 @@
         }
        ]
       },
-      "favorite_count": 69,
+      "favorite_count": 70,
       "favorited": false,
       "full_text": "@esjesjesj @elonmusk @greg_price11 No public records or news reports show Elon Musk has ever attended a 9/11 memorial.",
       "id_str": "2098526748400927166",
@@ -257,7 +257,7 @@
      "source": "<a href=\"https://x.ai\" rel=\"nofollow\">Banners & Ads</a>",
      "unmention_data": {},
      "views": {
-      "count": "1977",
+      "count": "1979",
       "state": "EnabledWithCount"
      }
     }

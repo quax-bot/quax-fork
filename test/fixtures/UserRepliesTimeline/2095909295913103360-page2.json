@@ -56,7 +56,7 @@
  "variables": {
   "userId": "2095909295913103360",
   "count": 20,
-  "cursor": "DAABCgABHZ65zP2___sKAAIdFi_IWlehJQgAAwAAAAIAAA",
+  "cursor": "DAABCgABHad-oMx___sKAAIdFi_IWlehJQgAAwAAAAIAAA",
   "includePromotedContent": true,
   "withCommunity": true,
   "withVoice": true
@@ -65,7 +65,7 @@
  "headers": {
   "x-rate-limit-limit": "50",
   "content-type": "application/json",
-  "x-rate-limit-reset": "1797703987",
+  "x-rate-limit-reset": "1798292455",
   "x-rate-limit-remaining": "48"
  },
  "body": {
@@ -83,20 +83,20 @@
             "__typename": "TimelineTimelineCursor",
             "cursorType": "Top",
             "entryType": "TimelineTimelineCursor",
-            "value": "DAABCgABHZ65zP3AJwwKAAIdFi_IWlehJQgAAwAAAAEAAA"
+            "value": "DAABCgABHad-oMyAJwwKAAIdFi_IWlehJQgAAwAAAAEAAA"
            },
-           "entryId": "cursor-top-2134347563501879292",
-           "sortIndex": "2134347563501879292"
+           "entryId": "cursor-top-2136815777301397500",
+           "sortIndex": "2136815777301397500"
           },
           {
            "content": {
             "__typename": "TimelineTimelineCursor",
             "cursorType": "Bottom",
             "entryType": "TimelineTimelineCursor",
-            "value": "DAABCgABHZ65zP2___kKAAIdFi_IWlehJQgAAwAAAAIAAA"
+            "value": "DAABCgABHad-oMx___kKAAIdFi_IWlehJQgAAwAAAAIAAA"
            },
-           "entryId": "cursor-bottom-2134347563501879291",
-           "sortIndex": "2134347563501879291"
+           "entryId": "cursor-bottom-2136815777301397499",
+           "sortIndex": "2136815777301397499"
           }
          ],
          "type": "TimelineAddEntries"

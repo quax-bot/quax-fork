@@ -65,7 +65,7 @@
  "headers": {
   "x-rate-limit-limit": "500",
   "content-type": "application/json",
-  "x-rate-limit-reset": "1797708375",
+  "x-rate-limit-reset": "1798294664",
   "x-rate-limit-remaining": "498"
  },
  "body": {
@@ -151,7 +151,7 @@
          "translator_type": "none"
         },
         "relationship_counts": {
-         "followers": 2525,
+         "followers": 2526,
          "following": 447
         },
         "relationship_perspectives": {
@@ -167,8 +167,8 @@
         "super_followed_by": false,
         "super_following": false,
         "tweet_counts": {
-         "media_tweets": 186,
-         "tweets": 1882
+         "media_tweets": 187,
+         "tweets": 1890
         },
         "verification": {
          "verified": false
@@ -415,7 +415,7 @@
      "rest_id": "2104529540248981980",
      "unmention_data": {},
      "views": {
-      "count": "7642",
+      "count": "7649",
       "state": "EnabledWithCount"
      }
     }

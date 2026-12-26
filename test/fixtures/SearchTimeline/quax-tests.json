@@ -63,8 +63,8 @@
  "headers": {
   "x-rate-limit-limit": "50",
   "content-type": "application/json",
-  "x-rate-limit-reset": "1797705064",
-  "x-rate-limit-remaining": "36"
+  "x-rate-limit-reset": "1798293518",
+  "x-rate-limit-remaining": "31"
  },
  "body": {
   "data": {
@@ -77,6 +77,131 @@
        },
        {
         "entries": [
+         {
+          "content": {
+           "__typename": "TimelineTimelineItem",
+           "clientEventInfo": {
+            "component": "result",
+            "details": {
+             "timelinesDetails": {
+              "controllerData": "DAACDAAFDAABDAACCgABAAAAAAAAAQEKAAK/KMfmlbYyOgsAAwAAAApxdWF4X3Rlc3RzCgAFKINZpj5DbN4IAAYAAAABCgAHvGQPUgqrLM8AAAAAAA=="
+             }
+            },
+            "element": "user"
+           },
+           "entryType": "TimelineTimelineItem",
+           "itemContent": {
+            "__typename": "TimelineUser",
+            "itemType": "TimelineUser",
+            "userDisplayType": "User",
+            "user_results": {
+             "result": {
+              "__typename": "User",
+              "action_counts": {
+               "favorites_count": 0
+              },
+              "affiliates_highlighted_label": {},
+              "avatar": {
+               "image_url": "https://pbs.twimg.com/profile_images/2095923817080295424/YjqaAMdO_normal.jpg"
+              },
+              "banner": {
+               "image_url": "https://pbs.twimg.com/profile_banners/2095909295913103360/1788542164"
+              },
+              "core": {
+               "created_at": "Fri Sep 04 16:19:42 +0000 2026",
+               "name": "QuaX Tests",
+               "screen_name": "quax_tests"
+              },
+              "follow_request_sent": false,
+              "grok_translated_bio_with_availability": {
+               "is_available": false
+              },
+              "has_graduated_access": false,
+              "id": "VXNlcjoyMDk1OTA5Mjk1OTEzMTAzMzYw",
+              "is_blue_verified": false,
+              "location": {
+               "location": "India"
+              },
+              "media_permissions": {
+               "can_media_tag": true
+              },
+              "notifications_settings": {
+               "notifications_enabled": false
+              },
+              "parody_commentary_fan_label": "None",
+              "pinned_items": {},
+              "possibly_sensitive": false,
+              "privacy": {
+               "protected": false
+              },
+              "profile_bio": {
+               "description": "🧪 Throwaway account · QuaX parsing fixtures 🇫🇷\n  Nothing real, every post is a test case.\n  https://t.co/XbzZfYVJIK · https://t.co/Akx2T6uckh\n  Ping @jack",
+               "entities": {
+                "description": {
+                 "urls": [
+                  {
+                   "display_url": "github.com/Teskann/QuaX",
+                   "expanded_url": "http://github.com/Teskann/QuaX",
+                   "indices": [
+                    92,
+                    115
+                   ],
+                   "url": "https://t.co/XbzZfYVJIK"
+                  },
+                  {
+                   "display_url": "flutter.dev",
+                   "expanded_url": "https://flutter.dev",
+                   "indices": [
+                    118,
+                    141
+                   ],
+                   "url": "https://t.co/Akx2T6uckh"
+                  }
+                 ]
+                }
+               }
+              },
+              "profile_description_language": "en",
+              "profile_image_shape": "Circle",
+              "profile_metadata": {
+               "profile_interstitial_type": ""
+              },
+              "profile_translation": {
+               "translator_type": "none"
+              },
+              "relationship_counts": {
+               "followers": 1,
+               "following": 0
+              },
+              "relationship_perspectives": {
+               "blocked_by": false,
+               "blocking": false,
+               "followed_by": false,
+               "following": true,
+               "live_following": false,
+               "muting": false
+              },
+              "rest_id": "2095909295913103360",
+              "super_follow_eligible": false,
+              "super_followed_by": false,
+              "super_following": false,
+              "tweet_counts": {
+               "media_tweets": 17,
+               "tweets": 46
+              },
+              "verification": {
+               "verified": false
+              },
+              "website": {
+               "url": ""
+              }
+             }
+            }
+           }
+          },
+          "entryId": "user-2095909295913103360",
+          "sortIndex": "2136820451853205504"
+         },
          {
           "content": {
            "__typename": "TimelineTimelineItem",
@@ -187,7 +312,7 @@
            }
           },
           "entryId": "user-780740952189087746",
-          "sortIndex": "2134352250758234112"
+          "sortIndex": "2136820451853205494"
          },
          {
           "content": {
@@ -285,7 +410,7 @@
            }
           },
           "entryId": "user-1583718511012347905",
-          "sortIndex": "2134352250758234102"
+          "sortIndex": "2136820451853205484"
          },
          {
           "content": {
@@ -383,132 +508,7 @@
            }
           },
           "entryId": "user-2095914123905118211",
-          "sortIndex": "2134352250758234092"
-         },
-         {
-          "content": {
-           "__typename": "TimelineTimelineItem",
-           "clientEventInfo": {
-            "component": "result",
-            "details": {
-             "timelinesDetails": {
-              "controllerData": "DAACDAAFDAABDAACCgABAAAAAAAAAQEKAAIG2s6geJ6jRgsAAwAAAApxdWF4X3Rlc3RzCgAFKINZpj5DbN4IAAYAAAABCgAHhxOmx23G5pgAAAAAAA=="
-             }
-            },
-            "element": "user"
-           },
-           "entryType": "TimelineTimelineItem",
-           "itemContent": {
-            "__typename": "TimelineUser",
-            "itemType": "TimelineUser",
-            "userDisplayType": "User",
-            "user_results": {
-             "result": {
-              "__typename": "User",
-              "action_counts": {
-               "favorites_count": 0
-              },
-              "affiliates_highlighted_label": {},
-              "avatar": {
-               "image_url": "https://pbs.twimg.com/profile_images/2095923817080295424/YjqaAMdO_normal.jpg"
-              },
-              "banner": {
-               "image_url": "https://pbs.twimg.com/profile_banners/2095909295913103360/1788542164"
-              },
-              "core": {
-               "created_at": "Fri Sep 04 16:19:42 +0000 2026",
-               "name": "QuaX Tests",
-               "screen_name": "quax_tests"
-              },
-              "follow_request_sent": false,
-              "grok_translated_bio_with_availability": {
-               "is_available": false
-              },
-              "has_graduated_access": false,
-              "id": "VXNlcjoyMDk1OTA5Mjk1OTEzMTAzMzYw",
-              "is_blue_verified": false,
-              "location": {
-               "location": "India"
-              },
-              "media_permissions": {
-               "can_media_tag": true
-              },
-              "notifications_settings": {
-               "notifications_enabled": false
-              },
-              "parody_commentary_fan_label": "None",
-              "pinned_items": {},
-              "possibly_sensitive": false,
-              "privacy": {
-               "protected": false
-              },
-              "profile_bio": {
-               "description": "🧪 Throwaway account · QuaX parsing fixtures 🇫🇷\n  Nothing real, every post is a test case.\n  https://t.co/XbzZfYVJIK · https://t.co/Akx2T6uckh\n  Ping @jack",
-               "entities": {
-                "description": {
-                 "urls": [
-                  {
-                   "display_url": "github.com/Teskann/QuaX",
-                   "expanded_url": "http://github.com/Teskann/QuaX",
-                   "indices": [
-                    92,
-                    115
-                   ],
-                   "url": "https://t.co/XbzZfYVJIK"
-                  },
-                  {
-                   "display_url": "flutter.dev",
-                   "expanded_url": "https://flutter.dev",
-                   "indices": [
-                    118,
-                    141
-                   ],
-                   "url": "https://t.co/Akx2T6uckh"
-                  }
-                 ]
-                }
-               }
-              },
-              "profile_description_language": "en",
-              "profile_image_shape": "Circle",
-              "profile_metadata": {
-               "profile_interstitial_type": ""
-              },
-              "profile_translation": {
-               "translator_type": "none"
-              },
-              "relationship_counts": {
-               "followers": 0,
-               "following": 0
-              },
-              "relationship_perspectives": {
-               "blocked_by": false,
-               "blocking": false,
-               "followed_by": false,
-               "following": false,
-               "live_following": false,
-               "muting": false
-              },
-              "rest_id": "2095909295913103360",
-              "super_follow_eligible": false,
-              "super_followed_by": false,
-              "super_following": false,
-              "tweet_counts": {
-               "media_tweets": 17,
-               "tweets": 46
-              },
-              "verification": {
-               "verified": false
-              },
-              "website": {
-               "url": ""
-              }
-             }
-            }
-           }
-          },
-          "entryId": "user-2095909295913103360",
-          "sortIndex": "2134352250758234082"
+          "sortIndex": "2136820451853205474"
          },
          {
           "content": {
@@ -607,7 +607,7 @@
            }
           },
           "entryId": "user-2905891034",
-          "sortIndex": "2134352250758234072"
+          "sortIndex": "2136820451853205464"
          },
          {
           "content": {
@@ -706,7 +706,7 @@
            }
           },
           "entryId": "user-2326960536",
-          "sortIndex": "2134352250758234062"
+          "sortIndex": "2136820451853205454"
          },
          {
           "content": {
@@ -715,18 +715,18 @@
            "entryType": "TimelineTimelineCursor",
            "value": "DAAJAAA"
           },
-          "entryId": "cursor-top-2134352250758234113",
-          "sortIndex": "2134352250758234113"
+          "entryId": "cursor-top-2136820451853205505",
+          "sortIndex": "2136820451853205505"
          },
          {
           "content": {
            "__typename": "TimelineTimelineCursor",
            "cursorType": "Bottom",
            "entryType": "TimelineTimelineCursor",
-           "value": "DAAFCgABHZ6-EFP__8sLAAIAAABcRW1QQzZ3QUFBZlEvZ0dKTjB2R3AvQUFBQUFZVituK1lTUm9BQVIwV0ttWm9WdkFBSFJZdXlvTVdzQU1BQUFBQWlyS1ptQXJWdjhKczFMQUNBQUFBQUswMFlObz0IAAMAAAACAAA"
+           "value": "DAAFCgABHaeC4S1__8sLAAIAAABcRW1QQzZ3QUFBZlEvZ0dKTjB2R3AvQUFBQUFZVituK1lTUm9BQVIwV0ttWm9WdkFBSFJZdXlvTVdzQU1BQUFBQWlyS1ptQXJWdjhKczFMQUNBQUFBQUswMFlObz0IAAMAAAACAAA"
           },
-          "entryId": "cursor-bottom-2134352250758234061",
-          "sortIndex": "2134352250758234061"
+          "entryId": "cursor-bottom-2136820451853205453",
+          "sortIndex": "2136820451853205453"
          }
         ],
         "type": "TimelineAddEntries"

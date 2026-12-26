@@ -1,0 +1,512 @@
+{
+ "scenario": "Search filter: posts mentioning an account",
+ "sourceUrl": "https://x.com/search?q=%40FlutterDev&src=typed_query&f=live",
+ "unstable": true,
+ "operation": "CommunitiesFetchOneQuery",
+ "host": "x.com",
+ "queryId": "WP5rIK_ORn3JzCDlDzC1Cg",
+ "features": {
+  "profile_label_improvements_pcf_label_in_post_enabled": true,
+  "responsive_web_graphql_timeline_navigation_enabled": true,
+  "responsive_web_profile_redirect_enabled": true,
+  "rweb_tipjar_consumption_enabled": false,
+  "verified_phone_label_enabled": false
+ },
+ "fieldToggles": null,
+ "variables": {
+  "communityId": "1515219956245401606",
+  "withDmMuting": false,
+  "withGrokTranslatedBio": false,
+  "includeProfessionalCategory": true
+ },
+ "status": 200,
+ "headers": {
+  "x-rate-limit-limit": "500",
+  "content-type": "application/json",
+  "x-rate-limit-reset": "1798294460",
+  "x-rate-limit-remaining": "499"
+ },
+ "body": {
+  "data": {
+   "communityResults": {
+    "id": "Q29tbXVuaXR5UmVzdWx0czoxNTE1MjE5OTU2MjQ1NDAxNjA2",
+    "result": {
+     "__typename": "Community",
+     "actions": {
+      "delete_action_result": {
+       "__isCommunityDeleteActionResult": "CommunityDeleteActionUnavailable",
+       "__typename": "CommunityDeleteActionUnavailable",
+       "reason": "Unavailable"
+      },
+      "id": "Q29tbXVuaXR5QWN0aW9uczoxNTE1MjE5OTU2MjQ1NDAxNjA2",
+      "join_action_result": {
+       "__isCommunityJoinActionResult": "CommunityJoinAction",
+       "__typename": "CommunityJoinAction"
+      },
+      "leave_action_result": {
+       "__isCommunityLeaveActionResult": "CommunityLeaveActionUnavailable",
+       "__typename": "CommunityLeaveActionUnavailable",
+       "message": "Not a member.",
+       "reason": "ViewerNotMember"
+      },
+      "pin_action_result": {
+       "__isCommunityTweetPinActionResult": "CommunityTweetPinActionUnavailable",
+       "__typename": "CommunityTweetPinActionUnavailable"
+      }
+     },
+     "admin_results": {
+      "id": "VXNlclJlc3VsdHM6Mjg4Mjk2MDg0Mw==",
+      "result": {
+       "__typename": "UserUnavailable",
+       "message": "User is suspended",
+       "reason": "Suspended"
+      }
+     },
+     "created_at": 1650091563655,
+     "creator_results": {
+      "id": "VXNlclJlc3VsdHM6Mjg4Mjk2MDg0Mw==",
+      "result": {
+       "__typename": "UserUnavailable",
+       "message": "User is suspended",
+       "reason": "Suspended"
+      }
+     },
+     "custom_banner_media": {
+      "id": "QXBpTWVkaWE6DAATCgABFrR4IcFXsAcAAA==",
+      "media_info": {
+       "__typename": "ApiImage",
+       "color_info": {
+        "palette": [
+         {
+          "percentage": 94.81,
+          "rgb": {
+           "blue": 255,
+           "green": 255,
+           "red": 255
+          }
+         },
+         {
+          "percentage": 2.39,
+          "rgb": {
+           "blue": 137,
+           "green": 137,
+           "red": 137
+          }
+         },
+         {
+          "percentage": 2.28,
+          "rgb": {
+           "blue": 253,
+           "green": 209,
+           "red": 69
+          }
+         },
+         {
+          "percentage": 0.41,
+          "rgb": {
+           "blue": 157,
+           "green": 90,
+           "red": 9
+          }
+         },
+         {
+          "percentage": 0.11,
+          "rgb": {
+           "blue": 253,
+           "green": 226,
+           "red": 140
+          }
+         }
+        ]
+       },
+       "original_img_height": 337,
+       "original_img_url": "https://pbs.twimg.com/community_banner_img/1636064651015335943/Jb4Lj1NC?format=jpg&name=orig",
+       "original_img_width": 841,
+       "salient_rect": {
+        "height": 1,
+        "left": 420,
+        "top": 168,
+        "width": 1
+       }
+      }
+     },
+     "default_banner_media": {
+      "id": "QXBpTWVkaWE6DAABCgABFECQ6xrUUAQKAAITiFWq8lUQBAAA",
+      "media_info": {
+       "__typename": "ApiImage",
+       "color_info": {
+        "palette": [
+         {
+          "percentage": 29.58,
+          "rgb": {
+           "blue": 254,
+           "green": 224,
+           "red": 148
+          }
+         },
+         {
+          "percentage": 26.24,
+          "rgb": {
+           "blue": 0,
+           "green": 154,
+           "red": 252
+          }
+         },
+         {
+          "percentage": 17.11,
+          "rgb": {
+           "blue": 6,
+           "green": 191,
+           "red": 252
+          }
+         },
+         {
+          "percentage": 7.49,
+          "rgb": {
+           "blue": 192,
+           "green": 213,
+           "red": 177
+          }
+         },
+         {
+          "percentage": 7.44,
+          "rgb": {
+           "blue": 0,
+           "green": 129,
+           "red": 252
+          }
+         }
+        ]
+       },
+       "original_img_height": 480,
+       "original_img_url": "https://pbs.twimg.com/media/FECQ6xrUUAQP6u9.jpg",
+       "original_img_width": 1200
+      }
+     },
+     "description": "Twitter Community for Dart & Flutter Developer.",
+     "id": "Q29tbXVuaXR5OjE1MTUyMTk5NTYyNDU0MDE2MDY=",
+     "id_str": "1515219956245401606",
+     "invites_policy": "MemberInvitesAllowed",
+     "invites_result": {
+      "__isCommunityInvitesResult": "CommunityInvitesUnavailable",
+      "__typename": "CommunityInvitesUnavailable",
+      "message": "Must be a member of the Community to invite others.",
+      "reason": "Unavailable"
+     },
+     "is_nsfw": false,
+     "is_pinned": false,
+     "join_policy": "Open",
+     "join_requests_result": {
+      "__typename": "CommunityJoinRequestsUnavailable"
+     },
+     "member_count": 5591,
+     "members_facepile_results": [
+      {
+       "id": "VXNlclJlc3VsdHM6MTA2MDc2NzkzMDQ4NzY2MDU0NA==",
+       "result": {
+        "__typename": "User",
+        "action_counts": {
+         "favorites_count": 10649
+        },
+        "affiliates_highlighted_label": {},
+        "avatar": {
+         "image_url": "https://pbs.twimg.com/profile_images/1971803583524773888/D86XIzU-_normal.jpg"
+        },
+        "banner": {
+         "image_url": "https://pbs.twimg.com/profile_banners/1060767930487660544/1675425649"
+        },
+        "core": {
+         "created_at": "Fri Nov 09 05:35:57 +0000 2018",
+         "name": "Mac-EL",
+         "screen_name": "Mcpherson_09"
+        },
+        "follow_request_sent": false,
+        "has_graduated_access": true,
+        "id": "VXNlcjoxMDYwNzY3OTMwNDg3NjYwNTQ0",
+        "is_blue_verified": false,
+        "location": {
+         "location": "Web 2"
+        },
+        "media_permissions": {
+         "can_media_tag": true
+        },
+        "notifications_settings": {
+         "notifications_enabled": false
+        },
+        "parody_commentary_fan_label": "None",
+        "pinned_items": {},
+        "possibly_sensitive": false,
+        "privacy": {
+         "protected": false
+        },
+        "professional": {
+         "category": [
+          {
+           "icon_name": "IconBriefcaseStroke",
+           "id": 713,
+           "name": "Science & Technology"
+          }
+         ],
+         "id": "UHJvZmVzc2lvbmFsOjE2MTcxNzQwODgxOTUxMjkzNDU=",
+         "professional_type": "Creator",
+         "rest_id": "1617174088195129345"
+        },
+        "profile_bio": {
+         "description": "Rotary Reliability Engineer, high in competence and confidence.",
+         "entities": {
+          "description": {}
+         }
+        },
+        "profile_description_language": "en",
+        "profile_image_shape": "Circle",
+        "profile_metadata": {
+         "profile_interstitial_type": ""
+        },
+        "profile_translation": {
+         "translator_type": "none"
+        },
+        "relationship_counts": {
+         "followers": 483,
+         "following": 891
+        },
+        "relationship_perspectives": {
+         "blocked_by": false,
+         "blocking": false,
+         "followed_by": false,
+         "following": false,
+         "live_following": false,
+         "muting": false
+        },
+        "rest_id": "1060767930487660544",
+        "super_follow_eligible": false,
+        "super_followed_by": false,
+        "super_following": false,
+        "tweet_counts": {
+         "media_tweets": 367,
+         "tweets": 3546
+        },
+        "verification": {
+         "verified": false
+        },
+        "website": {
+         "url": ""
+        }
+       }
+      },
+      {
+       "id": "VXNlclJlc3VsdHM6MTE2MzQ2OTI2ODE0ODgwNTYzMg==",
+       "result": {
+        "__typename": "User",
+        "action_counts": {
+         "favorites_count": 9380
+        },
+        "affiliates_highlighted_label": {},
+        "avatar": {
+         "image_url": "https://pbs.twimg.com/profile_images/2104966320034856960/IRSkgu6G_normal.jpg"
+        },
+        "banner": {
+         "image_url": "https://pbs.twimg.com/profile_banners/1163469268148805632/1644275098"
+        },
+        "core": {
+         "created_at": "Mon Aug 19 15:14:43 +0000 2019",
+         "name": "Gusanu Matthew O.",
+         "screen_name": "EntosiaMatt"
+        },
+        "follow_request_sent": false,
+        "has_graduated_access": true,
+        "id": "VXNlcjoxMTYzNDY5MjY4MTQ4ODA1NjMy",
+        "is_blue_verified": false,
+        "location": {
+         "location": "zion"
+        },
+        "media_permissions": {
+         "can_media_tag": true
+        },
+        "notifications_settings": {
+         "notifications_enabled": false
+        },
+        "parody_commentary_fan_label": "None",
+        "pinned_items": {},
+        "possibly_sensitive": false,
+        "privacy": {
+         "protected": false
+        },
+        "profile_bio": {
+         "description": "Jesus Kind of Tech bro💙, Entosia 🎓, Mobile Engineer(Flutter & Dart).",
+         "entities": {
+          "description": {}
+         }
+        },
+        "profile_image_shape": "Circle",
+        "profile_metadata": {
+         "profile_interstitial_type": ""
+        },
+        "profile_translation": {
+         "translator_type": "none"
+        },
+        "relationship_counts": {
+         "followers": 305,
+         "following": 296
+        },
+        "relationship_perspectives": {
+         "blocked_by": false,
+         "blocking": false,
+         "followed_by": false,
+         "following": false,
+         "live_following": false,
+         "muting": false
+        },
+        "rest_id": "1163469268148805632",
+        "super_follow_eligible": false,
+        "super_followed_by": false,
+        "super_following": false,
+        "tweet_counts": {
+         "media_tweets": 84,
+         "tweets": 2989
+        },
+        "verification": {
+         "verified": false
+        },
+        "website": {
+         "url": ""
+        }
+       }
+      },
+      {
+       "id": "VXNlclJlc3VsdHM6OTQzOTI5NzczOTM5Njc5MjMz",
+       "result": {
+        "__typename": "User",
+        "action_counts": {
+         "favorites_count": 189154
+        },
+        "affiliates_highlighted_label": {},
+        "avatar": {
+         "image_url": "https://pbs.twimg.com/profile_images/2108548418733850624/sH8SEB4j_normal.jpg"
+        },
+        "banner": {
+         "image_url": "https://pbs.twimg.com/profile_banners/943929773939679233/1653934835"
+        },
+        "core": {
+         "created_at": "Thu Dec 21 19:42:50 +0000 2017",
+         "name": "tobi👨‍🍳",
+         "screen_name": "coderNotifier"
+        },
+        "follow_request_sent": false,
+        "has_graduated_access": true,
+        "id": "VXNlcjo5NDM5Mjk3NzM5Mzk2NzkyMzM=",
+        "is_blue_verified": false,
+        "location": {
+         "location": "Null"
+        },
+        "media_permissions": {
+         "can_media_tag": false
+        },
+        "notifications_settings": {
+         "notifications_enabled": false
+        },
+        "parody_commentary_fan_label": "None",
+        "pinned_items": {
+         "tweet_ids_str": [
+          "1582098832753844224"
+         ]
+        },
+        "possibly_sensitive": false,
+        "privacy": {
+         "protected": false
+        },
+        "profile_bio": {
+         "description": "computer science dropout | Senior Software Engineer | cat dad - anti-theist | ADHD - opinions are AI generated",
+         "entities": {
+          "description": {},
+          "url": {
+           "urls": [
+            {
+             "display_url": "g.dev/Williamtobs",
+             "expanded_url": "https://g.dev/Williamtobs",
+             "indices": [
+              0,
+              23
+             ],
+             "url": "https://t.co/4WFmjd3Tne"
+            }
+           ]
+          }
+         }
+        },
+        "profile_image_shape": "Circle",
+        "profile_metadata": {
+         "profile_interstitial_type": ""
+        },
+        "profile_translation": {
+         "translator_type": "none"
+        },
+        "relationship_counts": {
+         "followers": 1573,
+         "following": 1422
+        },
+        "relationship_perspectives": {
+         "blocked_by": false,
+         "blocking": false,
+         "followed_by": false,
+         "following": false,
+         "live_following": false,
+         "muting": false
+        },
+        "rest_id": "943929773939679233",
+        "super_follow_eligible": false,
+        "super_followed_by": false,
+        "super_following": false,
+        "tweet_counts": {
+         "media_tweets": 894,
+         "tweets": 22209
+        },
+        "verification": {
+         "verified": false
+        },
+        "website": {
+         "url": "https://t.co/4WFmjd3Tne"
+        }
+       }
+      }
+     ],
+     "moderator_count": 2,
+     "name": "Dart & Flutter Community 💙",
+     "primary_community_topic": {
+      "topic_id": "303",
+      "topic_name": "Software"
+     },
+     "role": "NonMember",
+     "rules": [
+      {
+       "id": "Q29tbXVuaXR5UnVsZToxNTE1MjE5OTU2Mzc1NDYxODky",
+       "name": "Be kind and respectful.",
+       "rest_id": "1515219956375461892"
+      },
+      {
+       "id": "Q29tbXVuaXR5UnVsZToxNTE1MjE5OTU2Mzc1NDc0MTc3",
+       "name": "Keep Tweets on topic.",
+       "rest_id": "1515219956375474177"
+      },
+      {
+       "id": "Q29tbXVuaXR5UnVsZToxNTE1MjE5OTU2MzcxMjMwNzI3",
+       "name": "Explore and share.",
+       "rest_id": "1515219956371230727"
+      },
+      {
+       "id": "Q29tbXVuaXR5UnVsZToxNzQ2MTY0NjgyNDM4NjYwNTM4",
+       "name": "Don't Spam or Advertise.",
+       "rest_id": "1746164682438660538"
+      }
+     ],
+     "search_tags": [],
+     "viewer_relationship": {
+      "id": "VXNlckNvbW11bml0eVJlbGF0aW9uc2hpcDoKAAEdnrIz1heAAAoAAhUHJIWwlxAGAA==",
+      "moderation_state": {
+       "__typename": "CommunityUserDefaultModerationState"
+      }
+     }
+    }
+   }
+  }
+ }
+}

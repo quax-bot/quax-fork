@@ -64,8 +64,8 @@
  "headers": {
   "x-rate-limit-limit": "500",
   "content-type": "application/json",
-  "x-rate-limit-reset": "1797704091",
-  "x-rate-limit-remaining": "483"
+  "x-rate-limit-reset": "1798292563",
+  "x-rate-limit-remaining": "484"
  },
  "body": {
   "data": {
@@ -147,14 +147,14 @@
          "translator_type": "none"
         },
         "relationship_counts": {
-         "followers": 0,
+         "followers": 1,
          "following": 0
         },
         "relationship_perspectives": {
          "blocked_by": false,
          "blocking": false,
          "followed_by": false,
-         "following": false,
+         "following": true,
          "live_following": false,
          "muting": false
         },
@@ -992,7 +992,7 @@
      "rest_id": "2095919075536826410",
      "unmention_data": {},
      "views": {
-      "count": "51",
+      "count": "54",
       "state": "EnabledWithCount"
      }
     }

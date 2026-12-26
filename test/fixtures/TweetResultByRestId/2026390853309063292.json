@@ -64,8 +64,8 @@
  "headers": {
   "x-rate-limit-limit": "500",
   "content-type": "application/json",
-  "x-rate-limit-reset": "1797704091",
-  "x-rate-limit-remaining": "465"
+  "x-rate-limit-reset": "1798292563",
+  "x-rate-limit-remaining": "467"
  },
  "body": {
   "data": {
@@ -145,7 +145,7 @@
        "result": {
         "__typename": "User",
         "action_counts": {
-         "favorites_count": 705
+         "favorites_count": 706
         },
         "affiliates_highlighted_label": {},
         "avatar": {
@@ -206,7 +206,7 @@
          "translator_type": "none"
         },
         "relationship_counts": {
-         "followers": 985587,
+         "followers": 985360,
          "following": 9963
         },
         "relationship_perspectives": {
@@ -222,8 +222,8 @@
         "super_followed_by": false,
         "super_following": false,
         "tweet_counts": {
-         "media_tweets": 12178,
-         "tweets": 42423
+         "media_tweets": 12182,
+         "tweets": 42434
         },
         "verification": {
          "verified": false
@@ -252,7 +252,7 @@
      "has_birdwatch_notes": true,
      "is_translatable": false,
      "legacy": {
-      "bookmark_count": 100,
+      "bookmark_count": 101,
       "bookmarked": false,
       "conversation_id_str": "2026390853309063292",
       "created_at": "Tue Feb 24 20:16:42 +0000 2026",
@@ -463,7 +463,7 @@
       "possibly_sensitive": false,
       "possibly_sensitive_editable": true,
       "quote_count": 425,
-      "reply_count": 1975,
+      "reply_count": 1974,
       "retweet_count": 269,
       "retweeted": false,
       "user_id_str": "14291684"
@@ -471,7 +471,7 @@
      "rest_id": "2026390853309063292",
      "unmention_data": {},
      "views": {
-      "count": "1217822",
+      "count": "1217866",
       "state": "EnabledWithCount"
      }
     }

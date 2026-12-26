@@ -15,8 +15,8 @@
  "headers": {
   "x-rate-limit-limit": "500",
   "content-type": "application/json",
-  "x-rate-limit-reset": "1797706086",
-  "x-rate-limit-remaining": "496"
+  "x-rate-limit-reset": "1798294518",
+  "x-rate-limit-remaining": "494"
  },
  "body": {
   "data": {
@@ -257,40 +257,6 @@
           "following": false
          },
          "rest_id": "707814439",
-         "super_follow_eligible": false,
-         "super_followed_by": false,
-         "super_following": false,
-         "verification": {
-          "verified": false
-         }
-        }
-       },
-       {
-        "id": "VXNlclJlc3VsdHM6Mjc5MDQwNTAxNg==",
-        "result": {
-         "__typename": "User",
-         "affiliates_highlighted_label": {},
-         "avatar": {
-          "image_url": "https://pbs.twimg.com/profile_images/2107339251591303168/GfxN6iS3_normal.jpg"
-         },
-         "community_role": "Member",
-         "core": {
-          "name": "dovakhin",
-          "screen_name": "___BL4CK___"
-         },
-         "follow_request_sent": false,
-         "id": "VXNlcjoyNzkwNDA1MDE2",
-         "identity_profile_labels_highlighted_label": {},
-         "is_blue_verified": false,
-         "privacy": {
-          "protected": false
-         },
-         "relationship_perspectives": {
-          "blocking": false,
-          "followed_by": false,
-          "following": false
-         },
-         "rest_id": "2790405016",
          "super_follow_eligible": false,
          "super_followed_by": false,
          "super_following": false,
