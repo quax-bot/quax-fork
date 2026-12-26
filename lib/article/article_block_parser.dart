@@ -31,8 +31,8 @@ ArticleTextBlock blockToRichText(Map<String, dynamic> block, {TextStyle? baseSty
         entityRanges,
         ArticleTextBlockType.orderedListItem,
       );
-    case 'header-two':
-      return ArticleTextBlock(TextSpan(style: blockStyle, children: children), entityRanges, ArticleTextBlockType.headerTwo);
+    case 'header-one' || 'header-two' || 'header-three':
+      return ArticleTextBlock(TextSpan(style: blockStyle, children: children), entityRanges, ArticleTextBlockType.header);
     case 'blockquote':
       return ArticleTextBlock(TextSpan(style: blockStyle, children: children), entityRanges, ArticleTextBlockType.blockquote);
     case 'unstyled':
@@ -42,18 +42,18 @@ ArticleTextBlock blockToRichText(Map<String, dynamic> block, {TextStyle? baseSty
   }
 }
 
-TextStyle _styleForBlockType(String type, TextStyle baseStyle) {
-  switch (type) {
-    case 'header-two':
-      return baseStyle.copyWith(fontSize: 22, fontWeight: FontWeight.w700, height: 1.4);
-    case 'unordered-list-item':
-    case 'ordered-list-item':
-      return baseStyle.copyWith(fontSize: 14, height: 1.5);
-    case 'unstyled':
-    default:
-      return baseStyle.copyWith(fontSize: 14, height: 1.5);
-  }
-}
+/// As large as the text of an opened post.
+const articleTextStyle = TextStyle(fontSize: 18, height: 1.6);
+
+TextStyle _styleForBlockType(String type, TextStyle baseStyle) => switch (type) {
+  'header-one' => _headerStyle(baseStyle, 24),
+  'header-two' => _headerStyle(baseStyle, 22),
+  'header-three' => _headerStyle(baseStyle, 20),
+  _ => baseStyle.merge(articleTextStyle),
+};
+
+TextStyle _headerStyle(TextStyle baseStyle, double size) =>
+    baseStyle.copyWith(fontSize: size, height: 1.3, fontWeight: FontWeight.w700, letterSpacing: -0.2);
 
 List<TextSpan> _buildStyledTextSpans(String text, List<dynamic> inlineStyleRanges, List<dynamic> entityRanges, List<dynamic> dataUrls, List<dynamic> dataMentions, TextStyle baseStyle) {
   if (text.isEmpty) return [TextSpan(text: '', style: baseStyle)];
@@ -201,6 +201,8 @@ TextStyle _applyInlineStyle(TextStyle style, String styleName) {
       return style.copyWith(fontStyle: FontStyle.italic);
     case 'underline':
       return style.copyWith(decoration: TextDecoration.underline);
+    case 'strikethrough':
+      return style.copyWith(decoration: TextDecoration.lineThrough);
     default:
       return style;
   }

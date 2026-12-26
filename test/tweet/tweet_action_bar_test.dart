@@ -25,11 +25,8 @@ TweetWithCard textTweet() => TweetWithCard()
     ..name = 'Someone'
     ..screenName = 'someone');
 
-Future<void> pumpTweet(WidgetTester tester, TweetActionsConfig config) => pumpInApp(
-  tester,
-  withAppModels(TweetTile(clickable: true, tweet: textTweet())),
-  prefs: {optionTweetActions: config.encode()},
-);
+Future<void> pumpTweet(WidgetTester tester, TweetActionsConfig config) =>
+    pumpInApp(tester, withAppModels(TweetTile(tweet: textTweet())), prefs: {optionTweetActions: config.encode()});
 
 double leftOf(WidgetTester tester, IconData icon) => tester.getTopLeft(find.byIcon(icon)).dx;
 
@@ -50,9 +47,9 @@ void main() {
   });
 
   testWidgets('Should list the hidden buttons in the more menu', (tester) async {
-    await pumpTweet(tester, defaultTweetActions.withToggled(TweetAction.more));
+    await pumpTweet(tester, defaultTweetActions);
 
-    await tester.tap(find.byIcon(Icons.more_vert));
+    await tester.tap(find.byIcon(Icons.more_horiz));
     await tester.pumpAndSettle();
 
     expect(find.text('Copy post link'), findsOneWidget, reason: 'A hidden button should be offered in the menu');
@@ -64,12 +61,10 @@ void main() {
     tester.view.physicalSize = const Size(400, 500);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    final onlyMore = TweetActionsConfig(
-      TweetAction.values.map((a) => TweetActionSetting(a, a == TweetAction.more)).toList(),
-    );
-    await pumpTweet(tester, onlyMore);
+    final noButton = TweetActionsConfig(TweetAction.values.map((a) => TweetActionSetting(a, false)).toList());
+    await pumpTweet(tester, noButton);
 
-    await tester.tap(find.byIcon(Icons.more_vert));
+    await tester.tap(find.byIcon(Icons.more_horiz));
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.text('Copy post text'), 100, scrollable: find.byType(Scrollable).last);
 
@@ -87,7 +82,7 @@ void main() {
     final allEnabled = TweetActionsConfig(TweetAction.values.map((a) => TweetActionSetting(a, true)).toList());
     await pumpTweet(tester, allEnabled);
 
-    expect(find.byIcon(Icons.more_vert), findsNothing, reason: 'An empty menu is not worth a button');
+    expect(find.byIcon(Icons.more_horiz), findsNothing, reason: 'An empty menu is not worth a button');
   });
 
   testWidgets('Should copy the link of the tweet', (tester) async {

@@ -63,19 +63,25 @@ const optionDefaultProfileTab = 'subscription.default_tab';
 const optionThemeMode = 'theme.mode';
 const optionThemeColor = 'theme.color';
 const optionThemeTrueBlack = 'theme.true_black';
-const optionThemeTrueBlackTweetCards = 'theme.true_black_tweet_cards';
 const optionShowNavigationLabels = 'theme.show_navigation_labels';
 const optionUseAbsoluteTimestamp = "option.absolute_timestamp";
 
+const twitterBlue = Color(0xFF1D9BF0);
+
+/// The accent colors to pick from. All but white are as light as [twitterBlue], so that white text reads the same on them.
 const themeColors = {
-  'red': Colors.red,
-  'orange': Colors.orange,
-  'yellow': Colors.yellow,
-  'green': Colors.green,
-  'blue': Colors.blue,
-  'indigo': Colors.indigo,
-  'violet': Color.fromARGB(255, 128, 0, 255),
+  'blue': twitterBlue,
+  'green': Color(0xFF06AB58),
+  'turquoise': Color(0xFF0AA6A0),
+  'indigo': Color(0xFF7B8BFF),
+  'violet': Color(0xFFB377FF),
+  'pink': Color(0xFFF75CA3),
+  'red': Color(0xFFFF5E5B),
+  'orange': Color(0xFFF26E04),
+  'yellow': Color(0xFFBC8E09),
+  'white': Colors.white,
 };
+const defaultThemeColor = 'blue';
 
 const optionTweetsHideSensitive = 'tweets.hide_sensitive';
 const optionTweetActions = 'tweets.actions';

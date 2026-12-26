@@ -1,10 +1,11 @@
 import 'dart:convert';
 
-import 'package:dynamic_color/dynamic_color.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_triple/flutter_triple.dart';
 
+import 'package:quax/ui/home_app_bar.dart';
+import 'package:quax/ui/list_sheet.dart';
 import 'package:quax/client/client.dart';
 import 'package:quax/constants.dart';
 import 'package:quax/database/entities.dart';
@@ -20,6 +21,8 @@ import 'package:quax/tweet/tweet_skeleton.dart';
 import 'package:quax/ui/errors.dart';
 import 'package:pref/pref.dart';
 import 'package:provider/provider.dart';
+import 'package:quax/ui/pills.dart';
+import 'package:quax/ui/skeleton_builder.dart';
 
 class SavedScreen extends StatefulWidget {
   final ScrollController scrollController;
@@ -97,7 +100,7 @@ class _SavedScreenState extends State<SavedScreen> with AutomaticKeepAliveClient
     return ListView.builder(
       controller: widget.scrollController,
       physics: const AlwaysScrollableScrollPhysics(),
-      padding: const EdgeInsets.only(top: 4),
+      padding: EdgeInsets.only(top: 4, bottom: MediaQuery.paddingOf(context).bottom),
       itemCount: itemCount,
       itemBuilder: (context, index) => tileAt(index),
     );
@@ -199,55 +202,51 @@ class _SavedScreenState extends State<SavedScreen> with AutomaticKeepAliveClient
       return;
     }
 
-    await showModalBottomSheet(
-      context: context,
-      showDragHandle: true,
-      builder: (sheetContext) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            ListTile(
-              contentPadding: const EdgeInsets.symmetric(horizontal: 24),
-              leading: const Icon(Icons.edit_outlined),
-              title: Text(L10n.of(sheetContext).rename),
-              onTap: () {
-                Navigator.pop(sheetContext);
-                showCreateFolderDialog(context, folderModel, existing: folder);
-              },
-            ),
-            ListTile(
-              contentPadding: const EdgeInsets.symmetric(horizontal: 24),
-              leading: const Icon(Icons.delete_outline),
-              title: Text(L10n.of(sheetContext).delete),
-              onTap: () async {
-                Navigator.pop(sheetContext);
-                var deleted = await showDeleteFolderDialog(context, folderModel, folder);
-                if (deleted && mounted && _filter == folderId) {
-                  setState(() => _filter = savedTabAll);
-                }
-              },
-            ),
-            ListTile(
-              contentPadding: const EdgeInsets.symmetric(horizontal: 24),
-              leading: const Icon(Icons.folder_copy_outlined),
-              title: Text(L10n.of(sheetContext).manage_folders),
-              onTap: () async {
-                Navigator.pop(sheetContext);
-                await Navigator.pushNamed(context, routeSavedFolders);
-                if (mounted) {
-                  setState(() {});
-                }
-              },
-            ),
-          ],
+    await showListSheet(
+      context,
+      (sheetContext) => ListSheet(
+        title: label,
+        footer: ListTile(
+          contentPadding: listSheetTilePadding,
+          leading: const Icon(Icons.folder_copy_outlined),
+          title: Text(L10n.of(sheetContext).manage_folders),
+          onTap: () async {
+            Navigator.pop(sheetContext);
+            await Navigator.pushNamed(context, routeSavedFolders);
+            if (mounted) {
+              setState(() {});
+            }
+          },
         ),
+        children: [
+          ListTile(
+            contentPadding: listSheetTilePadding,
+            leading: const Icon(Icons.edit_outlined),
+            title: Text(L10n.of(sheetContext).rename),
+            onTap: () {
+              Navigator.pop(sheetContext);
+              showCreateFolderDialog(context, folderModel, existing: folder);
+            },
+          ),
+          ListTile(
+            contentPadding: listSheetTilePadding,
+            leading: const Icon(Icons.delete_outline),
+            title: Text(L10n.of(sheetContext).delete),
+            onTap: () async {
+              Navigator.pop(sheetContext);
+              final deleted = await showDeleteFolderDialog(context, folderModel, folder);
+              if (deleted && mounted && _filter == folderId) {
+                setState(() => _filter = savedTabAll);
+              }
+            },
+          ),
+        ],
       ),
     );
   }
 
   Widget _buildSavedBody(SavedTweetModel model) {
-    return ScopedBuilder<SavedTweetModel, List<SavedTweet>>.transition(
+    return SkeletonBuilder<SavedTweetModel, List<SavedTweet>>(
       store: model,
       onError: (_, e) => FullPageErrorWidget(
         error: e,
@@ -274,7 +273,7 @@ class _SavedScreenState extends State<SavedScreen> with AutomaticKeepAliveClient
   Widget _buildFavoritesBody() {
     var model = context.read<LikedTweetModel>();
 
-    return ScopedBuilder<LikedTweetModel, List<LikedTweet>>.transition(
+    return SkeletonBuilder<LikedTweetModel, List<LikedTweet>>(
       store: model,
       onError: (_, e) => FullPageErrorWidget(
         error: e,
@@ -310,22 +309,18 @@ class _SavedScreenState extends State<SavedScreen> with AutomaticKeepAliveClient
               pinned: false,
               snap: true,
               floating: true,
-              title: Text(L10n.current.saved),
+              title: HomePageTitle(L10n.current.saved),
               actions: [
-                IconButton(
-                    icon: const Icon(Icons.folder_copy_outlined),
-                    tooltip: L10n.current.manage_folders,
+                DiscButton(
+                    icon: Icons.folder_copy_outlined,
+                    label: L10n.current.manage_folders,
                     onPressed: () async {
                       await Navigator.pushNamed(context, routeSavedFolders);
                       if (mounted) {
                         setState(() {});
                       }
                     }),
-                IconButton(
-                    icon: Icon(Icons.settings, semanticLabel: L10n.current.settings),
-                    onPressed: () async {
-                      Navigator.pushNamed(context, routeSettings);
-                    })
+                const SettingsButton(),
               ],
             )
         ];
@@ -364,7 +359,7 @@ class SavedTweetTile extends StatelessWidget {
 
     var tweet = TweetWithCard.fromJson(jsonDecode(content));
 
-    return TweetTile(key: Key(tweet.idStr!), tweet: tweet, clickable: true);
+    return TweetTile(key: Key(tweet.idStr!), tweet: tweet);
   }
 }
 
@@ -383,7 +378,7 @@ class SavedTweetTooLarge extends StatelessWidget {
           children: [
             ListTile(
               leading:
-                  Icon(Icons.error_outline, color: Colors.red.harmonizeWith(Theme.of(context).colorScheme.primary)),
+                  Icon(Icons.error_outline, color: Theme.of(context).colorScheme.error),
               title: Text(L10n.current.oops_something_went_wrong),
               subtitle: Text(L10n.current.saved_tweet_too_large),
             ),

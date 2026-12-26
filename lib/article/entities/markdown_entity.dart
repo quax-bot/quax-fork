@@ -25,52 +25,35 @@ class MarkdownEntity extends EntityValue {
     return (language, code);
   }
 
-  @override
   Widget toWidget(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(8.0),
+    final colors = Theme.of(context).colorScheme;
+    return Material(
+      color: colors.surfaceContainerLow,
+      borderRadius: cardRadius,
+      clipBehavior: Clip.antiAlias,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-            Container(
-              color: Color.alphaBlend(colorScheme.onSurface.withValues(alpha: 0.08), colorScheme.surfaceContainer),
-              padding: const EdgeInsets.only(left: 12.0),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      language,
-                      style: const TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
-                  Tooltip(
-                    message: 'Copy',
-                    child: InkWell(
-                      onTap: () => Clipboard.setData(ClipboardData(text: code)),
-                      child: const Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 12.0, vertical: 8.0),
-                        child: Icon(Icons.copy, size: 16),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+          Padding(
+            padding: const EdgeInsetsDirectional.only(start: 14),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(language, style: TextStyle(fontSize: 13, color: colors.onSurfaceVariant)),
+                ),
+                IconButton(
+                  icon: const Icon(Icons.copy, size: 18),
+                  color: colors.onSurfaceVariant,
+                  tooltip: MaterialLocalizations.of(context).copyButtonLabel,
+                  onPressed: () => Clipboard.setData(ClipboardData(text: code)),
+                ),
+              ],
             ),
-          Container(
-            color: colorScheme.surfaceContainer,
-            padding: const EdgeInsets.all(16.0),
-            child: SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: SelectableText(
-                code,
-                style: const TextStyle(fontFamily: 'monospace'),
-              ),
-            ),
+          ),
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.fromLTRB(14, 0, 14, 14),
+            child: SelectableText(code, style: const TextStyle(fontFamily: 'monospace', fontSize: 14, height: 1.45)),
           ),
         ],
       ),

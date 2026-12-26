@@ -13,7 +13,7 @@ class ProfileSkeleton extends StatelessWidget {
   const ProfileSkeleton({super.key, required this.tab});
 
   @override
-  Widget build(BuildContext context) => tab == ProfileTabs.media
+  Widget build(BuildContext context) => tab == ProfileTabs.media || tab == ProfileTabs.photos
       ? const SkeletonPage(MediaGridSkeleton(), header: _Header(), count: 1)
       : const TweetsSkeletonPage(header: _Header());
 }
@@ -31,7 +31,7 @@ class _Header extends StatelessWidget {
           children: [
             Bone(height: bannerHeight, width: double.infinity),
             const Padding(padding: EdgeInsets.fromLTRB(16, 48, 16, 8), child: _About()),
-            const SkeletonTabs(count: 4),
+            const SkeletonTabs(count: 5),
           ],
         ),
         Positioned(

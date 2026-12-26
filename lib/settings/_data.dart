@@ -14,6 +14,7 @@ import 'package:quax/saved/liked_tweet_model.dart';
 import 'package:quax/saved/saved_tweet_folder_model.dart';
 import 'package:quax/saved/saved_tweet_model.dart';
 import 'package:quax/settings/_backup_password_dialogs.dart';
+import 'package:quax/settings/_settings_block.dart';
 import 'package:quax/subscriptions/subscription_filters.dart';
 import 'package:quax/subscriptions/subscription_kind.dart';
 import 'package:quax/subscriptions/users_model.dart';
@@ -204,20 +205,23 @@ class SettingsDataFragment extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(children: [
-      PrefLabel(
-        leading: const Icon(Icons.import_export),
-        title: Text(L10n.of(context).import),
-        subtitle: Text(L10n.of(context).import_data_from_another_device),
-        onTap: () => importBackup(context),
-      ),
-      PrefLabel(
-        leading: const Icon(Icons.save),
-        title: Text(L10n.of(context).export),
-        subtitle: Text(L10n.of(context).export_your_data),
-        onTap: () => Navigator.pushNamed(context, routeSettingsExport),
-      ),
-    ]);
+    final l10n = L10n.of(context);
+    return SettingsBlock(
+      children: [
+        SettingsRow(
+          icon: Icons.file_download_outlined,
+          title: l10n.import,
+          detail: l10n.import_data_from_another_device,
+          onTap: () => importBackup(context),
+        ),
+        SettingsRow(
+          icon: Icons.file_upload_outlined,
+          title: l10n.export,
+          detail: l10n.export_your_data,
+          onTap: () => Navigator.pushNamed(context, routeSettingsExport),
+        ),
+      ],
+    );
   }
 }
 

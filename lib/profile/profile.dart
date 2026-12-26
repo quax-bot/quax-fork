@@ -1,7 +1,8 @@
 import 'package:extended_image/extended_image.dart';
 import 'package:extended_nested_scroll_view/extended_nested_scroll_view.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_triple/flutter_triple.dart';
+import 'package:quax/ui/share_link_button.dart';
+import 'package:quax/ui/pills.dart';
 import 'package:quax/constants.dart';
 import 'package:quax/database/entities.dart';
 import 'package:quax/generated/l10n.dart';
@@ -9,13 +10,14 @@ import 'package:quax/profile/_follows.dart';
 import 'package:quax/profile/_media_grid.dart';
 import 'package:quax/profile/_saved.dart';
 import 'package:quax/profile/_tweets.dart';
-import 'package:quax/profile/media_kind.dart';
 import 'package:quax/profile/profile_skeleton.dart';
-import 'package:quax/ui/reselectable_tab_bar.dart';
+import 'package:quax/ui/page_tab_bar.dart';
 import 'package:quax/profile/profile_model.dart';
 import 'package:quax/search/search.dart';
 import 'package:quax/tweet/_media.dart';
 import 'package:quax/ui/errors.dart';
+import 'package:quax/ui/sensitive_notice.dart';
+import 'package:quax/ui/skeleton_builder.dart';
 import 'package:quax/user.dart';
 import 'package:quax/utils/urls.dart';
 import 'package:quax/ui/link_style.dart';
@@ -26,7 +28,6 @@ import 'package:measure_size/measure_size.dart';
 import 'package:pref/pref.dart';
 import 'package:provider/provider.dart';
 import 'package:quax/subscriptions/users_model.dart';
-import 'package:share_plus/share_plus.dart';
 
 typedef TabTitleBuilder = String Function(BuildContext context);
 
@@ -39,8 +40,9 @@ class NavigationTab {
 
 final List<NavigationTab> profileTabs = [
   NavigationTab(ProfileTabs.posts, (c) => L10n.of(c).tweets),
-  NavigationTab(ProfileTabs.postsAndReplies, (c) => L10n.of(c).tweets_and_replies),
-  NavigationTab(ProfileTabs.media, (c) => L10n.of(c).media),
+  NavigationTab(ProfileTabs.postsAndReplies, (c) => L10n.of(c).replies),
+  NavigationTab(ProfileTabs.photos, (c) => L10n.of(c).photos),
+  NavigationTab(ProfileTabs.media, (c) => L10n.of(c).videos),
   NavigationTab(ProfileTabs.saved, (c) => L10n.of(c).saved),
 ];
 
@@ -93,7 +95,7 @@ class _ProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: ScopedBuilder<ProfileModel, Profile>.transition(
+      body: SkeletonBuilder<ProfileModel, Profile>(
         store: context.read<ProfileModel>(),
         onError: (_, error) => FullPageErrorWidget(
           error: error,
@@ -132,9 +134,6 @@ class _ProfileScreenBodyState extends State<ProfileScreenBody> with TickerProvid
 
   late TabController _tabController;
 
-  final _mediaKind = MediaKindModel();
-  final GlobalKey _mediaTabKey = GlobalKey();
-
   bool _showBackToTopButton = false;
 
   double headerHeight = defaultHeight;
@@ -156,47 +155,15 @@ class _ProfileScreenBodyState extends State<ProfileScreenBody> with TickerProvid
     });
 
     final initialIndex = _initialTabIndex(context, widget.defaultTabIndex);
-    _tabController = TabController(length: 4, vsync: this, initialIndex: initialIndex);
+    _tabController = TabController(length: profileTabs.length, vsync: this, initialIndex: initialIndex);
   }
 
   @override
   void dispose() {
     nestedScrollViewKey.currentState?.innerController.removeListener(_listen);
     _tabController.dispose();
-    _mediaKind.destroy();
 
     super.dispose();
-  }
-
-  Widget _tab(NavigationTab tab) {
-    final title = Text(tab.titleBuilder(context), textAlign: TextAlign.center);
-    if (tab.id != ProfileTabs.media) return Tab(child: title);
-
-    return Tab(key: _mediaTabKey, child: Row(mainAxisSize: MainAxisSize.min, children: [title, const Icon(Icons.keyboard_arrow_down, size: 18)]));
-  }
-
-  void _onTabReselect(int index) {
-    if (profileTabs[index].id == ProfileTabs.media) _pickMediaKind();
-  }
-
-  Future<void> _pickMediaKind() async {
-    final box = _mediaTabKey.currentContext?.findRenderObject() as RenderBox?;
-    final overlay = Overlay.of(context).context.findRenderObject() as RenderBox?;
-    if (box == null || overlay == null) return;
-
-    final tab = box.localToGlobal(Offset.zero) & box.size;
-    final kind = await showMenu<MediaKind>(
-      context: context,
-      position: RelativeRect.fromRect(tab, Offset.zero & overlay.size),
-      items: [
-        for (final (kind, label) in [
-          (MediaKind.videos, L10n.of(context).videos),
-          (MediaKind.photos, L10n.of(context).photos),
-        ])
-          CheckedPopupMenuItem(value: kind, checked: kind == _mediaKind.state, child: Text(label)),
-      ],
-    );
-    if (kind != null) _mediaKind.select(kind);
   }
 
   void _listen() {
@@ -247,7 +214,14 @@ class _ProfileScreenBodyState extends State<ProfileScreenBody> with TickerProvid
               details: L10n.current.protected_posts_message(widget.profile.user.screenName ?? ''),
               actions: const [],
               level: StatusLevel.info))
-      : posts;
+      : _unlessSensitive(posts);
+
+  Widget _unlessSensitive(Widget posts) => Consumer<TweetContextState>(
+    child: posts,
+    builder: (context, model, child) => model.hideSensitive && (widget.profile.user.possiblySensitive ?? false)
+        ? SingleChildScrollView(child: SensitiveNotice(details: L10n.of(context).possibly_sensitive_profile))
+        : child!,
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -258,8 +232,7 @@ class _ProfileScreenBodyState extends State<ProfileScreenBody> with TickerProvid
     }
 
     // Make the app bar height the correct aspect ratio based on the header image size (1500x500)
-    var mediaQuery = MediaQuery.of(context);
-    var deviceSize = mediaQuery.size;
+    var deviceSize = MediaQuery.sizeOf(context);
     var bannerHeight = deviceSize.width * (500 / 1500);
 
     // The flexible space starts behind the status bar, so these offsets must not depend on its height
@@ -271,7 +244,7 @@ class _ProfileScreenBodyState extends State<ProfileScreenBody> with TickerProvid
 
     var banner = user.profileBannerUrl;
     var bannerImage = banner == null
-        ? Container(height: bannerHeight, color: Colors.white)
+        ? Container(height: bannerHeight, color: theme.colorScheme.surfaceContainerHigh)
         : Semantics(
             button: true,
             label: L10n.of(context).profile_banner,
@@ -280,7 +253,7 @@ class _ProfileScreenBodyState extends State<ProfileScreenBody> with TickerProvid
               onTap: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(
+                  MediaViewRoute(
                     builder: (context) =>
                         TweetMediaView(
                             initialIndex: 0,
@@ -294,12 +267,10 @@ class _ProfileScreenBodyState extends State<ProfileScreenBody> with TickerProvid
           );
 
     // The expanded app bar must hold the header and the tab bar; SliverAppBar adds the status bar height itself
-    var appBarHeight = profileStuffTop + 16 + headerHeight + kToolbarHeight - mediaQuery.padding.top;
+    var appBarHeight = profileStuffTop + 16 + headerHeight + kToolbarHeight - MediaQuery.paddingOf(context).top;
 
     var metadataTextStyle = const TextStyle(fontSize: 12.5);
     var prefs = PrefService.of(context, listen: false);
-
-    var shareBaseUrl = shareBaseUrlOf(prefs);
 
     List<RichTextPart> descParts = [];
     if (user.description != null && user.description!.isNotEmpty) {
@@ -323,15 +294,9 @@ class _ProfileScreenBodyState extends State<ProfileScreenBody> with TickerProvid
                   bottom: AppBar(
                       automaticallyImplyLeading: false,
                       backgroundColor: theme.colorScheme.surface,
-                      flexibleSpace: ReselectableTabBar(
+                      flexibleSpace: PageTabBar(
                         controller: _tabController,
-                        onReselect: _onTabReselect,
-                        tabs: profileTabs.map(_tab).toList(),
-                        dividerColor: Theme
-                            .of(context)
-                            .colorScheme
-                            .surfaceBright
-                            .withAlpha(150),
+                        labels: [for (final tab in profileTabs) Text(tab.titleBuilder(context))],
                       )),
                   flexibleSpace: FlexibleSpaceBar(
                     centerTitle: true,
@@ -339,22 +304,6 @@ class _ProfileScreenBodyState extends State<ProfileScreenBody> with TickerProvid
                       top: false,
                       child: Stack(children: <Widget>[
                         Container(alignment: Alignment.topCenter, child: bannerImage),
-                        DecoratedBox(
-                          decoration: BoxDecoration(
-                            gradient: LinearGradient(
-                              begin: Alignment.bottomCenter,
-                              end: Alignment.topCenter,
-                              colors: <Color>[
-                                theme.colorScheme.surface,
-                                Color.fromARGB(
-                                    100,
-                                    (theme.colorScheme.surface.r * 255.0).round(),
-                                    (theme.colorScheme.surface.g * 255.0).round(),
-                                    (theme.colorScheme.surface.b * 255.0).round())
-                              ],
-                            ),
-                          ),
-                        ),
                         Container(
                           padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 0),
                           child: Row(
@@ -373,7 +322,7 @@ class _ProfileScreenBodyState extends State<ProfileScreenBody> with TickerProvid
                                             child: Text(user.name!,
                                                 maxLines: 1,
                                                 overflow: TextOverflow.ellipsis,
-                                                style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
+                                                style: const TextStyle(fontSize: 25, fontWeight: FontWeight.w700, letterSpacing: -0.4)),
                                           ),
                                           if (user.verified ?? false) const SizedBox(width: 6),
                                           if (user.verified ?? false)
@@ -388,9 +337,7 @@ class _ProfileScreenBodyState extends State<ProfileScreenBody> with TickerProvid
                                         child: Text('@${(user.screenName!)}',
                                             style: TextStyle(
                                                 fontSize: 14,
-                                                color: theme.brightness == Brightness.dark
-                                                    ? Colors.white70
-                                                    : Colors.black54)),
+                                                color: theme.colorScheme.onSurfaceVariant)),
                                       ),
                                       if (user.description != null && user.description!.isNotEmpty)
                                         Container(
@@ -401,9 +348,7 @@ class _ProfileScreenBodyState extends State<ProfileScreenBody> with TickerProvid
                                                   TextSpan(
                                                       style: TextStyle(
                                                           height: 1.4,
-                                                          color: theme.brightness == Brightness.dark
-                                                              ? Colors.white
-                                                              : Colors.black),
+                                                          color: theme.colorScheme.onSurface),
                                                       children: displayRichText(descParts, linkStyle(context))
                                                   ))),
                                       Padding(
@@ -425,9 +370,7 @@ class _ProfileScreenBodyState extends State<ProfileScreenBody> with TickerProvid
                                                                   children: [
                                                                     Icon(Icons.location_on,
                                                                         size: 12,
-                                                                        color: theme.brightness == Brightness.dark
-                                                                            ? Colors.white
-                                                                            : Colors.black),
+                                                                        color: theme.colorScheme.onSurface),
                                                                     const SizedBox(width: 4),
                                                                     Text(user.location!, style: metadataTextStyle),
                                                                     const SizedBox(
@@ -445,9 +388,7 @@ class _ProfileScreenBodyState extends State<ProfileScreenBody> with TickerProvid
                                                                     children: [
                                                                       Icon(Icons.link,
                                                                           size: 12,
-                                                                          color: theme.brightness == Brightness.dark
-                                                                              ? Colors.white
-                                                                              : Colors.black),
+                                                                          color: theme.colorScheme.onSurface),
                                                                       const SizedBox(width: 4),
                                                                       Builder(builder: (context) {
                                                                         var url = user.entities?.url?.urls?.firstWhere(
@@ -469,10 +410,7 @@ class _ProfileScreenBodyState extends State<ProfileScreenBody> with TickerProvid
 
                                                                         return InkWell(
                                                                           child: Text(displayUrl,
-                                                                              style: textStyle.copyWith(
-                                                                                  color: Theme.of(context)
-                                                                                      .colorScheme
-                                                                                      .primary)),
+                                                                              style: textStyle.merge(linkStyle(context))),
                                                                           onTap: () => openUri(context, expandedUrl),
                                                                         );
                                                                       }),
@@ -490,9 +428,7 @@ class _ProfileScreenBodyState extends State<ProfileScreenBody> with TickerProvid
                                                                   children: [
                                                                     Icon(Icons.calendar_today,
                                                                         size: 12,
-                                                                        color: theme.brightness == Brightness.dark
-                                                                            ? Colors.white
-                                                                            : Colors.black),
+                                                                        color: theme.colorScheme.onSurface),
                                                                     const SizedBox(width: 4),
                                                                     Text(
                                                                         L10n.of(context).joined(DateFormat('MMMM yyyy', formattingLocale())
@@ -511,8 +447,7 @@ class _ProfileScreenBodyState extends State<ProfileScreenBody> with TickerProvid
                                                                 InkWell(
                                                                     onTap: () => Navigator.of(context).push(
                                                                         MaterialPageRoute(
-                                                                            builder: ((context) => ProfileFollows(
-                                                                                user: user, type: 'following')))),
+                                                                            builder: (_) => ProfileFollows(user: user, type: 'following'))),
                                                                     child: Padding(
                                                                       padding: const EdgeInsets.symmetric(
                                                                           vertical: 2, horizontal: 0),
@@ -521,9 +456,7 @@ class _ProfileScreenBodyState extends State<ProfileScreenBody> with TickerProvid
                                                                         children: [
                                                                           Icon(Icons.person,
                                                                               size: 12,
-                                                                              color: theme.brightness == Brightness.dark
-                                                                                  ? Colors.white
-                                                                                  : Colors.black),
+                                                                              color: theme.colorScheme.onSurface),
                                                                           const SizedBox(width: 4),
                                                                           Text.rich(TextSpan(children: [
                                                                             TextSpan(
@@ -546,8 +479,7 @@ class _ProfileScreenBodyState extends State<ProfileScreenBody> with TickerProvid
                                                                 InkWell(
                                                                     onTap: () => Navigator.of(context).push(
                                                                         MaterialPageRoute(
-                                                                            builder: ((context) => ProfileFollows(
-                                                                                user: user, type: 'followers')))),
+                                                                            builder: (_) => ProfileFollows(user: user, type: 'followers'))),
                                                                     child: Padding(
                                                                       padding: const EdgeInsets.symmetric(
                                                                           vertical: 2, horizontal: 0),
@@ -556,9 +488,7 @@ class _ProfileScreenBodyState extends State<ProfileScreenBody> with TickerProvid
                                                                         children: [
                                                                           Icon(Icons.person,
                                                                               size: 12,
-                                                                              color: theme.brightness == Brightness.dark
-                                                                                  ? Colors.white
-                                                                                  : Colors.black),
+                                                                              color: theme.colorScheme.onSurface),
                                                                           const SizedBox(width: 4),
                                                                           Text.rich(TextSpan(children: [
                                                                             TextSpan(
@@ -589,26 +519,16 @@ class _ProfileScreenBodyState extends State<ProfileScreenBody> with TickerProvid
                           alignment: Alignment.topRight,
                           margin: EdgeInsets.fromLTRB(128, profileActionsTop, 16, 16),
                           child: Row(mainAxisAlignment: MainAxisAlignment.end, children: [
-                            FollowButton(
-                              subscription: UserSubscription.fromUser(user),
-                              color: theme.colorScheme.primary,
-                            ),
-                            IconButton(
-                              icon: Icon(Icons.search, semanticLabel: L10n.of(context).search),
-                              color: theme.colorScheme.primary,
+                            DiscButton(
+                              icon: Icons.search,
+                              label: L10n.of(context).search,
                               onPressed: () => Navigator.pushNamed(context, routeSearch,
                                   arguments: SearchArguments(SearchTab.latest,
                                       focusInputOnOpen: true, query: 'from:@${(user.screenName!)} ')),
                             ),
-                            IconButton(
-                              icon: Icon(
-                                Icons.share,
-                                color: theme.colorScheme.primary,
-                                semanticLabel: L10n.of(context).share,
-                              ),
-                              onPressed: () =>
-                                  SharePlus.instance.share(ShareParams(text: "$shareBaseUrl/${user.screenName}")),
-                            ),
+                            ShareLinkButton(path: '/${user.screenName}'),
+                            const SizedBox(width: 6),
+                            FollowButton(subscription: UserSubscription.fromUser(user)),
                           ]),
                         ),
                         Container(
@@ -616,7 +536,7 @@ class _ProfileScreenBodyState extends State<ProfileScreenBody> with TickerProvid
                           margin: EdgeInsets.fromLTRB(16, profileImageTop, 16, 16),
                           child: CircleAvatar(
                             radius: 50,
-                            backgroundColor: Colors.white,
+                            backgroundColor: theme.colorScheme.surface,
                             child: Semantics(
                               button: true,
                               label: L10n.of(context).profile_picture,
@@ -625,7 +545,7 @@ class _ProfileScreenBodyState extends State<ProfileScreenBody> with TickerProvid
                                 onTap: () {
                                   Navigator.push(
                                     context,
-                                    MaterialPageRoute(
+                                    MediaViewRoute(
                                       builder: (context) =>
                                           TweetMediaView(
                                               initialIndex: 0,
@@ -664,8 +584,9 @@ class _ProfileScreenBodyState extends State<ProfileScreenBody> with TickerProvid
                     includeReplies: true,
                     pinnedTweets: widget.profile.pinnedTweets,
                     pref: prefs)),
-                _postsOrProtected(ProfileMediaGrid(user: user, pref: prefs, kind: _mediaKind)),
-                ProfileSaved(user: user),
+                _postsOrProtected(ProfileMediaGrid(user: user, photos: true)),
+                _postsOrProtected(ProfileMediaGrid(user: user, photos: false)),
+                _unlessSensitive(ProfileSaved(user: user)),
               ],
             ),
           ),

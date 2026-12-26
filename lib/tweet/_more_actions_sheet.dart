@@ -16,7 +16,6 @@ Future<void> showMoreActionsSheet(BuildContext context, List<MoreActionsEntry> e
   return showListSheet(
     context,
     (sheetContext) => ListSheet(
-      icon: Icons.more_vert,
       title: L10n.of(sheetContext).more,
       footer: ListTile(
         contentPadding: listSheetTilePadding,

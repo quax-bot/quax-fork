@@ -9,6 +9,7 @@ import 'package:quax/ui/errors.dart';
 import 'package:intl/intl.dart';
 import 'package:quax/ui/locale_fallback.dart';
 import 'package:quax/ui/skeleton.dart';
+import 'package:quax/ui/skeleton_builder.dart';
 import 'package:provider/provider.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
@@ -22,11 +23,13 @@ class TrendsList extends StatefulWidget {
 }
 
 class _TrendsListState extends State<TrendsList> {
+  static const _nameStyle = TextStyle(fontSize: 15);
+
   @override
   Widget build(BuildContext context) {
     var model = context.read<TrendsModel>();
 
-    return ScopedBuilder<TrendsModel, List<Trends>>.transition(
+    return SkeletonBuilder<TrendsModel, List<Trends>>(
       store: model,
       onError: (context, e) => TripleBuilder<UserTrendLocationModel, UserTrendLocations>(
         store: context.read<UserTrendLocationModel>(),
@@ -41,7 +44,7 @@ class _TrendsListState extends State<TrendsList> {
         },
       ),
       onLoading: (_) => SkeletonPage(
-        ListTile(dense: true, leading: const Text('00'), title: Text(BoneMock.title), subtitle: Text(BoneMock.time)),
+        ListTile(dense: true, leading: const Text('00'), title: Text(BoneMock.title, style: _nameStyle), subtitle: Text(BoneMock.time)),
       ),
       onState: (context, state) {
         if (state.isEmpty) {
@@ -71,7 +74,7 @@ class _TrendsListState extends State<TrendsList> {
                 return ListTile(
                     dense: true,
                     leading: Text('${++index}'),
-                    title: Text(trend.name!),
+                    title: Text(trend.name!, style: _nameStyle),
                     subtitle: trend.tweetVolume == null
                         ? null
                         : Text(

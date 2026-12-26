@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:quax/client/client.dart';
 import 'package:quax/tweet/tweet.dart';
-import 'package:quax/tweet/tweet_card_style.dart';
 import 'package:quax/utils/iterables.dart';
 
 class TweetConversation extends StatefulWidget {
@@ -9,7 +8,9 @@ class TweetConversation extends StatefulWidget {
   final String? username;
   final bool isPinned;
   final List<TweetWithCard> tweets;
-  final bool tweetOpened;
+
+  /// The post whose page this is, drawn larger than the others.
+  final String? openedId;
   final bool articleLoading;
   final int initialMediaIndex;
 
@@ -19,7 +20,7 @@ class TweetConversation extends StatefulWidget {
       required this.username,
       required this.isPinned,
       required this.tweets,
-      this.tweetOpened = false,
+      this.openedId,
       this.articleLoading = false,
       this.initialMediaIndex = 0});
 
@@ -28,15 +29,16 @@ class TweetConversation extends StatefulWidget {
 }
 
 class _TweetConversationState extends State<TweetConversation> {
+  bool _isOpened(TweetWithCard tweet) => widget.openedId != null && tweet.idStr == widget.openedId;
+
   @override
   Widget build(BuildContext context) {
     if (widget.tweets.length == 1) {
       return TweetTile(
-          clickable: true,
           tweet: widget.tweets.first,
           currentUsername: widget.username,
           isPinned: widget.isPinned,
-          tweetOpened: widget.tweetOpened,
+          tweetOpened: _isOpened(widget.tweets.first),
           articleLoading: widget.articleLoading,
           initialMediaIndex: widget.initialMediaIndex);
     }
@@ -46,30 +48,17 @@ class _TweetConversationState extends State<TweetConversation> {
 
     for (var i = 0; i < tweets.length; i++) {
       tiles.add(TweetTile(
-          clickable: true,
           tweet: tweets[i],
           currentUsername: widget.username,
-          isPinned: widget.isPinned,
-          isThread: i == 0,
-          threadConnectTop: i > 0,
+          isPinned: widget.isPinned && i == 0,
+          tweetOpened: _isOpened(tweets[i]),
+          addSeparator: i == tweets.length - 1 || _isOpened(tweets[i]),
+          // The line stops at the opened post, whose text takes its place
+          threadConnectTop: i > 0 && !_isOpened(tweets[i - 1]),
           threadConnectBottom: i < tweets.length - 1,
           initialMediaIndex: tweets[i].idStr == widget.id ? widget.initialMediaIndex : 0));
     }
 
-    // One rounded card for the whole thread, so its tweets read as a single surface
-    return Column(
-      children: [
-        Card(
-          clipBehavior: Clip.antiAlias,
-          color: tweetCardColor(context),
-          child: Column(
-            children: [
-              ...tiles,
-            ],
-          ),
-        ),
-        const TweetSeparator(),
-      ],
-    );
+    return Column(children: tiles);
   }
 }
