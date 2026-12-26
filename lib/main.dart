@@ -7,6 +7,7 @@ import 'package:dynamic_color/dynamic_color.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_portal/flutter_portal.dart';
+import 'package:quax/perf.dart';
 import 'package:quax/client/accounts.dart';
 
 import 'package:quax/constants.dart';
@@ -207,6 +208,7 @@ Future<void> main() async {
   }
 
   WidgetsFlutterBinding.ensureInitialized();
+  logFrameTimes();
   registerMathFontLicense();
 
   setTimeagoLocales();
