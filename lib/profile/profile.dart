@@ -18,6 +18,7 @@ import 'package:quax/tweet/_media.dart';
 import 'package:quax/ui/errors.dart';
 import 'package:quax/ui/sensitive_notice.dart';
 import 'package:quax/ui/skeleton_builder.dart';
+import 'package:quax/ui/wide_layout.dart';
 import 'package:quax/user.dart';
 import 'package:quax/utils/urls.dart';
 import 'package:quax/ui/link_style.dart';
@@ -233,7 +234,7 @@ class _ProfileScreenBodyState extends State<ProfileScreenBody> with TickerProvid
 
     // Make the app bar height the correct aspect ratio based on the header image size (1500x500)
     var deviceSize = MediaQuery.sizeOf(context);
-    var bannerHeight = deviceSize.width * (500 / 1500);
+    var bannerHeight = profileBannerHeight(context);
 
     // The flexible space starts behind the status bar, so these offsets must not depend on its height
     var profileImageTop = bannerHeight - 44;

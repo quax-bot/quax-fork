@@ -1,20 +1,23 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:quax/constants.dart';
 import 'package:quax/generated/l10n.dart';
+import 'package:quax/home/_side_navigation.dart';
 import 'package:quax/ui/pills.dart';
 
-/// Opens the settings, at the end of the bar of each page of the home screen.
+/// Opens the settings, at the end of the bar of each page of the home screen, unless [SideNavigation] already does.
 class SettingsButton extends StatelessWidget {
   const SettingsButton({super.key});
 
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsetsDirectional.only(end: 8),
-    child: DiscButton(
-      icon: Icons.settings_outlined,
-      label: L10n.of(context).settings,
-      onPressed: () => Navigator.pushNamed(context, routeSettings),
-    ),
+    child: BesideNavigation.of(context)
+        ? null
+        : DiscButton(
+            icon: Icons.settings_outlined,
+            label: L10n.of(context).settings,
+            onPressed: () => Navigator.pushNamed(context, routeSettings),
+          ),
   );
 }
 

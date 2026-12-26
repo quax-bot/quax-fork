@@ -59,6 +59,7 @@ import 'package:logging/logging.dart';
 import 'package:pref/pref.dart';
 import 'package:provider/provider.dart';
 import 'package:quax/ui/unveiled.dart';
+import 'package:quax/ui/wide_layout.dart';
 import 'package:quax/utils/urls.dart';
 import 'package:quax/utils/math_font.dart';
 import 'package:secure_content/secure_content.dart';
@@ -525,7 +526,7 @@ class _FritterAppState extends State<FritterApp> {
         routes: {
           routeHome: (context) => PrefService.of(context, listen: false).get<bool>(optionOnboardingDone)!
               ? const DefaultPage()
-              : const OnboardingWizard(),
+              : const CenteredContent(child: OnboardingWizard()),
           routeCommunity: (context) => const CommunityScreen(),
           routeList: (context) => const XListScreen(),
           routeSpace: (context) => const SpaceScreen(),
@@ -732,9 +733,12 @@ class _DefaultPageState extends State<DefaultPage> {
   }
 }
 
-/// Every page but the media shown full screen.
-Widget _withSystemBarFade(PageRoute<void> route, Widget page) =>
-    route is MediaViewRoute ? page : SystemBarFade(child: page);
+/// The media shown full screen take the whole screen, and the home screen centers its own pages beside its navigation.
+Widget _framed(PageRoute<void> route, Widget page) => switch (route) {
+  MediaViewRoute() => page,
+  _ when route.settings.name == routeHome => SystemBarFade(child: page),
+  _ => SystemBarFade(child: CenteredContent(child: page)),
+};
 
 /// The default transitions of Android, but for the page that opens: a still picture of it, taken before it has any
 /// content, would leave it empty until the end.
@@ -764,7 +768,7 @@ class _PageTransitionsBuilder extends PageTransitionsBuilder {
     Animation<double> secondaryAnimation,
     Widget child,
   ) {
-    final page = _withSystemBarFade(route, child);
+    final page = _framed(route, child);
     final opens = animation.status == AnimationStatus.forward;
     return _open(
       opens ? animation : kAlwaysCompleteAnimation,
@@ -805,7 +809,7 @@ class NoAnimationPageTransitionsBuilder extends PageTransitionsBuilder {
     Animation<double> animation,
     Animation<double> secondaryAnimation,
     Widget child,
-  ) => _withSystemBarFade(route, child);
+  ) => _framed(route, child);
 }
 
 Future<void> _closeApp(BuildContext context) async {

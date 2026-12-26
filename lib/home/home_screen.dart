@@ -13,12 +13,14 @@ import 'package:quax/group/refresh/shown_feed_id.dart';
 import 'package:quax/home/_feed.dart';
 import 'package:quax/home/_missing.dart';
 import 'package:quax/home/_saved.dart';
+import 'package:quax/home/_side_navigation.dart';
 import 'package:quax/home/home_model.dart';
 import 'package:quax/search/search.dart';
 import 'package:quax/subscriptions/subscriptions.dart';
 import 'package:quax/trends/trends_screen.dart';
 import 'package:quax/ui/errors.dart';
 import 'package:quax/ui/skeleton_builder.dart';
+import 'package:quax/ui/wide_layout.dart';
 
 typedef NavigationTitleBuilder = String Function(BuildContext context);
 
@@ -211,6 +213,16 @@ class _ScaffoldWithBottomNavigationState extends State<ScaffoldWithBottomNavigat
     final l10n = L10n.of(context);
     final showLabels = widget.prefs.get<bool>(optionShowNavigationLabels) ?? false;
     final iconScale = showLabels ? 1.0 : 1.2;
+    final isWide = isWideScreen(context);
+    final isRtl = Directionality.of(context) == TextDirection.rtl;
+    final destinations = [
+      for (final page in widget.pages)
+        NavigationDestination(
+          icon: Transform.scale(scale: iconScale, child: page.icon),
+          selectedIcon: Transform.scale(scale: iconScale, child: page.selectedIcon),
+          label: page.titleBuilder(context),
+        ),
+    ];
 
     return Scaffold(
       drawer: Drawer(
@@ -230,51 +242,72 @@ class _ScaffoldWithBottomNavigationState extends State<ScaffoldWithBottomNavigat
           ],
         ),
       ),
-      body: PageView(
-        controller: _pageController,
-        onPageChanged: (page) {
-          setState(() => _showPage(page));
-        },
-        children: widget.builder(_scrollControllers, _focusNodes),
-      ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _currentPage,
-        labelBehavior: showLabels
-            ? NavigationDestinationLabelBehavior.alwaysShow
-            : NavigationDestinationLabelBehavior.alwaysHide,
-        shadowColor: Colors.transparent,
-        backgroundColor: Colors.transparent,
-        indicatorColor: Colors.transparent,
-        height: 60,
-        destinations: [
-          for (final page in widget.pages)
-            NavigationDestination(
-              icon: Transform.scale(scale: iconScale, child: page.icon),
-              selectedIcon: Transform.scale(scale: iconScale, child: page.selectedIcon),
-              label: page.titleBuilder(context),
+      body: BesideNavigation(
+        isShown: isWide,
+        child: Row(
+          children: [
+            if (isWide)
+              SideNavigation(
+                destinations: destinations,
+                selectedIndex: _currentPage,
+                showLabels: showLabels,
+                onDestinationSelected: _onDestinationSelected,
+              ),
+            Expanded(
+              key: const ValueKey('pages'),
+              child: MediaQuery.removePadding(
+                context: context,
+                removeLeft: isWide && !isRtl,
+                removeRight: isWide && isRtl,
+                child: CenteredContent(
+                  child: PageView(
+                    controller: _pageController,
+                    onPageChanged: (page) {
+                      setState(() => _showPage(page));
+                    },
+                    children: widget.builder(_scrollControllers, _focusNodes),
+                  ),
+                ),
+              ),
             ),
-        ],
-        onDestinationSelected: (index) async {
-          if (index == _currentPage) {
-            final tappedId = widget.pages[index].id;
-            if (tappedId == "feed" || tappedId.startsWith("group-")) {
-              final scrollController = _scrollControllers[_currentPage];
-              final disableAnimations = widget.prefs.get<bool>(optionDisableAnimations) ?? false;
-              if (scrollController != null) {
-                await scrollController.scrollToTop(animate: !disableAnimations);
-              }
-            }
-            if (tappedId == "trending") {
-              _focusNodes[_currentPage]!.requestFocus();
-            }
-          }
-          unfocusOtherPages();
-          _pageController.jumpToPage(index);
-          // A PageView that just got more pages reports a wrong page after the jump
-          setState(() => _showPage(index));
-        },
+          ],
+        ),
       ),
+      bottomNavigationBar: isWide
+          ? null
+          : NavigationBar(
+              selectedIndex: _currentPage,
+              labelBehavior: showLabels
+                  ? NavigationDestinationLabelBehavior.alwaysShow
+                  : NavigationDestinationLabelBehavior.alwaysHide,
+              shadowColor: Colors.transparent,
+              backgroundColor: Colors.transparent,
+              indicatorColor: Colors.transparent,
+              height: 60,
+              destinations: destinations,
+              onDestinationSelected: _onDestinationSelected,
+            ),
     );
+  }
+
+  Future<void> _onDestinationSelected(int index) async {
+    if (index == _currentPage) {
+      final tappedId = widget.pages[index].id;
+      if (tappedId == "feed" || tappedId.startsWith("group-")) {
+        final scrollController = _scrollControllers[_currentPage];
+        final disableAnimations = widget.prefs.get<bool>(optionDisableAnimations) ?? false;
+        if (scrollController != null) {
+          await scrollController.scrollToTop(animate: !disableAnimations);
+        }
+      }
+      if (tappedId == "trending") {
+        _focusNodes[_currentPage]!.requestFocus();
+      }
+    }
+    unfocusOtherPages();
+    _pageController.jumpToPage(index);
+    // A PageView that just got more pages reports a wrong page after the jump
+    setState(() => _showPage(index));
   }
 
   @override

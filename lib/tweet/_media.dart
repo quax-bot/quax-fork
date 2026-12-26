@@ -15,6 +15,7 @@ import 'package:quax/tweet/_video_controls.dart';
 import 'package:quax/tweet/tweet_action_display.dart';
 import 'package:quax/tweet/tweet_actions.dart';
 import 'package:quax/ui/errors.dart';
+import 'package:quax/ui/wide_layout.dart';
 import 'package:quax/utils/downloads.dart';
 import 'package:path/path.dart' as path;
 import 'package:pref/pref.dart';
@@ -188,52 +189,57 @@ class _TweetMediaState extends State<TweetMedia> {
         return SensitiveNotice(details: L10n.of(context).possibly_sensitive_tweet, margin: widget.margin);
       }
 
-      return Container(
-        margin: widget.margin,
-        clipBehavior: Clip.antiAlias,
-        decoration: BoxDecoration(
-          borderRadius: widget.borderRadius,
-          color: AttachmentBlock.isIn(context) ? colors.surfaceContainerHigh : colors.surfaceContainerLow,
-        ),
-        child: AspectRatio(
-          aspectRatio: largestAspectRatio,
-          child: PageView.builder(
-            controller: _controller,
-            scrollDirection: Axis.horizontal,
-            onPageChanged: widget.onPageChanged,
-            itemCount: widget.media.length,
-            itemBuilder: (context, index) {
-              var item = widget.media[index];
+      return Align(
+        alignment: AlignmentDirectional.topStart,
+        heightFactor: 1,
+        child: Container(
+          margin: widget.margin,
+          clipBehavior: Clip.antiAlias,
+          decoration: BoxDecoration(
+            borderRadius: widget.borderRadius,
+            color: AttachmentBlock.isIn(context) ? colors.surfaceContainerHigh : colors.surfaceContainerLow,
+          ),
+          constraints: BoxConstraints(maxHeight: maxMediaHeight(context)),
+          child: AspectRatio(
+            aspectRatio: largestAspectRatio,
+            child: PageView.builder(
+              controller: _controller,
+              scrollDirection: Axis.horizontal,
+              onPageChanged: widget.onPageChanged,
+              itemCount: widget.media.length,
+              itemBuilder: (context, index) {
+                var item = widget.media[index];
 
-              // A video has its own tap controls and must never open the
-              // fullscreen media viewer. Photos and GIFs still open it.
-              final isVideo = item.type == 'video';
-              final fullScreenMedia = widget.fullScreenMedia ?? widget.media;
+                // A video has its own tap controls and must never open the
+                // fullscreen media viewer. Photos and GIFs still open it.
+                final isVideo = item.type == 'video';
+                final fullScreenMedia = widget.fullScreenMedia ?? widget.media;
 
-              final tile = GestureDetector(
-                onTap: isVideo
-                    ? null
-                    : () => Navigator.push(
-                        context,
-                        MediaViewRoute(
-                            builder: (context) => TweetMediaView(
-                                initialIndex: fullScreenMedia.indexOf(item),
-                                media: fullScreenMedia,
-                                username: widget.username,
-                                tweetId: widget.tweetId))),
-                child: _TweetMediaItem(
-                    media: item,
-                    index: index + 1,
-                    mediaIndex: index,
-                    total: widget.media.length,
-                    username: widget.username,
-                    tweetId: widget.tweetId),
-              );
-              return Skeleton.replace(
-                replacement: const Bone(),
-                child: isVideo ? tile : Semantics(button: true, label: L10n.of(context).image, child: tile),
-              );
-            },
+                final tile = GestureDetector(
+                  onTap: isVideo
+                      ? null
+                      : () => Navigator.push(
+                          context,
+                          MediaViewRoute(
+                              builder: (context) => TweetMediaView(
+                                  initialIndex: fullScreenMedia.indexOf(item),
+                                  media: fullScreenMedia,
+                                  username: widget.username,
+                                  tweetId: widget.tweetId))),
+                  child: _TweetMediaItem(
+                      media: item,
+                      index: index + 1,
+                      mediaIndex: index,
+                      total: widget.media.length,
+                      username: widget.username,
+                      tweetId: widget.tweetId),
+                );
+                return Skeleton.replace(
+                  replacement: const Bone(),
+                  child: isVideo ? tile : Semantics(button: true, label: L10n.of(context).image, child: tile),
+                );
+              },
+            ),
           ),
         ),
       );

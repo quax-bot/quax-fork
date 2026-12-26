@@ -3,6 +3,7 @@ import 'package:quax/profile/media_grid/media_grid_skeleton.dart';
 import 'package:quax/tweet/tweet_skeleton.dart';
 import 'package:quax/ui/skeleton.dart';
 import 'package:quax/ui/skeleton_tabs.dart';
+import 'package:quax/ui/wide_layout.dart';
 import 'package:quax/utils/urls.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
@@ -23,7 +24,7 @@ class _Header extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bannerHeight = MediaQuery.widthOf(context) / 3;
+    final bannerHeight = profileBannerHeight(context);
     return Stack(
       children: [
         Column(

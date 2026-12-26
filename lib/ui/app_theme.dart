@@ -130,6 +130,12 @@ ThemeData appThemeOf({
         ),
       ),
     ),
+    navigationRailTheme: NavigationRailThemeData(
+      backgroundColor: colors.surface,
+      useIndicator: false,
+      unselectedIconTheme: IconThemeData(color: neutrals.muted),
+      selectedIconTheme: IconThemeData(color: neutrals.text),
+    ),
     textButtonTheme: TextButtonThemeData(style: TextButton.styleFrom(foregroundColor: neutrals.text)),
     outlinedButtonTheme: OutlinedButtonThemeData(style: OutlinedButton.styleFrom(foregroundColor: neutrals.text)),
     segmentedButtonTheme: SegmentedButtonThemeData(

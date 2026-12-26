@@ -141,6 +141,7 @@ Exported backups hold the accounts under `encryptedAccounts` (`settings/encrypte
 
 - Posts have no card. What a post holds (link, quote, poll) sits in one gray `AttachmentBlock` (`tweet/_card_frame.dart`), which draws nothing when it is already inside another one.
 - Pages scroll behind the navigation bar of Android: the page transitions add `SystemBarFade` to every route, and scrolling content ends with the padding of `MediaQuery.paddingOf(context).bottom`.
+- From 600 px wide (tablets, phones in landscape), the home screen shows `SideNavigation` instead of the bar at the bottom, and `CenteredContent` (`ui/wide_layout.dart`) limits the width of every page. A page sizes itself from `MediaQuery`, which then holds the width of the page, not the one of the screen.
 - Lists loading page by page go through `ui/paged_results.dart`, and first loads show a skeleton through `SkeletonBuilder`.
 
 ### Navigation

@@ -36,6 +36,13 @@ Future<Map<int, FocusNode>> pumpNavigation(WidgetTester tester, List<NavigationP
   return focusNodes;
 }
 
+void useScreen(WidgetTester tester, Size size) {
+  tester.view
+    ..devicePixelRatio = 1
+    ..physicalSize = size;
+  addTearDown(tester.view.reset);
+}
+
 void main() {
   final [feed, subscriptions, search, _] = defaultHomePages;
   final groupTab = NavigationPage('group-42', (_) => 'Group', const Icon(Icons.group), const Icon(Icons.group));
@@ -51,6 +58,7 @@ void main() {
   });
 
   testWidgets('Should select a home tab enabled after the start when it is tapped', (tester) async {
+    useScreen(tester, const Size(400, 860));
     await pumpNavigation(tester, [feed, subscriptions]);
     await pumpNavigation(tester, [feed, subscriptions, search]);
 
@@ -104,6 +112,57 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(_shownFeedId.id, followingFeedId, reason: 'A profile opened over the feed leaves the feed shown');
+    });
+  });
+
+  group('On a wide screen', () {
+    testWidgets('Should move the navigation to the left, with the settings', (tester) async {
+      useScreen(tester, const Size(860, 400));
+      await pumpNavigation(tester, defaultHomePages);
+
+      expect(find.byType(NavigationBar), findsNothing, reason: 'The bar at the bottom takes height a low screen lacks');
+      expect(
+        tester.getRect(find.byType(NavigationRail)).left,
+        0,
+        reason: 'The navigation should be at the left edge of the screen',
+      );
+      expect(find.byTooltip('Settings'), findsOneWidget, reason: 'The settings should be one tap away from any page');
+
+      await tester.tap(find.text('Search'));
+      await tester.pumpAndSettle();
+      expect(find.text(search.id), findsOneWidget, reason: 'Tapping a page of the navigation should open it');
+    });
+
+    testWidgets('Should reach every page when they do not all fit', (tester) async {
+      useScreen(tester, const Size(700, 320));
+      final groups = [
+        for (var i = 0; i < 6; i++)
+          NavigationPage('group-$i', (_) => 'A long group name $i', const Icon(Icons.group), const Icon(Icons.group)),
+      ];
+      await pumpNavigation(tester, [feed, ...groups]);
+
+      await tester.ensureVisible(find.text('A long group name 5'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('A long group name 5'));
+      await tester.pumpAndSettle();
+      expect(find.text('group-5'), findsOneWidget, reason: 'The navigation should scroll to its last page');
+    });
+
+    testWidgets('Should stay on the same page when the phone is turned', (tester) async {
+      useScreen(tester, const Size(400, 860));
+      await pumpNavigation(tester, defaultHomePages);
+      await tester.tap(find.text('Search'));
+      await tester.pumpAndSettle();
+
+      tester.view.physicalSize = const Size(860, 400);
+      await tester.pumpAndSettle();
+
+      expect(find.text(search.id), findsOneWidget, reason: 'Turning the phone should not leave the page');
+      expect(
+        tester.widget<NavigationRail>(find.byType(NavigationRail)).selectedIndex,
+        2,
+        reason: 'The navigation should still show which page is open',
+      );
     });
   });
 }
