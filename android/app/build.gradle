@@ -57,7 +57,7 @@ android {
     }
 
     defaultConfig {
-        applicationId "com.teskann.quax.mesuredesign"
+        applicationId "com.teskann.quax.mesurebalayage"
         minSdkVersion flutter.minSdkVersion
         targetSdkVersion 37
         multiDexEnabled true

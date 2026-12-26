@@ -13,6 +13,17 @@ bool animationsEnabled(BuildContext context) =>
 /// The gray of what is still to load.
 Color skeletonColor(BuildContext context) => Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.11);
 
+/// The light that sweeps across what is still to load, at [progress].
+SkeletonLight skeletonLight(BuildContext context, Animation<double> progress) {
+  final theme = Theme.of(context);
+  return SkeletonLight(
+    color: skeletonColor(context),
+    light: theme.colorScheme.onSurface.withValues(alpha: theme.brightness == Brightness.dark ? 0.26 : 0.03),
+    screenWidth: MediaQuery.widthOf(context),
+    progress: progress,
+  );
+}
+
 /// Draws [child] as grey shapes swept by a light, while the real content loads.
 class LoadingSkeleton extends StatefulWidget {
   final Widget child;
@@ -44,24 +55,11 @@ class _LoadingSkeletonState extends State<LoadingSkeleton> with SingleTickerProv
     return ExcludeSemantics(
       child: RepaintBoundary(
         child: Skeletonizer(
-          effect: _effect(context),
+          effect: _animated ? skeletonLight(context, _sweep) : SolidColorEffect(color: skeletonColor(context)),
           textBoneBorderRadius: TextBoneBorderRadius(BorderRadius.circular(6)),
           child: widget.child,
         ),
       ),
-    );
-  }
-
-  PaintingEffect _effect(BuildContext context) {
-    final theme = Theme.of(context);
-    final color = theme.colorScheme.onSurface;
-    final base = skeletonColor(context);
-    if (!_animated) return SolidColorEffect(color: base);
-    return SkeletonLight(
-      color: base,
-      light: color.withValues(alpha: theme.brightness == Brightness.dark ? 0.26 : 0.03),
-      screenWidth: MediaQuery.widthOf(context),
-      progress: _sweep,
     );
   }
 }
