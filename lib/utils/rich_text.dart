@@ -42,9 +42,9 @@ List<InlineSpan> displayRichText(List<RichTextPart> richText, TextStyle linkStyl
 // Generate all the tweet entities (mentions, hashtags, etc.) from the tweet text
 // [cardUrl], the link a card was made from, is dropped when the card shows what it leads to, such as a Grok conversation
 // or a space, and when it ends the text of a post whose card is a preview of the link ([cardPreviewsLink])
-// [bluesky] texts name accounts by their whole handle, such as @bsky.app
+// Without [isOnX], the text names accounts by their whole handle, such as @bsky.app or @user@mastodon.social
 List<RichTextPart> buildRichText(BuildContext context, String rawText, Object? rawEntities,
-    {String? cardUrl, bool cardPreviewsLink = false, bool bluesky = false}) {
+    {String? cardUrl, bool cardPreviewsLink = false, bool isOnX = true}) {
   Runes runes = Runes(rawText);
   Iterable<int> runesAsIterable = runes.getRange(0, runes.length);
 
@@ -65,7 +65,7 @@ List<RichTextPart> buildRichText(BuildContext context, String rawText, Object? r
     int end = part.getEntityEnd();
 
     // Add any text between the last entity's end and the start of this one
-    _handleTextParts(context, _convertRunesToText(runesAsIterable, index, start), richTextParts, bluesky: bluesky);
+    _handleTextParts(context, _convertRunesToText(runesAsIterable, index, start), richTextParts, isOnX: isOnX);
 
     // Then add the actual entity
     richTextParts.add(RichTextPart(part.getContent(), null));
@@ -75,7 +75,7 @@ List<RichTextPart> buildRichText(BuildContext context, String rawText, Object? r
   }
   // And end by adding any text between the last entity and the end of the text
   var textPart = _convertRunesToText(runesAsIterable, index);
-  _handleTextParts(context, textPart, richTextParts, bluesky: bluesky);
+  _handleTextParts(context, textPart, richTextParts, isOnX: isOnX);
 
   return _trimEnd(_trimStart(_closeGaps(richTextParts)));
 }
@@ -115,9 +115,9 @@ List<RichTextPart> _trimEnd(List<RichTextPart> parts) {
 }
 
 // In descriptions, the hashtags and mentions are not seen as entities, so we parse them manually
-void _handleTextParts(BuildContext context, String? text, List<RichTextPart> richTextParts, {required bool bluesky}) {
+void _handleTextParts(BuildContext context, String? text, List<RichTextPart> richTextParts, {required bool isOnX}) {
   if (text == null) return;
-  List parsedText = _parseMentionsAndHashtags(context, text, bluesky ? _blueskyMention : _mentionOrHashtag);
+  List parsedText = _parseMentionsAndHashtags(context, text, isOnX ? _mentionOrHashtag : _wholeMention);
   for (var t in parsedText) {
     if (t is String) {
       richTextParts.add(RichTextPart(null, t));
@@ -131,7 +131,7 @@ void _handleTextParts(BuildContext context, String? text, List<RichTextPart> ric
 final _mentionOrHashtag = RegExp(r'(#|(?<=\W|^)@)\w+');
 
 // Without the hashtags, which would open the search of X
-final _blueskyMention = RegExp(r'((?<=\W|^)@)[\w-]+(?:\.[\w-]+)+');
+final _wholeMention = RegExp(r'((?<=\W|^)@)[\w-]+(?:[.@][\w-]+)+');
 
 List _parseMentionsAndHashtags(BuildContext context, String content, RegExp links) {
   List contentWidgets = [];

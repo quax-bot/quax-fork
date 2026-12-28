@@ -1,8 +1,8 @@
 import 'package:extended_image/extended_image.dart';
 import 'package:extended_nested_scroll_view/extended_nested_scroll_view.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:quax/bluesky/bluesky_badge.dart';
-import 'package:quax/bluesky/bluesky_ids.dart';
+import 'package:quax/network/network_badge.dart';
+import 'package:quax/network/social_network.dart';
 import 'package:quax/profile/_profile_metadata.dart';
 import 'package:quax/tweet/tweet_context_scope.dart';
 import 'package:quax/ui/share_link_button.dart';
@@ -81,9 +81,9 @@ class ProfileScreen extends StatelessWidget {
           final id = args.id;
           final model = ProfileModel()
             ..observer(onState: (profile) => subscriptions.refreshSubscriptions([profile.user]));
-          // A Bluesky account can change its handle, but keeps its id
-          id != null && isBlueskyActor(id)
-              ? model.loadProfileById(id)
+          // An account of Bluesky can change its handle, but keeps its id
+          networkOfActor(id) != null
+              ? model.loadProfileById(id!)
               : model.loadProfileByScreenName(args.screenName!);
           return model;
         },
@@ -290,11 +290,11 @@ class _ProfileScreenBodyState extends State<ProfileScreenBody> with TickerProvid
     // The expanded app bar must hold the header and the tab bar; SliverAppBar adds the status bar height itself
     var appBarHeight = profileStuffTop + 16 + headerHeight + kToolbarHeight - MediaQuery.paddingOf(context).top;
 
-    final isBluesky = isBlueskyActor(user.idStr);
+    final network = networkOfActor(user.idStr);
 
     List<RichTextPart> descParts = [];
     if (user.description != null && user.description!.isNotEmpty) {
-      descParts = buildRichText(context, user.description!, user.entities?.description, bluesky: isBluesky);
+      descParts = buildRichText(context, user.description!, user.entities?.description, isOnX: network == null);
     }
 
     return Scaffold(
@@ -362,7 +362,7 @@ class _ProfileScreenBodyState extends State<ProfileScreenBody> with TickerProvid
                                                     fontSize: 14,
                                                     color: theme.colorScheme.onSurfaceVariant)),
                                           ),
-                                          if (isBluesky) const BlueskyBadge(),
+                                          if (network != null) NetworkBadge(network),
                                         ]),
                                       ),
                                       if (user.description != null && user.description!.isNotEmpty)
@@ -389,15 +389,15 @@ class _ProfileScreenBodyState extends State<ProfileScreenBody> with TickerProvid
                           alignment: Alignment.topRight,
                           margin: EdgeInsets.fromLTRB(128, profileActionsTop, 16, 16),
                           child: Row(mainAxisAlignment: MainAxisAlignment.end, children: [
-                            if (!isBluesky) DiscButton(
+                            if (network == null) DiscButton(
                               icon: Icons.search,
                               label: L10n.of(context).search,
                               onPressed: () => Navigator.pushNamed(context, routeSearch,
                                   arguments: SearchArguments(SearchTab.latest,
                                       focusInputOnOpen: true, query: 'from:@${(user.screenName!)} ')),
                             ),
-                            isBluesky
-                                ? ShareLinkButton.to(blueskyProfileUrl(user.screenName!))
+                            network != null
+                                ? ShareLinkButton.to(network.profileUrl(user.screenName!))
                                 : ShareLinkButton(path: '/${user.screenName}'),
                             const SizedBox(width: 6),
                             Flexible(child: FollowButton(subscription: UserSubscription.fromUser(user))),

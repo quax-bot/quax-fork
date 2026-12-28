@@ -471,6 +471,8 @@
   "@loop_videos_description": {},
   "manage_folders": "Gérer les dossiers",
   "@manage_folders": {},
+  "mastodon": "Mastodon",
+  "@mastodon": {},
   "media": "Médias",
   "@media": {},
   "media_grid_columns": "Colonnes des grilles multimédia",

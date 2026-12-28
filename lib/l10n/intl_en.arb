@@ -593,6 +593,8 @@
   "@loop_videos_description": {},
   "manage_folders": "Manage folders",
   "@manage_folders": {},
+  "mastodon": "Mastodon",
+  "@mastodon": {},
   "media": "Media",
   "@media": {},
   "media_grid_columns": "Media grid columns",

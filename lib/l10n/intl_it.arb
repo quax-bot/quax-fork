@@ -459,6 +459,8 @@
   "@loop_videos_description": {},
   "manage_folders": "Gestisci cartelle",
   "@manage_folders": {},
+  "mastodon": "Mastodon",
+  "@mastodon": {},
   "media": "Contenuti",
   "@media": {},
   "media_grid_columns": "Colonne della griglia multimediale",

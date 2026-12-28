@@ -18,6 +18,7 @@ import 'package:quax/tweet/conversation.dart';
 import '../bluesky/bluesky_fixtures.dart';
 import '../fixture_client.dart';
 import '../fixtures.dart';
+import '../mastodon/mastodon_fixtures.dart';
 import '../pump_route.dart';
 import '../trends/pump_trends.dart';
 import '../tweet/pump_tweets.dart';
@@ -118,6 +119,20 @@ void main() {
       expect(find.text(names.first), findsOneWidget, reason: 'The trends of Bluesky should replace those of X');
       expect(find.byType(TrendsTabBar), findsNothing, reason: 'Bluesky has the same trends everywhere');
       expect(find.byType(SearchFiltersButton), findsNothing, reason: 'Bluesky does not know the filters of X');
+    });
+
+    testWidgets('Should search a trend of Mastodon, which is a hashtag', (tester) async {
+      final sent = answerAsMastodon((uri) => mastodonFixture(uri.path.endsWith('/trends/tags') ? 'trends' : 'statuses'));
+      await _openSearchPage(tester);
+      await _pick(tester, 'Mastodon');
+      final tag = (mastodonFixture('trends') as List).first['name'] as String;
+      await tester.tap(find.text('#$tag'));
+      await pumpTransition(tester);
+      await pumpUntilLoaded(tester);
+
+      expect(_shown(tester), SearchNetwork.mastodon, reason: 'The search stays on the network of the trend');
+      expect(find.byType(TweetConversation), findsWidgets, reason: 'Its posts should show');
+      expect(sent.last.path, '/api/v1/timelines/tag/$tag', reason: 'The posts are those of the hashtag');
     });
 
     testWidgets('Should open the posts of a trend of Bluesky', (tester) async {

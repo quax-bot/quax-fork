@@ -459,6 +459,8 @@
   "@loop_videos_description": {},
   "manage_folders": "Gestiona les carpetes",
   "@manage_folders": {},
+  "mastodon": "Mastodon",
+  "@mastodon": {},
   "media": "Mèdia",
   "@media": {},
   "media_grid_columns": "Columnes de la graella multimèdia",

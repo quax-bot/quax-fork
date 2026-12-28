@@ -1,0 +1,123 @@
+{
+ "id": "117865305662552359",
+ "created_at": "2026-12-28T18:17:16.898Z",
+ "in_reply_to_id": null,
+ "in_reply_to_account_id": null,
+ "sensitive": false,
+ "spoiler_text": "",
+ "visibility": "public",
+ "language": "en",
+ "uri": "https://mastodon.social/users/nikslor/statuses/117865305662552359",
+ "url": "https://mastodon.social/@nikslor/117865305662552359",
+ "replies_count": 2,
+ "reblogs_count": 3,
+ "favourites_count": 2,
+ "quotes_count": 0,
+ "edited_at": null,
+ "content": "<p>We need to settle this once and for all: What&#39;s the best chocolate brand? (1/3) 🍫</p><p><a href=\"https://mastodon.social/tags/Chocolate\" class=\"mention hashtag\" rel=\"tag\">#<span>Chocolate</span></a> <a href=\"https://mastodon.social/tags/Poll\" class=\"mention hashtag\" rel=\"tag\">#<span>Poll</span></a> <a href=\"https://mastodon.social/tags/MastodonPolls\" class=\"mention hashtag\" rel=\"tag\">#<span>MastodonPolls</span></a></p>",
+ "reblog": null,
+ "application": {
+  "name": "Mastodon for Android",
+  "website": "https://app.joinmastodon.org/android"
+ },
+ "account": {
+  "id": "151520",
+  "username": "nikslor",
+  "acct": "nikslor",
+  "display_name": "Nicolas Christener",
+  "locked": false,
+  "bot": false,
+  "discoverable": true,
+  "indexable": true,
+  "group": false,
+  "created_at": "2017-05-30T00:00:00.000Z",
+  "note": "<p>Open Source and Free Software is what drives me, music is what I love.<br />CEO @adfinis, opinions are my own.<br />🏳️‍🌈</p>",
+  "url": "https://mastodon.social/@nikslor",
+  "uri": "https://mastodon.social/users/nikslor",
+  "avatar": "https://files.mastodon.social/accounts/avatars/000/151/520/original/b98f489b2e56bba7.jpg",
+  "avatar_static": "https://files.mastodon.social/accounts/avatars/000/151/520/original/b98f489b2e56bba7.jpg",
+  "avatar_description": "",
+  "header": "https://files.mastodon.social/accounts/headers/000/151/520/original/a33acc6829e5a321.jpeg",
+  "header_static": "https://files.mastodon.social/accounts/headers/000/151/520/original/a33acc6829e5a321.jpeg",
+  "header_description": "",
+  "followers_count": 222,
+  "following_count": 991,
+  "statuses_count": 1197,
+  "last_status_at": "2026-12-28",
+  "hide_collections": false,
+  "show_media": true,
+  "show_media_replies": true,
+  "show_featured": true,
+  "noindex": false,
+  "feature_approval": {
+   "automatic": [
+    "public"
+   ],
+   "manual": [],
+   "current_user": "denied"
+  },
+  "emojis": [],
+  "roles": [],
+  "fields": [
+   {
+    "name": "Signal",
+    "value": "<a href=\"https://signal.me/#eu/FIgZHGN_eDO3kGkN6Tgw39PGRWSnG0Z1hxzTCNGNa9oP-wQW8GlFwbe9nt7oaWh0\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"ellipsis\">signal.me/#eu/FIgZHGN_eDO3kGkN</span><span class=\"invisible\">6Tgw39PGRWSnG0Z1hxzTCNGNa9oP-wQW8GlFwbe9nt7oaWh0</span></a>",
+    "verified_at": null
+   }
+  ]
+ },
+ "media_attachments": [],
+ "mentions": [],
+ "tags": [
+  {
+   "name": "chocolate",
+   "url": "https://mastodon.social/tags/chocolate"
+  },
+  {
+   "name": "poll",
+   "url": "https://mastodon.social/tags/poll"
+  },
+  {
+   "name": "mastodonpolls",
+   "url": "https://mastodon.social/tags/mastodonpolls"
+  }
+ ],
+ "emojis": [],
+ "tagged_collections": [],
+ "quote": null,
+ "card": null,
+ "poll": {
+  "id": "1878376",
+  "expires_at": "2026-12-29T18:17:16.865Z",
+  "expired": false,
+  "multiple": false,
+  "votes_count": 10,
+  "voters_count": 10,
+  "options": [
+   {
+    "title": "Lindt",
+    "votes_count": 8
+   },
+   {
+    "title": "Ritter Sport",
+    "votes_count": 0
+   },
+   {
+    "title": "Godiva",
+    "votes_count": 0
+   },
+   {
+    "title": "Toblerone",
+    "votes_count": 2
+   }
+  ],
+  "emojis": []
+ },
+ "quote_approval": {
+  "automatic": [
+   "public"
+  ],
+  "manual": [],
+  "current_user": "denied"
+ }
+}

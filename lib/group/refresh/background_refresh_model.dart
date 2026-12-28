@@ -56,8 +56,8 @@ class BackgroundRefreshModel extends Store<BackgroundRefreshState> {
   Map<String, FeedChunk> _chunksByHash = {};
   List<RefreshChunk> _chunks = [];
 
-  /// The chunks Bluesky answers. It has no account to spare, so they load along with the feed, never in the loop.
-  List<RefreshChunk> _blueskyChunks = [];
+  /// The chunks of the other networks. They have no account to spare, so they load along with the feed, never in the loop.
+  List<RefreshChunk> _chunksOffX = [];
   Map<String, RefreshTimes> _times = {};
   bool _loaded = false;
   int _reloads = 0;
@@ -146,8 +146,8 @@ class BackgroundRefreshModel extends Store<BackgroundRefreshState> {
     if (reload != _reloads) return;
     _chunksByHash = chunksByHash(byFeed);
     final all = refreshChunksOf(byFeed);
-    _chunks = all.where((chunk) => !_isOnBluesky(chunk.hash)).toList();
-    _blueskyChunks = all.where((chunk) => _isOnBluesky(chunk.hash)).toList();
+    _chunks = all.where((chunk) => !_isOffX(chunk.hash)).toList();
+    _chunksOffX = all.where((chunk) => _isOffX(chunk.hash)).toList();
     // The times known here may be newer than the ones written
     _times = {...times, ..._times}..removeWhere((hash, _) => !_chunksByHash.containsKey(hash));
     _errors.keepChunks(_chunksByHash.keys.toSet());
@@ -157,7 +157,7 @@ class BackgroundRefreshModel extends Store<BackgroundRefreshState> {
     _onFeedShown();
   }
 
-  bool _isOnBluesky(String hash) => _chunksByHash[hash] is BlueskyFeedChunk;
+  bool _isOffX(String hash) => _chunksByHash[hash] is NetworkFeedChunk;
 
   /// When the loop may start in an app launched again: closing it does not reset the pace of its searches.
   DateTime? _minuteAfterLastSearch() {
@@ -171,7 +171,7 @@ class BackgroundRefreshModel extends Store<BackgroundRefreshState> {
   void _onFeedShown() {
     if (!_loaded) return;
     _refreshIfLate();
-    _refreshBlueskyIfLate();
+    _refreshOffXIfLate();
     _planAgain();
   }
 
@@ -193,24 +193,24 @@ class BackgroundRefreshModel extends Store<BackgroundRefreshState> {
     unawaited(_searchForUser(chunksByPriority(shown, _times, _now()).first.hash));
   }
 
-  void _refreshBlueskyIfLate() {
+  void _refreshOffXIfLate() {
     if (!_running) return;
-    final late = _blueskyChunks
+    final late = _chunksOffX
         .where((chunk) => chunk.feeds.contains(shownFeed.id))
         .where((chunk) => !_searches.containsKey(chunk.hash) && isLate(_times[chunk.hash], _now()));
     for (final chunk in late.toList()) {
-      unawaited(_loadFromBluesky(_chunksByHash[chunk.hash]!));
+      unawaited(_loadOffX(_chunksByHash[chunk.hash]!));
     }
   }
 
-  /// Refreshes the feed made of [hashes] on a pull of the user: its Bluesky accounts, and the chunk of X that needs it
-  /// most. Returns once the posts are in the cache, telling whether something answered.
+  /// Refreshes the feed made of [hashes] on a pull of the user: its accounts of the other networks, and the chunk of X that
+  /// needs it most. Returns once the posts are in the cache, telling whether something answered.
   Future<bool> refreshFeed(Set<String> hashes) async {
     // The feed was just edited, or the app just started
     if (!hashes.every(_chunksByHash.containsKey)) await _latestReload();
     final answers = await Future.wait([
       _refreshFromX(hashes),
-      for (final hash in hashes.where(_isOnBluesky)) _searches[hash] ?? _loadFromBluesky(_chunksByHash[hash]!),
+      for (final hash in hashes.where(_isOffX)) _searches[hash] ?? _loadOffX(_chunksByHash[hash]!),
     ]);
     return answers.contains(true);
   }
@@ -234,12 +234,12 @@ class BackgroundRefreshModel extends Store<BackgroundRefreshState> {
   /// Sends the request of [failure] again, with its account. Another chunk of the shown feed stands in for one no feed
   /// is made of anymore.
   Future<void> retry(RefreshFailure failure) =>
-      _isOnBluesky(failure.hash) ? _retryOnBluesky(failure) : _retryOnX(failure);
+      _isOffX(failure.hash) ? _retryOffX(failure) : _retryOnX(failure);
 
-  Future<void> _retryOnBluesky(RefreshFailure failure) async {
+  Future<void> _retryOffX(RefreshFailure failure) async {
     _retrying.add(failure.hash);
     _publish();
-    await (_searches[failure.hash] ?? _loadFromBluesky(_chunksByHash[failure.hash]!));
+    await (_searches[failure.hash] ?? _loadOffX(_chunksByHash[failure.hash]!));
     _retrying.remove(failure.hash);
     _publish();
   }
@@ -336,8 +336,8 @@ class BackgroundRefreshModel extends Store<BackgroundRefreshState> {
     }
   });
 
-  /// Loads the first page of [chunk] from Bluesky, and tells whether it answered.
-  Future<bool> _loadFromBluesky(FeedChunk chunk) => _track(chunk, () async {
+  /// Loads the first page of [chunk] from its network, and tells whether it answered.
+  Future<bool> _loadOffX(FeedChunk chunk) => _track(chunk, () async {
     try {
       await _noteAnswer(chunk, await fetchChunkPage(chunk, null));
       return true;
@@ -470,9 +470,9 @@ class BackgroundRefreshModel extends Store<BackgroundRefreshState> {
   }
 
   void _publish() {
-    final toLoad = [..._chunks, ..._blueskyChunks]
+    final toLoad = [..._chunks, ..._chunksOffX]
         .where((chunk) => _times[chunk.hash]?.refreshedAt == null)
-        .where((chunk) => _isOnBluesky(chunk.hash) || _searches.containsKey(chunk.hash) || _canLoad(chunk));
+        .where((chunk) => _isOffX(chunk.hash) || _searches.containsKey(chunk.hash) || _canLoad(chunk));
     update(
       BackgroundRefreshState(
         accountErrors: _errors.byAccount,

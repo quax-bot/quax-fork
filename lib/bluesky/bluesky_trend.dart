@@ -1,4 +1,4 @@
-import 'package:quax/bluesky/bluesky_parser.dart';
+import 'package:quax/network/network_json.dart';
 
 /// A subject people talk about on Bluesky. Its posts are in a feed of their own, as a search of its name finds few.
 class BlueskyTrend {

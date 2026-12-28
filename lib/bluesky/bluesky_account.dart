@@ -4,11 +4,11 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_triple/flutter_triple.dart';
 import 'package:http/http.dart' as http;
 import 'package:logging/logging.dart';
-import 'package:quax/bluesky/bluesky_http.dart';
-import 'package:quax/bluesky/bluesky_parser.dart';
+import 'package:quax/network/network_http.dart';
 import 'package:quax/bluesky/bluesky_server.dart';
 import 'package:quax/bluesky/bluesky_session.dart';
 import 'package:quax/catcher/exceptions.dart';
+import 'package:quax/network/network_json.dart';
 
 final blueskyAccount = BlueskyAccountModel();
 
@@ -40,11 +40,11 @@ class BlueskyAccountModel extends Store<BlueskySession> {
   Future<void> logIn(String typedHandle, String appPassword) async {
     final handle = fullBlueskyHandle(typedHandle);
     final server = await serverOfBlueskyHandle(handle);
-    final answer = await BlueskyHttp.post(
+    final answer = await NetworkHttp.post(
       _methodOf(server, 'com.atproto.server.createSession'),
       body: {'identifier': handle, 'password': appPassword.trim()},
     );
-    await _save(BlueskySession.fromServer(server, BlueskyHttp.read(answer)));
+    await _save(BlueskySession.fromServer(server, NetworkHttp.read(answer)));
   }
 
   Future<void> logOut() async {
@@ -57,11 +57,11 @@ class BlueskyAccountModel extends Store<BlueskySession> {
     final session = state;
     if (session.isExpired) throw BlueskySessionExpired();
     final answer = await _send(session, method, parameters);
-    if (!_refusesToken(answer)) return BlueskyHttp.read(answer);
-    return BlueskyHttp.read(await _send(await _refreshed(session), method, parameters));
+    if (!_refusesToken(answer)) return NetworkHttp.read(answer);
+    return NetworkHttp.read(await _send(await _refreshed(session), method, parameters));
   }
 
-  Future<http.Response> _send(BlueskySession session, String method, Map<String, Object> parameters) => BlueskyHttp.get(
+  Future<http.Response> _send(BlueskySession session, String method, Map<String, Object> parameters) => NetworkHttp.get(
     _methodOf(session.server, method, parameters),
     headers: {
       'authorization': 'Bearer ${session.accessToken}',
@@ -80,7 +80,7 @@ class BlueskyAccountModel extends Store<BlueskySession> {
   }
 
   Future<BlueskySession> _refresh(BlueskySession session) async {
-    final answer = await BlueskyHttp.post(
+    final answer = await NetworkHttp.post(
       _methodOf(session.server, 'com.atproto.server.refreshSession'),
       headers: {'authorization': 'Bearer ${session.refreshToken}'},
     );
@@ -90,7 +90,7 @@ class BlueskyAccountModel extends Store<BlueskySession> {
       await _save(session.expired());
       throw BlueskySessionExpired();
     }
-    final refreshed = BlueskySession.fromServer(session.server, BlueskyHttp.read(answer));
+    final refreshed = BlueskySession.fromServer(session.server, NetworkHttp.read(answer));
     await _save(refreshed);
     return refreshed;
   }

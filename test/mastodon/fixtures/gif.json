@@ -1,0 +1,126 @@
+{
+ "id": "116839714185151652",
+ "created_at": "2026-06-30T15:15:52.875Z",
+ "in_reply_to_id": null,
+ "in_reply_to_account_id": null,
+ "sensitive": false,
+ "spoiler_text": "",
+ "visibility": "public",
+ "language": "en",
+ "uri": "https://mastodon.social/users/Mastodon/statuses/116839714185151652",
+ "url": "https://mastodon.social/@Mastodon/116839714185151652",
+ "replies_count": 5,
+ "reblogs_count": 104,
+ "favourites_count": 149,
+ "quotes_count": 2,
+ "edited_at": null,
+ "content": "<p>Collections let you curate, share, and discover groups of profiles, to help you find the people and content that interests you. </p><p>Here&#39;s how they&#39;re different: <br />✅ You decide whether your profile can appear in Collections and you can remove yourself from a Collection at any time<br />✅ Limited to 25 profiles each, no mass-follow shortcuts, and transparency when Collection details change to keep them useful and spam-free</p><p>Learn more about Collections and other features in 4.6: <a href=\"https://blog.joinmastodon.org/2026/06/mastodon-4.6/\" target=\"_blank\" rel=\"nofollow noopener\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"ellipsis\">blog.joinmastodon.org/2026/06/</span><span class=\"invisible\">mastodon-4.6/</span></a></p>",
+ "reblog": null,
+ "application": {
+  "name": "Fedica",
+  "website": "https://fedica.com"
+ },
+ "account": {
+  "id": "13179",
+  "username": "Mastodon",
+  "acct": "Mastodon",
+  "display_name": "Mastodon",
+  "locked": false,
+  "bot": false,
+  "discoverable": true,
+  "indexable": true,
+  "group": false,
+  "created_at": "2016-11-23T00:00:00.000Z",
+  "note": "<p>Our mission is to connect the world through thriving online communities.</p><p>This is the primary account for the Mastodon project.</p><p>For technical software updates, follow <span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.social/@MastodonEngineering\" class=\"u-url mention\">@<span>MastodonEngineering</span></a></span></p><p>For news and updates on the Mastodon servers that we operate (like this one!), follow <span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.social/@staff\" class=\"u-url mention\">@<span>staff</span></a></span></p>",
+  "url": "https://mastodon.social/@Mastodon",
+  "uri": "https://mastodon.social/users/Mastodon",
+  "avatar": "https://files.mastodon.social/accounts/avatars/000/013/179/original/b4ceb19c9c54ec7e.png",
+  "avatar_static": "https://files.mastodon.social/accounts/avatars/000/013/179/original/b4ceb19c9c54ec7e.png",
+  "avatar_description": "The Mastodon logo: a white shape of a stylised elephant head; a bold lower-case m shape is cut out, showing a soothing purple gradient.",
+  "header": "https://files.mastodon.social/accounts/headers/000/013/179/original/1375be116fbe0f1d.png",
+  "header_static": "https://files.mastodon.social/accounts/headers/000/013/179/original/1375be116fbe0f1d.png",
+  "header_description": "An image of a mobile device displaying the Mastodon app, on a cartoon background featuring rolling hills and white fluffy clouds.",
+  "followers_count": 882669,
+  "following_count": 51,
+  "statuses_count": 575,
+  "last_status_at": "2026-12-21",
+  "hide_collections": false,
+  "show_media": true,
+  "show_media_replies": true,
+  "show_featured": true,
+  "noindex": false,
+  "feature_approval": {
+   "automatic": [
+    "public"
+   ],
+   "manual": [],
+   "current_user": "denied"
+  },
+  "emojis": [],
+  "roles": [],
+  "fields": [
+   {
+    "name": "Homepage",
+    "value": "<a href=\"https://joinmastodon.org\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"\">joinmastodon.org</span><span class=\"invisible\"></span></a>",
+    "verified_at": "2018-10-31T04:11:00.076+00:00"
+   },
+   {
+    "name": "Source Code",
+    "value": "<a href=\"https://github.com/mastodon\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"\">github.com/mastodon</span><span class=\"invisible\"></span></a>",
+    "verified_at": "2023-07-21T13:27:45.996+00:00"
+   },
+   {
+    "name": "Blog",
+    "value": "<a href=\"https://blog.joinmastodon.org\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"\">blog.joinmastodon.org</span><span class=\"invisible\"></span></a>",
+    "verified_at": "2025-11-24T15:45:57.501+00:00"
+   },
+   {
+    "name": "Donate",
+    "value": "<a href=\"https://joinmastodon.org/sponsors#donate\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"ellipsis\">joinmastodon.org/sponsors#dona</span><span class=\"invisible\">te</span></a>",
+    "verified_at": "2025-11-24T15:37:03.351+00:00"
+   }
+  ]
+ },
+ "media_attachments": [
+  {
+   "id": "116839714054675941",
+   "type": "gifv",
+   "url": "https://files.mastodon.social/media_attachments/files/116/839/714/054/675/941/original/3ae728d2fb7bb7f8.mp4",
+   "preview_url": "https://files.mastodon.social/media_attachments/files/116/839/714/054/675/941/small/3ae728d2fb7bb7f8.png",
+   "remote_url": null,
+   "preview_remote_url": null,
+   "text_url": null,
+   "meta": {
+    "original": {
+     "width": 1692,
+     "height": 1484,
+     "frame_rate": "60/1",
+     "duration": 38.85,
+     "bitrate": 265131
+    },
+    "small": {
+     "width": 640,
+     "height": 561,
+     "size": "640x561",
+     "aspect": 1.1408199643493762
+    }
+   },
+   "description": "The video starts on the Home page of a person's Mastodon account. The person clicks into the \"Collections\" page, found in the right-side navigation bar. They click the \"New Collection\" button, then search and select several accounts to add to their collection. Once they're done, they select \"Continue.\" A new screen appears, which ask the person to provide basic details like Name, Description, Topic, Language, and Visibility. (For this person, the Collection is cats.) The final screen is a pop-up window which prompts the person to copy a share link, or post their collection on Mastodon.",
+   "blurhash": "UYPP}-jF_3xu_3bIIBoK~qWVD%s:4nxZ-;R*"
+  }
+ ],
+ "mentions": [],
+ "tags": [],
+ "emojis": [],
+ "tagged_collections": [],
+ "quote": null,
+ "card": null,
+ "poll": null,
+ "quote_approval": {
+  "automatic": [
+   "public"
+  ],
+  "manual": [],
+  "current_user": "denied"
+ }
+}

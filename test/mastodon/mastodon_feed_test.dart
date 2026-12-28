@@ -1,0 +1,98 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:quax/database/entities.dart';
+import 'package:quax/group/feed_chunk.dart';
+import 'package:quax/group/feed_chunk_page.dart';
+import 'package:quax/group/group_model.dart';
+import 'package:quax/mastodon/mastodon_client.dart';
+import 'package:quax/mastodon/mastodon_latest_posts.dart';
+import 'package:quax/network/network_json.dart';
+
+import 'mastodon_fixtures.dart';
+
+SubscriptionGroupGet _groupOf(int accounts, {bool includeRetweets = true}) => SubscriptionGroupGet(
+  id: 'group',
+  name: 'group',
+  icon: defaultGroupIcon,
+  subscriptions: [
+    for (var i = 0; i < accounts; i++)
+      UserSubscription(
+        id: 'mastodon:$i',
+        screenName: '$i@mastodon.social',
+        name: '$i',
+        profileImageUrlHttps: null,
+        verified: false,
+        createdAt: DateTime(2026),
+        inFeed: true,
+      ),
+  ],
+  includeReplies: false,
+  includeRetweets: includeRetweets,
+);
+
+/// Plays the server, where each account has the number of posts of [counts], or 1.
+class _Server {
+  final counts = <String, int>{};
+  late final List<Uri> sent = answerAsMastodon(_answer);
+
+  Object _answer(Uri uri) {
+    if (uri.path == '/api/v1/accounts') return uri.queryParametersAll['id[]']!.map(_account).toList();
+    final id = uri.pathSegments[3];
+    return [
+      {...mastodonFixture('link') as Json, 'id': '9$id', 'account': _account(id)},
+    ];
+  }
+
+  Json _account(String id) => {'id': id, 'acct': id, 'statuses_count': counts[id] ?? 1};
+}
+
+void main() {
+  late _Server server;
+  setUp(() {
+    MastodonLatestPosts.forget();
+    server = _Server()..sent;
+  });
+
+  Future<void> refresh(SubscriptionGroupGet group) =>
+      Future.wait(feedChunksOf(group).map((chunk) => fetchChunkPage(chunk, null)));
+
+  test('Should only load again the accounts that posted since', () async {
+    final group = _groupOf(50);
+    await refresh(group);
+    expect(server.sent, hasLength(50), reason: 'The first load has nothing to compare with');
+
+    server.sent.clear();
+    server.counts['3'] = 2;
+    await refresh(group);
+
+    expect(server.sent.where((uri) => uri.path == '/api/v1/accounts'), hasLength(2),
+        reason: 'The server gives 40 accounts at a time');
+    expect(server.sent.where((uri) => uri.path.endsWith('/statuses')).map((uri) => uri.pathSegments[3]), ['3'],
+        reason: 'The others have nothing new');
+  });
+
+  test('Should follow the filters of the feed, and load the next pages', () async {
+    final chunk = feedChunksOf(_groupOf(1, includeRetweets: false)).single;
+    final page = await fetchChunkPage(chunk, null);
+    await fetchChunkPage(chunk, page.cursorBottom);
+
+    expect(server.sent.first.queryParameters, containsPair('exclude_reblogs', 'true'), reason: 'The feed hides them');
+    expect(server.sent.first.queryParameters, containsPair('exclude_replies', 'true'), reason: 'The feed hides them');
+    expect(server.sent.last.queryParameters, containsPair('max_id', '90'), reason: 'The next page starts there');
+  });
+
+  test('Should search the posts by hashtag', () async {
+    final sent = answerAsMastodon((_) => mastodonFixture('statuses'));
+    await Mastodon.getTagPosts('#Climate change', onlyMedia: true);
+
+    expect(sent.single.path, '/api/v1/timelines/tag/Climatechange', reason: 'Only the hashtags need no account');
+    expect(sent.single.queryParameters, containsPair('only_media', 'true'), reason: 'The tab only shows media');
+  });
+
+  test('Should read the next page of the follows in the links', () async {
+    answerAsMastodon((_) => mastodonFixture('accounts'), headers: {
+      'link': '<https://mastodon.social/api/v1/accounts/1/following?limit=40&max_id=12>; rel="next", '
+          '<https://mastodon.social/api/v1/accounts/1/following?limit=40&since_id=99>; rel="prev"',
+    });
+    expect((await Mastodon.getFollows('mastodon:1', 'following')).cursorBottom, '12', reason: 'The list goes on');
+  });
+}

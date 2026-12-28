@@ -2,6 +2,7 @@ import 'package:dart_twitter_api/twitter_api.dart';
 import 'package:quax/bluesky/bluesky_ids.dart';
 import 'package:quax/bluesky/bluesky_parser.dart';
 import 'package:quax/client/client.dart';
+import 'package:quax/network/network_json.dart';
 
 /// Adds to [tweet] what comes with the text of a Bluesky post: photos, a video, a link, a quoted post
 /// or something else of Bluesky, like a feed.
@@ -26,16 +27,7 @@ void addBlueskyEmbed(TweetWithCard tweet, Json embed) {
 void _setMedia(TweetWithCard tweet, Iterable<Media?> media) =>
     tweet.extendedEntities = Entities()..media = media.nonNulls.toList();
 
-Sizes _sizes(Json? aspectRatio) {
-  final size = Size()
-    ..w = aspectRatio?['width'] as int? ?? 1
-    ..h = aspectRatio?['height'] as int? ?? 1;
-  return Sizes()
-    ..thumb = size
-    ..small = size
-    ..medium = size
-    ..large = size;
-}
+Sizes _sizes(Json? ratio) => sameSizes(width: ratio?['width'] as int?, height: ratio?['height'] as int?);
 
 Media? _photo(Json image) {
   final url = image['fullsize'] as String?;
@@ -78,7 +70,7 @@ Variant? _originalVideo(String playlist, String? cid) {
 Json? _linkCard(Json external) {
   final uri = external['uri'] as String?;
   if (uri == null) return null;
-  return _card(
+  return linkCard(
     'summary_large_image',
     uri,
     title: external['title'] as String?,
@@ -87,23 +79,6 @@ Json? _linkCard(Json external) {
     // Bluesky does not send the size of the picture: this is the ratio sites make theirs for
     picture: {'url': external['thumb'], 'width': 1200, 'height': 630},
   );
-}
-
-/// A card named [name] by X, which leaves the picture out when it has no url.
-Json _card(String name, String url, {String? title, String? description, String? site, required Json picture}) {
-  Json text(String? value) => {'string_value': value};
-  return {
-    'name': name,
-    'url': url,
-    'binding_values': {
-      'title': text(title == null || title.isEmpty ? url : title),
-      'description': text(description),
-      'vanity_url': text(site),
-      if (picture['url'] != null)
-        for (final size in const ['', '_small', '_large', '_x_large'])
-          'thumbnail_image$size': {'image_value': picture},
-    },
-  };
 }
 
 void _setQuote(TweetWithCard tweet, Json record) {
@@ -135,7 +110,7 @@ void _setSharedCard(TweetWithCard tweet, Json record, String kind, {dynamic titl
   if (url == null) return;
   final handle = record['creator']?['handle'] as String?;
   // A post with a link of its own keeps the card of that link
-  tweet.card ??= _card(
+  tweet.card ??= linkCard(
     'summary',
     url,
     title: title as String?,

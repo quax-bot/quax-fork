@@ -1,0 +1,198 @@
+{
+ "id": "117083694767249113",
+ "created_at": "2026-08-12T17:23:21.125Z",
+ "in_reply_to_id": "117083691112770390",
+ "in_reply_to_account_id": "13179",
+ "sensitive": false,
+ "spoiler_text": "",
+ "visibility": "public",
+ "language": "en",
+ "uri": "https://mastodon.social/users/Mastodon/statuses/117083694767249113",
+ "url": "https://mastodon.social/@Mastodon/117083694767249113",
+ "replies_count": 0,
+ "reblogs_count": 26,
+ "favourites_count": 71,
+ "quotes_count": 2,
+ "edited_at": null,
+ "content": "<p>Our Community Director <span class=\"h-card\" translate=\"no\"><a href=\"https://hachyderm.io/@haubles\" class=\"u-url mention\">@<span>haubles</span></a></span> provided a &quot;plain English&quot; version too: </p><p><a href=\"https://hachyderm.io/@haubles/117083650941891878\" target=\"_blank\" rel=\"nofollow noopener\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"ellipsis\">hachyderm.io/@haubles/11708365</span><span class=\"invisible\">0941891878</span></a></p>",
+ "reblog": null,
+ "application": {
+  "name": "Web",
+  "website": null
+ },
+ "account": {
+  "id": "13179",
+  "username": "Mastodon",
+  "acct": "Mastodon",
+  "display_name": "Mastodon",
+  "locked": false,
+  "bot": false,
+  "discoverable": true,
+  "indexable": true,
+  "group": false,
+  "created_at": "2016-11-23T00:00:00.000Z",
+  "note": "<p>Our mission is to connect the world through thriving online communities.</p><p>This is the primary account for the Mastodon project.</p><p>For technical software updates, follow <span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.social/@MastodonEngineering\" class=\"u-url mention\">@<span>MastodonEngineering</span></a></span></p><p>For news and updates on the Mastodon servers that we operate (like this one!), follow <span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.social/@staff\" class=\"u-url mention\">@<span>staff</span></a></span></p>",
+  "url": "https://mastodon.social/@Mastodon",
+  "uri": "https://mastodon.social/users/Mastodon",
+  "avatar": "https://files.mastodon.social/accounts/avatars/000/013/179/original/b4ceb19c9c54ec7e.png",
+  "avatar_static": "https://files.mastodon.social/accounts/avatars/000/013/179/original/b4ceb19c9c54ec7e.png",
+  "avatar_description": "The Mastodon logo: a white shape of a stylised elephant head; a bold lower-case m shape is cut out, showing a soothing purple gradient.",
+  "header": "https://files.mastodon.social/accounts/headers/000/013/179/original/1375be116fbe0f1d.png",
+  "header_static": "https://files.mastodon.social/accounts/headers/000/013/179/original/1375be116fbe0f1d.png",
+  "header_description": "An image of a mobile device displaying the Mastodon app, on a cartoon background featuring rolling hills and white fluffy clouds.",
+  "followers_count": 882669,
+  "following_count": 51,
+  "statuses_count": 575,
+  "last_status_at": "2026-12-21",
+  "hide_collections": false,
+  "show_media": true,
+  "show_media_replies": true,
+  "show_featured": true,
+  "noindex": false,
+  "feature_approval": {
+   "automatic": [
+    "public"
+   ],
+   "manual": [],
+   "current_user": "denied"
+  },
+  "emojis": [],
+  "roles": [],
+  "fields": [
+   {
+    "name": "Homepage",
+    "value": "<a href=\"https://joinmastodon.org\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"\">joinmastodon.org</span><span class=\"invisible\"></span></a>",
+    "verified_at": "2018-10-31T04:11:00.076+00:00"
+   },
+   {
+    "name": "Source Code",
+    "value": "<a href=\"https://github.com/mastodon\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"\">github.com/mastodon</span><span class=\"invisible\"></span></a>",
+    "verified_at": "2023-07-21T13:27:45.996+00:00"
+   },
+   {
+    "name": "Blog",
+    "value": "<a href=\"https://blog.joinmastodon.org\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"\">blog.joinmastodon.org</span><span class=\"invisible\"></span></a>",
+    "verified_at": "2025-11-24T15:45:57.501+00:00"
+   },
+   {
+    "name": "Donate",
+    "value": "<a href=\"https://joinmastodon.org/sponsors#donate\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"ellipsis\">joinmastodon.org/sponsors#dona</span><span class=\"invisible\">te</span></a>",
+    "verified_at": "2025-11-24T15:37:03.351+00:00"
+   }
+  ]
+ },
+ "media_attachments": [],
+ "mentions": [
+  {
+   "id": "114401135534253912",
+   "username": "haubles",
+   "url": "https://hachyderm.io/@haubles",
+   "acct": "haubles@hachyderm.io"
+  }
+ ],
+ "tags": [],
+ "emojis": [],
+ "tagged_collections": [],
+ "quote": {
+  "state": "accepted",
+  "quoted_status": {
+   "id": "117083651008656687",
+   "created_at": "2026-08-12T17:12:12.000Z",
+   "in_reply_to_id": "117083643714812272",
+   "in_reply_to_account_id": "114401135534253912",
+   "sensitive": false,
+   "spoiler_text": "",
+   "visibility": "public",
+   "language": "en",
+   "uri": "https://hachyderm.io/users/haubles/statuses/117083650941891878",
+   "url": "https://hachyderm.io/@haubles/117083650941891878",
+   "replies_count": 12,
+   "reblogs_count": 31,
+   "favourites_count": 59,
+   "quotes_count": 4,
+   "edited_at": null,
+   "content": "<p><span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.social/@Mastodon\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>Mastodon</span></a></span> </p><p>Here are the \"plain English\" guidelines: </p><p>— Any servers that want to use the Mastodon name and logo in their branding (not domain!) should seek express written permission from Mastodon, which is granted on a case-by-case basis.<br>— The word Mastodon should never be used in the main part of a server’s domain (a subdomain is allowed).** We will not retroactively enforce this on **servers created before May 13, 2026.**<br>— Existing servers using the Mastodon name in their domain must include this disclaimer: “This [server/site] is not affiliated with or endorsed by Mastodon GmbH or Mastodon Inc.”<br>— Any fair use mentions or derivative usage of the Mastodon name (such as mstdn) should include the disclaimer.</p>",
+   "reblog": null,
+   "account": {
+    "id": "114401135534253912",
+    "username": "haubles",
+    "acct": "haubles@hachyderm.io",
+    "display_name": "hannah aubry",
+    "locked": false,
+    "bot": false,
+    "discoverable": true,
+    "indexable": true,
+    "group": false,
+    "created_at": "2025-04-25T00:00:00.000Z",
+    "note": "<p><span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.social/@Mastodon\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>Mastodon</span></a></span> community director / fediforum advisory board ☞ certified goof ♡ loves birds ☆ artisanal playlist maker 𝄢 importantly, earnest ♘ she/they ✏︎ my jackshund is named lucy lawless <br>-<br>📍in north carolina, a bit inland of blackbeard's old hideout<br>-<br>I used to be on fosstodon <a href=\"https://hachyderm.io/tags/fedi22\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>fedi22</span></a></p>",
+    "url": "https://hachyderm.io/@haubles",
+    "uri": "https://hachyderm.io/users/haubles",
+    "avatar": "https://files.mastodon.social/cache/accounts/avatars/114/401/135/534/253/912/original/79763123e96d9f99.jpg",
+    "avatar_static": "https://files.mastodon.social/cache/accounts/avatars/114/401/135/534/253/912/original/79763123e96d9f99.jpg",
+    "avatar_description": "",
+    "header": "https://files.mastodon.social/cache/accounts/headers/114/401/135/534/253/912/original/4ba81f84be50addd.png",
+    "header_static": "https://files.mastodon.social/cache/accounts/headers/114/401/135/534/253/912/original/4ba81f84be50addd.png",
+    "header_description": "",
+    "followers_count": 3307,
+    "following_count": 672,
+    "statuses_count": 1231,
+    "last_status_at": "2026-08-14",
+    "hide_collections": true,
+    "show_media": true,
+    "show_media_replies": true,
+    "show_featured": true,
+    "feature_approval": {
+     "automatic": [
+      "public"
+     ],
+     "manual": [],
+     "current_user": "denied"
+    },
+    "emojis": [],
+    "fields": [
+     {
+      "name": "my blog",
+      "value": "<a href=\"https://hannahaubry.online/\" rel=\"nofollow noopener\" translate=\"no\" target=\"_blank\"><span class=\"invisible\">https://</span><span class=\"\">hannahaubry.online/</span><span class=\"invisible\"></span></a>",
+      "verified_at": null
+     },
+     {
+      "name": "my team",
+      "value": "<a href=\"https://joinmastodon.org/about\" target=\"_blank\" rel=\"nofollow noopener\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"\">joinmastodon.org/about</span><span class=\"invisible\"></span></a>",
+      "verified_at": "2026-12-28T06:52:13.011+00:00"
+     }
+    ]
+   },
+   "media_attachments": [],
+   "mentions": [
+    {
+     "id": "13179",
+     "username": "Mastodon",
+     "url": "https://mastodon.social/@Mastodon",
+     "acct": "Mastodon"
+    }
+   ],
+   "tags": [],
+   "emojis": [],
+   "tagged_collections": [],
+   "quote": null,
+   "card": null,
+   "poll": null,
+   "quote_approval": {
+    "automatic": [
+     "public"
+    ],
+    "manual": [],
+    "current_user": "denied"
+   }
+  }
+ },
+ "card": null,
+ "poll": null,
+ "quote_approval": {
+  "automatic": [
+   "public"
+  ],
+  "manual": [],
+  "current_user": "denied"
+ }
+}

@@ -1,0 +1,219 @@
+{
+ "id": "117865415400910452",
+ "created_at": "2026-12-28T18:45:06.000Z",
+ "in_reply_to_id": null,
+ "in_reply_to_account_id": null,
+ "sensitive": false,
+ "spoiler_text": "",
+ "visibility": "public",
+ "language": "en",
+ "uri": "https://mstdn.social/users/ObsidianUrbex/statuses/117865415096963407",
+ "url": "https://mstdn.social/@ObsidianUrbex/117865415096963407",
+ "replies_count": 0,
+ "reblogs_count": 0,
+ "favourites_count": 0,
+ "quotes_count": 0,
+ "edited_at": null,
+ "content": "<p>🇮🇪 Photo highlights from my  <a href=\"https://mstdn.social/tags/AbandonedPlaces\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>AbandonedPlaces</span></a> Ireland Road Trips 2026;</p><p>🏰 Georgian manor houses, now left to rot and collapse</p><p>🏚️Abandoned cottages, forgotten farm houses</p><p>✈️🚅🚗Planes, trains and automobiles!</p><p>🎞️ Shooting lost places on 35mm film and in medium format</p><p>🏕️ Wildcamping in the fairytale Irish forests</p><p>Full road trip blog is now live on my website - <a href=\"https://www.obsidianurbexphotography.com/blog/ireland-road-trips-2026/\" rel=\"nofollow noopener\" translate=\"no\" target=\"_blank\"><span class=\"invisible\">https://www.</span><span class=\"ellipsis\">obsidianurbexphotography.com/b</span><span class=\"invisible\">log/ireland-road-trips-2026/</span></a></p><p>Which photo caught your eye? Let me know in the comments!</p><p><a href=\"https://mstdn.social/tags/RoadTrip\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>RoadTrip</span></a> <a href=\"https://mstdn.social/tags/Ireland\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>Ireland</span></a> <a href=\"https://mstdn.social/tags/Travel\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>Travel</span></a> <a href=\"https://mstdn.social/tags/Photography\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>Photography</span></a> <a href=\"https://mstdn.social/tags/Blog\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>Blog</span></a></p>",
+ "reblog": null,
+ "account": {
+  "id": "109363908761814657",
+  "username": "ObsidianUrbex",
+  "acct": "ObsidianUrbex@mstdn.social",
+  "display_name": "Obsidian Urbex Photography",
+  "locked": false,
+  "bot": false,
+  "discoverable": true,
+  "indexable": true,
+  "group": false,
+  "created_at": "2022-11-12T00:00:00.000Z",
+  "note": "<p>📷 Documentary Of Lost Places &amp; Decay, Urban Explorer, Female Photographer, Blogger</p><p>🚷My passion is exploration of abandoned places, through photography. Answering the question \"What lies beyond that \"No Entry\" sign?\". This is where you will find me, camera in hand.</p><p>🤫I choose not to share location names with my photographs - <a href=\"https://www.obsidianurbexphotography.com/why-no-addresses/\" rel=\"nofollow noopener\" translate=\"no\" target=\"_blank\"><span class=\"invisible\">https://www.</span><span class=\"ellipsis\">obsidianurbexphotography.com/w</span><span class=\"invisible\">hy-no-addresses/</span></a><br>🙏Please respect this when you interact in comments 🙏</p><p><a href=\"https://mstdn.social/tags/Photography\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>Photography</span></a> <a href=\"https://mstdn.social/tags/Urbex\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>Urbex</span></a> <a href=\"https://mstdn.social/tags/UrbanExploration\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>UrbanExploration</span></a></p>",
+  "url": "https://mstdn.social/@ObsidianUrbex",
+  "uri": "https://mstdn.social/users/ObsidianUrbex",
+  "avatar": "https://files.mastodon.social/cache/accounts/avatars/109/363/908/761/814/657/original/43d7fc28779aaecd.jpg",
+  "avatar_static": "https://files.mastodon.social/cache/accounts/avatars/109/363/908/761/814/657/original/43d7fc28779aaecd.jpg",
+  "avatar_description": "A portrait of a woman with blue and green hair, glasses, and a black t-shirt that says \"I'M VERY INTO SCIENCE\".",
+  "header": "https://files.mastodon.social/cache/accounts/headers/109/363/908/761/814/657/original/6f1923041add9b03.jpg",
+  "header_static": "https://files.mastodon.social/cache/accounts/headers/109/363/908/761/814/657/original/6f1923041add9b03.jpg",
+  "header_description": "A girl with blue-dyed hair stands inside an abandoned room, showcasing intricate faded murals on the walls and a tall and a rustic wooden door",
+  "followers_count": 9302,
+  "following_count": 136,
+  "statuses_count": 6271,
+  "last_status_at": "2026-12-28",
+  "hide_collections": false,
+  "show_media": true,
+  "show_media_replies": true,
+  "show_featured": true,
+  "feature_approval": {
+   "automatic": [
+    "public"
+   ],
+   "manual": [],
+   "current_user": "denied"
+  },
+  "emojis": [],
+  "fields": [
+   {
+    "name": "Website, Portfolio, Blog",
+    "value": "<a href=\"https://www.obsidianurbexphotography.com/\" target=\"_blank\" rel=\"nofollow noopener\" translate=\"no\"><span class=\"invisible\">https://www.</span><span class=\"\">obsidianurbexphotography.com/</span><span class=\"invisible\"></span></a>",
+    "verified_at": "2026-12-27T18:58:56.676+00:00"
+   },
+   {
+    "name": "PeerTube",
+    "value": "<a href=\"https://lostpod.space/a/obsidianurbex/video-channels\" target=\"_blank\" rel=\"nofollow noopener\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"ellipsis\">lostpod.space/a/obsidianurbex/</span><span class=\"invisible\">video-channels</span></a>",
+    "verified_at": "2026-12-27T18:58:57.081+00:00"
+   },
+   {
+    "name": "Books, Prints, Cards, Calendars For Sale",
+    "value": "<a href=\"https://www.obsidianurbexphotography.com/shop/\" rel=\"nofollow noopener\" translate=\"no\" target=\"_blank\"><span class=\"invisible\">https://www.</span><span class=\"ellipsis\">obsidianurbexphotography.com/s</span><span class=\"invisible\">hop/</span></a>",
+    "verified_at": null
+   },
+   {
+    "name": "Support Me On Patreon",
+    "value": "<a href=\"https://www.patreon.com/obsidianurbex\" rel=\"nofollow noopener\" translate=\"no\" target=\"_blank\"><span class=\"invisible\">https://www.</span><span class=\"\">patreon.com/obsidianurbex</span><span class=\"invisible\"></span></a>",
+    "verified_at": null
+   }
+  ]
+ },
+ "media_attachments": [
+  {
+   "id": "117865415246984251",
+   "type": "image",
+   "url": "https://files.mastodon.social/cache/media_attachments/files/117/865/415/246/984/251/original/a2a4902d27a471c2.jpeg",
+   "preview_url": "https://files.mastodon.social/cache/media_attachments/files/117/865/415/246/984/251/small/a2a4902d27a471c2.jpeg",
+   "remote_url": "https://media.mstdn.social/media_attachments/files/117/865/414/976/018/675/original/62e2b1dd7a4f3c1f.jpeg",
+   "preview_remote_url": null,
+   "text_url": null,
+   "meta": {
+    "original": {
+     "width": 1080,
+     "height": 720,
+     "size": "1080x720",
+     "aspect": 1.5
+    },
+    "small": {
+     "width": 588,
+     "height": 392,
+     "size": "588x392",
+     "aspect": 1.5
+    }
+   },
+   "description": "A girl with blue and green hair, stands on a red-carpeted staircase in a derelict building. Peeling green walls, arched doorways and stone columns surround them, with debris scattered on the floor.",
+   "blurhash": "U7BDN8?]Ki?tAXtRWBba_1IWVZ$N%LNIX9xt"
+  },
+  {
+   "id": "117865415281360413",
+   "type": "image",
+   "url": "https://files.mastodon.social/cache/media_attachments/files/117/865/415/281/360/413/original/5b5241880122150b.jpeg",
+   "preview_url": "https://files.mastodon.social/cache/media_attachments/files/117/865/415/281/360/413/small/5b5241880122150b.jpeg",
+   "remote_url": "https://media.mstdn.social/media_attachments/files/117/865/415/015/504/988/original/7b85a00a874eeb48.jpeg",
+   "preview_remote_url": null,
+   "text_url": null,
+   "meta": {
+    "original": {
+     "width": 1080,
+     "height": 810,
+     "size": "1080x810",
+     "aspect": 1.3333333333333333
+    },
+    "small": {
+     "width": 554,
+     "height": 416,
+     "size": "554x416",
+     "aspect": 1.3317307692307692
+    }
+   },
+   "description": "A vintage folding medium-format camera with a bellows and lens, mounted on a small tripod with an orange clamp, in a dim corridor with peeling blue-grey walls and a wire cable release attached.",
+   "blurhash": "UHD9#Q%%x_M^_4SiozM_t6t7M{V?oJofWBt7"
+  },
+  {
+   "id": "117865415324695604",
+   "type": "image",
+   "url": "https://files.mastodon.social/cache/media_attachments/files/117/865/415/324/695/604/original/16decbfd6a23e793.jpeg",
+   "preview_url": "https://files.mastodon.social/cache/media_attachments/files/117/865/415/324/695/604/small/16decbfd6a23e793.jpeg",
+   "remote_url": "https://media.mstdn.social/media_attachments/files/117/865/415/046/124/159/original/1b4c6a07bbfded97.jpeg",
+   "preview_remote_url": null,
+   "text_url": null,
+   "meta": {
+    "original": {
+     "width": 1080,
+     "height": 810,
+     "size": "1080x810",
+     "aspect": 1.3333333333333333
+    },
+    "small": {
+     "width": 554,
+     "height": 416,
+     "size": "554x416",
+     "aspect": 1.3317307692307692
+    }
+   },
+   "description": "A camera mounted on a tripod, its rear screen showing a photo of an overgrown, ruined building interior with green plants and debris on the floor.",
+   "blurhash": "UOFYuxkX~pXT%L9a%1Io=~IBw|NHx@RkbXoM"
+  },
+  {
+   "id": "117865415366324766",
+   "type": "image",
+   "url": "https://files.mastodon.social/cache/media_attachments/files/117/865/415/366/324/766/original/46f2dfdcc944a7d9.jpeg",
+   "preview_url": "https://files.mastodon.social/cache/media_attachments/files/117/865/415/366/324/766/small/46f2dfdcc944a7d9.jpeg",
+   "remote_url": "https://media.mstdn.social/media_attachments/files/117/865/415/078/224/490/original/c31b58539dacf2d8.jpeg",
+   "preview_remote_url": null,
+   "text_url": null,
+   "meta": {
+    "original": {
+     "width": 1080,
+     "height": 720,
+     "size": "1080x720",
+     "aspect": 1.5
+    },
+    "small": {
+     "width": 588,
+     "height": 392,
+     "size": "588x392",
+     "aspect": 1.5
+    }
+   },
+   "description": "A woman with colourful hair stands in a dilapidated room beside an upright piano, with a striped armchair in the foreground and debris scattered across the floor.",
+   "blurhash": "UOHn{JnhIpM{_MNGW=t6RP%MxuWU%0t7M{M{"
+  }
+ ],
+ "mentions": [],
+ "tags": [
+  {
+   "name": "abandonedplaces",
+   "url": "https://mastodon.social/tags/abandonedplaces"
+  },
+  {
+   "name": "roadtrip",
+   "url": "https://mastodon.social/tags/roadtrip"
+  },
+  {
+   "name": "ireland",
+   "url": "https://mastodon.social/tags/ireland"
+  },
+  {
+   "name": "travel",
+   "url": "https://mastodon.social/tags/travel"
+  },
+  {
+   "name": "photography",
+   "url": "https://mastodon.social/tags/photography"
+  },
+  {
+   "name": "blog",
+   "url": "https://mastodon.social/tags/blog"
+  }
+ ],
+ "emojis": [],
+ "tagged_collections": [],
+ "quote": null,
+ "card": null,
+ "poll": null,
+ "quote_approval": {
+  "automatic": [
+   "public"
+  ],
+  "manual": [],
+  "current_user": "denied"
+ }
+}

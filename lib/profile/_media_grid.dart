@@ -1,8 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:quax/bluesky/bluesky_client.dart';
-import 'package:quax/bluesky/bluesky_ids.dart';
 import 'package:quax/client/client.dart';
 import 'package:quax/generated/l10n.dart';
+import 'package:quax/network/social_network.dart';
 import 'package:quax/profile/media_grid/media_grid.dart';
 import 'package:quax/profile/media_grid/media_grid_items/media_grid_item.dart';
 import 'package:quax/user.dart';
@@ -38,8 +37,9 @@ class _ProfileMediaGridState extends State<ProfileMediaGrid> {
   Future<CursorPage<String, MediaGridItem>> _fetchPage(String? cursor) async {
     final id = widget.user.idStr!;
     final type = _photos ? 'photos' : 'media';
-    final result = isBlueskyActor(id)
-        ? await Bluesky.getPosts(id, type, includeReplies: false, cursor: cursor)
+    final network = networkOfActor(id);
+    final result = network != null
+        ? await network.getPosts(id, type, includeReplies: false, cursor: cursor)
         : await Twitter.getTweets(
             id,
             type,

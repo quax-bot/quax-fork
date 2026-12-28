@@ -459,6 +459,8 @@
   "@loop_videos_description": {},
   "manage_folders": "フォルダーを管理",
   "@manage_folders": {},
+  "mastodon": "Mastodon",
+  "@mastodon": {},
   "media": "メディア",
   "@media": {},
   "media_grid_columns": "メディアグリッドの列数",

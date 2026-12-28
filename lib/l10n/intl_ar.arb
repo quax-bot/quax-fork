@@ -459,6 +459,8 @@
   "@loop_videos_description": {},
   "manage_folders": "إدارة المجلدات",
   "@manage_folders": {},
+  "mastodon": "Mastodon",
+  "@mastodon": {},
   "media": "الوسائط",
   "@media": {},
   "media_grid_columns": "أعمدة شبكة الوسائط",

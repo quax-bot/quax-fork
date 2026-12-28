@@ -459,6 +459,8 @@
   "@loop_videos_description": {},
   "manage_folders": "Gestionează dosarele",
   "@manage_folders": {},
+  "mastodon": "Mastodon",
+  "@mastodon": {},
   "media": "Media",
   "@media": {},
   "media_grid_columns": "Coloane în grila media",

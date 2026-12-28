@@ -459,6 +459,8 @@
   "@loop_videos_description": {},
   "manage_folders": "Správa složek",
   "@manage_folders": {},
+  "mastodon": "Mastodon",
+  "@mastodon": {},
   "media": "Média",
   "@media": {},
   "media_grid_columns": "Sloupce mřížky médií",

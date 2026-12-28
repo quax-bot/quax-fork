@@ -3,12 +3,9 @@ import 'package:quax/bluesky/bluesky_embed.dart';
 import 'package:quax/bluesky/bluesky_ids.dart';
 import 'package:quax/bluesky/bluesky_text.dart';
 import 'package:quax/client/client.dart';
+import 'package:quax/network/network_json.dart';
 import 'package:quax/user.dart';
 import 'package:quax/utils/iterables.dart';
-
-typedef Json = Map<String, dynamic>;
-
-Iterable<Json> jsonObjects(dynamic list) => (list as List<dynamic>? ?? const []).whereType<Json>();
 
 List<UserWithExtra> parseBlueskyUsers(dynamic users) => jsonObjects(users).map(parseBlueskyUser).toList();
 

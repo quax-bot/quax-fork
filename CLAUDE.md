@@ -51,6 +51,8 @@ Each feature folder contains its screen(s) and its model:
 |---|---|
 | `client/` | X API client wrappers (authenticated + unauthenticated) |
 | `bluesky/` | Reads the public API of Bluesky, without an account, into the models of X |
+| `mastodon/` | Reads the public API of Mastodon, without an account, into the models of X |
+| `network/` | What the networks other than X share: the `SocialNetwork` they implement, HTTP, the badge |
 | `database/` | SQLite repository, entity classes, schema migrations |
 | `home/` | Home screen with tab navigation |
 | `profile/` | User profile view |
@@ -119,6 +121,14 @@ Group feeds cache each chunk's tweets in `feed_group_chunk`, through `FeedCache`
 The list on screen is a `ShownFeed` (`group/shown_feed.dart`), built from the cache, which later writes do not change: only a pull builds it again, or new posts when it is empty. It holds back the posts older than the oldest one loaded of a chunk that still has pages, so that no post shows above a gap. At the bottom, one request loads the next page of the chunk that holds the others back. `ShownFeedModel` is its store, kept by the page of the feed (`ShownFeedHolder`), as an edit of the group draws the feed anew.
 
 With the "Keep the feed position" option, a feed opens on the tweet stored in `subscription_group.feed_position`, or at the top when the list no longer has it. `FeedTweetList` remembers the highest tweet whose top is on the screen after each scroll, and lays the list out from that tweet (`CustomScrollView.center`), the newer tweets above it only once scrolled to, so opening there costs nothing. Scrolling to the top goes through `FeedScrollController.scrollToTop()`, as `FeedTweetList` first lays the list out from its newest tweet again: `animateTo(0)` alone would stop on the remembered tweet.
+
+### Other networks (`lib/network/`)
+
+Each network other than X implements `SocialNetwork`, which reads its accounts and posts into the models of X. The screens never name a network: they ask `networkOfActor(id)` or `networkOfPost(id)`, null for X. To add one: give its ids a prefix no other network has, implement `SocialNetwork`, add it to `_networks` and `SearchNetwork`, and give it a `NetworkFeedChunk`.
+
+### Mastodon (`lib/mastodon/`)
+
+Everything is read from one server, `mastodon.social`, whose numbers the ids hold (`mastodon:…`, `mastodon:post:…`). It knows the accounts of the other servers that someone follows there, with those of Threads and Pixelfed, whose own servers often refuse requests without an account. Mastodon has no search by account, so each account of a feed is a `MastodonFeedChunk`, and `ShownFeed` merges them. `MastodonLatestPosts` first asks for the number of posts of the accounts, 40 at a time, and loads again only those who posted since. The server allows 300 requests per 5 minutes. Without an account, it only searches posts by hashtag. `python3 tool/record/mastodon.py` records the fixtures.
 
 ### Bluesky (`lib/bluesky/`)
 

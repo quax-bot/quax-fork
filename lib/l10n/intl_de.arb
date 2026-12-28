@@ -459,6 +459,8 @@
   "@loop_videos_description": {},
   "manage_folders": "Ordner verwalten",
   "@manage_folders": {},
+  "mastodon": "Mastodon",
+  "@mastodon": {},
   "media": "Medien",
   "@media": {},
   "media_grid_columns": "Spalten im Medienraster",

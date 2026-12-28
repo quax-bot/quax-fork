@@ -6,12 +6,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:dart_twitter_api/twitter_api.dart';
-import 'package:quax/bluesky/bluesky_ids.dart';
 import 'package:quax/client/client.dart';
 import 'package:quax/community/community_screen.dart';
 import 'package:quax/constants.dart';
 import 'package:quax/database/entities.dart';
 import 'package:quax/generated/l10n.dart';
+import 'package:quax/network/social_network.dart';
 import 'package:quax/profile/profile.dart';
 import 'package:quax/saved/folder_picker.dart';
 import 'package:quax/search/search.dart';
@@ -148,7 +148,7 @@ class TweetTileState extends State<TweetTile> {
       entities,
       cardUrl: card?['url'] as String?,
       cardPreviewsLink: isLinkPreview(card?['name']),
-      bluesky: isBlueskyPost(post.idStr),
+      isOnX: networkOfPost(post.idStr) == null,
     );
   }
 
@@ -319,7 +319,7 @@ class TweetTileState extends State<TweetTile> {
 
   VoidCallback? _actionCallback(TweetAction action, _PostData data) => switch (action) {
         TweetAction.reply => () => onClickOpenTweet(data.tweet),
-        TweetAction.retweet => data.isBluesky ? null : () => _openQuotes(data.tweet),
+        TweetAction.retweet => data.network != null ? null : () => _openQuotes(data.tweet),
         TweetAction.views => null,
         TweetAction.like => () => _toggleLike(data.tweet),
         TweetAction.bookmark => () => _toggleSave(data.tweet),
@@ -778,11 +778,11 @@ class _PostData {
       required this.numberFormat,
       required this.isArticle});
 
-  bool get isBluesky => isBlueskyPost(tweet.idStr);
+  SocialNetwork? get network => networkOfPost(tweet.idStr);
 
-  String get link => isBluesky
-      ? blueskyPostUrl(tweet.user!.screenName!, tweet.idStr!)
-      : '$shareBaseUrl/${tweet.user!.screenName}/status/${tweet.idStr}';
+  String get link =>
+      network?.postUrl(tweet.user!.screenName!, tweet.idStr!) ??
+      '$shareBaseUrl/${tweet.user!.screenName}/status/${tweet.idStr}';
 
   List<Media> get media => tweet.extendedEntities?.media ?? const [];
 
@@ -792,7 +792,7 @@ class _PostData {
         TweetAction.retweet => tweet.retweetCount != null && tweet.quoteCount != null,
         TweetAction.views => tweet.viewCount != null,
         // X translates the posts, and only knows its own
-        TweetAction.translate => !isArticle && !isBluesky,
+        TweetAction.translate => !isArticle && network == null,
         TweetAction.copyText => !isArticle,
         TweetAction.download => hasMedia,
         TweetAction.downloadAll => media.length > 1,

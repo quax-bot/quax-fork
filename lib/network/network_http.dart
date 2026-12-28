@@ -1,11 +1,11 @@
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
-import 'package:quax/bluesky/bluesky_parser.dart';
+import 'package:quax/network/network_json.dart';
 import 'package:quax/catcher/exceptions.dart';
 
-/// Sends the requests to the servers of Bluesky, and reads their answers.
-class BlueskyHttp {
+/// Sends the requests to the networks other than X, and reads their answers.
+class NetworkHttp {
   static const _timeout = Duration(seconds: 30);
 
   static http.Client client = http.Client();
@@ -21,18 +21,27 @@ class BlueskyHttp {
       )
       .timeout(_timeout);
 
-  static Json read(http.Response response) {
+  static Json read(http.Response response) => readAny(response) as Json;
+
+  static dynamic readAny(http.Response response) {
     if (response.statusCode != 200) throw _errorOf(response);
-    return jsonDecode(utf8.decode(response.bodyBytes)) as Json;
+    return jsonDecode(utf8.decode(response.bodyBytes));
   }
 
   static Object _errorOf(http.Response response) {
     if (response.statusCode == 429) {
-      final reset = int.tryParse(response.headers['ratelimit-reset'] ?? '');
-      return RateLimitedException(reset == null ? null : DateTime.fromMillisecondsSinceEpoch(reset * 1000));
+      return RateLimitedException(_resetOf(response.headers));
     }
     final isMissing = response.statusCode == 404 || response.body.contains('"NotFound"');
     return isMissing ? NotFoundException() : HttpException(response);
+  }
+
+  /// Bluesky counts in seconds, and Mastodon sends a date.
+  static DateTime? _resetOf(Map<String, String> headers) {
+    final seconds = int.tryParse(headers['ratelimit-reset'] ?? '');
+    return seconds == null
+        ? DateTime.tryParse(headers['x-ratelimit-reset'] ?? '')
+        : DateTime.fromMillisecondsSinceEpoch(seconds * 1000);
   }
 }
 

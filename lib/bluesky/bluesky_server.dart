@@ -1,6 +1,6 @@
 import 'package:quax/bluesky/bluesky_client.dart';
-import 'package:quax/bluesky/bluesky_http.dart';
-import 'package:quax/bluesky/bluesky_parser.dart';
+import 'package:quax/network/network_http.dart';
+import 'package:quax/network/network_json.dart';
 
 const _blueskyServer = 'https://bsky.social';
 
@@ -14,7 +14,7 @@ String fullBlueskyHandle(String typed) {
 Future<String> serverOfBlueskyHandle(String handle) async {
   final did = await Bluesky.resolveHandle(handle);
   if (did == null) return _blueskyServer;
-  final document = BlueskyHttp.read(await BlueskyHttp.get(_documentOf(did)));
+  final document = NetworkHttp.read(await NetworkHttp.get(_documentOf(did)));
   final server = jsonObjects(document['service'])
       .where((service) => service['type'] == 'AtprotoPersonalDataServer')
       .map((service) => service['serviceEndpoint'])

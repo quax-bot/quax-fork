@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:quax/network/network_json.dart';
 import 'package:quax/bluesky/bluesky_parser.dart';
 import 'package:quax/client/client.dart';
 import 'package:quax/profile/media_grid/media_grid_items/media_grid_item.dart';

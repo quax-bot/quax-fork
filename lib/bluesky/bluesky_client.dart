@@ -1,9 +1,10 @@
 import 'package:quax/bluesky/bluesky_account.dart';
-import 'package:quax/bluesky/bluesky_http.dart';
+import 'package:quax/network/network_http.dart';
 import 'package:quax/bluesky/bluesky_parser.dart';
 import 'package:quax/bluesky/bluesky_replies.dart';
 import 'package:quax/bluesky/bluesky_trend.dart';
 import 'package:quax/client/client.dart';
+import 'package:quax/network/network_json.dart';
 import 'package:quax/profile/profile_model.dart';
 import 'package:quax/user.dart';
 import 'package:quax/utils/iterables.dart';
@@ -23,7 +24,7 @@ class Bluesky {
   static const _pageSize = 30;
 
   static Future<Json> _get(String method, Map<String, Object?> parameters) async =>
-      BlueskyHttp.read(await BlueskyHttp.get(Uri.https(_host, '/xrpc/$method', setParameters(parameters))));
+      NetworkHttp.read(await NetworkHttp.get(Uri.https(_host, '/xrpc/$method', setParameters(parameters))));
 
   static Future<Profile> getProfile(String actor) async =>
       Profile(parseBlueskyUser(await _get('app.bsky.actor.getProfile', {'actor': actor})), const []);

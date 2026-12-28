@@ -1,0 +1,3493 @@
+{
+ "ancestors": [],
+ "descendants": [
+  {
+   "id": "117825150237782278",
+   "created_at": "2026-12-21T16:05:12.000Z",
+   "in_reply_to_id": "117824890129817707",
+   "in_reply_to_account_id": "13179",
+   "sensitive": false,
+   "spoiler_text": "",
+   "visibility": "public",
+   "language": "en",
+   "uri": "https://mastodon.green/users/gimulnautti/statuses/117825150187084359",
+   "url": "https://mastodon.green/@gimulnautti/117825150187084359",
+   "replies_count": 0,
+   "reblogs_count": 0,
+   "favourites_count": 3,
+   "quotes_count": 0,
+   "edited_at": null,
+   "content": "<p><span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.social/@Mastodon\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>Mastodon</span></a></span> <span class=\"h-card\" translate=\"no\"><a href=\"https://actu.blois.fr/@villedeblois\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>villedeblois</span></a></span> I can even see activity on the posts from the fedi! 💜</p>",
+   "reblog": null,
+   "account": {
+    "id": "109258051707512728",
+    "username": "gimulnautti",
+    "acct": "gimulnautti@mastodon.green",
+    "display_name": "Toni Aittoniemi",
+    "locked": true,
+    "bot": false,
+    "discoverable": true,
+    "indexable": true,
+    "group": false,
+    "created_at": "2022-10-30T00:00:00.000Z",
+    "note": "<p>Software Developer, Retired Pirate Politician, MA Musicologist</p><p>Finland (EU) 🇫🇮🇪🇺</p><p>Interests:<br>Culture, Technology, Programming, Math, Sociology, Philosophy, Left Economics, Music, Demoscene, Games, <a href=\"https://mastodon.green/tags/NAFO\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>NAFO</span></a>, <a href=\"https://mastodon.green/tags/antifa\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>antifa</span></a>, Writing, Skateboarding, Circus.</p><p>Not here for snarky comebacks. A slur is not an argument.</p><p>Follows only by review. Sorry, but fresh burner accounts spewing pro-russian propaganda into my replies follow me every day, and I'm tired of blocking them.</p>",
+    "url": "https://mastodon.green/@gimulnautti",
+    "uri": "https://mastodon.green/users/gimulnautti",
+    "avatar": "https://files.mastodon.social/cache/accounts/avatars/109/258/051/707/512/728/original/3c3cb473c55492d4.png",
+    "avatar_static": "https://files.mastodon.social/cache/accounts/avatars/109/258/051/707/512/728/original/3c3cb473c55492d4.png",
+    "avatar_description": "",
+    "header": "https://files.mastodon.social/cache/accounts/headers/109/258/051/707/512/728/original/33adceae6216b4f0.jpg",
+    "header_static": "https://files.mastodon.social/cache/accounts/headers/109/258/051/707/512/728/original/33adceae6216b4f0.jpg",
+    "header_description": "",
+    "followers_count": 1291,
+    "following_count": 909,
+    "statuses_count": 45509,
+    "last_status_at": "2026-12-28",
+    "hide_collections": false,
+    "show_media": true,
+    "show_media_replies": true,
+    "show_featured": true,
+    "feature_approval": {
+     "automatic": [
+      "followers"
+     ],
+     "manual": [],
+     "current_user": "denied"
+    },
+    "emojis": [],
+    "fields": [
+     {
+      "name": "Blog",
+      "value": "<a href=\"https://gimulnaut.wordpress.com\" rel=\"nofollow noopener\" translate=\"no\" target=\"_blank\"><span class=\"invisible\">https://</span><span class=\"\">gimulnaut.wordpress.com</span><span class=\"invisible\"></span></a>",
+      "verified_at": null
+     },
+     {
+      "name": "Pictures",
+      "value": "<span class=\"h-card\" translate=\"no\"><a href=\"https://metapixl.com/gimulnautti\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>gimulnautti@metapixl.com</span></a></span>",
+      "verified_at": null
+     },
+     {
+      "name": "Videos",
+      "value": "<span class=\"h-card\" translate=\"no\"><a href=\"https://loops.video/@gimulnautti\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>gimulnautti@loops.video</span></a></span>",
+      "verified_at": null
+     },
+     {
+      "name": "Blocking domains (disinfo, bots)",
+      "value": "@troet.cafe, @c.im, @toot.io",
+      "verified_at": null
+     }
+    ]
+   },
+   "media_attachments": [],
+   "mentions": [
+    {
+     "id": "13179",
+     "username": "Mastodon",
+     "url": "https://mastodon.social/@Mastodon",
+     "acct": "Mastodon"
+    },
+    {
+     "id": "115407191029206384",
+     "username": "villedeblois",
+     "url": "https://actu.blois.fr/@villedeblois",
+     "acct": "villedeblois@blois.fr"
+    }
+   ],
+   "tags": [],
+   "emojis": [],
+   "tagged_collections": [],
+   "quote": null,
+   "card": null,
+   "poll": null,
+   "quote_approval": {
+    "automatic": [
+     "public"
+    ],
+    "manual": [],
+    "current_user": "denied"
+   }
+  },
+  {
+   "id": "117825216622294860",
+   "created_at": "2026-12-21T16:22:06.688Z",
+   "in_reply_to_id": "117824890129817707",
+   "in_reply_to_account_id": "13179",
+   "sensitive": false,
+   "spoiler_text": "",
+   "visibility": "public",
+   "language": "en",
+   "uri": "https://mastodon.social/ap/users/117802054586856379/statuses/117825216622294860",
+   "url": "https://mastodon.social/@dannysalesleads/117825216622294860",
+   "replies_count": 0,
+   "reblogs_count": 2,
+   "favourites_count": 11,
+   "quotes_count": 0,
+   "edited_at": null,
+   "content": "<p><span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.social/@Mastodon\" class=\"u-url mention\">@<span>Mastodon</span></a></span> This is such a sensible model. Running their own server makes the official account easy to verify, and residents can follow city updates without needing a big-tech account. More councils should be looking at this.</p>",
+   "reblog": null,
+   "application": {
+    "name": "Web",
+    "website": null
+   },
+   "account": {
+    "id": "117802054586856379",
+    "username": "dannysalesleads",
+    "acct": "dannysalesleads",
+    "display_name": "Danny Sales",
+    "locked": false,
+    "bot": false,
+    "discoverable": true,
+    "indexable": true,
+    "group": false,
+    "created_at": "2026-12-17T00:00:00.000Z",
+    "note": "<p>I help local businesses get more enquiries, bookings and customers through practical lead generation. Sharing simple marketing ideas that turn attention into sales.</p>",
+    "url": "https://mastodon.social/@dannysalesleads",
+    "uri": "https://mastodon.social/ap/users/117802054586856379",
+    "avatar": "https://files.mastodon.social/accounts/avatars/117/802/054/586/856/379/original/afac7a7332d9753c.png",
+    "avatar_static": "https://files.mastodon.social/accounts/avatars/117/802/054/586/856/379/original/afac7a7332d9753c.png",
+    "avatar_description": "",
+    "header": "https://files.mastodon.social/accounts/headers/117/802/054/586/856/379/original/bed1600ee08b7a7c.jpg",
+    "header_static": "https://files.mastodon.social/accounts/headers/117/802/054/586/856/379/original/bed1600ee08b7a7c.jpg",
+    "header_description": "",
+    "followers_count": 2,
+    "following_count": 0,
+    "statuses_count": 21,
+    "last_status_at": "2026-12-28",
+    "hide_collections": null,
+    "show_media": true,
+    "show_media_replies": true,
+    "show_featured": true,
+    "noindex": false,
+    "feature_approval": {
+     "automatic": [
+      "public"
+     ],
+     "manual": [],
+     "current_user": "denied"
+    },
+    "emojis": [],
+    "roles": [],
+    "fields": []
+   },
+   "media_attachments": [],
+   "mentions": [
+    {
+     "id": "13179",
+     "username": "Mastodon",
+     "url": "https://mastodon.social/@Mastodon",
+     "acct": "Mastodon"
+    }
+   ],
+   "tags": [],
+   "emojis": [],
+   "tagged_collections": [],
+   "quote": null,
+   "card": null,
+   "poll": null,
+   "quote_approval": {
+    "automatic": [
+     "public"
+    ],
+    "manual": [],
+    "current_user": "denied"
+   }
+  },
+  {
+   "id": "117825347928833635",
+   "created_at": "2026-12-21T16:55:25.000Z",
+   "in_reply_to_id": "117824890129817707",
+   "in_reply_to_account_id": "13179",
+   "sensitive": false,
+   "spoiler_text": "",
+   "visibility": "public",
+   "language": "en",
+   "uri": "https://net.miaumuh.ch/users/clock/statuses/117825347623217857",
+   "url": "https://net.miaumuh.ch/@clock/117825347623217857",
+   "replies_count": 1,
+   "reblogs_count": 0,
+   "favourites_count": 0,
+   "quotes_count": 0,
+   "edited_at": null,
+   "content": "<p><span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.social/@Mastodon\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>Mastodon</span></a></span> <span class=\"h-card\" translate=\"no\"><a href=\"https://actu.blois.fr/@villedeblois\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>villedeblois</span></a></span> And how do they ensure that some wanton frivolous commercial for-profit party doesn't decide to groundlessly wantonly and frivolously block someone and prevent them from accessing that information even when they try to make an account? For example by discriminating those people who freely decided that they are not interested in the commercial paid for-profit service of mobile telephone number rental?</p><p><a href=\"https://net.miaumuh.ch/tags/discrimination\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>discrimination</span></a> <a href=\"https://net.miaumuh.ch/tags/corporatism\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>corporatism</span></a> <a href=\"https://net.miaumuh.ch/tags/censorship\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>censorship</span></a> <a href=\"https://net.miaumuh.ch/tags/wanton\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>wanton</span></a> <a href=\"https://net.miaumuh.ch/tags/frivolous\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>frivolous</span></a> <a href=\"https://net.miaumuh.ch/tags/commercial\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>commercial</span></a> <a href=\"https://net.miaumuh.ch/tags/paid\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>paid</span></a> <a href=\"https://net.miaumuh.ch/tags/forprofit\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>forprofit</span></a> <a href=\"https://net.miaumuh.ch/tags/accessibility\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>accessibility</span></a> <a href=\"https://net.miaumuh.ch/tags/digitaldivide\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>digitaldivide</span></a></p>",
+   "reblog": null,
+   "account": {
+    "id": "116512945021869727",
+    "username": "clock",
+    "acct": "clock@net.miaumuh.ch",
+    "display_name": "Karel 'Clock' K.",
+    "locked": false,
+    "bot": false,
+    "discoverable": false,
+    "indexable": false,
+    "group": false,
+    "created_at": "2026-05-03T00:00:00.000Z",
+    "note": "<p>🏳️‍🌈 I want free access to technologies even for disadvantaged, marginalized and oppressed folks. Author of DIY wireless optical data link Ronja, coauthor of Links web browser, author of Khmer↔EN machine translator SPT Translator, Optar optical archiver, Distillcooker, a distiller-thermostatic cooker producing drinking water using recycled heat during cooking (not released yet), Retune anti-aging cream, Pling bathroom cleaner,...</p>",
+    "url": "https://net.miaumuh.ch/@clock",
+    "uri": "https://net.miaumuh.ch/users/clock",
+    "avatar": "https://files.mastodon.social/cache/accounts/avatars/116/512/945/021/869/727/original/9a86856be5d89231.png",
+    "avatar_static": "https://files.mastodon.social/cache/accounts/avatars/116/512/945/021/869/727/original/9a86856be5d89231.png",
+    "avatar_description": "",
+    "header": "https://files.mastodon.social/cache/accounts/headers/116/512/945/021/869/727/original/30cea4ff45a5a79e.jpg",
+    "header_static": "https://files.mastodon.social/cache/accounts/headers/116/512/945/021/869/727/original/30cea4ff45a5a79e.jpg",
+    "header_description": "",
+    "followers_count": 211,
+    "following_count": 279,
+    "statuses_count": 352,
+    "last_status_at": "2026-12-24",
+    "hide_collections": false,
+    "show_media": true,
+    "show_media_replies": true,
+    "show_featured": true,
+    "feature_approval": {
+     "automatic": [],
+     "manual": [],
+     "current_user": "denied"
+    },
+    "emojis": [],
+    "fields": [
+     {
+      "name": "WHERE?",
+      "value": "Prague, Czechia",
+      "verified_at": null
+     },
+     {
+      "name": "PRONOUNS",
+      "value": "he/him",
+      "verified_at": null
+     },
+     {
+      "name": "CREATIONS MINE AND FRIENDS'",
+      "value": "<a href=\"http://twibright.com\" rel=\"nofollow noopener\" translate=\"no\" target=\"_blank\"><span class=\"invisible\">http://</span><span class=\"\">twibright.com</span><span class=\"invisible\"></span></a>",
+      "verified_at": null
+     },
+     {
+      "name": "LANGUAGES",
+      "value": "Czech, English, German, Khmer (ភាសាខ្មែរ)",
+      "verified_at": null
+     }
+    ]
+   },
+   "media_attachments": [],
+   "mentions": [
+    {
+     "id": "13179",
+     "username": "Mastodon",
+     "url": "https://mastodon.social/@Mastodon",
+     "acct": "Mastodon"
+    },
+    {
+     "id": "115407191029206384",
+     "username": "villedeblois",
+     "url": "https://actu.blois.fr/@villedeblois",
+     "acct": "villedeblois@blois.fr"
+    }
+   ],
+   "tags": [
+    {
+     "name": "discrimination",
+     "url": "https://mastodon.social/tags/discrimination"
+    },
+    {
+     "name": "corporatism",
+     "url": "https://mastodon.social/tags/corporatism"
+    },
+    {
+     "name": "censorship",
+     "url": "https://mastodon.social/tags/censorship"
+    },
+    {
+     "name": "wanton",
+     "url": "https://mastodon.social/tags/wanton"
+    },
+    {
+     "name": "frivolous",
+     "url": "https://mastodon.social/tags/frivolous"
+    },
+    {
+     "name": "commercial",
+     "url": "https://mastodon.social/tags/commercial"
+    },
+    {
+     "name": "paid",
+     "url": "https://mastodon.social/tags/paid"
+    },
+    {
+     "name": "forprofit",
+     "url": "https://mastodon.social/tags/forprofit"
+    },
+    {
+     "name": "accessibility",
+     "url": "https://mastodon.social/tags/accessibility"
+    },
+    {
+     "name": "digitaldivide",
+     "url": "https://mastodon.social/tags/digitaldivide"
+    }
+   ],
+   "emojis": [],
+   "tagged_collections": [],
+   "quote": null,
+   "card": null,
+   "poll": null,
+   "quote_approval": {
+    "automatic": [],
+    "manual": [],
+    "current_user": "denied"
+   }
+  },
+  {
+   "id": "117826432332748348",
+   "created_at": "2026-12-21T21:31:16.971Z",
+   "in_reply_to_id": "117825347928833635",
+   "in_reply_to_account_id": "116512945021869727",
+   "sensitive": false,
+   "spoiler_text": "",
+   "visibility": "public",
+   "language": "en",
+   "uri": "https://mastodon.social/users/benroyce/statuses/117826432332748348",
+   "url": "https://mastodon.social/@benroyce/117826432332748348",
+   "replies_count": 0,
+   "reblogs_count": 0,
+   "favourites_count": 0,
+   "quotes_count": 0,
+   "edited_at": null,
+   "content": "<p><span class=\"h-card\" translate=\"no\"><a href=\"https://net.miaumuh.ch/@clock\" class=\"u-url mention\">@<span>clock</span></a></span> <span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.social/@Mastodon\" class=\"u-url mention\">@<span>Mastodon</span></a></span> <span class=\"h-card\" translate=\"no\"><a href=\"https://actu.blois.fr/@villedeblois\" class=\"u-url mention\">@<span>villedeblois</span></a></span> </p><p>by having publicly accessible access points in the municipality</p><p>most of us find such access at the public library</p>",
+   "reblog": null,
+   "account": {
+    "id": "109999119965425489",
+    "username": "benroyce",
+    "acct": "benroyce",
+    "display_name": "⏩︎VOTE⏪︎ ᶜʸⁿⁱᶜⁱˢᵐ⁼ᵃᶜᶜᵉᵖᵗᵃⁿᶜᵉ (Ben Royce)",
+    "locked": false,
+    "bot": false,
+    "discoverable": true,
+    "indexable": true,
+    "group": false,
+    "created_at": "2023-03-10T00:00:00.000Z",
+    "note": "<p>𝕥𝕙𝕖 𝕥𝕪𝕘𝕖𝕣𝕤 𝕠𝕗 𝕨𝕣𝕒𝕥𝕙 𝕒𝕣𝕖 𝕨𝕚𝕤𝕖𝕣 𝕥𝕙𝕒𝕟 𝕥𝕙𝕖 𝕙𝕠𝕣𝕤𝕖𝕤 𝕠𝕗 𝕚𝕟𝕤𝕥𝕣𝕦𝕔𝕥𝕚𝕠𝕟</p><p>i am a hothead and a loudmouth</p><p>ᵃⁿʸ ᵒᵗʰᵉʳ &quot;ᴮᵉⁿ ᴿᵒʸᶜᵉ&quot; ʸᵒᵘ ˢᵉᵉ ᵒⁿ ᵗʰᵉ ᶠᵉᵈⁱᵛᵉʳˢᵉ ᵒʳ ᵒᵗʰᵉʳ ᵖˡᵃᵗᶠᵒʳᵐˢ ⁱˢ ⁿᵒᵗ ᵐᵉ⁻ ⁱᵗ ⁱˢ ᵉⁱᵗʰᵉʳ ᵃ ᶠᵃᵏᵉ ᵒʳ ᵃ ᵈⁱᶠᶠᵉʳᵉⁿᵗ ᵖᵉʳˢᵒⁿ ᵃˢ ᵗʰⁱˢ ⁱˢ ᵗʰᵉ ᵒⁿˡʸ ˢᵒᶜⁱᵃˡ ᵐᵉᵈⁱᵃ ᵃᶜᶜᵒᵘⁿᵗ ⁱ ʰᵃᵛᵉ</p><p>i live near <a href=\"https://mastodon.social/tags/RochesterNY\" class=\"mention hashtag\" rel=\"tag\">#<span>RochesterNY</span></a> <a href=\"https://mastodon.social/tags/Rochester\" class=\"mention hashtag\" rel=\"tag\">#<span>Rochester</span></a> <a href=\"https://mastodon.social/tags/NewYork\" class=\"mention hashtag\" rel=\"tag\">#<span>NewYork</span></a> <a href=\"https://mastodon.social/tags/NY\" class=\"mention hashtag\" rel=\"tag\">#<span>NY</span></a> <a href=\"https://mastodon.social/tags/FingerLakes\" class=\"mention hashtag\" rel=\"tag\">#<span>FingerLakes</span></a> <a href=\"https://mastodon.social/tags/WesternNY\" class=\"mention hashtag\" rel=\"tag\">#<span>WesternNY</span></a> <a href=\"https://mastodon.social/tags/Ganondagan\" class=\"mention hashtag\" rel=\"tag\">#<span>Ganondagan</span></a></p>",
+    "url": "https://mastodon.social/@benroyce",
+    "uri": "https://mastodon.social/users/benroyce",
+    "avatar": "https://files.mastodon.social/accounts/avatars/109/999/119/965/425/489/original/0ac00ac2dda1354b.png",
+    "avatar_static": "https://files.mastodon.social/accounts/avatars/109/999/119/965/425/489/original/0ac00ac2dda1354b.png",
+    "avatar_description": "ben royce with a groovy outer space background",
+    "header": "https://files.mastodon.social/accounts/headers/109/999/119/965/425/489/original/e8de28d1c5401c05.png",
+    "header_static": "https://files.mastodon.social/accounts/headers/109/999/119/965/425/489/original/e8de28d1c5401c05.png",
+    "header_description": "ely, harriet, john, susan, frederick, emma",
+    "followers_count": 7262,
+    "following_count": 3889,
+    "statuses_count": 73101,
+    "last_status_at": "2026-12-28",
+    "hide_collections": false,
+    "show_media": true,
+    "show_media_replies": true,
+    "show_featured": true,
+    "noindex": false,
+    "feature_approval": {
+     "automatic": [
+      "public"
+     ],
+     "manual": [],
+     "current_user": "denied"
+    },
+    "emojis": [],
+    "roles": [],
+    "fields": [
+     {
+      "name": "block Bluesky",
+      "value": "<a href=\"https://mastodon.social/tags/NoBridge\" class=\"mention hashtag\" rel=\"tag\">#<span>NoBridge</span></a> <a href=\"https://mastodon.social/tags/BlockBluesky\" class=\"mention hashtag\" rel=\"tag\">#<span>BlockBluesky</span></a> <a href=\"https://mastodon.social/tags/NoBluesky\" class=\"mention hashtag\" rel=\"tag\">#<span>NoBluesky</span></a>",
+      "verified_at": null
+     },
+     {
+      "name": "block Threads",
+      "value": "<a href=\"https://mastodon.social/tags/Fedipact\" class=\"mention hashtag\" rel=\"tag\">#<span>Fedipact</span></a> <a href=\"https://mastodon.social/tags/BlockThreads\" class=\"mention hashtag\" rel=\"tag\">#<span>BlockThreads</span></a> <a href=\"https://mastodon.social/tags/NoThreads\" class=\"mention hashtag\" rel=\"tag\">#<span>NoThreads</span></a>",
+      "verified_at": null
+     },
+     {
+      "name": "👇·····👇",
+      "value": "<a href=\"https://mastodon.social/tags/NoAI\" class=\"mention hashtag\" rel=\"tag\">#<span>NoAI</span></a> <a href=\"https://mastodon.social/tags/NoCrypto\" class=\"mention hashtag\" rel=\"tag\">#<span>NoCrypto</span></a>",
+      "verified_at": null
+     },
+     {
+      "name": "Github",
+      "value": "<a href=\"https://accretionist.github.io\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"\">accretionist.github.io</span><span class=\"invisible\"></span></a>",
+      "verified_at": "2025-02-16T20:55:13.727+00:00"
+     }
+    ]
+   },
+   "media_attachments": [],
+   "mentions": [
+    {
+     "id": "116512945021869727",
+     "username": "clock",
+     "url": "https://net.miaumuh.ch/@clock",
+     "acct": "clock@net.miaumuh.ch"
+    },
+    {
+     "id": "13179",
+     "username": "Mastodon",
+     "url": "https://mastodon.social/@Mastodon",
+     "acct": "Mastodon"
+    },
+    {
+     "id": "115407191029206384",
+     "username": "villedeblois",
+     "url": "https://actu.blois.fr/@villedeblois",
+     "acct": "villedeblois@blois.fr"
+    }
+   ],
+   "tags": [],
+   "emojis": [],
+   "tagged_collections": [],
+   "quote": null,
+   "card": null,
+   "poll": null,
+   "quote_approval": {
+    "automatic": [
+     "public"
+    ],
+    "manual": [],
+    "current_user": "denied"
+   }
+  },
+  {
+   "id": "117825350346843532",
+   "created_at": "2026-12-21T16:56:07.186Z",
+   "in_reply_to_id": "117824890129817707",
+   "in_reply_to_account_id": "13179",
+   "sensitive": false,
+   "spoiler_text": "",
+   "visibility": "public",
+   "language": "en",
+   "uri": "https://mastodon.social/users/richlv/statuses/117825350346843532",
+   "url": "https://mastodon.social/@richlv/117825350346843532",
+   "replies_count": 0,
+   "reblogs_count": 0,
+   "favourites_count": 8,
+   "quotes_count": 0,
+   "edited_at": null,
+   "content": "<p><span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.social/@Mastodon\" class=\"u-url mention\">@<span>Mastodon</span></a></span> <span class=\"h-card\" translate=\"no\"><a href=\"https://actu.blois.fr/@villedeblois\" class=\"u-url mention\">@<span>villedeblois</span></a></span> For the people who tend to think spatially... :)</p><p><a href=\"https://www.openstreetmap.org/node/26692374\" target=\"_blank\" rel=\"nofollow noopener\" translate=\"no\"><span class=\"invisible\">https://www.</span><span class=\"\">openstreetmap.org/node/26692374</span><span class=\"invisible\"></span></a></p>",
+   "reblog": null,
+   "application": {
+    "name": "Web",
+    "website": null
+   },
+   "account": {
+    "id": "912722",
+    "username": "richlv",
+    "acct": "richlv",
+    "display_name": "Rihards Olups",
+    "locked": false,
+    "bot": false,
+    "discoverable": true,
+    "indexable": true,
+    "group": false,
+    "created_at": "2019-09-17T00:00:00.000Z",
+    "note": "<p>openstreetmap.org is mighty cool</p>",
+    "url": "https://mastodon.social/@richlv",
+    "uri": "https://mastodon.social/users/richlv",
+    "avatar": "https://files.mastodon.social/accounts/avatars/000/912/722/original/1b8fe61a6fb0ddb3.jpg",
+    "avatar_static": "https://files.mastodon.social/accounts/avatars/000/912/722/original/1b8fe61a6fb0ddb3.jpg",
+    "avatar_description": "",
+    "header": "https://files.mastodon.social/accounts/headers/000/912/722/original/53cb922ca1ac6d03.png",
+    "header_static": "https://files.mastodon.social/accounts/headers/000/912/722/original/53cb922ca1ac6d03.png",
+    "header_description": "",
+    "followers_count": 807,
+    "following_count": 626,
+    "statuses_count": 33683,
+    "last_status_at": "2026-12-28",
+    "hide_collections": false,
+    "show_media": true,
+    "show_media_replies": true,
+    "show_featured": true,
+    "noindex": false,
+    "feature_approval": {
+     "automatic": [
+      "public"
+     ],
+     "manual": [],
+     "current_user": "denied"
+    },
+    "emojis": [],
+    "roles": [],
+    "fields": [
+     {
+      "name": "OpenStreetMap",
+      "value": "<a href=\"https://www.openstreetmap.org/user/richlv\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://www.</span><span class=\"\">openstreetmap.org/user/richlv</span><span class=\"invisible\"></span></a>",
+      "verified_at": "2022-12-30T10:41:10.858+00:00"
+     },
+     {
+      "name": "Flickr",
+      "value": "<a href=\"https://www.flickr.com/people/richlv\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://www.</span><span class=\"\">flickr.com/people/richlv</span><span class=\"invisible\"></span></a>",
+      "verified_at": null
+     }
+    ]
+   },
+   "media_attachments": [
+    {
+     "id": "117825349598907534",
+     "type": "image",
+     "url": "https://files.mastodon.social/media_attachments/files/117/825/349/598/907/534/original/b60dff27edd8d2b6.png",
+     "preview_url": "https://files.mastodon.social/media_attachments/files/117/825/349/598/907/534/small/b60dff27edd8d2b6.png",
+     "remote_url": null,
+     "preview_remote_url": null,
+     "text_url": null,
+     "meta": {
+      "original": {
+       "width": 912,
+       "height": 830,
+       "size": "912x830",
+       "aspect": 1.0987951807228915
+      },
+      "small": {
+       "width": 503,
+       "height": 458,
+       "size": "503x458",
+       "aspect": 1.0982532751091703
+      }
+     },
+     "description": null,
+     "blurhash": "UCOD^A1ONdOZO?IpWW$$0~-U$fs.-oI?9vWX"
+    }
+   ],
+   "mentions": [
+    {
+     "id": "13179",
+     "username": "Mastodon",
+     "url": "https://mastodon.social/@Mastodon",
+     "acct": "Mastodon"
+    },
+    {
+     "id": "115407191029206384",
+     "username": "villedeblois",
+     "url": "https://actu.blois.fr/@villedeblois",
+     "acct": "villedeblois@blois.fr"
+    }
+   ],
+   "tags": [],
+   "emojis": [],
+   "tagged_collections": [],
+   "quote": null,
+   "card": null,
+   "poll": null,
+   "quote_approval": {
+    "automatic": [
+     "public"
+    ],
+    "manual": [],
+    "current_user": "denied"
+   }
+  },
+  {
+   "id": "117825358223947967",
+   "created_at": "2026-12-21T16:57:40.000Z",
+   "in_reply_to_id": "117824890129817707",
+   "in_reply_to_account_id": "13179",
+   "sensitive": false,
+   "spoiler_text": "",
+   "visibility": "public",
+   "language": "en",
+   "uri": "https://mastodon.tyson.land/ap/users/117775809208984409/statuses/117825356482028570",
+   "url": "https://mastodon.tyson.land/@Ceo_Of_Fish/117825356482028570",
+   "replies_count": 0,
+   "reblogs_count": 0,
+   "favourites_count": 0,
+   "quotes_count": 0,
+   "edited_at": null,
+   "content": "<p><span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.social/@Mastodon\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>Mastodon</span></a></span><br>Hoesntly a pretty good way to do this, might see if my citys will do this too!</p>",
+   "reblog": null,
+   "account": {
+    "id": "117776563329277108",
+    "username": "Ceo_Of_Fish",
+    "acct": "Ceo_Of_Fish@mastodon.tyson.land",
+    "display_name": "Ceo_Of_Fish",
+    "locked": false,
+    "bot": false,
+    "discoverable": true,
+    "indexable": true,
+    "group": false,
+    "created_at": "2026-12-12T00:00:00.000Z",
+    "note": "<p>- Likes fish<br>- Uses NixOS and Void Linux<br>- SFW only<br>- Enjoys self hosting and running services on the VPS</p>",
+    "url": "https://mastodon.tyson.land/@Ceo_Of_Fish",
+    "uri": "https://mastodon.tyson.land/ap/users/117775809208984409",
+    "avatar": "https://mastodon.social/avatars/original/missing.png",
+    "avatar_static": "https://mastodon.social/avatars/original/missing.png",
+    "avatar_description": "",
+    "header": "https://mastodon.social/headers/original/missing.png",
+    "header_static": "https://mastodon.social/headers/original/missing.png",
+    "header_description": "",
+    "followers_count": 4,
+    "following_count": 30,
+    "statuses_count": 16,
+    "last_status_at": "2026-12-27",
+    "hide_collections": false,
+    "show_media": true,
+    "show_media_replies": true,
+    "show_featured": true,
+    "feature_approval": {
+     "automatic": [
+      "public"
+     ],
+     "manual": [],
+     "current_user": "denied"
+    },
+    "emojis": [],
+    "fields": [
+     {
+      "name": "My main website",
+      "value": "<a href=\"https://tyson.land\" rel=\"nofollow noopener\" translate=\"no\" target=\"_blank\"><span class=\"invisible\">https://</span><span class=\"\">tyson.land</span><span class=\"invisible\"></span></a>",
+      "verified_at": null
+     }
+    ]
+   },
+   "media_attachments": [],
+   "mentions": [
+    {
+     "id": "13179",
+     "username": "Mastodon",
+     "url": "https://mastodon.social/@Mastodon",
+     "acct": "Mastodon"
+    }
+   ],
+   "tags": [],
+   "emojis": [],
+   "tagged_collections": [],
+   "quote": null,
+   "card": null,
+   "poll": null,
+   "quote_approval": {
+    "automatic": [
+     "public"
+    ],
+    "manual": [],
+    "current_user": "denied"
+   }
+  },
+  {
+   "id": "117825358227774149",
+   "created_at": "2026-12-21T16:58:06.000Z",
+   "in_reply_to_id": "117824890129817707",
+   "in_reply_to_account_id": "13179",
+   "sensitive": false,
+   "spoiler_text": "",
+   "visibility": "public",
+   "language": "en",
+   "uri": "https://aus.social/users/sinjut/statuses/117825358138812219",
+   "url": "https://aus.social/@sinjut/117825358138812219",
+   "replies_count": 0,
+   "reblogs_count": 4,
+   "favourites_count": 0,
+   "quotes_count": 0,
+   "edited_at": null,
+   "content": "<p><span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.social/@Mastodon\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>Mastodon</span></a></span> <span class=\"h-card\" translate=\"no\"><a href=\"https://actu.blois.fr/@villedeblois\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>villedeblois</span></a></span> Australia's biggest supermarket chain is currently offline due to hacks with management saying stores will update customers about product availability via walled-garden Facebook.</p>",
+   "reblog": null,
+   "account": {
+    "id": "108153068692371097",
+    "username": "sinjut",
+    "acct": "sinjut@aus.social",
+    "display_name": "Sinjut",
+    "locked": false,
+    "bot": false,
+    "discoverable": true,
+    "indexable": false,
+    "group": false,
+    "created_at": "2022-04-14T00:00:00.000Z",
+    "note": "<p>tofu enthusiast</p>",
+    "url": "https://aus.social/@sinjut",
+    "uri": "https://aus.social/users/sinjut",
+    "avatar": "https://files.mastodon.social/cache/accounts/avatars/108/153/068/692/371/097/original/c636ad8c91f34002.png",
+    "avatar_static": "https://files.mastodon.social/cache/accounts/avatars/108/153/068/692/371/097/original/c636ad8c91f34002.png",
+    "avatar_description": "",
+    "header": "https://files.mastodon.social/cache/accounts/headers/108/153/068/692/371/097/original/8156fdfb67191abf.jpeg",
+    "header_static": "https://files.mastodon.social/cache/accounts/headers/108/153/068/692/371/097/original/8156fdfb67191abf.jpeg",
+    "header_description": "",
+    "followers_count": 368,
+    "following_count": 1104,
+    "statuses_count": 2552,
+    "last_status_at": "2026-12-25",
+    "hide_collections": false,
+    "show_media": true,
+    "show_media_replies": true,
+    "show_featured": true,
+    "feature_approval": {
+     "automatic": [
+      "public"
+     ],
+     "manual": [],
+     "current_user": "denied"
+    },
+    "emojis": [],
+    "fields": []
+   },
+   "media_attachments": [],
+   "mentions": [
+    {
+     "id": "13179",
+     "username": "Mastodon",
+     "url": "https://mastodon.social/@Mastodon",
+     "acct": "Mastodon"
+    },
+    {
+     "id": "115407191029206384",
+     "username": "villedeblois",
+     "url": "https://actu.blois.fr/@villedeblois",
+     "acct": "villedeblois@blois.fr"
+    }
+   ],
+   "tags": [],
+   "emojis": [],
+   "tagged_collections": [],
+   "quote": null,
+   "card": null,
+   "poll": null,
+   "quote_approval": {
+    "automatic": [
+     "public"
+    ],
+    "manual": [],
+    "current_user": "denied"
+   }
+  },
+  {
+   "id": "117825443464962398",
+   "created_at": "2026-12-21T17:19:47.000Z",
+   "in_reply_to_id": "117824890129817707",
+   "in_reply_to_account_id": "13179",
+   "sensitive": false,
+   "spoiler_text": "",
+   "visibility": "public",
+   "language": "en",
+   "uri": "https://mastodon.babb.no/users/km/statuses/117825443399882620",
+   "url": "https://mastodon.babb.no/@km/117825443399882620",
+   "replies_count": 0,
+   "reblogs_count": 0,
+   "favourites_count": 0,
+   "quotes_count": 0,
+   "edited_at": null,
+   "content": "<p><span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.social/@Mastodon\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>Mastodon</span></a></span> <span class=\"h-card\" translate=\"no\"><a href=\"https://actu.blois.fr/@villedeblois\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>villedeblois</span></a></span> <span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.social/@_elena\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>_elena</span></a></span> log in to, or be tracked and profiled by… go, fedi, go!</p>",
+   "reblog": null,
+   "account": {
+    "id": "113567783154737279",
+    "username": "km",
+    "acct": "km@babb.no",
+    "display_name": "advokatt",
+    "locked": false,
+    "bot": false,
+    "discoverable": true,
+    "indexable": true,
+    "group": false,
+    "created_at": "2024-11-29T00:00:00.000Z",
+    "note": "<p>Just another Perl Ha^W^WIT lawyer</p>",
+    "url": "https://mastodon.babb.no/@km",
+    "uri": "https://mastodon.babb.no/users/km",
+    "avatar": "https://files.mastodon.social/cache/accounts/avatars/113/567/783/154/737/279/original/a5ecc3e71c856228.jpg",
+    "avatar_static": "https://files.mastodon.social/cache/accounts/avatars/113/567/783/154/737/279/original/a5ecc3e71c856228.jpg",
+    "avatar_description": "",
+    "header": "https://files.mastodon.social/cache/accounts/headers/113/567/783/154/737/279/original/e5ccae27bbebeabe.png",
+    "header_static": "https://files.mastodon.social/cache/accounts/headers/113/567/783/154/737/279/original/e5ccae27bbebeabe.png",
+    "header_description": "",
+    "followers_count": 122,
+    "following_count": 214,
+    "statuses_count": 59,
+    "last_status_at": "2026-12-28",
+    "hide_collections": true,
+    "show_media": true,
+    "show_media_replies": true,
+    "show_featured": false,
+    "feature_approval": {
+     "automatic": [
+      "public"
+     ],
+     "manual": [],
+     "current_user": "denied"
+    },
+    "emojis": [],
+    "fields": [
+     {
+      "name": "💯",
+      "value": "<a href=\"https://uptime.is\" target=\"_blank\" rel=\"nofollow noopener\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"\">uptime.is</span><span class=\"invisible\"></span></a>",
+      "verified_at": "2026-12-28T15:04:00.092+00:00"
+     },
+     {
+      "name": "⛏️",
+      "value": "<a href=\"https://mongers.uptime.is\" rel=\"nofollow noopener\" translate=\"no\" target=\"_blank\"><span class=\"invisible\">https://</span><span class=\"\">mongers.uptime.is</span><span class=\"invisible\"></span></a>",
+      "verified_at": null
+     }
+    ]
+   },
+   "media_attachments": [],
+   "mentions": [
+    {
+     "id": "13179",
+     "username": "Mastodon",
+     "url": "https://mastodon.social/@Mastodon",
+     "acct": "Mastodon"
+    },
+    {
+     "id": "115407191029206384",
+     "username": "villedeblois",
+     "url": "https://actu.blois.fr/@villedeblois",
+     "acct": "villedeblois@blois.fr"
+    },
+    {
+     "id": "109246411862197824",
+     "username": "_elena",
+     "url": "https://mastodon.social/@_elena",
+     "acct": "_elena"
+    }
+   ],
+   "tags": [],
+   "emojis": [],
+   "tagged_collections": [],
+   "quote": null,
+   "card": null,
+   "poll": null,
+   "quote_approval": {
+    "automatic": [
+     "public"
+    ],
+    "manual": [],
+    "current_user": "denied"
+   }
+  },
+  {
+   "id": "117825508514318215",
+   "created_at": "2026-12-21T17:36:19.000Z",
+   "in_reply_to_id": "117824890129817707",
+   "in_reply_to_account_id": "13179",
+   "sensitive": false,
+   "spoiler_text": "",
+   "visibility": "unlisted",
+   "language": "en",
+   "uri": "https://troet.cafe/users/ditsch42/statuses/117825508415546406",
+   "url": "https://troet.cafe/@ditsch42/117825508415546406",
+   "replies_count": 0,
+   "reblogs_count": 9,
+   "favourites_count": 18,
+   "quotes_count": 0,
+   "edited_at": null,
+   "content": "<p><span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.social/@Mastodon\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>Mastodon</span></a></span> <span class=\"h-card\" translate=\"no\"><a href=\"https://actu.blois.fr/@villedeblois\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>villedeblois</span></a></span> The city of Munich, Germany, also recently opened their own server! So far it is mostly the new Green mayor who is posting, but I hope that more will follow! <span class=\"h-card\" translate=\"no\"><a href=\"https://social.muenchen.de/@obmuenchen\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>obmuenchen</span></a></span></p>",
+   "reblog": null,
+   "account": {
+    "id": "109252104635093770",
+    "username": "ditsch42",
+    "acct": "ditsch42@troet.cafe",
+    "display_name": "Dr. Doro (she/her)",
+    "locked": true,
+    "bot": false,
+    "discoverable": true,
+    "indexable": false,
+    "group": false,
+    "created_at": "2022-10-29T00:00:00.000Z",
+    "note": "<p>Loves everything fluffy 🐑🐶🦙🐈.<br>PhD in quantum physics, working on quantum computers (the coolest kind).<br>Located in <a href=\"https://troet.cafe/tags/Munich\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>Munich</span></a>.<br>Big fan of letting people be &amp; love whoever they want! :lgbt:<br><a href=\"https://troet.cafe/tags/AfDVerbotJetzt\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>AfDVerbotJetzt</span></a> <a href=\"https://troet.cafe/tags/Antifa\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>Antifa</span></a> <a href=\"https://troet.cafe/tags/DieGr%C3%BCnen\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>DieGrünen</span></a></p><p>Most posts are deleted automatically after 1 month!</p>",
+    "url": "https://troet.cafe/@ditsch42",
+    "uri": "https://troet.cafe/users/ditsch42",
+    "avatar": "https://files.mastodon.social/cache/accounts/avatars/109/252/104/635/093/770/original/6ec4c6078245021b.png",
+    "avatar_static": "https://files.mastodon.social/cache/accounts/avatars/109/252/104/635/093/770/original/6ec4c6078245021b.png",
+    "avatar_description": "That's me - a white woman with curly shoulder-length brown hair. I'm hugging a big and very round Piplup plushie, and I smile happily.",
+    "header": "https://files.mastodon.social/cache/accounts/headers/109/252/104/635/093/770/original/01ba37544d9b791b.jpg",
+    "header_static": "https://files.mastodon.social/cache/accounts/headers/109/252/104/635/093/770/original/01ba37544d9b791b.jpg",
+    "header_description": "Two grizzly bears in summer - one is swimming, the other one relaxes with eyes closed and head rested on a stone.",
+    "followers_count": 1105,
+    "following_count": 1524,
+    "statuses_count": 550,
+    "last_status_at": "2026-12-28",
+    "hide_collections": false,
+    "show_media": true,
+    "show_media_replies": true,
+    "show_featured": true,
+    "feature_approval": {
+     "automatic": [
+      "followers"
+     ],
+     "manual": [],
+     "current_user": "denied"
+    },
+    "emojis": [
+     {
+      "shortcode": "lgbt",
+      "url": "https://files.mastodon.social/cache/custom_emojis/images/000/623/196/original/0a9258d94cf85ea6.png",
+      "static_url": "https://files.mastodon.social/cache/custom_emojis/images/000/623/196/static/0a9258d94cf85ea6.png",
+      "visible_in_picker": true
+     }
+    ],
+    "fields": [
+     {
+      "name": "Languages",
+      "value": "German/English",
+      "verified_at": null
+     },
+     {
+      "name": "Pronouns",
+      "value": "she/her",
+      "verified_at": null
+     }
+    ]
+   },
+   "media_attachments": [],
+   "mentions": [
+    {
+     "id": "13179",
+     "username": "Mastodon",
+     "url": "https://mastodon.social/@Mastodon",
+     "acct": "Mastodon"
+    },
+    {
+     "id": "115407191029206384",
+     "username": "villedeblois",
+     "url": "https://actu.blois.fr/@villedeblois",
+     "acct": "villedeblois@blois.fr"
+    },
+    {
+     "id": "117591677835067723",
+     "username": "obmuenchen",
+     "url": "https://social.muenchen.de/@obmuenchen",
+     "acct": "obmuenchen@social.muenchen.de"
+    }
+   ],
+   "tags": [],
+   "emojis": [],
+   "tagged_collections": [],
+   "quote": null,
+   "card": null,
+   "poll": null,
+   "quote_approval": {
+    "automatic": [
+     "public"
+    ],
+    "manual": [],
+    "current_user": "denied"
+   }
+  },
+  {
+   "id": "117825846151711140",
+   "created_at": "2026-12-21T19:02:11.000Z",
+   "in_reply_to_id": "117824890129817707",
+   "in_reply_to_account_id": "13179",
+   "sensitive": false,
+   "spoiler_text": "",
+   "visibility": "public",
+   "language": "en",
+   "uri": "https://hachyderm.io/ap/users/117706680203911143/statuses/117825846092334551",
+   "url": "https://hachyderm.io/@marcell/117825846092334551",
+   "replies_count": 0,
+   "reblogs_count": 0,
+   "favourites_count": 1,
+   "quotes_count": 0,
+   "edited_at": null,
+   "content": "<p><span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.social/@Mastodon\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>Mastodon</span></a></span> Kudos to them! It's so annoying when organizations refuse to communicate anywhere other than Facebook.</p>",
+   "reblog": null,
+   "account": {
+    "id": "117762099049847314",
+    "username": "marcell",
+    "acct": "marcell@hachyderm.io",
+    "display_name": "Marcell Györfi",
+    "locked": false,
+    "bot": false,
+    "discoverable": true,
+    "indexable": true,
+    "group": false,
+    "created_at": "2026-11-30T00:00:00.000Z",
+    "note": "<p>Software engineering student, specializing in web development. Former WorldSkills competitor.</p>",
+    "url": "https://hachyderm.io/@marcell",
+    "uri": "https://hachyderm.io/ap/users/117706680203911143",
+    "avatar": "https://files.mastodon.social/cache/accounts/avatars/117/762/099/049/847/314/original/b2c7a2fb222dc647.png",
+    "avatar_static": "https://files.mastodon.social/cache/accounts/avatars/117/762/099/049/847/314/original/b2c7a2fb222dc647.png",
+    "avatar_description": "Marcell wearing a red shirt and a denim jacket.",
+    "header": "https://mastodon.social/headers/original/missing.png",
+    "header_static": "https://mastodon.social/headers/original/missing.png",
+    "header_description": "",
+    "followers_count": 3,
+    "following_count": 87,
+    "statuses_count": 3,
+    "last_status_at": "2026-12-24",
+    "hide_collections": true,
+    "show_media": true,
+    "show_media_replies": true,
+    "show_featured": true,
+    "feature_approval": {
+     "automatic": [
+      "public"
+     ],
+     "manual": [],
+     "current_user": "denied"
+    },
+    "emojis": [],
+    "fields": []
+   },
+   "media_attachments": [],
+   "mentions": [
+    {
+     "id": "13179",
+     "username": "Mastodon",
+     "url": "https://mastodon.social/@Mastodon",
+     "acct": "Mastodon"
+    }
+   ],
+   "tags": [],
+   "emojis": [],
+   "tagged_collections": [],
+   "quote": null,
+   "card": null,
+   "poll": null,
+   "quote_approval": {
+    "automatic": [
+     "public"
+    ],
+    "manual": [],
+    "current_user": "denied"
+   }
+  },
+  {
+   "id": "117825849153598561",
+   "created_at": "2026-12-21T19:02:57.000Z",
+   "in_reply_to_id": "117824890129817707",
+   "in_reply_to_account_id": "13179",
+   "sensitive": false,
+   "spoiler_text": "",
+   "visibility": "public",
+   "language": "nl",
+   "uri": "https://social.codefor.nl/ap/users/116141624676279948/statuses/117825849066115849",
+   "url": "https://social.codefor.nl/@johan/117825849066115849",
+   "replies_count": 1,
+   "reblogs_count": 0,
+   "favourites_count": 1,
+   "quotes_count": 0,
+   "edited_at": "2026-12-21T19:03:44.000Z",
+   "content": "<p><span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.social/@Mastodon\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>Mastodon</span></a></span> <span class=\"h-card\" translate=\"no\"><a href=\"https://actu.blois.fr/@villedeblois\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>villedeblois</span></a></span> Nice! For my little hometown I'm also trying to build the \"community center\" website on top of Mastodon: <a href=\"https://www.dorpshuiszwammerdam.nl\" rel=\"nofollow noopener\" translate=\"no\" target=\"_blank\"><span class=\"invisible\">https://www.</span><span class=\"\">dorpshuiszwammerdam.nl</span><span class=\"invisible\"></span></a></p>",
+   "reblog": null,
+   "account": {
+    "id": "116142330527318754",
+    "username": "johan",
+    "acct": "johan@codefor.nl",
+    "display_name": "Johan Groenen",
+    "locked": false,
+    "bot": false,
+    "discoverable": true,
+    "indexable": true,
+    "group": false,
+    "created_at": "2026-02-27T00:00:00.000Z",
+    "note": "<p>Building <a href=\"https://social.codefor.nl/tags/open\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>open</span></a> <a href=\"https://social.codefor.nl/tags/publictech\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>publictech</span></a> and <a href=\"https://social.codefor.nl/tags/civictech\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>civictech</span></a> communities, orgs and infrastructure • Strategist for <a href=\"https://social.codefor.nl/tags/publicsector\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>publicsector</span></a> <a href=\"https://social.codefor.nl/tags/digitaltransformation\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>digitaltransformation</span></a>, from concept to working service: <a href=\"https://social.codefor.nl/tags/innovation\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>innovation</span></a> labs, <a href=\"https://social.codefor.nl/tags/agile\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>agile</span></a> development teams, <a href=\"https://social.codefor.nl/tags/digitalservices\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>digitalservices</span></a> • Currently setting up community &amp; support around \"sovereign alternatives\" in government • Human centered <span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.nl/@tiltshift\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>tiltshift</span></a></span> • Public tech <span class=\"h-card\" translate=\"no\"><a href=\"https://social.codefor.nl/@codefornl\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>codefornl</span></a></span> • Creative commons <span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.nl/@opennl\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>opennl</span></a></span> <a href=\"https://social.codefor.nl/tags/opensourcewerken\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>opensourcewerken</span></a> <a href=\"https://social.codefor.nl/tags/GovForges\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>GovForges</span></a></p>",
+    "url": "https://social.codefor.nl/@johan",
+    "uri": "https://social.codefor.nl/ap/users/116141624676279948",
+    "avatar": "https://files.mastodon.social/cache/accounts/avatars/116/142/330/527/318/754/original/e4c84be57c8ddcc1.png",
+    "avatar_static": "https://files.mastodon.social/cache/accounts/avatars/116/142/330/527/318/754/original/e4c84be57c8ddcc1.png",
+    "avatar_description": "",
+    "header": "https://files.mastodon.social/cache/accounts/headers/116/142/330/527/318/754/original/7dd7927992141370.jpeg",
+    "header_static": "https://files.mastodon.social/cache/accounts/headers/116/142/330/527/318/754/original/7dd7927992141370.jpeg",
+    "header_description": "",
+    "followers_count": 777,
+    "following_count": 1217,
+    "statuses_count": 2415,
+    "last_status_at": "2026-12-28",
+    "hide_collections": false,
+    "show_media": true,
+    "show_media_replies": true,
+    "show_featured": true,
+    "feature_approval": {
+     "automatic": [
+      "public"
+     ],
+     "manual": [],
+     "current_user": "denied"
+    },
+    "emojis": [],
+    "fields": [
+     {
+      "name": "Persoonlijke website",
+      "value": "<a href=\"https://www.jgroenen.nl\" target=\"_blank\" rel=\"nofollow noopener\" translate=\"no\"><span class=\"invisible\">https://www.</span><span class=\"\">jgroenen.nl</span><span class=\"invisible\"></span></a>",
+      "verified_at": "2026-12-27T09:38:00.069+00:00"
+     },
+     {
+      "name": "privé mastodon",
+      "value": "<span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.nl/@jpagroenen\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>jpagroenen@mastodon.nl</span></a></span>",
+      "verified_at": null
+     },
+     {
+      "name": "Public Tech #leestips",
+      "value": "<a href=\"https://bookwyrm.social/list/2184/s/public-tech\" rel=\"nofollow noopener\" translate=\"no\" target=\"_blank\"><span class=\"invisible\">https://</span><span class=\"ellipsis\">bookwyrm.social/list/2184/s/pu</span><span class=\"invisible\">blic-tech</span></a>",
+      "verified_at": null
+     }
+    ]
+   },
+   "media_attachments": [],
+   "mentions": [
+    {
+     "id": "13179",
+     "username": "Mastodon",
+     "url": "https://mastodon.social/@Mastodon",
+     "acct": "Mastodon"
+    },
+    {
+     "id": "115407191029206384",
+     "username": "villedeblois",
+     "url": "https://actu.blois.fr/@villedeblois",
+     "acct": "villedeblois@blois.fr"
+    }
+   ],
+   "tags": [],
+   "emojis": [],
+   "tagged_collections": [],
+   "quote": null,
+   "card": {
+    "url": "https://www.dorpshuiszwammerdam.nl/",
+    "title": "Samen bouwen aan de ontmoetingsplek van Zwammerdam",
+    "description": "Het dorpshuis is meer dan een gebouw. Het is een plek waar Dammenaren elkaar ontmoeten.",
+    "language": "nl",
+    "type": "link",
+    "author_name": "",
+    "author_url": "",
+    "provider_name": "Dorpshuis Zwammerdam",
+    "provider_url": "",
+    "html": "",
+    "width": 662,
+    "height": 348,
+    "image": "https://files.mastodon.social/cache/preview_cards/images/212/444/056/original/8e2bf73371a630b7.jpg",
+    "image_description": "Samen bouwen aan de ontmoetingsplek van Zwammerdam – Dorpshuis Zwammerdam",
+    "embed_url": "",
+    "blurhash": "UEBX1+?uRPI[%%nQt7$xs7E0xtS%byr^ozrq",
+    "published_at": null,
+    "authors": [
+     {
+      "name": "",
+      "url": "",
+      "account": {
+       "id": "117620537894193384",
+       "username": "dorpshuiszwammerdam",
+       "acct": "dorpshuiszwammerdam@mastodon.nl",
+       "display_name": "Dorpshuis Zwammerdam",
+       "locked": false,
+       "bot": false,
+       "discoverable": true,
+       "indexable": false,
+       "group": false,
+       "created_at": "2026-11-12T00:00:00.000Z",
+       "note": "<p>Het dorpshuis is meer dan een gebouw. Het is een plek waar Dammenaren elkaar ontmoeten. Hier ontstaan nieuwe ideeën. Hier leren kinderen sporten, maken mensen muziek, vieren verenigingen hun successen en ontmoeten jong en oud elkaar. Dat is al jaren zo in Zwammerdam en we doen dat vanaf 2027 in een nieuwe accommodatie, waarin school, kinderopvang, de voetbalvereniging, het plaatselijk verenigingsleven, en het dorpshuis zelf bijeenkomen.</p>",
+       "url": "https://mastodon.nl/@dorpshuiszwammerdam",
+       "uri": "https://mastodon.nl/ap/users/117603807842862030",
+       "avatar": "https://files.mastodon.social/cache/accounts/avatars/117/620/537/894/193/384/original/5da1e9151af68a89.png",
+       "avatar_static": "https://files.mastodon.social/cache/accounts/avatars/117/620/537/894/193/384/original/5da1e9151af68a89.png",
+       "avatar_description": "Logo Dorpshuis Zwammerdam - een abstracte blauwe toren met kantelen met helder groen, geel, rood en blauwe rand en met een witte zwaan ervoor",
+       "header": "https://files.mastodon.social/cache/accounts/headers/117/620/537/894/193/384/original/822ad1e65008d53e.png",
+       "header_static": "https://files.mastodon.social/cache/accounts/headers/117/620/537/894/193/384/original/822ad1e65008d53e.png",
+       "header_description": "Computerrendering van het nieuwe Dorpshuis Zwammerdam",
+       "followers_count": 15,
+       "following_count": 12,
+       "statuses_count": 7,
+       "last_status_at": "2026-12-23",
+       "hide_collections": false,
+       "show_media": true,
+       "show_media_replies": true,
+       "show_featured": true,
+       "feature_approval": {
+        "automatic": [
+         "public"
+        ],
+        "manual": [],
+        "current_user": "denied"
+       },
+       "emojis": [],
+       "fields": [
+        {
+         "name": "Website",
+         "value": "<a href=\"https://www.dorpshuiszwammerdam.nl\" target=\"_blank\" rel=\"nofollow noopener\" translate=\"no\"><span class=\"invisible\">https://www.</span><span class=\"\">dorpshuiszwammerdam.nl</span><span class=\"invisible\"></span></a>",
+         "verified_at": "2026-12-25T21:53:40.344+00:00"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "poll": null,
+   "quote_approval": {
+    "automatic": [
+     "public"
+    ],
+    "manual": [],
+    "current_user": "denied"
+   }
+  },
+  {
+   "id": "117825851371320796",
+   "created_at": "2026-12-21T19:03:31.000Z",
+   "in_reply_to_id": "117825849153598561",
+   "in_reply_to_account_id": "13179",
+   "sensitive": false,
+   "spoiler_text": "",
+   "visibility": "public",
+   "language": "nl",
+   "uri": "https://social.codefor.nl/ap/users/116141624676279948/statuses/117825851318856166",
+   "url": "https://social.codefor.nl/@johan/117825851318856166",
+   "replies_count": 0,
+   "reblogs_count": 0,
+   "favourites_count": 0,
+   "quotes_count": 0,
+   "edited_at": null,
+   "content": "<p><span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.social/@Mastodon\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>Mastodon</span></a></span> <span class=\"h-card\" translate=\"no\"><a href=\"https://actu.blois.fr/@villedeblois\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>villedeblois</span></a></span> not yet our own instance</p>",
+   "reblog": null,
+   "account": {
+    "id": "116142330527318754",
+    "username": "johan",
+    "acct": "johan@codefor.nl",
+    "display_name": "Johan Groenen",
+    "locked": false,
+    "bot": false,
+    "discoverable": true,
+    "indexable": true,
+    "group": false,
+    "created_at": "2026-02-27T00:00:00.000Z",
+    "note": "<p>Building <a href=\"https://social.codefor.nl/tags/open\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>open</span></a> <a href=\"https://social.codefor.nl/tags/publictech\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>publictech</span></a> and <a href=\"https://social.codefor.nl/tags/civictech\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>civictech</span></a> communities, orgs and infrastructure • Strategist for <a href=\"https://social.codefor.nl/tags/publicsector\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>publicsector</span></a> <a href=\"https://social.codefor.nl/tags/digitaltransformation\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>digitaltransformation</span></a>, from concept to working service: <a href=\"https://social.codefor.nl/tags/innovation\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>innovation</span></a> labs, <a href=\"https://social.codefor.nl/tags/agile\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>agile</span></a> development teams, <a href=\"https://social.codefor.nl/tags/digitalservices\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>digitalservices</span></a> • Currently setting up community &amp; support around \"sovereign alternatives\" in government • Human centered <span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.nl/@tiltshift\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>tiltshift</span></a></span> • Public tech <span class=\"h-card\" translate=\"no\"><a href=\"https://social.codefor.nl/@codefornl\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>codefornl</span></a></span> • Creative commons <span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.nl/@opennl\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>opennl</span></a></span> <a href=\"https://social.codefor.nl/tags/opensourcewerken\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>opensourcewerken</span></a> <a href=\"https://social.codefor.nl/tags/GovForges\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>GovForges</span></a></p>",
+    "url": "https://social.codefor.nl/@johan",
+    "uri": "https://social.codefor.nl/ap/users/116141624676279948",
+    "avatar": "https://files.mastodon.social/cache/accounts/avatars/116/142/330/527/318/754/original/e4c84be57c8ddcc1.png",
+    "avatar_static": "https://files.mastodon.social/cache/accounts/avatars/116/142/330/527/318/754/original/e4c84be57c8ddcc1.png",
+    "avatar_description": "",
+    "header": "https://files.mastodon.social/cache/accounts/headers/116/142/330/527/318/754/original/7dd7927992141370.jpeg",
+    "header_static": "https://files.mastodon.social/cache/accounts/headers/116/142/330/527/318/754/original/7dd7927992141370.jpeg",
+    "header_description": "",
+    "followers_count": 777,
+    "following_count": 1217,
+    "statuses_count": 2415,
+    "last_status_at": "2026-12-28",
+    "hide_collections": false,
+    "show_media": true,
+    "show_media_replies": true,
+    "show_featured": true,
+    "feature_approval": {
+     "automatic": [
+      "public"
+     ],
+     "manual": [],
+     "current_user": "denied"
+    },
+    "emojis": [],
+    "fields": [
+     {
+      "name": "Persoonlijke website",
+      "value": "<a href=\"https://www.jgroenen.nl\" target=\"_blank\" rel=\"nofollow noopener\" translate=\"no\"><span class=\"invisible\">https://www.</span><span class=\"\">jgroenen.nl</span><span class=\"invisible\"></span></a>",
+      "verified_at": "2026-12-27T09:38:00.069+00:00"
+     },
+     {
+      "name": "privé mastodon",
+      "value": "<span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.nl/@jpagroenen\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>jpagroenen@mastodon.nl</span></a></span>",
+      "verified_at": null
+     },
+     {
+      "name": "Public Tech #leestips",
+      "value": "<a href=\"https://bookwyrm.social/list/2184/s/public-tech\" rel=\"nofollow noopener\" translate=\"no\" target=\"_blank\"><span class=\"invisible\">https://</span><span class=\"ellipsis\">bookwyrm.social/list/2184/s/pu</span><span class=\"invisible\">blic-tech</span></a>",
+      "verified_at": null
+     }
+    ]
+   },
+   "media_attachments": [],
+   "mentions": [
+    {
+     "id": "13179",
+     "username": "Mastodon",
+     "url": "https://mastodon.social/@Mastodon",
+     "acct": "Mastodon"
+    },
+    {
+     "id": "115407191029206384",
+     "username": "villedeblois",
+     "url": "https://actu.blois.fr/@villedeblois",
+     "acct": "villedeblois@blois.fr"
+    }
+   ],
+   "tags": [],
+   "emojis": [],
+   "tagged_collections": [],
+   "quote": null,
+   "card": null,
+   "poll": null,
+   "quote_approval": {
+    "automatic": [
+     "public"
+    ],
+    "manual": [],
+    "current_user": "denied"
+   }
+  },
+  {
+   "id": "117825946576332359",
+   "created_at": "2026-12-21T19:27:42.000Z",
+   "in_reply_to_id": "117824890129817707",
+   "in_reply_to_account_id": "13179",
+   "sensitive": false,
+   "spoiler_text": "",
+   "visibility": "unlisted",
+   "language": "en",
+   "uri": "https://todon.eu/users/teknomagic/statuses/117825946391599636",
+   "url": "https://todon.eu/@teknomagic/117825946391599636",
+   "replies_count": 0,
+   "reblogs_count": 0,
+   "favourites_count": 0,
+   "quotes_count": 0,
+   "edited_at": null,
+   "content": "<p><span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.social/@Mastodon\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>Mastodon</span></a></span> <span class=\"h-card\" translate=\"no\"><a href=\"https://actu.blois.fr/@villedeblois\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>villedeblois</span></a></span> I've been trying my town to do this</p>",
+   "reblog": null,
+   "account": {
+    "id": "113374109692232886",
+    "username": "teknomagic",
+    "acct": "teknomagic@todon.eu",
+    "display_name": "Spookybot",
+    "locked": true,
+    "bot": false,
+    "discoverable": false,
+    "indexable": false,
+    "group": false,
+    "created_at": "2024-10-24T00:00:00.000Z",
+    "note": "<p>Muñequitos, novelas, tebeos // Me interesa un poco todo, paleontología, ciencia, historia, sostenibilidad? si es interesante palante. Forajida del hogar, roja en general, feminista transinclusiva. Los ALT los escribo a mano.<br>Hacer apología de las IAs generativas es unfollow/mute instantáneo.</p><p>Multifandom middle aged geek lady // I also like science, history, ecologism... I'm always at least a bit interested in pretty much anything. Random bursts of political toots, I try to tag but mute accordingly if you must. Transinclusive feminist leftie. ALT texts are handwritten.<br>GenAI apologists get unfollowed/muted.<br>:heart_ace: <br>Toots self-destruct at six months<br>English/Spanish (and a bit of catalan)<br>Profile picture made by the excellent @sabrococo</p>",
+    "url": "https://todon.eu/@teknomagic",
+    "uri": "https://todon.eu/users/teknomagic",
+    "avatar": "https://files.mastodon.social/cache/accounts/avatars/113/374/109/692/232/886/original/845688d750bde2b8.jpg",
+    "avatar_static": "https://files.mastodon.social/cache/accounts/avatars/113/374/109/692/232/886/original/845688d750bde2b8.jpg",
+    "avatar_description": "",
+    "header": "https://files.mastodon.social/cache/accounts/headers/113/374/109/692/232/886/original/b2f74df39b1ae1c0.png",
+    "header_static": "https://files.mastodon.social/cache/accounts/headers/113/374/109/692/232/886/original/b2f74df39b1ae1c0.png",
+    "header_description": "",
+    "followers_count": 2138,
+    "following_count": 1058,
+    "statuses_count": 8367,
+    "last_status_at": "2026-12-28",
+    "hide_collections": false,
+    "show_media": true,
+    "show_media_replies": true,
+    "show_featured": true,
+    "feature_approval": {
+     "automatic": [
+      "disabled"
+     ],
+     "manual": [],
+     "current_user": "denied"
+    },
+    "emojis": [
+     {
+      "shortcode": "heart_ace",
+      "url": "https://files.mastodon.social/cache/custom_emojis/images/000/239/444/original/bff95291454a258b.png",
+      "static_url": "https://files.mastodon.social/cache/custom_emojis/images/000/239/444/static/bff95291454a258b.png",
+      "visible_in_picker": true
+     }
+    ],
+    "fields": [
+     {
+      "name": "Tumblr:",
+      "value": "tumblr.com/teknomagic",
+      "verified_at": null
+     },
+     {
+      "name": "Blog:",
+      "value": "<a href=\"https://teknomagic.bearblog.dev/\" rel=\"nofollow noopener\" translate=\"no\" target=\"_blank\"><span class=\"invisible\">https://</span><span class=\"\">teknomagic.bearblog.dev/</span><span class=\"invisible\"></span></a>",
+      "verified_at": null
+     }
+    ]
+   },
+   "media_attachments": [],
+   "mentions": [
+    {
+     "id": "13179",
+     "username": "Mastodon",
+     "url": "https://mastodon.social/@Mastodon",
+     "acct": "Mastodon"
+    },
+    {
+     "id": "115407191029206384",
+     "username": "villedeblois",
+     "url": "https://actu.blois.fr/@villedeblois",
+     "acct": "villedeblois@blois.fr"
+    }
+   ],
+   "tags": [],
+   "emojis": [],
+   "tagged_collections": [],
+   "quote": null,
+   "card": null,
+   "poll": null,
+   "quote_approval": {
+    "automatic": [],
+    "manual": [],
+    "current_user": "denied"
+   }
+  },
+  {
+   "id": "117826344030394673",
+   "created_at": "2026-12-21T21:08:48.000Z",
+   "in_reply_to_id": "117824890129817707",
+   "in_reply_to_account_id": "13179",
+   "sensitive": false,
+   "spoiler_text": "",
+   "visibility": "public",
+   "language": "en",
+   "uri": "https://infosec.exchange/users/kayo77/statuses/117826343986301231",
+   "url": "https://infosec.exchange/@kayo77/117826343986301231",
+   "replies_count": 2,
+   "reblogs_count": 0,
+   "favourites_count": 2,
+   "quotes_count": 0,
+   "edited_at": null,
+   "content": "<p><span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.social/@Mastodon\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>Mastodon</span></a></span> That’s cool, but—to play devil’s advocate—isn’t that what a website is for? It’s a bit like reinventing the wheel. <span class=\"h-card\" translate=\"no\"><a href=\"https://actu.blois.fr/@villedeblois\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>villedeblois</span></a></span></p>",
+   "reblog": null,
+   "account": {
+    "id": "115159265216558508",
+    "username": "kayo77",
+    "acct": "kayo77@infosec.exchange",
+    "display_name": "Marek idkfa 🌕",
+    "locked": false,
+    "bot": false,
+    "discoverable": true,
+    "indexable": true,
+    "group": false,
+    "created_at": "2025-09-06T00:00:00.000Z",
+    "note": "",
+    "url": "https://infosec.exchange/@kayo77",
+    "uri": "https://infosec.exchange/users/kayo77",
+    "avatar": "https://files.mastodon.social/cache/accounts/avatars/115/159/265/216/558/508/original/2b09da25b262bb00.webp",
+    "avatar_static": "https://files.mastodon.social/cache/accounts/avatars/115/159/265/216/558/508/original/2b09da25b262bb00.webp",
+    "avatar_description": "",
+    "header": "https://files.mastodon.social/cache/accounts/headers/115/159/265/216/558/508/original/6252ad95f37a40a5.jpg",
+    "header_static": "https://files.mastodon.social/cache/accounts/headers/115/159/265/216/558/508/original/6252ad95f37a40a5.jpg",
+    "header_description": "",
+    "followers_count": 133,
+    "following_count": 181,
+    "statuses_count": 272,
+    "last_status_at": "2026-12-27",
+    "hide_collections": false,
+    "show_media": true,
+    "show_media_replies": true,
+    "show_featured": true,
+    "feature_approval": {
+     "automatic": [
+      "public"
+     ],
+     "manual": [],
+     "current_user": "denied"
+    },
+    "emojis": [],
+    "fields": []
+   },
+   "media_attachments": [],
+   "mentions": [
+    {
+     "id": "13179",
+     "username": "Mastodon",
+     "url": "https://mastodon.social/@Mastodon",
+     "acct": "Mastodon"
+    },
+    {
+     "id": "115407191029206384",
+     "username": "villedeblois",
+     "url": "https://actu.blois.fr/@villedeblois",
+     "acct": "villedeblois@blois.fr"
+    }
+   ],
+   "tags": [],
+   "emojis": [],
+   "tagged_collections": [],
+   "quote": null,
+   "card": null,
+   "poll": null,
+   "quote_approval": {
+    "automatic": [
+     "public"
+    ],
+    "manual": [],
+    "current_user": "denied"
+   }
+  },
+  {
+   "id": "117826443024591427",
+   "created_at": "2026-12-21T21:34:00.112Z",
+   "in_reply_to_id": "117826344030394673",
+   "in_reply_to_account_id": "115159265216558508",
+   "sensitive": false,
+   "spoiler_text": "",
+   "visibility": "public",
+   "language": "en",
+   "uri": "https://mastodon.social/users/benroyce/statuses/117826443024591427",
+   "url": "https://mastodon.social/@benroyce/117826443024591427",
+   "replies_count": 1,
+   "reblogs_count": 0,
+   "favourites_count": 0,
+   "quotes_count": 0,
+   "edited_at": null,
+   "content": "<p><span class=\"h-card\" translate=\"no\"><a href=\"https://infosec.exchange/@kayo77\" class=\"u-url mention\">@<span>kayo77</span></a></span> <span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.social/@Mastodon\" class=\"u-url mention\">@<span>Mastodon</span></a></span> <span class=\"h-card\" translate=\"no\"><a href=\"https://actu.blois.fr/@villedeblois\" class=\"u-url mention\">@<span>villedeblois</span></a></span> </p><p>you could also say &quot;isn&#39;t that what email is for?&quot; in the case of notifications from social media</p><p>but of course, tech marches on</p><p>we&#39;re past websites and email at this point</p>",
+   "reblog": null,
+   "account": {
+    "id": "109999119965425489",
+    "username": "benroyce",
+    "acct": "benroyce",
+    "display_name": "⏩︎VOTE⏪︎ ᶜʸⁿⁱᶜⁱˢᵐ⁼ᵃᶜᶜᵉᵖᵗᵃⁿᶜᵉ (Ben Royce)",
+    "locked": false,
+    "bot": false,
+    "discoverable": true,
+    "indexable": true,
+    "group": false,
+    "created_at": "2023-03-10T00:00:00.000Z",
+    "note": "<p>𝕥𝕙𝕖 𝕥𝕪𝕘𝕖𝕣𝕤 𝕠𝕗 𝕨𝕣𝕒𝕥𝕙 𝕒𝕣𝕖 𝕨𝕚𝕤𝕖𝕣 𝕥𝕙𝕒𝕟 𝕥𝕙𝕖 𝕙𝕠𝕣𝕤𝕖𝕤 𝕠𝕗 𝕚𝕟𝕤𝕥𝕣𝕦𝕔𝕥𝕚𝕠𝕟</p><p>i am a hothead and a loudmouth</p><p>ᵃⁿʸ ᵒᵗʰᵉʳ &quot;ᴮᵉⁿ ᴿᵒʸᶜᵉ&quot; ʸᵒᵘ ˢᵉᵉ ᵒⁿ ᵗʰᵉ ᶠᵉᵈⁱᵛᵉʳˢᵉ ᵒʳ ᵒᵗʰᵉʳ ᵖˡᵃᵗᶠᵒʳᵐˢ ⁱˢ ⁿᵒᵗ ᵐᵉ⁻ ⁱᵗ ⁱˢ ᵉⁱᵗʰᵉʳ ᵃ ᶠᵃᵏᵉ ᵒʳ ᵃ ᵈⁱᶠᶠᵉʳᵉⁿᵗ ᵖᵉʳˢᵒⁿ ᵃˢ ᵗʰⁱˢ ⁱˢ ᵗʰᵉ ᵒⁿˡʸ ˢᵒᶜⁱᵃˡ ᵐᵉᵈⁱᵃ ᵃᶜᶜᵒᵘⁿᵗ ⁱ ʰᵃᵛᵉ</p><p>i live near <a href=\"https://mastodon.social/tags/RochesterNY\" class=\"mention hashtag\" rel=\"tag\">#<span>RochesterNY</span></a> <a href=\"https://mastodon.social/tags/Rochester\" class=\"mention hashtag\" rel=\"tag\">#<span>Rochester</span></a> <a href=\"https://mastodon.social/tags/NewYork\" class=\"mention hashtag\" rel=\"tag\">#<span>NewYork</span></a> <a href=\"https://mastodon.social/tags/NY\" class=\"mention hashtag\" rel=\"tag\">#<span>NY</span></a> <a href=\"https://mastodon.social/tags/FingerLakes\" class=\"mention hashtag\" rel=\"tag\">#<span>FingerLakes</span></a> <a href=\"https://mastodon.social/tags/WesternNY\" class=\"mention hashtag\" rel=\"tag\">#<span>WesternNY</span></a> <a href=\"https://mastodon.social/tags/Ganondagan\" class=\"mention hashtag\" rel=\"tag\">#<span>Ganondagan</span></a></p>",
+    "url": "https://mastodon.social/@benroyce",
+    "uri": "https://mastodon.social/users/benroyce",
+    "avatar": "https://files.mastodon.social/accounts/avatars/109/999/119/965/425/489/original/0ac00ac2dda1354b.png",
+    "avatar_static": "https://files.mastodon.social/accounts/avatars/109/999/119/965/425/489/original/0ac00ac2dda1354b.png",
+    "avatar_description": "ben royce with a groovy outer space background",
+    "header": "https://files.mastodon.social/accounts/headers/109/999/119/965/425/489/original/e8de28d1c5401c05.png",
+    "header_static": "https://files.mastodon.social/accounts/headers/109/999/119/965/425/489/original/e8de28d1c5401c05.png",
+    "header_description": "ely, harriet, john, susan, frederick, emma",
+    "followers_count": 7262,
+    "following_count": 3889,
+    "statuses_count": 73101,
+    "last_status_at": "2026-12-28",
+    "hide_collections": false,
+    "show_media": true,
+    "show_media_replies": true,
+    "show_featured": true,
+    "noindex": false,
+    "feature_approval": {
+     "automatic": [
+      "public"
+     ],
+     "manual": [],
+     "current_user": "denied"
+    },
+    "emojis": [],
+    "roles": [],
+    "fields": [
+     {
+      "name": "block Bluesky",
+      "value": "<a href=\"https://mastodon.social/tags/NoBridge\" class=\"mention hashtag\" rel=\"tag\">#<span>NoBridge</span></a> <a href=\"https://mastodon.social/tags/BlockBluesky\" class=\"mention hashtag\" rel=\"tag\">#<span>BlockBluesky</span></a> <a href=\"https://mastodon.social/tags/NoBluesky\" class=\"mention hashtag\" rel=\"tag\">#<span>NoBluesky</span></a>",
+      "verified_at": null
+     },
+     {
+      "name": "block Threads",
+      "value": "<a href=\"https://mastodon.social/tags/Fedipact\" class=\"mention hashtag\" rel=\"tag\">#<span>Fedipact</span></a> <a href=\"https://mastodon.social/tags/BlockThreads\" class=\"mention hashtag\" rel=\"tag\">#<span>BlockThreads</span></a> <a href=\"https://mastodon.social/tags/NoThreads\" class=\"mention hashtag\" rel=\"tag\">#<span>NoThreads</span></a>",
+      "verified_at": null
+     },
+     {
+      "name": "👇·····👇",
+      "value": "<a href=\"https://mastodon.social/tags/NoAI\" class=\"mention hashtag\" rel=\"tag\">#<span>NoAI</span></a> <a href=\"https://mastodon.social/tags/NoCrypto\" class=\"mention hashtag\" rel=\"tag\">#<span>NoCrypto</span></a>",
+      "verified_at": null
+     },
+     {
+      "name": "Github",
+      "value": "<a href=\"https://accretionist.github.io\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"\">accretionist.github.io</span><span class=\"invisible\"></span></a>",
+      "verified_at": "2025-02-16T20:55:13.727+00:00"
+     }
+    ]
+   },
+   "media_attachments": [],
+   "mentions": [
+    {
+     "id": "115159265216558508",
+     "username": "kayo77",
+     "url": "https://infosec.exchange/@kayo77",
+     "acct": "kayo77@infosec.exchange"
+    },
+    {
+     "id": "13179",
+     "username": "Mastodon",
+     "url": "https://mastodon.social/@Mastodon",
+     "acct": "Mastodon"
+    },
+    {
+     "id": "115407191029206384",
+     "username": "villedeblois",
+     "url": "https://actu.blois.fr/@villedeblois",
+     "acct": "villedeblois@blois.fr"
+    }
+   ],
+   "tags": [],
+   "emojis": [],
+   "tagged_collections": [],
+   "quote": null,
+   "card": null,
+   "poll": null,
+   "quote_approval": {
+    "automatic": [
+     "public"
+    ],
+    "manual": [],
+    "current_user": "denied"
+   }
+  },
+  {
+   "id": "117853007109365681",
+   "created_at": "2026-12-26T14:09:35.877Z",
+   "in_reply_to_id": "117849237875504598",
+   "in_reply_to_account_id": "112322934362908502",
+   "sensitive": false,
+   "spoiler_text": "",
+   "visibility": "unlisted",
+   "language": "en",
+   "uri": "https://mastodon.social/users/benroyce/statuses/117853007109365681",
+   "url": "https://mastodon.social/@benroyce/117853007109365681",
+   "replies_count": 0,
+   "reblogs_count": 0,
+   "favourites_count": 0,
+   "quotes_count": 0,
+   "edited_at": null,
+   "content": "<p><span class=\"h-card\" translate=\"no\"><a href=\"https://noc.social/@light\" class=\"u-url mention\">@<span>light</span></a></span> <span class=\"h-card\" translate=\"no\"><a href=\"https://infosec.exchange/@kayo77\" class=\"u-url mention\">@<span>kayo77</span></a></span> <span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.social/@Mastodon\" class=\"u-url mention\">@<span>Mastodon</span></a></span> <span class=\"h-card\" translate=\"no\"><a href=\"https://actu.blois.fr/@villedeblois\" class=\"u-url mention\">@<span>villedeblois</span></a></span> </p><p>of course</p><p>and also, sometimes new is better</p>",
+   "reblog": null,
+   "account": {
+    "id": "109999119965425489",
+    "username": "benroyce",
+    "acct": "benroyce",
+    "display_name": "⏩︎VOTE⏪︎ ᶜʸⁿⁱᶜⁱˢᵐ⁼ᵃᶜᶜᵉᵖᵗᵃⁿᶜᵉ (Ben Royce)",
+    "locked": false,
+    "bot": false,
+    "discoverable": true,
+    "indexable": true,
+    "group": false,
+    "created_at": "2023-03-10T00:00:00.000Z",
+    "note": "<p>𝕥𝕙𝕖 𝕥𝕪𝕘𝕖𝕣𝕤 𝕠𝕗 𝕨𝕣𝕒𝕥𝕙 𝕒𝕣𝕖 𝕨𝕚𝕤𝕖𝕣 𝕥𝕙𝕒𝕟 𝕥𝕙𝕖 𝕙𝕠𝕣𝕤𝕖𝕤 𝕠𝕗 𝕚𝕟𝕤𝕥𝕣𝕦𝕔𝕥𝕚𝕠𝕟</p><p>i am a hothead and a loudmouth</p><p>ᵃⁿʸ ᵒᵗʰᵉʳ &quot;ᴮᵉⁿ ᴿᵒʸᶜᵉ&quot; ʸᵒᵘ ˢᵉᵉ ᵒⁿ ᵗʰᵉ ᶠᵉᵈⁱᵛᵉʳˢᵉ ᵒʳ ᵒᵗʰᵉʳ ᵖˡᵃᵗᶠᵒʳᵐˢ ⁱˢ ⁿᵒᵗ ᵐᵉ⁻ ⁱᵗ ⁱˢ ᵉⁱᵗʰᵉʳ ᵃ ᶠᵃᵏᵉ ᵒʳ ᵃ ᵈⁱᶠᶠᵉʳᵉⁿᵗ ᵖᵉʳˢᵒⁿ ᵃˢ ᵗʰⁱˢ ⁱˢ ᵗʰᵉ ᵒⁿˡʸ ˢᵒᶜⁱᵃˡ ᵐᵉᵈⁱᵃ ᵃᶜᶜᵒᵘⁿᵗ ⁱ ʰᵃᵛᵉ</p><p>i live near <a href=\"https://mastodon.social/tags/RochesterNY\" class=\"mention hashtag\" rel=\"tag\">#<span>RochesterNY</span></a> <a href=\"https://mastodon.social/tags/Rochester\" class=\"mention hashtag\" rel=\"tag\">#<span>Rochester</span></a> <a href=\"https://mastodon.social/tags/NewYork\" class=\"mention hashtag\" rel=\"tag\">#<span>NewYork</span></a> <a href=\"https://mastodon.social/tags/NY\" class=\"mention hashtag\" rel=\"tag\">#<span>NY</span></a> <a href=\"https://mastodon.social/tags/FingerLakes\" class=\"mention hashtag\" rel=\"tag\">#<span>FingerLakes</span></a> <a href=\"https://mastodon.social/tags/WesternNY\" class=\"mention hashtag\" rel=\"tag\">#<span>WesternNY</span></a> <a href=\"https://mastodon.social/tags/Ganondagan\" class=\"mention hashtag\" rel=\"tag\">#<span>Ganondagan</span></a></p>",
+    "url": "https://mastodon.social/@benroyce",
+    "uri": "https://mastodon.social/users/benroyce",
+    "avatar": "https://files.mastodon.social/accounts/avatars/109/999/119/965/425/489/original/0ac00ac2dda1354b.png",
+    "avatar_static": "https://files.mastodon.social/accounts/avatars/109/999/119/965/425/489/original/0ac00ac2dda1354b.png",
+    "avatar_description": "ben royce with a groovy outer space background",
+    "header": "https://files.mastodon.social/accounts/headers/109/999/119/965/425/489/original/e8de28d1c5401c05.png",
+    "header_static": "https://files.mastodon.social/accounts/headers/109/999/119/965/425/489/original/e8de28d1c5401c05.png",
+    "header_description": "ely, harriet, john, susan, frederick, emma",
+    "followers_count": 7262,
+    "following_count": 3889,
+    "statuses_count": 73101,
+    "last_status_at": "2026-12-28",
+    "hide_collections": false,
+    "show_media": true,
+    "show_media_replies": true,
+    "show_featured": true,
+    "noindex": false,
+    "feature_approval": {
+     "automatic": [
+      "public"
+     ],
+     "manual": [],
+     "current_user": "denied"
+    },
+    "emojis": [],
+    "roles": [],
+    "fields": [
+     {
+      "name": "block Bluesky",
+      "value": "<a href=\"https://mastodon.social/tags/NoBridge\" class=\"mention hashtag\" rel=\"tag\">#<span>NoBridge</span></a> <a href=\"https://mastodon.social/tags/BlockBluesky\" class=\"mention hashtag\" rel=\"tag\">#<span>BlockBluesky</span></a> <a href=\"https://mastodon.social/tags/NoBluesky\" class=\"mention hashtag\" rel=\"tag\">#<span>NoBluesky</span></a>",
+      "verified_at": null
+     },
+     {
+      "name": "block Threads",
+      "value": "<a href=\"https://mastodon.social/tags/Fedipact\" class=\"mention hashtag\" rel=\"tag\">#<span>Fedipact</span></a> <a href=\"https://mastodon.social/tags/BlockThreads\" class=\"mention hashtag\" rel=\"tag\">#<span>BlockThreads</span></a> <a href=\"https://mastodon.social/tags/NoThreads\" class=\"mention hashtag\" rel=\"tag\">#<span>NoThreads</span></a>",
+      "verified_at": null
+     },
+     {
+      "name": "👇·····👇",
+      "value": "<a href=\"https://mastodon.social/tags/NoAI\" class=\"mention hashtag\" rel=\"tag\">#<span>NoAI</span></a> <a href=\"https://mastodon.social/tags/NoCrypto\" class=\"mention hashtag\" rel=\"tag\">#<span>NoCrypto</span></a>",
+      "verified_at": null
+     },
+     {
+      "name": "Github",
+      "value": "<a href=\"https://accretionist.github.io\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"\">accretionist.github.io</span><span class=\"invisible\"></span></a>",
+      "verified_at": "2025-02-16T20:55:13.727+00:00"
+     }
+    ]
+   },
+   "media_attachments": [],
+   "mentions": [
+    {
+     "id": "112322934362908502",
+     "username": "light",
+     "url": "https://noc.social/@light",
+     "acct": "light@noc.social"
+    },
+    {
+     "id": "115159265216558508",
+     "username": "kayo77",
+     "url": "https://infosec.exchange/@kayo77",
+     "acct": "kayo77@infosec.exchange"
+    },
+    {
+     "id": "13179",
+     "username": "Mastodon",
+     "url": "https://mastodon.social/@Mastodon",
+     "acct": "Mastodon"
+    },
+    {
+     "id": "115407191029206384",
+     "username": "villedeblois",
+     "url": "https://actu.blois.fr/@villedeblois",
+     "acct": "villedeblois@blois.fr"
+    }
+   ],
+   "tags": [],
+   "emojis": [],
+   "tagged_collections": [],
+   "quote": null,
+   "card": null,
+   "poll": null,
+   "quote_approval": {
+    "automatic": [
+     "public"
+    ],
+    "manual": [],
+    "current_user": "denied"
+   }
+  },
+  {
+   "id": "117826503674006398",
+   "created_at": "2026-12-21T21:49:24.000Z",
+   "in_reply_to_id": "117826344030394673",
+   "in_reply_to_account_id": "115159265216558508",
+   "sensitive": false,
+   "spoiler_text": "",
+   "visibility": "public",
+   "language": "fr",
+   "uri": "https://actu.blois.fr/users/villedeblois/statuses/117826503615981222",
+   "url": "https://actu.blois.fr/@villedeblois/117826503615981222",
+   "replies_count": 2,
+   "reblogs_count": 2,
+   "favourites_count": 9,
+   "quotes_count": 0,
+   "edited_at": null,
+   "content": "<p><span class=\"h-card\" translate=\"no\"><a href=\"https://infosec.exchange/@kayo77\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>kayo77</span></a></span> Websites, email,&nbsp;Mastodon (and&nbsp;more) can complement each other. For instance, we&nbsp;plan to&nbsp;have replies to our Mastodon posts imported on our website, with other comments there, to&nbsp;broaden the&nbsp;conversation.</p><p>We also do have a&nbsp;newsletter and plan to enable the&nbsp;Mastodon 4.6 email notifications feature on our instance soon as&nbsp;well.</p><p>All that for one goal: to&nbsp;reach everyone where they are, with great, open tools.&nbsp;👋<br>cc <span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.social/@benroyce\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>benroyce</span></a></span> <span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.social/@Mastodon\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>Mastodon</span></a></span></p>",
+   "reblog": null,
+   "account": {
+    "id": "115407191029206384",
+    "username": "villedeblois",
+    "acct": "villedeblois@blois.fr",
+    "display_name": "Ville de Blois",
+    "locked": false,
+    "bot": false,
+    "discoverable": true,
+    "indexable": true,
+    "group": false,
+    "created_at": "2020-03-04T00:00:00.000Z",
+    "note": "<p>Instantanés sur Blois, cité à taille humaine au cœur du patrimoine naturel et culturel du <a href=\"https://actu.blois.fr/tags/ValDeLoire\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>ValDeLoire</span></a> — Marquez vos messages avec <a href=\"https://actu.blois.fr/tags/Blois\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>Blois</span></a> !</p>",
+    "url": "https://actu.blois.fr/@villedeblois",
+    "uri": "https://actu.blois.fr/users/villedeblois",
+    "avatar": "https://files.mastodon.social/cache/accounts/avatars/115/407/191/029/206/384/original/9bd57fae8b0717ae.png",
+    "avatar_static": "https://files.mastodon.social/cache/accounts/avatars/115/407/191/029/206/384/original/9bd57fae8b0717ae.png",
+    "avatar_description": "",
+    "header": "https://files.mastodon.social/cache/accounts/headers/115/407/191/029/206/384/original/9f6ec2abc781b296.jpg",
+    "header_static": "https://files.mastodon.social/cache/accounts/headers/115/407/191/029/206/384/original/9f6ec2abc781b296.jpg",
+    "header_description": "",
+    "followers_count": 830,
+    "following_count": 123,
+    "statuses_count": 1142,
+    "last_status_at": "2026-12-28",
+    "hide_collections": false,
+    "show_media": true,
+    "show_media_replies": true,
+    "show_featured": true,
+    "feature_approval": {
+     "automatic": [
+      "public"
+     ],
+     "manual": [],
+     "current_user": "denied"
+    },
+    "emojis": [],
+    "fields": [
+     {
+      "name": "Site web",
+      "value": "<a href=\"https://www.blois.fr\" target=\"_blank\" rel=\"nofollow noopener\" translate=\"no\"><span class=\"invisible\">https://www.</span><span class=\"\">blois.fr</span><span class=\"invisible\"></span></a>",
+      "verified_at": "2026-12-28T13:55:55.383+00:00"
+     }
+    ]
+   },
+   "media_attachments": [],
+   "mentions": [
+    {
+     "id": "115159265216558508",
+     "username": "kayo77",
+     "url": "https://infosec.exchange/@kayo77",
+     "acct": "kayo77@infosec.exchange"
+    },
+    {
+     "id": "109999119965425489",
+     "username": "benroyce",
+     "url": "https://mastodon.social/@benroyce",
+     "acct": "benroyce"
+    },
+    {
+     "id": "13179",
+     "username": "Mastodon",
+     "url": "https://mastodon.social/@Mastodon",
+     "acct": "Mastodon"
+    }
+   ],
+   "tags": [],
+   "emojis": [],
+   "tagged_collections": [],
+   "quote": null,
+   "card": null,
+   "poll": null,
+   "quote_approval": {
+    "automatic": [
+     "public"
+    ],
+    "manual": [],
+    "current_user": "denied"
+   }
+  },
+  {
+   "id": "117826510523987565",
+   "created_at": "2026-12-21T21:51:10.097Z",
+   "in_reply_to_id": "117826503674006398",
+   "in_reply_to_account_id": "115407191029206384",
+   "sensitive": false,
+   "spoiler_text": "",
+   "visibility": "public",
+   "language": "fr",
+   "uri": "https://mastodon.social/users/benroyce/statuses/117826510523987565",
+   "url": "https://mastodon.social/@benroyce/117826510523987565",
+   "replies_count": 0,
+   "reblogs_count": 0,
+   "favourites_count": 1,
+   "quotes_count": 0,
+   "edited_at": null,
+   "content": "<p><span class=\"h-card\" translate=\"no\"><a href=\"https://actu.blois.fr/@villedeblois\" class=\"u-url mention\">@<span>villedeblois</span></a></span> <span class=\"h-card\" translate=\"no\"><a href=\"https://infosec.exchange/@kayo77\" class=\"u-url mention\">@<span>kayo77</span></a></span> <span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.social/@Mastodon\" class=\"u-url mention\">@<span>Mastodon</span></a></span> </p><p>😁 </p><p>👏👏👏</p>",
+   "reblog": null,
+   "account": {
+    "id": "109999119965425489",
+    "username": "benroyce",
+    "acct": "benroyce",
+    "display_name": "⏩︎VOTE⏪︎ ᶜʸⁿⁱᶜⁱˢᵐ⁼ᵃᶜᶜᵉᵖᵗᵃⁿᶜᵉ (Ben Royce)",
+    "locked": false,
+    "bot": false,
+    "discoverable": true,
+    "indexable": true,
+    "group": false,
+    "created_at": "2023-03-10T00:00:00.000Z",
+    "note": "<p>𝕥𝕙𝕖 𝕥𝕪𝕘𝕖𝕣𝕤 𝕠𝕗 𝕨𝕣𝕒𝕥𝕙 𝕒𝕣𝕖 𝕨𝕚𝕤𝕖𝕣 𝕥𝕙𝕒𝕟 𝕥𝕙𝕖 𝕙𝕠𝕣𝕤𝕖𝕤 𝕠𝕗 𝕚𝕟𝕤𝕥𝕣𝕦𝕔𝕥𝕚𝕠𝕟</p><p>i am a hothead and a loudmouth</p><p>ᵃⁿʸ ᵒᵗʰᵉʳ &quot;ᴮᵉⁿ ᴿᵒʸᶜᵉ&quot; ʸᵒᵘ ˢᵉᵉ ᵒⁿ ᵗʰᵉ ᶠᵉᵈⁱᵛᵉʳˢᵉ ᵒʳ ᵒᵗʰᵉʳ ᵖˡᵃᵗᶠᵒʳᵐˢ ⁱˢ ⁿᵒᵗ ᵐᵉ⁻ ⁱᵗ ⁱˢ ᵉⁱᵗʰᵉʳ ᵃ ᶠᵃᵏᵉ ᵒʳ ᵃ ᵈⁱᶠᶠᵉʳᵉⁿᵗ ᵖᵉʳˢᵒⁿ ᵃˢ ᵗʰⁱˢ ⁱˢ ᵗʰᵉ ᵒⁿˡʸ ˢᵒᶜⁱᵃˡ ᵐᵉᵈⁱᵃ ᵃᶜᶜᵒᵘⁿᵗ ⁱ ʰᵃᵛᵉ</p><p>i live near <a href=\"https://mastodon.social/tags/RochesterNY\" class=\"mention hashtag\" rel=\"tag\">#<span>RochesterNY</span></a> <a href=\"https://mastodon.social/tags/Rochester\" class=\"mention hashtag\" rel=\"tag\">#<span>Rochester</span></a> <a href=\"https://mastodon.social/tags/NewYork\" class=\"mention hashtag\" rel=\"tag\">#<span>NewYork</span></a> <a href=\"https://mastodon.social/tags/NY\" class=\"mention hashtag\" rel=\"tag\">#<span>NY</span></a> <a href=\"https://mastodon.social/tags/FingerLakes\" class=\"mention hashtag\" rel=\"tag\">#<span>FingerLakes</span></a> <a href=\"https://mastodon.social/tags/WesternNY\" class=\"mention hashtag\" rel=\"tag\">#<span>WesternNY</span></a> <a href=\"https://mastodon.social/tags/Ganondagan\" class=\"mention hashtag\" rel=\"tag\">#<span>Ganondagan</span></a></p>",
+    "url": "https://mastodon.social/@benroyce",
+    "uri": "https://mastodon.social/users/benroyce",
+    "avatar": "https://files.mastodon.social/accounts/avatars/109/999/119/965/425/489/original/0ac00ac2dda1354b.png",
+    "avatar_static": "https://files.mastodon.social/accounts/avatars/109/999/119/965/425/489/original/0ac00ac2dda1354b.png",
+    "avatar_description": "ben royce with a groovy outer space background",
+    "header": "https://files.mastodon.social/accounts/headers/109/999/119/965/425/489/original/e8de28d1c5401c05.png",
+    "header_static": "https://files.mastodon.social/accounts/headers/109/999/119/965/425/489/original/e8de28d1c5401c05.png",
+    "header_description": "ely, harriet, john, susan, frederick, emma",
+    "followers_count": 7262,
+    "following_count": 3889,
+    "statuses_count": 73101,
+    "last_status_at": "2026-12-28",
+    "hide_collections": false,
+    "show_media": true,
+    "show_media_replies": true,
+    "show_featured": true,
+    "noindex": false,
+    "feature_approval": {
+     "automatic": [
+      "public"
+     ],
+     "manual": [],
+     "current_user": "denied"
+    },
+    "emojis": [],
+    "roles": [],
+    "fields": [
+     {
+      "name": "block Bluesky",
+      "value": "<a href=\"https://mastodon.social/tags/NoBridge\" class=\"mention hashtag\" rel=\"tag\">#<span>NoBridge</span></a> <a href=\"https://mastodon.social/tags/BlockBluesky\" class=\"mention hashtag\" rel=\"tag\">#<span>BlockBluesky</span></a> <a href=\"https://mastodon.social/tags/NoBluesky\" class=\"mention hashtag\" rel=\"tag\">#<span>NoBluesky</span></a>",
+      "verified_at": null
+     },
+     {
+      "name": "block Threads",
+      "value": "<a href=\"https://mastodon.social/tags/Fedipact\" class=\"mention hashtag\" rel=\"tag\">#<span>Fedipact</span></a> <a href=\"https://mastodon.social/tags/BlockThreads\" class=\"mention hashtag\" rel=\"tag\">#<span>BlockThreads</span></a> <a href=\"https://mastodon.social/tags/NoThreads\" class=\"mention hashtag\" rel=\"tag\">#<span>NoThreads</span></a>",
+      "verified_at": null
+     },
+     {
+      "name": "👇·····👇",
+      "value": "<a href=\"https://mastodon.social/tags/NoAI\" class=\"mention hashtag\" rel=\"tag\">#<span>NoAI</span></a> <a href=\"https://mastodon.social/tags/NoCrypto\" class=\"mention hashtag\" rel=\"tag\">#<span>NoCrypto</span></a>",
+      "verified_at": null
+     },
+     {
+      "name": "Github",
+      "value": "<a href=\"https://accretionist.github.io\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"\">accretionist.github.io</span><span class=\"invisible\"></span></a>",
+      "verified_at": "2025-02-16T20:55:13.727+00:00"
+     }
+    ]
+   },
+   "media_attachments": [],
+   "mentions": [
+    {
+     "id": "115407191029206384",
+     "username": "villedeblois",
+     "url": "https://actu.blois.fr/@villedeblois",
+     "acct": "villedeblois@blois.fr"
+    },
+    {
+     "id": "115159265216558508",
+     "username": "kayo77",
+     "url": "https://infosec.exchange/@kayo77",
+     "acct": "kayo77@infosec.exchange"
+    },
+    {
+     "id": "13179",
+     "username": "Mastodon",
+     "url": "https://mastodon.social/@Mastodon",
+     "acct": "Mastodon"
+    }
+   ],
+   "tags": [],
+   "emojis": [],
+   "tagged_collections": [],
+   "quote": null,
+   "card": null,
+   "poll": null,
+   "quote_approval": {
+    "automatic": [
+     "public"
+    ],
+    "manual": [],
+    "current_user": "denied"
+   }
+  },
+  {
+   "id": "117826524018163659",
+   "created_at": "2026-12-21T21:54:35.000Z",
+   "in_reply_to_id": "117826503674006398",
+   "in_reply_to_account_id": "115407191029206384",
+   "sensitive": false,
+   "spoiler_text": "",
+   "visibility": "public",
+   "language": "pl",
+   "uri": "https://infosec.exchange/users/kayo77/statuses/117826523996255929",
+   "url": "https://infosec.exchange/@kayo77/117826523996255929",
+   "replies_count": 1,
+   "reblogs_count": 0,
+   "favourites_count": 1,
+   "quotes_count": 0,
+   "edited_at": null,
+   "content": "<p><span class=\"h-card\" translate=\"no\"><a href=\"https://actu.blois.fr/@villedeblois\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>villedeblois</span></a></span> comment section was in XX century websites... <span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.social/@benroyce\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>benroyce</span></a></span> <span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.social/@Mastodon\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>Mastodon</span></a></span></p>",
+   "reblog": null,
+   "account": {
+    "id": "115159265216558508",
+    "username": "kayo77",
+    "acct": "kayo77@infosec.exchange",
+    "display_name": "Marek idkfa 🌕",
+    "locked": false,
+    "bot": false,
+    "discoverable": true,
+    "indexable": true,
+    "group": false,
+    "created_at": "2025-09-06T00:00:00.000Z",
+    "note": "",
+    "url": "https://infosec.exchange/@kayo77",
+    "uri": "https://infosec.exchange/users/kayo77",
+    "avatar": "https://files.mastodon.social/cache/accounts/avatars/115/159/265/216/558/508/original/2b09da25b262bb00.webp",
+    "avatar_static": "https://files.mastodon.social/cache/accounts/avatars/115/159/265/216/558/508/original/2b09da25b262bb00.webp",
+    "avatar_description": "",
+    "header": "https://files.mastodon.social/cache/accounts/headers/115/159/265/216/558/508/original/6252ad95f37a40a5.jpg",
+    "header_static": "https://files.mastodon.social/cache/accounts/headers/115/159/265/216/558/508/original/6252ad95f37a40a5.jpg",
+    "header_description": "",
+    "followers_count": 133,
+    "following_count": 181,
+    "statuses_count": 272,
+    "last_status_at": "2026-12-27",
+    "hide_collections": false,
+    "show_media": true,
+    "show_media_replies": true,
+    "show_featured": true,
+    "feature_approval": {
+     "automatic": [
+      "public"
+     ],
+     "manual": [],
+     "current_user": "denied"
+    },
+    "emojis": [],
+    "fields": []
+   },
+   "media_attachments": [],
+   "mentions": [
+    {
+     "id": "115407191029206384",
+     "username": "villedeblois",
+     "url": "https://actu.blois.fr/@villedeblois",
+     "acct": "villedeblois@blois.fr"
+    },
+    {
+     "id": "109999119965425489",
+     "username": "benroyce",
+     "url": "https://mastodon.social/@benroyce",
+     "acct": "benroyce"
+    },
+    {
+     "id": "13179",
+     "username": "Mastodon",
+     "url": "https://mastodon.social/@Mastodon",
+     "acct": "Mastodon"
+    }
+   ],
+   "tags": [],
+   "emojis": [],
+   "tagged_collections": [],
+   "quote": null,
+   "card": null,
+   "poll": null,
+   "quote_approval": {
+    "automatic": [
+     "public"
+    ],
+    "manual": [],
+    "current_user": "denied"
+   }
+  },
+  {
+   "id": "117826542442366279",
+   "created_at": "2026-12-21T21:59:16.000Z",
+   "in_reply_to_id": "117826524018163659",
+   "in_reply_to_account_id": "115159265216558508",
+   "sensitive": false,
+   "spoiler_text": "",
+   "visibility": "unlisted",
+   "language": "en",
+   "uri": "https://actu.blois.fr/users/villedeblois/statuses/117826542413695766",
+   "url": "https://actu.blois.fr/@villedeblois/117826542413695766",
+   "replies_count": 2,
+   "reblogs_count": 4,
+   "favourites_count": 13,
+   "quotes_count": 0,
+   "edited_at": null,
+   "content": "<p><span class=\"h-card\" translate=\"no\"><a href=\"https://infosec.exchange/@kayo77\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>kayo77</span></a></span> True, but why? Big, closed, commercial, hidden-algoritmics-driven social platforms have taken a quasi-monopolistic hold on the public conversation.</p><p>That’s not right. We want to change that.</p><p>An open conversation platform like Mastodon is a great place to start!</p><p><span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.social/@benroyce\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>benroyce</span></a></span> <span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.social/@Mastodon\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>Mastodon</span></a></span></p>",
+   "reblog": null,
+   "account": {
+    "id": "115407191029206384",
+    "username": "villedeblois",
+    "acct": "villedeblois@blois.fr",
+    "display_name": "Ville de Blois",
+    "locked": false,
+    "bot": false,
+    "discoverable": true,
+    "indexable": true,
+    "group": false,
+    "created_at": "2020-03-04T00:00:00.000Z",
+    "note": "<p>Instantanés sur Blois, cité à taille humaine au cœur du patrimoine naturel et culturel du <a href=\"https://actu.blois.fr/tags/ValDeLoire\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>ValDeLoire</span></a> — Marquez vos messages avec <a href=\"https://actu.blois.fr/tags/Blois\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>Blois</span></a> !</p>",
+    "url": "https://actu.blois.fr/@villedeblois",
+    "uri": "https://actu.blois.fr/users/villedeblois",
+    "avatar": "https://files.mastodon.social/cache/accounts/avatars/115/407/191/029/206/384/original/9bd57fae8b0717ae.png",
+    "avatar_static": "https://files.mastodon.social/cache/accounts/avatars/115/407/191/029/206/384/original/9bd57fae8b0717ae.png",
+    "avatar_description": "",
+    "header": "https://files.mastodon.social/cache/accounts/headers/115/407/191/029/206/384/original/9f6ec2abc781b296.jpg",
+    "header_static": "https://files.mastodon.social/cache/accounts/headers/115/407/191/029/206/384/original/9f6ec2abc781b296.jpg",
+    "header_description": "",
+    "followers_count": 830,
+    "following_count": 123,
+    "statuses_count": 1142,
+    "last_status_at": "2026-12-28",
+    "hide_collections": false,
+    "show_media": true,
+    "show_media_replies": true,
+    "show_featured": true,
+    "feature_approval": {
+     "automatic": [
+      "public"
+     ],
+     "manual": [],
+     "current_user": "denied"
+    },
+    "emojis": [],
+    "fields": [
+     {
+      "name": "Site web",
+      "value": "<a href=\"https://www.blois.fr\" target=\"_blank\" rel=\"nofollow noopener\" translate=\"no\"><span class=\"invisible\">https://www.</span><span class=\"\">blois.fr</span><span class=\"invisible\"></span></a>",
+      "verified_at": "2026-12-28T13:55:55.383+00:00"
+     }
+    ]
+   },
+   "media_attachments": [],
+   "mentions": [
+    {
+     "id": "115159265216558508",
+     "username": "kayo77",
+     "url": "https://infosec.exchange/@kayo77",
+     "acct": "kayo77@infosec.exchange"
+    },
+    {
+     "id": "109999119965425489",
+     "username": "benroyce",
+     "url": "https://mastodon.social/@benroyce",
+     "acct": "benroyce"
+    },
+    {
+     "id": "13179",
+     "username": "Mastodon",
+     "url": "https://mastodon.social/@Mastodon",
+     "acct": "Mastodon"
+    }
+   ],
+   "tags": [],
+   "emojis": [],
+   "tagged_collections": [],
+   "quote": null,
+   "card": null,
+   "poll": null,
+   "quote_approval": {
+    "automatic": [
+     "public"
+    ],
+    "manual": [],
+    "current_user": "denied"
+   }
+  },
+  {
+   "id": "117826557492589945",
+   "created_at": "2026-12-21T22:03:06.000Z",
+   "in_reply_to_id": "117826542442366279",
+   "in_reply_to_account_id": "115407191029206384",
+   "sensitive": false,
+   "spoiler_text": "",
+   "visibility": "unlisted",
+   "language": "en",
+   "uri": "https://infosec.exchange/users/kayo77/statuses/117826557456417417",
+   "url": "https://infosec.exchange/@kayo77/117826557456417417",
+   "replies_count": 2,
+   "reblogs_count": 0,
+   "favourites_count": 0,
+   "quotes_count": 0,
+   "edited_at": null,
+   "content": "<p><span class=\"h-card\" translate=\"no\"><a href=\"https://actu.blois.fr/@villedeblois\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>villedeblois</span></a></span> Hold ya horses! Im talking about comments under each article on website. You dont need algorithms, nor social media platforms <span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.social/@benroyce\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>benroyce</span></a></span> <span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.social/@Mastodon\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>Mastodon</span></a></span></p>",
+   "reblog": null,
+   "account": {
+    "id": "115159265216558508",
+    "username": "kayo77",
+    "acct": "kayo77@infosec.exchange",
+    "display_name": "Marek idkfa 🌕",
+    "locked": false,
+    "bot": false,
+    "discoverable": true,
+    "indexable": true,
+    "group": false,
+    "created_at": "2025-09-06T00:00:00.000Z",
+    "note": "",
+    "url": "https://infosec.exchange/@kayo77",
+    "uri": "https://infosec.exchange/users/kayo77",
+    "avatar": "https://files.mastodon.social/cache/accounts/avatars/115/159/265/216/558/508/original/2b09da25b262bb00.webp",
+    "avatar_static": "https://files.mastodon.social/cache/accounts/avatars/115/159/265/216/558/508/original/2b09da25b262bb00.webp",
+    "avatar_description": "",
+    "header": "https://files.mastodon.social/cache/accounts/headers/115/159/265/216/558/508/original/6252ad95f37a40a5.jpg",
+    "header_static": "https://files.mastodon.social/cache/accounts/headers/115/159/265/216/558/508/original/6252ad95f37a40a5.jpg",
+    "header_description": "",
+    "followers_count": 133,
+    "following_count": 181,
+    "statuses_count": 272,
+    "last_status_at": "2026-12-27",
+    "hide_collections": false,
+    "show_media": true,
+    "show_media_replies": true,
+    "show_featured": true,
+    "feature_approval": {
+     "automatic": [
+      "public"
+     ],
+     "manual": [],
+     "current_user": "denied"
+    },
+    "emojis": [],
+    "fields": []
+   },
+   "media_attachments": [],
+   "mentions": [
+    {
+     "id": "115407191029206384",
+     "username": "villedeblois",
+     "url": "https://actu.blois.fr/@villedeblois",
+     "acct": "villedeblois@blois.fr"
+    },
+    {
+     "id": "109999119965425489",
+     "username": "benroyce",
+     "url": "https://mastodon.social/@benroyce",
+     "acct": "benroyce"
+    },
+    {
+     "id": "13179",
+     "username": "Mastodon",
+     "url": "https://mastodon.social/@Mastodon",
+     "acct": "Mastodon"
+    }
+   ],
+   "tags": [],
+   "emojis": [],
+   "tagged_collections": [],
+   "quote": null,
+   "card": null,
+   "poll": null,
+   "quote_approval": {
+    "automatic": [
+     "public"
+    ],
+    "manual": [],
+    "current_user": "denied"
+   }
+  },
+  {
+   "id": "117826581560552101",
+   "created_at": "2026-12-21T22:09:14.001Z",
+   "in_reply_to_id": "117826557492589945",
+   "in_reply_to_account_id": "115159265216558508",
+   "sensitive": false,
+   "spoiler_text": "",
+   "visibility": "unlisted",
+   "language": "en",
+   "uri": "https://mastodon.social/users/benroyce/statuses/117826581560552101",
+   "url": "https://mastodon.social/@benroyce/117826581560552101",
+   "replies_count": 0,
+   "reblogs_count": 0,
+   "favourites_count": 5,
+   "quotes_count": 0,
+   "edited_at": null,
+   "content": "<p><span class=\"h-card\" translate=\"no\"><a href=\"https://infosec.exchange/@kayo77\" class=\"u-url mention\">@<span>kayo77</span></a></span> <span class=\"h-card\" translate=\"no\"><a href=\"https://actu.blois.fr/@villedeblois\" class=\"u-url mention\">@<span>villedeblois</span></a></span> <span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.social/@Mastodon\" class=\"u-url mention\">@<span>Mastodon</span></a></span> </p><p>we don&#39;t need to brush our teeth</p><p>we don&#39;t need to use computers</p><p>we don&#39;t need to engage with our municipalities</p><p>etc</p><p>but, obviously, the world is better if we do do these things</p>",
+   "reblog": null,
+   "account": {
+    "id": "109999119965425489",
+    "username": "benroyce",
+    "acct": "benroyce",
+    "display_name": "⏩︎VOTE⏪︎ ᶜʸⁿⁱᶜⁱˢᵐ⁼ᵃᶜᶜᵉᵖᵗᵃⁿᶜᵉ (Ben Royce)",
+    "locked": false,
+    "bot": false,
+    "discoverable": true,
+    "indexable": true,
+    "group": false,
+    "created_at": "2023-03-10T00:00:00.000Z",
+    "note": "<p>𝕥𝕙𝕖 𝕥𝕪𝕘𝕖𝕣𝕤 𝕠𝕗 𝕨𝕣𝕒𝕥𝕙 𝕒𝕣𝕖 𝕨𝕚𝕤𝕖𝕣 𝕥𝕙𝕒𝕟 𝕥𝕙𝕖 𝕙𝕠𝕣𝕤𝕖𝕤 𝕠𝕗 𝕚𝕟𝕤𝕥𝕣𝕦𝕔𝕥𝕚𝕠𝕟</p><p>i am a hothead and a loudmouth</p><p>ᵃⁿʸ ᵒᵗʰᵉʳ &quot;ᴮᵉⁿ ᴿᵒʸᶜᵉ&quot; ʸᵒᵘ ˢᵉᵉ ᵒⁿ ᵗʰᵉ ᶠᵉᵈⁱᵛᵉʳˢᵉ ᵒʳ ᵒᵗʰᵉʳ ᵖˡᵃᵗᶠᵒʳᵐˢ ⁱˢ ⁿᵒᵗ ᵐᵉ⁻ ⁱᵗ ⁱˢ ᵉⁱᵗʰᵉʳ ᵃ ᶠᵃᵏᵉ ᵒʳ ᵃ ᵈⁱᶠᶠᵉʳᵉⁿᵗ ᵖᵉʳˢᵒⁿ ᵃˢ ᵗʰⁱˢ ⁱˢ ᵗʰᵉ ᵒⁿˡʸ ˢᵒᶜⁱᵃˡ ᵐᵉᵈⁱᵃ ᵃᶜᶜᵒᵘⁿᵗ ⁱ ʰᵃᵛᵉ</p><p>i live near <a href=\"https://mastodon.social/tags/RochesterNY\" class=\"mention hashtag\" rel=\"tag\">#<span>RochesterNY</span></a> <a href=\"https://mastodon.social/tags/Rochester\" class=\"mention hashtag\" rel=\"tag\">#<span>Rochester</span></a> <a href=\"https://mastodon.social/tags/NewYork\" class=\"mention hashtag\" rel=\"tag\">#<span>NewYork</span></a> <a href=\"https://mastodon.social/tags/NY\" class=\"mention hashtag\" rel=\"tag\">#<span>NY</span></a> <a href=\"https://mastodon.social/tags/FingerLakes\" class=\"mention hashtag\" rel=\"tag\">#<span>FingerLakes</span></a> <a href=\"https://mastodon.social/tags/WesternNY\" class=\"mention hashtag\" rel=\"tag\">#<span>WesternNY</span></a> <a href=\"https://mastodon.social/tags/Ganondagan\" class=\"mention hashtag\" rel=\"tag\">#<span>Ganondagan</span></a></p>",
+    "url": "https://mastodon.social/@benroyce",
+    "uri": "https://mastodon.social/users/benroyce",
+    "avatar": "https://files.mastodon.social/accounts/avatars/109/999/119/965/425/489/original/0ac00ac2dda1354b.png",
+    "avatar_static": "https://files.mastodon.social/accounts/avatars/109/999/119/965/425/489/original/0ac00ac2dda1354b.png",
+    "avatar_description": "ben royce with a groovy outer space background",
+    "header": "https://files.mastodon.social/accounts/headers/109/999/119/965/425/489/original/e8de28d1c5401c05.png",
+    "header_static": "https://files.mastodon.social/accounts/headers/109/999/119/965/425/489/original/e8de28d1c5401c05.png",
+    "header_description": "ely, harriet, john, susan, frederick, emma",
+    "followers_count": 7262,
+    "following_count": 3889,
+    "statuses_count": 73101,
+    "last_status_at": "2026-12-28",
+    "hide_collections": false,
+    "show_media": true,
+    "show_media_replies": true,
+    "show_featured": true,
+    "noindex": false,
+    "feature_approval": {
+     "automatic": [
+      "public"
+     ],
+     "manual": [],
+     "current_user": "denied"
+    },
+    "emojis": [],
+    "roles": [],
+    "fields": [
+     {
+      "name": "block Bluesky",
+      "value": "<a href=\"https://mastodon.social/tags/NoBridge\" class=\"mention hashtag\" rel=\"tag\">#<span>NoBridge</span></a> <a href=\"https://mastodon.social/tags/BlockBluesky\" class=\"mention hashtag\" rel=\"tag\">#<span>BlockBluesky</span></a> <a href=\"https://mastodon.social/tags/NoBluesky\" class=\"mention hashtag\" rel=\"tag\">#<span>NoBluesky</span></a>",
+      "verified_at": null
+     },
+     {
+      "name": "block Threads",
+      "value": "<a href=\"https://mastodon.social/tags/Fedipact\" class=\"mention hashtag\" rel=\"tag\">#<span>Fedipact</span></a> <a href=\"https://mastodon.social/tags/BlockThreads\" class=\"mention hashtag\" rel=\"tag\">#<span>BlockThreads</span></a> <a href=\"https://mastodon.social/tags/NoThreads\" class=\"mention hashtag\" rel=\"tag\">#<span>NoThreads</span></a>",
+      "verified_at": null
+     },
+     {
+      "name": "👇·····👇",
+      "value": "<a href=\"https://mastodon.social/tags/NoAI\" class=\"mention hashtag\" rel=\"tag\">#<span>NoAI</span></a> <a href=\"https://mastodon.social/tags/NoCrypto\" class=\"mention hashtag\" rel=\"tag\">#<span>NoCrypto</span></a>",
+      "verified_at": null
+     },
+     {
+      "name": "Github",
+      "value": "<a href=\"https://accretionist.github.io\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"\">accretionist.github.io</span><span class=\"invisible\"></span></a>",
+      "verified_at": "2025-02-16T20:55:13.727+00:00"
+     }
+    ]
+   },
+   "media_attachments": [],
+   "mentions": [
+    {
+     "id": "115159265216558508",
+     "username": "kayo77",
+     "url": "https://infosec.exchange/@kayo77",
+     "acct": "kayo77@infosec.exchange"
+    },
+    {
+     "id": "115407191029206384",
+     "username": "villedeblois",
+     "url": "https://actu.blois.fr/@villedeblois",
+     "acct": "villedeblois@blois.fr"
+    },
+    {
+     "id": "13179",
+     "username": "Mastodon",
+     "url": "https://mastodon.social/@Mastodon",
+     "acct": "Mastodon"
+    }
+   ],
+   "tags": [],
+   "emojis": [],
+   "tagged_collections": [],
+   "quote": null,
+   "card": null,
+   "poll": null,
+   "quote_approval": {
+    "automatic": [
+     "public"
+    ],
+    "manual": [],
+    "current_user": "denied"
+   }
+  },
+  {
+   "id": "117826658031575164",
+   "created_at": "2026-12-21T22:28:40.000Z",
+   "in_reply_to_id": "117826557492589945",
+   "in_reply_to_account_id": "115159265216558508",
+   "sensitive": false,
+   "spoiler_text": "",
+   "visibility": "unlisted",
+   "language": "en",
+   "uri": "https://actu.blois.fr/users/villedeblois/statuses/117826657991232670",
+   "url": "https://actu.blois.fr/@villedeblois/117826657991232670",
+   "replies_count": 0,
+   "reblogs_count": 1,
+   "favourites_count": 5,
+   "quotes_count": 0,
+   "edited_at": null,
+   "content": "<p><span class=\"h-card\" translate=\"no\"><a href=\"https://infosec.exchange/@kayo77\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>kayo77</span></a></span> Maybe language is a barrier here, sorry if we didn’t understood your point.</p><p>To get back to your original remark, maybe someone prefer to follow our account here than to visit our website, or subscribing to our RSS feeds, or another newsletter.</p><p>We provide different channels for different needs, and Mastodon is especially great at that, since it can integrate with all of them (RSS, email, comments via API, etc.). Hope we answered your remark! 👋</p><p><span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.social/@benroyce\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>benroyce</span></a></span> <span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.social/@Mastodon\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>Mastodon</span></a></span></p>",
+   "reblog": null,
+   "account": {
+    "id": "115407191029206384",
+    "username": "villedeblois",
+    "acct": "villedeblois@blois.fr",
+    "display_name": "Ville de Blois",
+    "locked": false,
+    "bot": false,
+    "discoverable": true,
+    "indexable": true,
+    "group": false,
+    "created_at": "2020-03-04T00:00:00.000Z",
+    "note": "<p>Instantanés sur Blois, cité à taille humaine au cœur du patrimoine naturel et culturel du <a href=\"https://actu.blois.fr/tags/ValDeLoire\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>ValDeLoire</span></a> — Marquez vos messages avec <a href=\"https://actu.blois.fr/tags/Blois\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>Blois</span></a> !</p>",
+    "url": "https://actu.blois.fr/@villedeblois",
+    "uri": "https://actu.blois.fr/users/villedeblois",
+    "avatar": "https://files.mastodon.social/cache/accounts/avatars/115/407/191/029/206/384/original/9bd57fae8b0717ae.png",
+    "avatar_static": "https://files.mastodon.social/cache/accounts/avatars/115/407/191/029/206/384/original/9bd57fae8b0717ae.png",
+    "avatar_description": "",
+    "header": "https://files.mastodon.social/cache/accounts/headers/115/407/191/029/206/384/original/9f6ec2abc781b296.jpg",
+    "header_static": "https://files.mastodon.social/cache/accounts/headers/115/407/191/029/206/384/original/9f6ec2abc781b296.jpg",
+    "header_description": "",
+    "followers_count": 830,
+    "following_count": 123,
+    "statuses_count": 1142,
+    "last_status_at": "2026-12-28",
+    "hide_collections": false,
+    "show_media": true,
+    "show_media_replies": true,
+    "show_featured": true,
+    "feature_approval": {
+     "automatic": [
+      "public"
+     ],
+     "manual": [],
+     "current_user": "denied"
+    },
+    "emojis": [],
+    "fields": [
+     {
+      "name": "Site web",
+      "value": "<a href=\"https://www.blois.fr\" target=\"_blank\" rel=\"nofollow noopener\" translate=\"no\"><span class=\"invisible\">https://www.</span><span class=\"\">blois.fr</span><span class=\"invisible\"></span></a>",
+      "verified_at": "2026-12-28T13:55:55.383+00:00"
+     }
+    ]
+   },
+   "media_attachments": [],
+   "mentions": [
+    {
+     "id": "115159265216558508",
+     "username": "kayo77",
+     "url": "https://infosec.exchange/@kayo77",
+     "acct": "kayo77@infosec.exchange"
+    },
+    {
+     "id": "109999119965425489",
+     "username": "benroyce",
+     "url": "https://mastodon.social/@benroyce",
+     "acct": "benroyce"
+    },
+    {
+     "id": "13179",
+     "username": "Mastodon",
+     "url": "https://mastodon.social/@Mastodon",
+     "acct": "Mastodon"
+    }
+   ],
+   "tags": [],
+   "emojis": [],
+   "tagged_collections": [],
+   "quote": null,
+   "card": null,
+   "poll": null,
+   "quote_approval": {
+    "automatic": [
+     "public"
+    ],
+    "manual": [],
+    "current_user": "denied"
+   }
+  },
+  {
+   "id": "117836660265907688",
+   "created_at": "2026-12-23T16:52:19.000Z",
+   "in_reply_to_id": "117826542442366279",
+   "in_reply_to_account_id": "115407191029206384",
+   "sensitive": false,
+   "spoiler_text": "",
+   "visibility": "unlisted",
+   "language": "en",
+   "uri": "https://mammut.gogreenit.net/users/chewie/statuses/117836660045852091",
+   "url": "https://mammut.gogreenit.net/@chewie/117836660045852091",
+   "replies_count": 0,
+   "reblogs_count": 0,
+   "favourites_count": 0,
+   "quotes_count": 0,
+   "edited_at": null,
+   "content": "<p><span class=\"h-card\" translate=\"no\"><a href=\"https://actu.blois.fr/@villedeblois\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>villedeblois</span></a></span> <br>❤️</p>",
+   "reblog": null,
+   "account": {
+    "id": "110497559005088641",
+    "username": "chewie",
+    "acct": "chewie@mammut.gogreenit.net",
+    "display_name": "Chewie",
+    "locked": false,
+    "bot": false,
+    "discoverable": true,
+    "indexable": true,
+    "group": false,
+    "created_at": "2023-06-01T00:00:00.000Z",
+    "note": "<p>Likes playing with technology, decentralization, electronic music and rabbits. Likes snow when he can find it. <a href=\"https://mammut.gogreenit.net/tags/NoTagsPub\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>NoTagsPub</span></a></p>",
+    "url": "https://mammut.gogreenit.net/@chewie",
+    "uri": "https://mammut.gogreenit.net/users/chewie",
+    "avatar": "https://files.mastodon.social/cache/accounts/avatars/110/497/559/005/088/641/original/8025dd500c5cb2d2.png",
+    "avatar_static": "https://files.mastodon.social/cache/accounts/avatars/110/497/559/005/088/641/original/8025dd500c5cb2d2.png",
+    "avatar_description": "The logo of the ZIL truck company, who used to make crazy Russian military vehicles",
+    "header": "https://files.mastodon.social/cache/accounts/headers/110/497/559/005/088/641/original/b7eb171a13604114.png",
+    "header_static": "https://files.mastodon.social/cache/accounts/headers/110/497/559/005/088/641/original/b7eb171a13604114.png",
+    "header_description": "A row of bass bins attached to the Robot Heart stage at Burning Man",
+    "followers_count": 588,
+    "following_count": 739,
+    "statuses_count": 16247,
+    "last_status_at": "2026-12-28",
+    "hide_collections": false,
+    "show_media": true,
+    "show_media_replies": true,
+    "show_featured": true,
+    "feature_approval": {
+     "automatic": [
+      "public"
+     ],
+     "manual": [],
+     "current_user": "denied"
+    },
+    "emojis": [],
+    "fields": [
+     {
+      "name": "Lasers",
+      "value": "Should be reachable",
+      "verified_at": null
+     },
+     {
+      "name": "Weather",
+      "value": "Fresh Pow",
+      "verified_at": null
+     },
+     {
+      "name": "Beats",
+      "value": "Repetitive",
+      "verified_at": null
+     },
+     {
+      "name": "Lyrics",
+      "value": "Overrated",
+      "verified_at": null
+     }
+    ]
+   },
+   "media_attachments": [],
+   "mentions": [
+    {
+     "id": "115407191029206384",
+     "username": "villedeblois",
+     "url": "https://actu.blois.fr/@villedeblois",
+     "acct": "villedeblois@blois.fr"
+    }
+   ],
+   "tags": [],
+   "emojis": [],
+   "tagged_collections": [],
+   "quote": null,
+   "card": null,
+   "poll": null,
+   "quote_approval": {
+    "automatic": [
+     "public"
+    ],
+    "manual": [],
+    "current_user": "denied"
+   }
+  },
+  {
+   "id": "117826375985694341",
+   "created_at": "2026-12-21T21:16:50.000Z",
+   "in_reply_to_id": "117824890129817707",
+   "in_reply_to_account_id": "13179",
+   "sensitive": false,
+   "spoiler_text": "",
+   "visibility": "public",
+   "language": "en",
+   "uri": "https://mastodon.green/users/IncHulk/statuses/117826375562816205",
+   "url": "https://mastodon.green/@IncHulk/117826375562816205",
+   "replies_count": 0,
+   "reblogs_count": 0,
+   "favourites_count": 0,
+   "quotes_count": 0,
+   "edited_at": null,
+   "content": "<p><span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.social/@Mastodon\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>Mastodon</span></a></span> <span class=\"h-card\" translate=\"no\"><a href=\"https://actu.blois.fr/@villedeblois\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>villedeblois</span></a></span> <br>That is great!  Many years ago, I would spend a couple of weeks a year visiting interesting places along the Loire (especially wine-related places). Blois was always a lovely place to visit.</p>",
+   "reblog": null,
+   "account": {
+    "id": "109294107871245955",
+    "username": "IncHulk",
+    "acct": "IncHulk@mastodon.green",
+    "display_name": "Inc Hulk 🧪",
+    "locked": false,
+    "bot": false,
+    "discoverable": false,
+    "indexable": false,
+    "group": false,
+    "created_at": "2022-11-06T00:00:00.000Z",
+    "note": "<p>Old fart living in EU, was from UK, before it became the joke-country. Mainly a scientist; hobbies include Scottish dancing &amp; repairing antique clocks.<br>[sorry if you think you need my photo - do a job that is sensitive, I had bomb avoidance training by police, so do not publish my photo much].</p>",
+    "url": "https://mastodon.green/@IncHulk",
+    "uri": "https://mastodon.green/users/IncHulk",
+    "avatar": "https://files.mastodon.social/cache/accounts/avatars/109/294/107/871/245/955/original/2ddc4e51f3be615b.jpg",
+    "avatar_static": "https://files.mastodon.social/cache/accounts/avatars/109/294/107/871/245/955/original/2ddc4e51f3be615b.jpg",
+    "avatar_description": "",
+    "header": "https://mastodon.social/headers/original/missing.png",
+    "header_static": "https://mastodon.social/headers/original/missing.png",
+    "header_description": "",
+    "followers_count": 254,
+    "following_count": 230,
+    "statuses_count": 13267,
+    "last_status_at": "2026-12-28",
+    "hide_collections": false,
+    "show_media": true,
+    "show_media_replies": true,
+    "show_featured": true,
+    "feature_approval": {
+     "automatic": [
+      "disabled"
+     ],
+     "manual": [],
+     "current_user": "denied"
+    },
+    "emojis": [],
+    "fields": []
+   },
+   "media_attachments": [],
+   "mentions": [
+    {
+     "id": "13179",
+     "username": "Mastodon",
+     "url": "https://mastodon.social/@Mastodon",
+     "acct": "Mastodon"
+    },
+    {
+     "id": "115407191029206384",
+     "username": "villedeblois",
+     "url": "https://actu.blois.fr/@villedeblois",
+     "acct": "villedeblois@blois.fr"
+    }
+   ],
+   "tags": [],
+   "emojis": [],
+   "tagged_collections": [],
+   "quote": null,
+   "card": null,
+   "poll": null,
+   "quote_approval": {
+    "automatic": [
+     "public"
+    ],
+    "manual": [],
+    "current_user": "denied"
+   }
+  },
+  {
+   "id": "117826448717489309",
+   "created_at": "2026-12-21T21:35:26.000Z",
+   "in_reply_to_id": "117824890129817707",
+   "in_reply_to_account_id": "13179",
+   "sensitive": false,
+   "spoiler_text": "",
+   "visibility": "public",
+   "language": "en",
+   "uri": "https://infosec.exchange/users/iterativesec/statuses/117826448689931360",
+   "url": "https://infosec.exchange/@iterativesec/117826448689931360",
+   "replies_count": 0,
+   "reblogs_count": 1,
+   "favourites_count": 0,
+   "quotes_count": 0,
+   "edited_at": null,
+   "content": "<p><span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.social/@Mastodon\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>Mastodon</span></a></span> <span class=\"h-card\" translate=\"no\"><a href=\"https://actu.blois.fr/@villedeblois\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>villedeblois</span></a></span> as a public sector CTO. This is an interesting. Definitely a consideration.</p>",
+   "reblog": null,
+   "account": {
+    "id": "109300562141166246",
+    "username": "iterativesec",
+    "acct": "iterativesec@infosec.exchange",
+    "display_name": "Brandon",
+    "locked": false,
+    "bot": false,
+    "discoverable": false,
+    "indexable": false,
+    "group": false,
+    "created_at": "2022-11-07T00:00:00.000Z",
+    "note": "<p>I just press buttons.</p>",
+    "url": "https://infosec.exchange/@iterativesec",
+    "uri": "https://infosec.exchange/users/iterativesec",
+    "avatar": "https://mastodon.social/avatars/original/missing.png",
+    "avatar_static": "https://mastodon.social/avatars/original/missing.png",
+    "avatar_description": "",
+    "header": "https://mastodon.social/headers/original/missing.png",
+    "header_static": "https://mastodon.social/headers/original/missing.png",
+    "header_description": "",
+    "followers_count": 14,
+    "following_count": 54,
+    "statuses_count": 833,
+    "last_status_at": "2026-12-27",
+    "hide_collections": false,
+    "show_media": true,
+    "show_media_replies": true,
+    "show_featured": true,
+    "feature_approval": {
+     "automatic": [
+      "disabled"
+     ],
+     "manual": [],
+     "current_user": "denied"
+    },
+    "emojis": [],
+    "fields": []
+   },
+   "media_attachments": [],
+   "mentions": [
+    {
+     "id": "13179",
+     "username": "Mastodon",
+     "url": "https://mastodon.social/@Mastodon",
+     "acct": "Mastodon"
+    },
+    {
+     "id": "115407191029206384",
+     "username": "villedeblois",
+     "url": "https://actu.blois.fr/@villedeblois",
+     "acct": "villedeblois@blois.fr"
+    }
+   ],
+   "tags": [],
+   "emojis": [],
+   "tagged_collections": [],
+   "quote": null,
+   "card": null,
+   "poll": null,
+   "quote_approval": {
+    "automatic": [
+     "public"
+    ],
+    "manual": [],
+    "current_user": "denied"
+   }
+  },
+  {
+   "id": "117826605818271502",
+   "created_at": "2026-12-21T22:15:23.000Z",
+   "in_reply_to_id": "117824890129817707",
+   "in_reply_to_account_id": "13179",
+   "sensitive": false,
+   "spoiler_text": "",
+   "visibility": "public",
+   "language": "en",
+   "uri": "https://mastodon.nl/users/bartknubben/statuses/117826605762249158",
+   "url": "https://mastodon.nl/@bartknubben/117826605762249158",
+   "replies_count": 0,
+   "reblogs_count": 0,
+   "favourites_count": 1,
+   "quotes_count": 0,
+   "edited_at": null,
+   "content": "<p><span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.social/@Mastodon\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>Mastodon</span></a></span> <span class=\"h-card\" translate=\"no\"><a href=\"https://actu.blois.fr/@villedeblois\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>villedeblois</span></a></span> </p><p>👏 Very nice! For other gov servers check: <a href=\"https://mastodon.nl/@bartknubben/117808232501040185\" rel=\"nofollow noopener\" translate=\"no\" target=\"_blank\"><span class=\"invisible\">https://</span><span class=\"ellipsis\">mastodon.nl/@bartknubben/11780</span><span class=\"invisible\">8232501040185</span></a></p>",
+   "reblog": null,
+   "account": {
+    "id": "109350093682556044",
+    "username": "bartknubben",
+    "acct": "bartknubben@mastodon.nl",
+    "display_name": "Bart Knubben",
+    "locked": false,
+    "bot": false,
+    "discoverable": true,
+    "indexable": true,
+    "group": false,
+    "created_at": "2022-11-15T00:00:00.000Z",
+    "note": "<p>Working for Dutch government <span class=\"h-card\" translate=\"no\"><a href=\"https://social.overheid.nl/@forumstandaardisatie\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>forumstandaardisatie</span></a></span>.<br>Contributing to <span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.nl/@internet_nl\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>internet_nl</span></a></span>.<br>Opinions are my own.<br><a href=\"https://mastodon.nl/tags/openstandards\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>openstandards</span></a>, <a href=\"https://mastodon.nl/tags/moderninternet\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>moderninternet</span></a>, <a href=\"https://mastodon.nl/tags/publicvalues\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>publicvalues</span></a> <a href=\"https://mastodon.nl/tags/music\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>music</span></a></p>",
+    "url": "https://mastodon.nl/@bartknubben",
+    "uri": "https://mastodon.nl/users/bartknubben",
+    "avatar": "https://files.mastodon.social/cache/accounts/avatars/109/350/093/682/556/044/original/d106cd6fc3a28208.jpeg",
+    "avatar_static": "https://files.mastodon.social/cache/accounts/avatars/109/350/093/682/556/044/original/d106cd6fc3a28208.jpeg",
+    "avatar_description": "",
+    "header": "https://mastodon.social/headers/original/missing.png",
+    "header_static": "https://mastodon.social/headers/original/missing.png",
+    "header_description": "",
+    "followers_count": 799,
+    "following_count": 2307,
+    "statuses_count": 14726,
+    "last_status_at": "2026-12-28",
+    "hide_collections": false,
+    "show_media": true,
+    "show_media_replies": true,
+    "show_featured": true,
+    "feature_approval": {
+     "automatic": [
+      "public"
+     ],
+     "manual": [],
+     "current_user": "denied"
+    },
+    "emojis": [],
+    "fields": [
+     {
+      "name": "🌐 WEBSITE",
+      "value": "<a href=\"https://bartknubben.nl\" rel=\"nofollow noopener\" translate=\"no\" target=\"_blank\"><span class=\"invisible\">https://</span><span class=\"\">bartknubben.nl</span><span class=\"invisible\"></span></a>",
+      "verified_at": null
+     },
+     {
+      "name": "🚀 MY COLLECTIONS / STARTER PACKS",
+      "value": "<a href=\"https://mastodon.nl/@bartknubben/collections\" rel=\"nofollow noopener\" translate=\"no\" target=\"_blank\"><span class=\"invisible\">https://</span><span class=\"ellipsis\">mastodon.nl/@bartknubben/colle</span><span class=\"invisible\">ctions</span></a>",
+      "verified_at": null
+     }
+    ]
+   },
+   "media_attachments": [],
+   "mentions": [
+    {
+     "id": "13179",
+     "username": "Mastodon",
+     "url": "https://mastodon.social/@Mastodon",
+     "acct": "Mastodon"
+    },
+    {
+     "id": "115407191029206384",
+     "username": "villedeblois",
+     "url": "https://actu.blois.fr/@villedeblois",
+     "acct": "villedeblois@blois.fr"
+    }
+   ],
+   "tags": [],
+   "emojis": [],
+   "tagged_collections": [],
+   "quote": {
+    "state": "accepted",
+    "quoted_status": {
+     "id": "117808232592066290",
+     "created_at": "2026-12-18T16:22:49.000Z",
+     "in_reply_to_id": null,
+     "in_reply_to_account_id": null,
+     "sensitive": false,
+     "spoiler_text": "",
+     "visibility": "public",
+     "language": "en",
+     "uri": "https://mastodon.nl/users/bartknubben/statuses/117808232501040185",
+     "url": "https://mastodon.nl/@bartknubben/117808232501040185",
+     "replies_count": 3,
+     "reblogs_count": 99,
+     "favourites_count": 104,
+     "quotes_count": 5,
+     "edited_at": "2026-12-18T23:37:09.000Z",
+     "content": "<p>➡️ Did you know that more and more governments have their own recognisable <span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.social/@Mastodon\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>Mastodon</span></a></span>/Fediverse server? 👏 👏 👏 </p><p>🇩🇪 Germany:<br>- <a href=\"https://social.bund.de\" rel=\"nofollow noopener\" translate=\"no\" target=\"_blank\"><span class=\"invisible\">https://</span><span class=\"\">social.bund.de</span><span class=\"invisible\"></span></a> administered by <span class=\"h-card\" translate=\"no\"><a href=\"https://social.bund.de/@itteam\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>itteam</span></a></span><br>- <a href=\"https://social.sachsen-anhalt.de\" rel=\"nofollow noopener\" translate=\"no\" target=\"_blank\"><span class=\"invisible\">https://</span><span class=\"\">social.sachsen-anhalt.de</span><span class=\"invisible\"></span></a> by <span class=\"h-card\" translate=\"no\"><a href=\"https://social.sachsen-anhalt.de/@social_mid\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>social_mid</span></a></span><br>- <a href=\"https://bawü.social\" rel=\"nofollow noopener\" translate=\"no\" target=\"_blank\"><span class=\"invisible\">https://</span><span class=\"\">bawü.social</span><span class=\"invisible\"></span></a> by <span class=\"h-card\" translate=\"no\"><a href=\"https://xn--baw-joa.social/@lfdi\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>lfdi</span></a></span><br>- <a href=\"https://social.schleswig-holstein.de\" rel=\"nofollow noopener\" translate=\"no\" target=\"_blank\"><span class=\"invisible\">https://</span><span class=\"\">social.schleswig-holstein.de</span><span class=\"invisible\"></span></a> by <span class=\"h-card\" translate=\"no\"><a href=\"https://social.schleswig-holstein.de/@admin1\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>admin1</span></a></span><br>- <a href=\"https://social.muenchen.de\" rel=\"nofollow noopener\" translate=\"no\" target=\"_blank\"><span class=\"invisible\">https://</span><span class=\"\">social.muenchen.de</span><span class=\"invisible\"></span></a> by <span class=\"h-card\" translate=\"no\"><a href=\"https://social.muenchen.de/@admin_muenchen\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>admin_muenchen</span></a></span></p><p>🇫🇷 France:<br>- <a href=\"https://social.numerique.gouv.fr\" rel=\"nofollow noopener\" translate=\"no\" target=\"_blank\"><span class=\"invisible\">https://</span><span class=\"\">social.numerique.gouv.fr</span><span class=\"invisible\"></span></a> by <span class=\"h-card\" translate=\"no\"><a href=\"https://social.numerique.gouv.fr/@admin\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>admin@social.numerique.gouv.fr</span></a></span><br>- <a href=\"https://actu.blois.fr\" rel=\"nofollow noopener\" translate=\"no\" target=\"_blank\"><span class=\"invisible\">https://</span><span class=\"\">actu.blois.fr</span><span class=\"invisible\"></span></a> by <span class=\"h-card\" translate=\"no\"><a href=\"https://actu.blois.fr/@villedeblois\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>villedeblois</span></a></span></p><p>🇳🇱 Netherlands:<br>- <a href=\"https://social.overheid.nl\" rel=\"nofollow noopener\" translate=\"no\" target=\"_blank\"><span class=\"invisible\">https://</span><span class=\"\">social.overheid.nl</span><span class=\"invisible\"></span></a> by <span class=\"h-card\" translate=\"no\"><a href=\"https://social.overheid.nl/@beheerder\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>beheerder</span></a></span><br>- <a href=\"https://social.amsterdam.nl\" rel=\"nofollow noopener\" translate=\"no\" target=\"_blank\"><span class=\"invisible\">https://</span><span class=\"\">social.amsterdam.nl</span><span class=\"invisible\"></span></a> by <span class=\"h-card\" translate=\"no\"><a href=\"https://social.amsterdam.nl/@socialadmin\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>socialadmin</span></a></span></p><p>🇪🇺 European Union:<br>- <a href=\"https://ec.social-network.europa.eu\" rel=\"nofollow noopener\" translate=\"no\" target=\"_blank\"><span class=\"invisible\">https://</span><span class=\"\">ec.social-network.europa.eu</span><span class=\"invisible\"></span></a> by <span class=\"h-card\" translate=\"no\"><a href=\"https://ec.social-network.europa.eu/@EUCommission\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>EUCommission</span></a></span><br>- <a href=\"https://curia.social-network.europa.eu\" rel=\"nofollow noopener\" translate=\"no\" target=\"_blank\"><span class=\"invisible\">https://</span><span class=\"\">curia.social-network.europa.eu</span><span class=\"invisible\"></span></a> by <span class=\"h-card\" translate=\"no\"><a href=\"https://curia.social-network.europa.eu/@admin\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>admin@curia.social-network.europa.eu</span></a></span><br>- <a href=\"https://social.edps.europa.eu\" rel=\"nofollow noopener\" translate=\"no\" target=\"_blank\"><span class=\"invisible\">https://</span><span class=\"\">social.edps.europa.eu</span><span class=\"invisible\"></span></a> by @admin@social.edps.europa.eu</p><p>CC <span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.social/@MastodonEngineering\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>MastodonEngineering</span></a></span> </p><p><a href=\"https://mastodon.nl/tags/governments\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>governments</span></a> <a href=\"https://mastodon.nl/tags/mastodon\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>mastodon</span></a> <a href=\"https://mastodon.nl/tags/fediverse\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>fediverse</span></a></p>",
+     "reblog": null,
+     "account": {
+      "id": "109350093682556044",
+      "username": "bartknubben",
+      "acct": "bartknubben@mastodon.nl",
+      "display_name": "Bart Knubben",
+      "locked": false,
+      "bot": false,
+      "discoverable": true,
+      "indexable": true,
+      "group": false,
+      "created_at": "2022-11-15T00:00:00.000Z",
+      "note": "<p>Working for Dutch government <span class=\"h-card\" translate=\"no\"><a href=\"https://social.overheid.nl/@forumstandaardisatie\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>forumstandaardisatie</span></a></span>.<br>Contributing to <span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.nl/@internet_nl\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>internet_nl</span></a></span>.<br>Opinions are my own.<br><a href=\"https://mastodon.nl/tags/openstandards\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>openstandards</span></a>, <a href=\"https://mastodon.nl/tags/moderninternet\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>moderninternet</span></a>, <a href=\"https://mastodon.nl/tags/publicvalues\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>publicvalues</span></a> <a href=\"https://mastodon.nl/tags/music\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>music</span></a></p>",
+      "url": "https://mastodon.nl/@bartknubben",
+      "uri": "https://mastodon.nl/users/bartknubben",
+      "avatar": "https://files.mastodon.social/cache/accounts/avatars/109/350/093/682/556/044/original/d106cd6fc3a28208.jpeg",
+      "avatar_static": "https://files.mastodon.social/cache/accounts/avatars/109/350/093/682/556/044/original/d106cd6fc3a28208.jpeg",
+      "avatar_description": "",
+      "header": "https://mastodon.social/headers/original/missing.png",
+      "header_static": "https://mastodon.social/headers/original/missing.png",
+      "header_description": "",
+      "followers_count": 799,
+      "following_count": 2307,
+      "statuses_count": 14726,
+      "last_status_at": "2026-12-28",
+      "hide_collections": false,
+      "show_media": true,
+      "show_media_replies": true,
+      "show_featured": true,
+      "feature_approval": {
+       "automatic": [
+        "public"
+       ],
+       "manual": [],
+       "current_user": "denied"
+      },
+      "emojis": [],
+      "fields": [
+       {
+        "name": "🌐 WEBSITE",
+        "value": "<a href=\"https://bartknubben.nl\" rel=\"nofollow noopener\" translate=\"no\" target=\"_blank\"><span class=\"invisible\">https://</span><span class=\"\">bartknubben.nl</span><span class=\"invisible\"></span></a>",
+        "verified_at": null
+       },
+       {
+        "name": "🚀 MY COLLECTIONS / STARTER PACKS",
+        "value": "<a href=\"https://mastodon.nl/@bartknubben/collections\" rel=\"nofollow noopener\" translate=\"no\" target=\"_blank\"><span class=\"invisible\">https://</span><span class=\"ellipsis\">mastodon.nl/@bartknubben/colle</span><span class=\"invisible\">ctions</span></a>",
+        "verified_at": null
+       }
+      ]
+     },
+     "media_attachments": [],
+     "mentions": [
+      {
+       "id": "1294478",
+       "username": "itteam",
+       "url": "https://social.bund.de/@itteam",
+       "acct": "itteam@social.bund.de"
+      },
+      {
+       "id": "110684922282732868",
+       "username": "social_mid",
+       "url": "https://social.sachsen-anhalt.de/@social_mid",
+       "acct": "social_mid@social.sachsen-anhalt.de"
+      },
+      {
+       "id": "110672713968950695",
+       "username": "admin1",
+       "url": "https://social.schleswig-holstein.de/@admin1",
+       "acct": "admin1@social.schleswig-holstein.de"
+      },
+      {
+       "id": "117382188527741915",
+       "username": "admin_muenchen",
+       "url": "https://social.muenchen.de/@admin_muenchen",
+       "acct": "admin_muenchen@social.muenchen.de"
+      },
+      {
+       "id": "110684670934575915",
+       "username": "beheerder",
+       "url": "https://social.overheid.nl/@beheerder",
+       "acct": "beheerder@social.overheid.nl"
+      },
+      {
+       "id": "109768807593246648",
+       "username": "socialadmin",
+       "url": "https://social.amsterdam.nl/@socialadmin",
+       "acct": "socialadmin@amsterdam.nl"
+      },
+      {
+       "id": "112451713680179619",
+       "username": "EUCommission",
+       "url": "https://ec.social-network.europa.eu/@EUCommission",
+       "acct": "EUCommission@ec.social-network.europa.eu"
+      },
+      {
+       "id": "112733820557798292",
+       "username": "admin",
+       "url": "https://curia.social-network.europa.eu/@admin",
+       "acct": "admin@curia.social-network.europa.eu"
+      },
+      {
+       "id": "111284223058976949",
+       "username": "admin",
+       "url": "https://social.numerique.gouv.fr/@admin",
+       "acct": "admin@social.numerique.gouv.fr"
+      },
+      {
+       "id": "115407191029206384",
+       "username": "villedeblois",
+       "url": "https://actu.blois.fr/@villedeblois",
+       "acct": "villedeblois@blois.fr"
+      },
+      {
+       "id": "13179",
+       "username": "Mastodon",
+       "url": "https://mastodon.social/@Mastodon",
+       "acct": "Mastodon"
+      },
+      {
+       "id": "110752047556790864",
+       "username": "MastodonEngineering",
+       "url": "https://mastodon.social/@MastodonEngineering",
+       "acct": "MastodonEngineering"
+      },
+      {
+       "id": "1349058",
+       "username": "lfdi",
+       "url": "https://xn--baw-joa.social/@lfdi",
+       "acct": "lfdi@bawü.social"
+      }
+     ],
+     "tags": [
+      {
+       "name": "fediverse",
+       "url": "https://mastodon.social/tags/fediverse"
+      },
+      {
+       "name": "mastodon",
+       "url": "https://mastodon.social/tags/mastodon"
+      },
+      {
+       "name": "governments",
+       "url": "https://mastodon.social/tags/governments"
+      }
+     ],
+     "emojis": [],
+     "tagged_collections": [],
+     "quote": null,
+     "card": {
+      "url": "https://social.bund.de/",
+      "title": "social.bund.de",
+      "description": "Dies ist der Mastodon-Server der Bundesbeauftragten für den Datenschutz und die Informationsfreiheit (BfDI).",
+      "language": "en",
+      "type": "link",
+      "author_name": "",
+      "author_url": "",
+      "provider_name": "Mastodon hosted on social.bund.de",
+      "provider_url": "",
+      "html": "",
+      "width": 662,
+      "height": 348,
+      "image": "https://files.mastodon.social/cache/preview_cards/images/025/103/248/original/96e35d58f3acb9f4.png",
+      "image_description": "",
+      "embed_url": "",
+      "blurhash": "UMOgNYMHDiI9%LIAVrRkNGofayo#ozoKaej[",
+      "published_at": null,
+      "authors": []
+     },
+     "poll": null,
+     "quote_approval": {
+      "automatic": [
+       "public"
+      ],
+      "manual": [],
+      "current_user": "denied"
+     }
+    }
+   },
+   "card": null,
+   "poll": null,
+   "quote_approval": {
+    "automatic": [
+     "public"
+    ],
+    "manual": [],
+    "current_user": "denied"
+   }
+  },
+  {
+   "id": "117826874059832871",
+   "created_at": "2026-12-21T23:23:35.000Z",
+   "in_reply_to_id": "117824890129817707",
+   "in_reply_to_account_id": "13179",
+   "sensitive": false,
+   "spoiler_text": "",
+   "visibility": "public",
+   "language": "ja",
+   "uri": "https://toot.blue/users/hyoyoshikawa/statuses/117826873966396163",
+   "url": "https://toot.blue/@hyoyoshikawa/117826873966396163",
+   "replies_count": 0,
+   "reblogs_count": 2,
+   "favourites_count": 0,
+   "quotes_count": 0,
+   "edited_at": null,
+   "content": "<p><span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.social/@Mastodon\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>Mastodon</span></a></span> <span class=\"h-card\" translate=\"no\"><a href=\"https://actu.blois.fr/@villedeblois\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>villedeblois</span></a></span> </p><p>Japanese translation</p><p>「フランスのロワール渓谷にある都市が、住民や観光客とのコミュニケーションにマストドンを使用。</p><p>すべては2020年3月、COVID-19の流行直前に始まった。Twitterが「おかしくなり始め」、市の広報担当者は他の選択肢を模索したいと考えていた。そこで登場したのが、ヨーロッパ製でオープンソースのMastodonだった。当初、Mastodonにおける市の存在感も完全に公式なものではなかった。チームは可能性をテストしていただけだったからだ。市の公式コミュニケーションチャネルとして、当時mastodon.socialにあったブロワ市のMastodonアカウントが正式に登録されたのは2022年のことだった。</p>",
+   "reblog": null,
+   "account": {
+    "id": "120219",
+    "username": "hyoyoshikawa",
+    "acct": "hyoyoshikawa@toot.blue",
+    "display_name": "HyoYoshikawa",
+    "locked": false,
+    "bot": false,
+    "discoverable": true,
+    "indexable": true,
+    "group": false,
+    "created_at": "2017-04-24T00:00:00.000Z",
+    "note": "<p>toot.blue（蒼き象のマストドンサイト）の鯖缶です。<br>【サーバー情報】<br><a href=\"https://toot.blue/about\" rel=\"nofollow noopener\" translate=\"no\" target=\"_blank\"><span class=\"invisible\">https://</span><span class=\"\">toot.blue/about</span><span class=\"invisible\"></span></a></p><p>【運営寄付サイト】<br><a href=\"https://www.patreon.com/user?u=82617959\" rel=\"nofollow noopener\" translate=\"no\" target=\"_blank\"><span class=\"invisible\">https://www.</span><span class=\"\">patreon.com/user?u=82617959</span><span class=\"invisible\"></span></a></p><p>【サーバーダウン時などの非常時連絡は】<br><a href=\"https://mstdn.jp/@hyoyoshikawa\" rel=\"nofollow noopener\" translate=\"no\" target=\"_blank\"><span class=\"invisible\">https://</span><span class=\"\">mstdn.jp/@hyoyoshikawa</span><span class=\"invisible\"></span></a></p><p>ここ当面は通信キャリア系のインフラエンジニア業務中心。情報処理安全確保支援士（登録セキスペ）。たまにITコンサルタントや講師。インフラ・ネットワークやセキュリティエンジニア、プランナー。うつわのECサイトなども。なぜか採石業務管理者。でも投稿は時事ネタ多めです。KPOP好きでもあり。</p>",
+    "url": "https://toot.blue/@hyoyoshikawa",
+    "uri": "https://toot.blue/users/hyoyoshikawa",
+    "avatar": "https://files.mastodon.social/cache/accounts/avatars/000/120/219/original/9581a8af3051b16c.jpeg",
+    "avatar_static": "https://files.mastodon.social/cache/accounts/avatars/000/120/219/original/9581a8af3051b16c.jpeg",
+    "avatar_description": "",
+    "header": "https://files.mastodon.social/cache/accounts/headers/000/120/219/original/83b014d7e3f2079d.jpeg",
+    "header_static": "https://files.mastodon.social/cache/accounts/headers/000/120/219/original/83b014d7e3f2079d.jpeg",
+    "header_description": "",
+    "followers_count": 2806,
+    "following_count": 1670,
+    "statuses_count": 37919,
+    "last_status_at": "2026-12-28",
+    "hide_collections": false,
+    "show_media": true,
+    "show_media_replies": true,
+    "show_featured": true,
+    "feature_approval": {
+     "automatic": [
+      "public"
+     ],
+     "manual": [],
+     "current_user": "denied"
+    },
+    "emojis": [],
+    "fields": [
+     {
+      "name": "Twitter",
+      "value": "<span class=\"h-card\" translate=\"no\"><a href=\"https://toot.blue/@hyoyoshikawa\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>hyoyoshikawa</span></a></span>",
+      "verified_at": null
+     },
+     {
+      "name": "Blog",
+      "value": "<a href=\"https://ultrabigban.cocolog-nifty.com/ultra/\" rel=\"nofollow noopener\" translate=\"no\" target=\"_blank\"><span class=\"invisible\">https://</span><span class=\"ellipsis\">ultrabigban.cocolog-nifty.com/</span><span class=\"invisible\">ultra/</span></a>",
+      "verified_at": null
+     }
+    ]
+   },
+   "media_attachments": [],
+   "mentions": [
+    {
+     "id": "13179",
+     "username": "Mastodon",
+     "url": "https://mastodon.social/@Mastodon",
+     "acct": "Mastodon"
+    },
+    {
+     "id": "115407191029206384",
+     "username": "villedeblois",
+     "url": "https://actu.blois.fr/@villedeblois",
+     "acct": "villedeblois@blois.fr"
+    }
+   ],
+   "tags": [],
+   "emojis": [],
+   "tagged_collections": [],
+   "quote": null,
+   "card": null,
+   "poll": null,
+   "quote_approval": {
+    "automatic": [
+     "public"
+    ],
+    "manual": [],
+    "current_user": "denied"
+   }
+  },
+  {
+   "id": "117830829225894013",
+   "created_at": "2026-12-22T16:09:25.247Z",
+   "in_reply_to_id": "117824890129817707",
+   "in_reply_to_account_id": "13179",
+   "sensitive": false,
+   "spoiler_text": "",
+   "visibility": "public",
+   "language": null,
+   "uri": "https://der.cyberterror.ist/notes/av2gr4lbvejv86st",
+   "url": "https://der.cyberterror.ist/notes/av2gr4lbvejv86st",
+   "replies_count": 0,
+   "reblogs_count": 0,
+   "favourites_count": 0,
+   "quotes_count": 0,
+   "edited_at": null,
+   "content": "<p><a href=\"https://mastodon.social/@Mastodon\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@Mastodon@mastodon.social</a> <a href=\"https://actu.blois.fr/@villedeblois\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@villedeblois@actu.blois.fr</a> do they also talk about they joined fedi?</p>",
+   "reblog": null,
+   "account": {
+    "id": "113459533520158190",
+    "username": "fabos",
+    "acct": "fabos@der.cyberterror.ist",
+    "display_name": "Fabos (not an OS) 🔜 40c3",
+    "locked": true,
+    "bot": false,
+    "discoverable": true,
+    "indexable": false,
+    "group": false,
+    "created_at": "2024-11-10T00:00:00.000Z",
+    "note": "<p>🇩🇪🇬🇧🇺🇲 learning 🇺🇦 , solving 🇨🇭<span><br><br>Cuddly rainbow fox, sometimes cat like.<br>Born at 342.53 ppm<br></span><a href=\"https://der.cyberterror.ist/@fabot@der.cyberterror.ist\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@fabot@der.cyberterror.ist</a> gratefully created by <a href=\"https://der.cyberterror.ist/@Erpel@hai.z0ne.social\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@Erpel@hai.z0ne.social</a><span><br>All religions are bullshit. (This is for those who proudly show their religion)<br>dm me the word bread<br><br>I do CW's but not on every topic you may want it. <br><br></span><a href=\"https://der.cyberterror.ist/tags/noBridge\" rel=\"nofollow noopener\" target=\"_blank\">#noBridge</a> <a href=\"https://der.cyberterror.ist/tags/noMeta\" rel=\"nofollow noopener\" target=\"_blank\">#noMeta</a> </p>",
+    "url": "https://der.cyberterror.ist/@fabos",
+    "uri": "https://der.cyberterror.ist/users/a0f5hena1jp2002e",
+    "avatar": "https://files.mastodon.social/cache/accounts/avatars/113/459/533/520/158/190/original/902d91fd1da5a126.webp",
+    "avatar_static": "https://files.mastodon.social/cache/accounts/avatars/113/459/533/520/158/190/original/902d91fd1da5a126.webp",
+    "avatar_description": "",
+    "header": "https://mastodon.social/headers/original/missing.png",
+    "header_static": "https://mastodon.social/headers/original/missing.png",
+    "header_description": "",
+    "followers_count": 152,
+    "following_count": 316,
+    "statuses_count": 15690,
+    "last_status_at": "2026-12-28",
+    "hide_collections": false,
+    "show_media": true,
+    "show_media_replies": true,
+    "show_featured": true,
+    "feature_approval": {
+     "automatic": [],
+     "manual": [],
+     "current_user": "denied"
+    },
+    "emojis": [],
+    "fields": [
+     {
+      "name": "Matrix",
+      "value": "@fabos:m.n0id.space",
+      "verified_at": null
+     },
+     {
+      "name": "Threema",
+      "value": "8VDT4ZSZ",
+      "verified_at": null
+     },
+     {
+      "name": "Bla Haj",
+      "value": "Fredderick",
+      "verified_at": null
+     },
+     {
+      "name": "Blob Cat",
+      "value": "Béa Chat",
+      "verified_at": null
+     },
+     {
+      "name": "Bot",
+      "value": "@fabot@der.cyberterror.ist",
+      "verified_at": null
+     },
+     {
+      "name": "Signal",
+      "value": "fabos.42",
+      "verified_at": null
+     },
+     {
+      "name": "Key",
+      "value": "Value",
+      "verified_at": null
+     },
+     {
+      "name": "Pronouns",
+      "value": "he/him er/ihn",
+      "verified_at": null
+     },
+     {
+      "name": "Duck",
+      "value": "Konni",
+      "verified_at": null
+     },
+     {
+      "name": "Blå Haj",
+      "value": "Merlin",
+      "verified_at": null
+     },
+     {
+      "name": "Blå Haj",
+      "value": "Merlin",
+      "verified_at": null
+     },
+     {
+      "name": "Mallard",
+      "value": "Konni",
+      "verified_at": null
+     }
+    ]
+   },
+   "media_attachments": [],
+   "mentions": [
+    {
+     "id": "13179",
+     "username": "Mastodon",
+     "url": "https://mastodon.social/@Mastodon",
+     "acct": "Mastodon"
+    },
+    {
+     "id": "115407191029206384",
+     "username": "villedeblois",
+     "url": "https://actu.blois.fr/@villedeblois",
+     "acct": "villedeblois@blois.fr"
+    }
+   ],
+   "tags": [],
+   "emojis": [],
+   "tagged_collections": [],
+   "quote": null,
+   "card": null,
+   "poll": null,
+   "quote_approval": {
+    "automatic": [],
+    "manual": [],
+    "current_user": "denied"
+   }
+  },
+  {
+   "id": "117836227809966639",
+   "created_at": "2026-12-23T15:02:24.084Z",
+   "in_reply_to_id": "117824890129817707",
+   "in_reply_to_account_id": "13179",
+   "sensitive": false,
+   "spoiler_text": "",
+   "visibility": "public",
+   "language": "en",
+   "uri": "https://mastodon.social/ap/users/117811138948673151/statuses/117836227809966639",
+   "url": "https://mastodon.social/@ahmedhassankharall/117836227809966639",
+   "replies_count": 0,
+   "reblogs_count": 0,
+   "favourites_count": 2,
+   "quotes_count": 0,
+   "edited_at": null,
+   "content": "<p><span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.social/@Mastodon\" class=\"u-url mention\">@<span>Mastodon</span></a></span> <span class=\"h-card\" translate=\"no\"><a href=\"https://actu.blois.fr/@villedeblois\" class=\"u-url mention\">@<span>villedeblois</span></a></span>  Apna server chalana city ke liye bohat acha qadam hai. Official khabar ke liye logon ko kisi bari company ke algorithm par depend nahi karna chahiye.</p>",
+   "reblog": null,
+   "application": {
+    "name": "Web",
+    "website": null
+   },
+   "account": {
+    "id": "117811138948673151",
+    "username": "ahmedhassankharall",
+    "acct": "ahmedhassankharall",
+    "display_name": "Ahmed Hassan Kharal | Tech Reviews",
+    "locked": false,
+    "bot": false,
+    "discoverable": true,
+    "indexable": true,
+    "group": false,
+    "created_at": "2026-12-19T00:00:00.000Z",
+    "note": "<p>I help you pick the right phone and get more from your tech. Honest reviews, iPhone tips and AI tool guides.</p>",
+    "url": "https://mastodon.social/@ahmedhassankharall",
+    "uri": "https://mastodon.social/ap/users/117811138948673151",
+    "avatar": "https://files.mastodon.social/accounts/avatars/117/811/138/948/673/151/original/8cb5fc8fe269eff0.png",
+    "avatar_static": "https://files.mastodon.social/accounts/avatars/117/811/138/948/673/151/original/8cb5fc8fe269eff0.png",
+    "avatar_description": "",
+    "header": "https://files.mastodon.social/accounts/headers/117/811/138/948/673/151/original/01f595794e0963f8.png",
+    "header_static": "https://files.mastodon.social/accounts/headers/117/811/138/948/673/151/original/01f595794e0963f8.png",
+    "header_description": "",
+    "followers_count": 2,
+    "following_count": 7,
+    "statuses_count": 158,
+    "last_status_at": "2026-12-28",
+    "hide_collections": null,
+    "show_media": true,
+    "show_media_replies": true,
+    "show_featured": true,
+    "noindex": false,
+    "feature_approval": {
+     "automatic": [
+      "public"
+     ],
+     "manual": [],
+     "current_user": "denied"
+    },
+    "emojis": [],
+    "roles": [],
+    "fields": []
+   },
+   "media_attachments": [],
+   "mentions": [
+    {
+     "id": "13179",
+     "username": "Mastodon",
+     "url": "https://mastodon.social/@Mastodon",
+     "acct": "Mastodon"
+    },
+    {
+     "id": "115407191029206384",
+     "username": "villedeblois",
+     "url": "https://actu.blois.fr/@villedeblois",
+     "acct": "villedeblois@blois.fr"
+    }
+   ],
+   "tags": [],
+   "emojis": [],
+   "tagged_collections": [],
+   "quote": null,
+   "card": null,
+   "poll": null,
+   "quote_approval": {
+    "automatic": [
+     "public"
+    ],
+    "manual": [],
+    "current_user": "denied"
+   }
+  },
+  {
+   "id": "117841223487775427",
+   "created_at": "2026-12-24T12:12:52.111Z",
+   "in_reply_to_id": "117824890129817707",
+   "in_reply_to_account_id": "13179",
+   "sensitive": false,
+   "spoiler_text": "",
+   "visibility": "public",
+   "language": "en",
+   "uri": "https://mastodon.social/ap/users/117836626882165667/statuses/117841223487775427",
+   "url": "https://mastodon.social/@Appesinsuits/117841223487775427",
+   "replies_count": 0,
+   "reblogs_count": 0,
+   "favourites_count": 1,
+   "quotes_count": 0,
+   "edited_at": null,
+   "content": "<p><span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.social/@Mastodon\" class=\"u-url mention\">@<span>Mastodon</span></a></span> <span class=\"h-card\" translate=\"no\"><a href=\"https://actu.blois.fr/@villedeblois\" class=\"u-url mention\">@<span>villedeblois</span></a></span> A citizen should never have to accept a corporation’s terms and conditions to hear what their own government has to say.</p>",
+   "reblog": null,
+   "application": {
+    "name": "Web",
+    "website": null
+   },
+   "account": {
+    "id": "117836626882165667",
+    "username": "Appesinsuits",
+    "acct": "Appesinsuits",
+    "display_name": "Apes in suits",
+    "locked": false,
+    "bot": false,
+    "discoverable": true,
+    "indexable": false,
+    "group": false,
+    "created_at": "2026-12-23T00:00:00.000Z",
+    "note": "",
+    "url": "https://mastodon.social/@Appesinsuits",
+    "uri": "https://mastodon.social/ap/users/117836626882165667",
+    "avatar": "https://files.mastodon.social/accounts/avatars/117/836/626/882/165/667/original/9848518e05658ade.png",
+    "avatar_static": "https://files.mastodon.social/accounts/avatars/117/836/626/882/165/667/original/9848518e05658ade.png",
+    "avatar_description": "We evolved. But how much?\r\n\r\nPhilosophy, psychology and human nature.\r\n\r\nQuestion everything. Especially yourself.",
+    "header": "https://files.mastodon.social/accounts/headers/117/836/626/882/165/667/original/5101256bdfa75aff.png",
+    "header_static": "https://files.mastodon.social/accounts/headers/117/836/626/882/165/667/original/5101256bdfa75aff.png",
+    "header_description": "We mastered fire, conquered the skies and reached the Moon.\r\nBut can we master our own attention?",
+    "followers_count": 5,
+    "following_count": 15,
+    "statuses_count": 13,
+    "last_status_at": "2026-12-27",
+    "hide_collections": null,
+    "show_media": true,
+    "show_media_replies": true,
+    "show_featured": true,
+    "noindex": false,
+    "feature_approval": {
+     "automatic": [
+      "public"
+     ],
+     "manual": [],
+     "current_user": "denied"
+    },
+    "emojis": [],
+    "roles": [],
+    "fields": []
+   },
+   "media_attachments": [],
+   "mentions": [
+    {
+     "id": "13179",
+     "username": "Mastodon",
+     "url": "https://mastodon.social/@Mastodon",
+     "acct": "Mastodon"
+    },
+    {
+     "id": "115407191029206384",
+     "username": "villedeblois",
+     "url": "https://actu.blois.fr/@villedeblois",
+     "acct": "villedeblois@blois.fr"
+    }
+   ],
+   "tags": [],
+   "emojis": [],
+   "tagged_collections": [],
+   "quote": null,
+   "card": null,
+   "poll": null,
+   "quote_approval": {
+    "automatic": [
+     "public"
+    ],
+    "manual": [],
+    "current_user": "denied"
+   }
+  },
+  {
+   "id": "117850427720444645",
+   "created_at": "2026-12-26T03:13:37.524Z",
+   "in_reply_to_id": "117824890129817707",
+   "in_reply_to_account_id": "13179",
+   "sensitive": false,
+   "spoiler_text": "",
+   "visibility": "public",
+   "language": "en",
+   "uri": "https://mastodon.social/users/cultdev/statuses/117850427720444645",
+   "url": "https://mastodon.social/@cultdev/117850427720444645",
+   "replies_count": 0,
+   "reblogs_count": 1,
+   "favourites_count": 0,
+   "quotes_count": 0,
+   "edited_at": null,
+   "content": "<p><span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.social/@Mastodon\" class=\"u-url mention\">@<span>Mastodon</span></a></span> i&#39;m following and engaging with their posts even though i&#39;ve never been there, just to support the idea of local governments on mastodon. you should too! we will NEVER see more of these accounts on here (maybe even YOUR local government!) if we don&#39;t support the pioneers! c&#39;mon c&#39;mon</p>",
+   "reblog": null,
+   "account": {
+    "id": "111080712939068164",
+    "username": "cultdev",
+    "acct": "cultdev",
+    "display_name": "",
+    "locked": false,
+    "bot": false,
+    "discoverable": false,
+    "indexable": true,
+    "group": false,
+    "created_at": "2023-09-17T00:00:00.000Z",
+    "note": "<p>neither a cultist nor a developer. i will make a real profile someday. i only check my mentions once every week or less, but i’ll get back to you eventually. if you enjoy junk like potty humor, please block me before i block you 🤝 <a href=\"https://mastodon.social/tags/nobridge\" class=\"mention hashtag\" rel=\"tag\">#<span>nobridge</span></a> <a href=\"https://mastodon.social/tags/superstition\" class=\"mention hashtag\" rel=\"tag\">#<span>superstition</span></a></p>",
+    "url": "https://mastodon.social/@cultdev",
+    "uri": "https://mastodon.social/users/cultdev",
+    "avatar": "https://files.mastodon.social/accounts/avatars/111/080/712/939/068/164/original/7ef6fdae5143e711.png",
+    "avatar_static": "https://files.mastodon.social/accounts/avatars/111/080/712/939/068/164/original/7ef6fdae5143e711.png",
+    "avatar_description": "",
+    "header": "https://files.mastodon.social/accounts/headers/111/080/712/939/068/164/original/bdd3855fe2c942e7.jpeg",
+    "header_static": "https://files.mastodon.social/accounts/headers/111/080/712/939/068/164/original/bdd3855fe2c942e7.jpeg",
+    "header_description": "",
+    "followers_count": 200,
+    "following_count": 322,
+    "statuses_count": 7350,
+    "last_status_at": "2026-12-28",
+    "hide_collections": false,
+    "show_media": true,
+    "show_media_replies": true,
+    "show_featured": true,
+    "noindex": false,
+    "feature_approval": {
+     "automatic": [],
+     "manual": [],
+     "current_user": "denied"
+    },
+    "emojis": [],
+    "roles": [],
+    "fields": []
+   },
+   "media_attachments": [],
+   "mentions": [
+    {
+     "id": "13179",
+     "username": "Mastodon",
+     "url": "https://mastodon.social/@Mastodon",
+     "acct": "Mastodon"
+    }
+   ],
+   "tags": [],
+   "emojis": [],
+   "tagged_collections": [],
+   "quote": null,
+   "card": null,
+   "poll": null,
+   "quote_approval": {
+    "automatic": [
+     "public"
+    ],
+    "manual": [],
+    "current_user": "denied"
+   }
+  }
+ ]
+}

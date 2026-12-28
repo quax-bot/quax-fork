@@ -28,6 +28,8 @@ import 'package:timeago/timeago.dart' as timeago;
 /// Tells whether a card named [name] is the preview of a link.
 bool isLinkPreview(String? name) => const {'summary', 'summary_large_image', 'player'}.contains(name);
 
+final _textPoll = RegExp(r'^poll(\d+)choice_text_only$');
+
 class TweetCard extends StatelessWidget {
   static final log = Logger('TweetCard');
 
@@ -242,10 +244,13 @@ class TweetCard extends StatelessWidget {
     var total = counts.reduce((value, element) => value + element);
     var maxCount = counts.reduce(max);
 
-    String endsAtText;
+    String? endsAtText;
 
-    var endsAt = DateTime.parse(card['binding_values']['end_datetime_utc']['string_value']);
-    if (endsAt.isBefore(DateTime.now())) {
+    // The polls of Mastodon can stay open forever
+    final endsAt = DateTime.tryParse(card['binding_values']['end_datetime_utc']?['string_value'] ?? '');
+    if (endsAt == null) {
+      endsAtText = null;
+    } else if (endsAt.isBefore(DateTime.now())) {
       endsAtText = L10n.of(context).ended_timeago_format_endsAt_allowFromNow_true(
         timeago.format(endsAt, allowFromNow: true, locale: Intl.shortLocale(formattingLocale())),
       );
@@ -278,8 +283,7 @@ class TweetCard extends StatelessWidget {
                       numberFormat.format(total),
                     ),
                   ),
-                  const TextSpan(text: ' • '),
-                  TextSpan(text: endsAtText)
+                  if (endsAtText != null) TextSpan(text: ' • $endsAtText'),
                 ], style: TextStyle(fontSize: 13, color: Theme.of(context).colorScheme.onSurfaceVariant)),
               ),
             )
@@ -334,12 +338,8 @@ class TweetCard extends StatelessWidget {
           description: values['description']?['string_value'],
           site: values['vanity_url']?['string_value'],
         );
-      case 'poll2choice_text_only':
-        return _createVoteCard(context, card, 2);
-      case 'poll3choice_text_only':
-        return _createVoteCard(context, card, 3);
-      case 'poll4choice_text_only':
-        return _createVoteCard(context, card, 4);
+      case String name when _textPoll.hasMatch(name):
+        return _createVoteCard(context, card, int.parse(_textPoll.firstMatch(name)![1]!));
       case String name when name.endsWith(':poll_choice_images'):
         return _createImagePollCard(context, card, imageKey, imageSize);
       case 'promo_website':

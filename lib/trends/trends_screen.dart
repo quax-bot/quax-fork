@@ -13,7 +13,7 @@ import 'package:quax/search/search_query.dart';
 import 'package:quax/trends/_list.dart';
 import 'package:quax/trends/_settings.dart';
 import 'package:quax/trends/_tabs.dart';
-import 'package:quax/trends/bluesky_trends_list.dart';
+import 'package:quax/trends/network_trends_list.dart';
 import 'package:quax/ui/search_field.dart';
 import 'package:quax/ui/page_tab_bar.dart';
 import 'package:quax/ui/pills.dart';
@@ -100,9 +100,13 @@ class _TrendsScreenState extends State<TrendsScreen> with AutomaticKeepAliveClie
       actions: [SearchNetworkButton(network: network, onPicked: _network.pick)],
       bottom: network == SearchNetwork.x ? _places() : null,
     ),
-    body: switch (network) {
-      SearchNetwork.x => TrendsList(scrollController: widget.scrollController),
-      SearchNetwork.bluesky => BlueskyTrendsList(scrollController: widget.scrollController),
+    body: switch (network.source) {
+      null => TrendsList(scrollController: widget.scrollController),
+      final source => NetworkTrendsList(
+        key: ValueKey(network),
+        network: source,
+        scrollController: widget.scrollController,
+      ),
     },
   );
 

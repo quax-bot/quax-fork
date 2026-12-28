@@ -4,8 +4,8 @@ import 'package:dart_twitter_api/twitter_api.dart';
 import 'package:extended_image/extended_image.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_triple/flutter_triple.dart';
-import 'package:quax/bluesky/bluesky_badge.dart';
-import 'package:quax/bluesky/bluesky_ids.dart';
+import 'package:quax/network/network_badge.dart';
+import 'package:quax/network/social_network.dart';
 import 'package:quax/ui/pills.dart';
 import 'package:quax/ui/app_theme.dart';
 import 'package:quax/constants.dart';
@@ -105,7 +105,7 @@ class UserTile extends StatelessWidget {
       subtitle: Row(
         children: [
           Flexible(child: Text('@${user.screenName}', maxLines: 1, overflow: TextOverflow.ellipsis)),
-          if (isBlueskyActor(user.id)) const BlueskyBadge(),
+          if (networkOfActor(user.id) case final network?) NetworkBadge(network),
         ],
       ),
       trailing: FollowButton(subscription: user),

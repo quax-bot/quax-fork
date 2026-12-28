@@ -8,7 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:quax/bluesky/bluesky_account.dart';
 import 'package:quax/bluesky/bluesky_account_row.dart';
 import 'package:quax/bluesky/bluesky_client.dart';
-import 'package:quax/bluesky/bluesky_http.dart';
+import 'package:quax/network/network_http.dart';
 import 'package:quax/bluesky/bluesky_server.dart';
 import 'package:quax/database/entities.dart';
 import 'package:quax/group/feed_chunk.dart';
@@ -28,7 +28,7 @@ class _Server {
   bool refusesRefresh = false;
 
   _Server() {
-    BlueskyHttp.client = MockClient((request) async {
+    NetworkHttp.client = MockClient((request) async {
       sent.add(request);
       return _answer(request);
     });
@@ -170,7 +170,7 @@ void main() {
   });
 
   test('Should not send the password elsewhere than over HTTPS', () async {
-    BlueskyHttp.client = MockClient((request) async => Response(
+    NetworkHttp.client = MockClient((request) async => Response(
         request.url.host == 'plc.directory'
             ? '{"service":[{"type":"AtprotoPersonalDataServer","serviceEndpoint":"http://pds.example.com"}]}'
             : '{"did":"did:plc:bob"}',

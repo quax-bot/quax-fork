@@ -4,7 +4,6 @@ import 'dart:math';
 import 'package:extended_nested_scroll_view/extended_nested_scroll_view.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_triple/flutter_triple.dart';
-import 'package:quax/bluesky/bluesky_client.dart';
 import 'package:quax/client/client.dart';
 import 'package:quax/community/community.dart';
 import 'package:quax/community/community_tile.dart';
@@ -53,6 +52,7 @@ enum SearchTab {
   static List<SearchTab> of(SearchNetwork network) => switch (network) {
         SearchNetwork.x => values,
         SearchNetwork.bluesky => const [top, latest, media, people],
+        SearchNetwork.mastodon => const [latest, media, people],
       };
 }
 
@@ -159,9 +159,9 @@ class _ResultsScreenState extends State<_ResultsScreen> with SingleTickerProvide
     final opened = SearchQuery(parsed.text, widget.filters.merge(parsed.filters));
     final initialQuery = _isOnX ? opened.compose(_appLanguage) : opened.text;
     _filters = SearchFiltersModel(opened.filters);
-    final (searchPosts, searchUsers) = _isOnX
-        ? (searchPostsOfX, Twitter.searchUsers)
-        : (Bluesky.searchPosts, Bluesky.searchUsers);
+    final source = widget.network.source;
+    final searchPosts = source?.searchPosts ?? searchPostsOfX;
+    final searchUsers = source?.searchUsers ?? Twitter.searchUsers;
     _topTweets = SearchTweetsPagination(product: 'Top', search: searchPosts, initialQuery: initialQuery);
     _latestTweets = SearchTweetsPagination(product: 'Latest', search: searchPosts, initialQuery: initialQuery);
     _mediaResults = SearchMediaPagination(search: searchPosts, initialQuery: initialQuery);

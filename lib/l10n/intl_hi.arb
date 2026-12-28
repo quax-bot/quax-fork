@@ -459,6 +459,8 @@
   "@loop_videos_description": {},
   "manage_folders": "फ़ोल्डर प्रबंधित करें",
   "@manage_folders": {},
+  "mastodon": "Mastodon",
+  "@mastodon": {},
   "media": "मीडिया",
   "@media": {},
   "media_grid_columns": "मीडिया ग्रिड कॉलम",

@@ -1,0 +1,1480 @@
+[
+ {
+  "id": "117824890129817707",
+  "created_at": "2026-12-21T14:59:04.804Z",
+  "in_reply_to_id": null,
+  "in_reply_to_account_id": null,
+  "sensitive": false,
+  "spoiler_text": "",
+  "visibility": "public",
+  "language": "en",
+  "uri": "https://mastodon.social/users/Mastodon/statuses/117824890129817707",
+  "url": "https://mastodon.social/@Mastodon/117824890129817707",
+  "replies_count": 20,
+  "reblogs_count": 597,
+  "favourites_count": 768,
+  "quotes_count": 18,
+  "edited_at": null,
+  "content": "<p>How do you ensure that residents of your city are able to access up-to-date news  from the city government, even if they don&#39;t want to log in to a big tech platform? </p><p>How sure are you that your official accounts aren&#39;t being spoofed or impersonated? </p><p>We just published a case study about why the city of Blois&#39;s communication team decided to not just create an account on Mastodon, but also have their own Mastodon server hosted by us.</p><p>Thanks <span class=\"h-card\" translate=\"no\"><a href=\"https://actu.blois.fr/@villedeblois\" class=\"u-url mention\">@<span>villedeblois</span></a></span> !</p><p><a href=\"https://blog.joinmastodon.org/2026/12/the-city-of-blois-on-mastodon/\" target=\"_blank\" rel=\"nofollow noopener\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"ellipsis\">blog.joinmastodon.org/2026/12/</span><span class=\"invisible\">the-city-of-blois-on-mastodon/</span></a></p>",
+  "reblog": null,
+  "application": {
+   "name": "Web",
+   "website": null
+  },
+  "account": {
+   "id": "13179",
+   "username": "Mastodon",
+   "acct": "Mastodon",
+   "display_name": "Mastodon",
+   "locked": false,
+   "bot": false,
+   "discoverable": true,
+   "indexable": true,
+   "group": false,
+   "created_at": "2016-11-23T00:00:00.000Z",
+   "note": "<p>Our mission is to connect the world through thriving online communities.</p><p>This is the primary account for the Mastodon project.</p><p>For technical software updates, follow <span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.social/@MastodonEngineering\" class=\"u-url mention\">@<span>MastodonEngineering</span></a></span></p><p>For news and updates on the Mastodon servers that we operate (like this one!), follow <span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.social/@staff\" class=\"u-url mention\">@<span>staff</span></a></span></p>",
+   "url": "https://mastodon.social/@Mastodon",
+   "uri": "https://mastodon.social/users/Mastodon",
+   "avatar": "https://files.mastodon.social/accounts/avatars/000/013/179/original/b4ceb19c9c54ec7e.png",
+   "avatar_static": "https://files.mastodon.social/accounts/avatars/000/013/179/original/b4ceb19c9c54ec7e.png",
+   "avatar_description": "The Mastodon logo: a white shape of a stylised elephant head; a bold lower-case m shape is cut out, showing a soothing purple gradient.",
+   "header": "https://files.mastodon.social/accounts/headers/000/013/179/original/1375be116fbe0f1d.png",
+   "header_static": "https://files.mastodon.social/accounts/headers/000/013/179/original/1375be116fbe0f1d.png",
+   "header_description": "An image of a mobile device displaying the Mastodon app, on a cartoon background featuring rolling hills and white fluffy clouds.",
+   "followers_count": 882669,
+   "following_count": 51,
+   "statuses_count": 575,
+   "last_status_at": "2026-12-21",
+   "hide_collections": false,
+   "show_media": true,
+   "show_media_replies": true,
+   "show_featured": true,
+   "noindex": false,
+   "feature_approval": {
+    "automatic": [
+     "public"
+    ],
+    "manual": [],
+    "current_user": "denied"
+   },
+   "emojis": [],
+   "roles": [],
+   "fields": [
+    {
+     "name": "Homepage",
+     "value": "<a href=\"https://joinmastodon.org\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"\">joinmastodon.org</span><span class=\"invisible\"></span></a>",
+     "verified_at": "2018-10-31T04:11:00.076+00:00"
+    },
+    {
+     "name": "Source Code",
+     "value": "<a href=\"https://github.com/mastodon\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"\">github.com/mastodon</span><span class=\"invisible\"></span></a>",
+     "verified_at": "2023-07-21T13:27:45.996+00:00"
+    },
+    {
+     "name": "Blog",
+     "value": "<a href=\"https://blog.joinmastodon.org\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"\">blog.joinmastodon.org</span><span class=\"invisible\"></span></a>",
+     "verified_at": "2025-11-24T15:45:57.501+00:00"
+    },
+    {
+     "name": "Donate",
+     "value": "<a href=\"https://joinmastodon.org/sponsors#donate\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"ellipsis\">joinmastodon.org/sponsors#dona</span><span class=\"invisible\">te</span></a>",
+     "verified_at": "2025-11-24T15:37:03.351+00:00"
+    }
+   ]
+  },
+  "media_attachments": [],
+  "mentions": [
+   {
+    "id": "115407191029206384",
+    "username": "villedeblois",
+    "url": "https://actu.blois.fr/@villedeblois",
+    "acct": "villedeblois@blois.fr"
+   }
+  ],
+  "tags": [],
+  "emojis": [],
+  "tagged_collections": [],
+  "quote": null,
+  "card": {
+   "url": "https://blog.joinmastodon.org/2026/12/the-city-of-blois-on-mastodon/",
+   "title": "The City of Blois on Mastodon",
+   "description": "Discover why the French city of Blois decided to set up their own Mastodon server for their public communications, and work with the Mastodon team to host their server for them.",
+   "language": "en",
+   "type": "link",
+   "author_name": "",
+   "author_url": "",
+   "provider_name": "Mastodon Blog",
+   "provider_url": "",
+   "html": "",
+   "width": 542,
+   "height": 425,
+   "image": "https://files.mastodon.social/cache/preview_cards/images/219/480/388/original/562acaa358bfb4b3.jpg",
+   "image_description": "",
+   "embed_url": "",
+   "blurhash": "UPQvqFo#_4slDitRkqRP8_xu?bV?-pa}NGof",
+   "published_at": null,
+   "authors": []
+  },
+  "poll": null,
+  "quote_approval": {
+   "automatic": [
+    "public"
+   ],
+   "manual": [],
+   "current_user": "denied"
+  }
+ },
+ {
+  "id": "117762358651459689",
+  "created_at": "2026-12-10T13:56:30.173Z",
+  "in_reply_to_id": null,
+  "in_reply_to_account_id": null,
+  "sensitive": false,
+  "spoiler_text": "",
+  "visibility": "public",
+  "language": "en",
+  "uri": "https://mastodon.social/users/Mastodon/statuses/117762358651459689",
+  "url": "https://mastodon.social/@Mastodon/117762358651459689",
+  "replies_count": 22,
+  "reblogs_count": 385,
+  "favourites_count": 876,
+  "quotes_count": 23,
+  "edited_at": null,
+  "content": "<p>Mastodon is getting a $250k commitment from Lou Reynolds to improve portability starting early 2027. We aim to make moving whole communities across infrastructure providers repeatable, reduce manual steps in account migrations, and explore content migration via the LOLA for ActivityPub draft. Leaving a service shouldn&#39;t mean starting your digital life over.</p><p><a href=\"https://blog.joinmastodon.org/2026/12/improving-portability-on-mastodon/\" target=\"_blank\" rel=\"nofollow noopener\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"ellipsis\">blog.joinmastodon.org/2026/12/</span><span class=\"invisible\">improving-portability-on-mastodon/</span></a></p>",
+  "reblog": null,
+  "application": {
+   "name": "Web",
+   "website": null
+  },
+  "account": {
+   "id": "13179",
+   "username": "Mastodon",
+   "acct": "Mastodon",
+   "display_name": "Mastodon",
+   "locked": false,
+   "bot": false,
+   "discoverable": true,
+   "indexable": true,
+   "group": false,
+   "created_at": "2016-11-23T00:00:00.000Z",
+   "note": "<p>Our mission is to connect the world through thriving online communities.</p><p>This is the primary account for the Mastodon project.</p><p>For technical software updates, follow <span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.social/@MastodonEngineering\" class=\"u-url mention\">@<span>MastodonEngineering</span></a></span></p><p>For news and updates on the Mastodon servers that we operate (like this one!), follow <span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.social/@staff\" class=\"u-url mention\">@<span>staff</span></a></span></p>",
+   "url": "https://mastodon.social/@Mastodon",
+   "uri": "https://mastodon.social/users/Mastodon",
+   "avatar": "https://files.mastodon.social/accounts/avatars/000/013/179/original/b4ceb19c9c54ec7e.png",
+   "avatar_static": "https://files.mastodon.social/accounts/avatars/000/013/179/original/b4ceb19c9c54ec7e.png",
+   "avatar_description": "The Mastodon logo: a white shape of a stylised elephant head; a bold lower-case m shape is cut out, showing a soothing purple gradient.",
+   "header": "https://files.mastodon.social/accounts/headers/000/013/179/original/1375be116fbe0f1d.png",
+   "header_static": "https://files.mastodon.social/accounts/headers/000/013/179/original/1375be116fbe0f1d.png",
+   "header_description": "An image of a mobile device displaying the Mastodon app, on a cartoon background featuring rolling hills and white fluffy clouds.",
+   "followers_count": 882669,
+   "following_count": 51,
+   "statuses_count": 575,
+   "last_status_at": "2026-12-21",
+   "hide_collections": false,
+   "show_media": true,
+   "show_media_replies": true,
+   "show_featured": true,
+   "noindex": false,
+   "feature_approval": {
+    "automatic": [
+     "public"
+    ],
+    "manual": [],
+    "current_user": "denied"
+   },
+   "emojis": [],
+   "roles": [],
+   "fields": [
+    {
+     "name": "Homepage",
+     "value": "<a href=\"https://joinmastodon.org\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"\">joinmastodon.org</span><span class=\"invisible\"></span></a>",
+     "verified_at": "2018-10-31T04:11:00.076+00:00"
+    },
+    {
+     "name": "Source Code",
+     "value": "<a href=\"https://github.com/mastodon\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"\">github.com/mastodon</span><span class=\"invisible\"></span></a>",
+     "verified_at": "2023-07-21T13:27:45.996+00:00"
+    },
+    {
+     "name": "Blog",
+     "value": "<a href=\"https://blog.joinmastodon.org\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"\">blog.joinmastodon.org</span><span class=\"invisible\"></span></a>",
+     "verified_at": "2025-11-24T15:45:57.501+00:00"
+    },
+    {
+     "name": "Donate",
+     "value": "<a href=\"https://joinmastodon.org/sponsors#donate\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"ellipsis\">joinmastodon.org/sponsors#dona</span><span class=\"invisible\">te</span></a>",
+     "verified_at": "2025-11-24T15:37:03.351+00:00"
+    }
+   ]
+  },
+  "media_attachments": [],
+  "mentions": [],
+  "tags": [],
+  "emojis": [],
+  "tagged_collections": [],
+  "quote": null,
+  "card": {
+   "url": "https://blog.joinmastodon.org/2026/12/improving-portability-on-mastodon/",
+   "title": "Improving portability on Mastodon",
+   "description": "Lou Reynolds is supporting Mastodon’s next steps in portability, giving people and communities more control over where they make their online home.",
+   "language": "en",
+   "type": "link",
+   "author_name": "",
+   "author_url": "",
+   "provider_name": "Mastodon Blog",
+   "provider_url": "",
+   "html": "",
+   "width": 592,
+   "height": 389,
+   "image": "https://files.mastodon.social/cache/preview_cards/images/217/849/342/original/8aca4f51cc799d5a.png",
+   "image_description": "",
+   "embed_url": "",
+   "blurhash": "URH2i~^%D$GJF8W@w@Sj0.EOt6r;xwNfIqxp",
+   "published_at": null,
+   "authors": [
+    {
+     "name": "",
+     "url": "",
+     "account": {
+      "id": "1002649",
+      "username": "mellifluousbox",
+      "acct": "mellifluousbox",
+      "display_name": "Felix Hlatky",
+      "locked": false,
+      "bot": false,
+      "discoverable": true,
+      "indexable": true,
+      "group": false,
+      "created_at": "2019-11-16T00:00:00.000Z",
+      "note": "<p>Executive Director at <span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.social/@Mastodon\" class=\"u-url mention\">@<span>Mastodon</span></a></span></p>",
+      "url": "https://mastodon.social/@mellifluousbox",
+      "uri": "https://mastodon.social/users/mellifluousbox",
+      "avatar": "https://files.mastodon.social/accounts/avatars/001/002/649/original/f4bea56f08379459.jpg",
+      "avatar_static": "https://files.mastodon.social/accounts/avatars/001/002/649/original/f4bea56f08379459.jpg",
+      "avatar_description": "",
+      "header": "https://mastodon.social/headers/original/missing.png",
+      "header_static": "https://mastodon.social/headers/original/missing.png",
+      "header_description": "",
+      "followers_count": 6111,
+      "following_count": 1425,
+      "statuses_count": 1146,
+      "last_status_at": "2026-12-28",
+      "hide_collections": false,
+      "show_media": true,
+      "show_media_replies": true,
+      "show_featured": true,
+      "noindex": false,
+      "feature_approval": {
+       "automatic": [
+        "public"
+       ],
+       "manual": [],
+       "current_user": "denied"
+      },
+      "emojis": [],
+      "roles": [],
+      "fields": [
+       {
+        "name": "pronouns",
+        "value": "he/him",
+        "verified_at": null
+       },
+       {
+        "name": "Org",
+        "value": "<a href=\"https://joinmastodon.org/about\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"\">joinmastodon.org/about</span><span class=\"invisible\"></span></a>",
+        "verified_at": "2023-11-10T16:29:27.492+00:00"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "poll": null,
+  "quote_approval": {
+   "automatic": [
+    "public"
+   ],
+   "manual": [],
+   "current_user": "denied"
+  }
+ },
+ {
+  "id": "117746010667745733",
+  "created_at": "2026-12-07T16:38:59.729Z",
+  "in_reply_to_id": null,
+  "in_reply_to_account_id": null,
+  "sensitive": false,
+  "spoiler_text": "",
+  "visibility": "public",
+  "language": "en",
+  "uri": "https://mastodon.social/users/Mastodon/statuses/117746010667745733",
+  "url": "https://mastodon.social/@Mastodon/117746010667745733",
+  "replies_count": 12,
+  "reblogs_count": 122,
+  "favourites_count": 262,
+  "quotes_count": 4,
+  "edited_at": null,
+  "content": "<p>Only half of our new plushies remain! Thankfully we&#39;ve been able to reinstate shipping to all EU countries now, so if you&#39;ve been unable to get one before, you might be able to now. They are small, soft, and round. See them in action under <a href=\"https://mastodon.social/tags/Plushtodon\" class=\"mention hashtag\" rel=\"tag\">#<span>Plushtodon</span></a>.</p><p><a href=\"https://shop.joinmastodon.org/\" target=\"_blank\" rel=\"nofollow noopener\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"\">shop.joinmastodon.org/</span><span class=\"invisible\"></span></a></p>",
+  "reblog": null,
+  "application": {
+   "name": "Web",
+   "website": null
+  },
+  "account": {
+   "id": "13179",
+   "username": "Mastodon",
+   "acct": "Mastodon",
+   "display_name": "Mastodon",
+   "locked": false,
+   "bot": false,
+   "discoverable": true,
+   "indexable": true,
+   "group": false,
+   "created_at": "2016-11-23T00:00:00.000Z",
+   "note": "<p>Our mission is to connect the world through thriving online communities.</p><p>This is the primary account for the Mastodon project.</p><p>For technical software updates, follow <span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.social/@MastodonEngineering\" class=\"u-url mention\">@<span>MastodonEngineering</span></a></span></p><p>For news and updates on the Mastodon servers that we operate (like this one!), follow <span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.social/@staff\" class=\"u-url mention\">@<span>staff</span></a></span></p>",
+   "url": "https://mastodon.social/@Mastodon",
+   "uri": "https://mastodon.social/users/Mastodon",
+   "avatar": "https://files.mastodon.social/accounts/avatars/000/013/179/original/b4ceb19c9c54ec7e.png",
+   "avatar_static": "https://files.mastodon.social/accounts/avatars/000/013/179/original/b4ceb19c9c54ec7e.png",
+   "avatar_description": "The Mastodon logo: a white shape of a stylised elephant head; a bold lower-case m shape is cut out, showing a soothing purple gradient.",
+   "header": "https://files.mastodon.social/accounts/headers/000/013/179/original/1375be116fbe0f1d.png",
+   "header_static": "https://files.mastodon.social/accounts/headers/000/013/179/original/1375be116fbe0f1d.png",
+   "header_description": "An image of a mobile device displaying the Mastodon app, on a cartoon background featuring rolling hills and white fluffy clouds.",
+   "followers_count": 882669,
+   "following_count": 51,
+   "statuses_count": 575,
+   "last_status_at": "2026-12-21",
+   "hide_collections": false,
+   "show_media": true,
+   "show_media_replies": true,
+   "show_featured": true,
+   "noindex": false,
+   "feature_approval": {
+    "automatic": [
+     "public"
+    ],
+    "manual": [],
+    "current_user": "denied"
+   },
+   "emojis": [],
+   "roles": [],
+   "fields": [
+    {
+     "name": "Homepage",
+     "value": "<a href=\"https://joinmastodon.org\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"\">joinmastodon.org</span><span class=\"invisible\"></span></a>",
+     "verified_at": "2018-10-31T04:11:00.076+00:00"
+    },
+    {
+     "name": "Source Code",
+     "value": "<a href=\"https://github.com/mastodon\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"\">github.com/mastodon</span><span class=\"invisible\"></span></a>",
+     "verified_at": "2023-07-21T13:27:45.996+00:00"
+    },
+    {
+     "name": "Blog",
+     "value": "<a href=\"https://blog.joinmastodon.org\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"\">blog.joinmastodon.org</span><span class=\"invisible\"></span></a>",
+     "verified_at": "2025-11-24T15:45:57.501+00:00"
+    },
+    {
+     "name": "Donate",
+     "value": "<a href=\"https://joinmastodon.org/sponsors#donate\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"ellipsis\">joinmastodon.org/sponsors#dona</span><span class=\"invisible\">te</span></a>",
+     "verified_at": "2025-11-24T15:37:03.351+00:00"
+    }
+   ]
+  },
+  "media_attachments": [
+   {
+    "id": "117746009049438937",
+    "type": "image",
+    "url": "https://files.mastodon.social/media_attachments/files/117/746/009/049/438/937/original/52ba6705a4f946b3.jpg",
+    "preview_url": "https://files.mastodon.social/media_attachments/files/117/746/009/049/438/937/small/52ba6705a4f946b3.jpg",
+    "remote_url": null,
+    "preview_remote_url": null,
+    "text_url": null,
+    "meta": {
+     "original": {
+      "width": 2880,
+      "height": 2880,
+      "size": "2880x2880",
+      "aspect": 1.0
+     },
+     "small": {
+      "width": 480,
+      "height": 480,
+      "size": "480x480",
+      "aspect": 1.0
+     },
+     "focus": {
+      "x": 0.0,
+      "y": 0.0
+     }
+    },
+    "description": "Two 20cm stuffed Mastodon toys, one pink, one green, sitting next to each other on a neutral background. They are friend-shaped.",
+    "blurhash": "UYKL2TwQNtI-oMofa|kB.TNXjF$,R*fkjsae"
+   }
+  ],
+  "mentions": [],
+  "tags": [
+   {
+    "name": "plushtodon",
+    "url": "https://mastodon.social/tags/plushtodon"
+   }
+  ],
+  "emojis": [],
+  "tagged_collections": [],
+  "quote": null,
+  "card": null,
+  "poll": null,
+  "quote_approval": {
+   "automatic": [
+    "public"
+   ],
+   "manual": [],
+   "current_user": "denied"
+  }
+ },
+ {
+  "id": "117717532634152564",
+  "created_at": "2026-12-02T15:56:39.422Z",
+  "in_reply_to_id": null,
+  "in_reply_to_account_id": null,
+  "sensitive": false,
+  "spoiler_text": "",
+  "visibility": "public",
+  "language": "en",
+  "uri": "https://mastodon.social/users/Mastodon/statuses/117717532634152564",
+  "url": "https://mastodon.social/@Mastodon/117717532634152564",
+  "replies_count": 107,
+  "reblogs_count": 673,
+  "favourites_count": 1071,
+  "quotes_count": 63,
+  "edited_at": null,
+  "content": "<p>We finally released <a href=\"https://mastodon.social/tags/Mastodon\" class=\"mention hashtag\" rel=\"tag\">#<span>Mastodon</span></a> 5.0!</p><p>This release makes Mastodon easier to learn by putting key features where anyone can find them, whether they’re brand new here or have been using Mastodon for a decade.</p><p>In addition to the new interface, it also contains a lot of smaller improvements for users, admins and moderators.</p><p>You can read all about it in our detailed blog post: <a href=\"https://blog.joinmastodon.org/2026/12/mastodon-5.0/\" target=\"_blank\" rel=\"nofollow noopener\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"ellipsis\">blog.joinmastodon.org/2026/12/</span><span class=\"invisible\">mastodon-5.0/</span></a></p>",
+  "reblog": null,
+  "application": {
+   "name": "Web",
+   "website": null
+  },
+  "account": {
+   "id": "13179",
+   "username": "Mastodon",
+   "acct": "Mastodon",
+   "display_name": "Mastodon",
+   "locked": false,
+   "bot": false,
+   "discoverable": true,
+   "indexable": true,
+   "group": false,
+   "created_at": "2016-11-23T00:00:00.000Z",
+   "note": "<p>Our mission is to connect the world through thriving online communities.</p><p>This is the primary account for the Mastodon project.</p><p>For technical software updates, follow <span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.social/@MastodonEngineering\" class=\"u-url mention\">@<span>MastodonEngineering</span></a></span></p><p>For news and updates on the Mastodon servers that we operate (like this one!), follow <span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.social/@staff\" class=\"u-url mention\">@<span>staff</span></a></span></p>",
+   "url": "https://mastodon.social/@Mastodon",
+   "uri": "https://mastodon.social/users/Mastodon",
+   "avatar": "https://files.mastodon.social/accounts/avatars/000/013/179/original/b4ceb19c9c54ec7e.png",
+   "avatar_static": "https://files.mastodon.social/accounts/avatars/000/013/179/original/b4ceb19c9c54ec7e.png",
+   "avatar_description": "The Mastodon logo: a white shape of a stylised elephant head; a bold lower-case m shape is cut out, showing a soothing purple gradient.",
+   "header": "https://files.mastodon.social/accounts/headers/000/013/179/original/1375be116fbe0f1d.png",
+   "header_static": "https://files.mastodon.social/accounts/headers/000/013/179/original/1375be116fbe0f1d.png",
+   "header_description": "An image of a mobile device displaying the Mastodon app, on a cartoon background featuring rolling hills and white fluffy clouds.",
+   "followers_count": 882669,
+   "following_count": 51,
+   "statuses_count": 575,
+   "last_status_at": "2026-12-21",
+   "hide_collections": false,
+   "show_media": true,
+   "show_media_replies": true,
+   "show_featured": true,
+   "noindex": false,
+   "feature_approval": {
+    "automatic": [
+     "public"
+    ],
+    "manual": [],
+    "current_user": "denied"
+   },
+   "emojis": [],
+   "roles": [],
+   "fields": [
+    {
+     "name": "Homepage",
+     "value": "<a href=\"https://joinmastodon.org\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"\">joinmastodon.org</span><span class=\"invisible\"></span></a>",
+     "verified_at": "2018-10-31T04:11:00.076+00:00"
+    },
+    {
+     "name": "Source Code",
+     "value": "<a href=\"https://github.com/mastodon\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"\">github.com/mastodon</span><span class=\"invisible\"></span></a>",
+     "verified_at": "2023-07-21T13:27:45.996+00:00"
+    },
+    {
+     "name": "Blog",
+     "value": "<a href=\"https://blog.joinmastodon.org\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"\">blog.joinmastodon.org</span><span class=\"invisible\"></span></a>",
+     "verified_at": "2025-11-24T15:45:57.501+00:00"
+    },
+    {
+     "name": "Donate",
+     "value": "<a href=\"https://joinmastodon.org/sponsors#donate\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"ellipsis\">joinmastodon.org/sponsors#dona</span><span class=\"invisible\">te</span></a>",
+     "verified_at": "2025-11-24T15:37:03.351+00:00"
+    }
+   ]
+  },
+  "media_attachments": [],
+  "mentions": [],
+  "tags": [
+   {
+    "name": "mastodon",
+    "url": "https://mastodon.social/tags/mastodon"
+   }
+  ],
+  "emojis": [],
+  "tagged_collections": [],
+  "quote": null,
+  "card": {
+   "url": "https://blog.joinmastodon.org/2026/12/mastodon-5.0/",
+   "title": "Mastodon 5.0",
+   "description": "This release makes Mastodon easier to learn by putting key features where anyone can find them, whether they’re brand new here or have been using Mastodon for a decade.",
+   "language": "en",
+   "type": "link",
+   "author_name": "",
+   "author_url": "",
+   "provider_name": "Mastodon Blog",
+   "provider_url": "",
+   "html": "",
+   "width": 606,
+   "height": 379,
+   "image": "https://files.mastodon.social/cache/preview_cards/images/217/104/500/original/ca178ce211a43a60.png",
+   "image_description": "",
+   "embed_url": "",
+   "blurhash": "U+K_B{a#D%oeoMj[ayj@00WBxuayayj[ayay",
+   "published_at": null,
+   "authors": [
+    {
+     "name": "",
+     "url": "",
+     "account": {
+      "id": "13179",
+      "username": "Mastodon",
+      "acct": "Mastodon",
+      "display_name": "Mastodon",
+      "locked": false,
+      "bot": false,
+      "discoverable": true,
+      "indexable": true,
+      "group": false,
+      "created_at": "2016-11-23T00:00:00.000Z",
+      "note": "<p>Our mission is to connect the world through thriving online communities.</p><p>This is the primary account for the Mastodon project.</p><p>For technical software updates, follow <span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.social/@MastodonEngineering\" class=\"u-url mention\">@<span>MastodonEngineering</span></a></span></p><p>For news and updates on the Mastodon servers that we operate (like this one!), follow <span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.social/@staff\" class=\"u-url mention\">@<span>staff</span></a></span></p>",
+      "url": "https://mastodon.social/@Mastodon",
+      "uri": "https://mastodon.social/users/Mastodon",
+      "avatar": "https://files.mastodon.social/accounts/avatars/000/013/179/original/b4ceb19c9c54ec7e.png",
+      "avatar_static": "https://files.mastodon.social/accounts/avatars/000/013/179/original/b4ceb19c9c54ec7e.png",
+      "avatar_description": "The Mastodon logo: a white shape of a stylised elephant head; a bold lower-case m shape is cut out, showing a soothing purple gradient.",
+      "header": "https://files.mastodon.social/accounts/headers/000/013/179/original/1375be116fbe0f1d.png",
+      "header_static": "https://files.mastodon.social/accounts/headers/000/013/179/original/1375be116fbe0f1d.png",
+      "header_description": "An image of a mobile device displaying the Mastodon app, on a cartoon background featuring rolling hills and white fluffy clouds.",
+      "followers_count": 882669,
+      "following_count": 51,
+      "statuses_count": 575,
+      "last_status_at": "2026-12-21",
+      "hide_collections": false,
+      "show_media": true,
+      "show_media_replies": true,
+      "show_featured": true,
+      "noindex": false,
+      "feature_approval": {
+       "automatic": [
+        "public"
+       ],
+       "manual": [],
+       "current_user": "denied"
+      },
+      "emojis": [],
+      "roles": [],
+      "fields": [
+       {
+        "name": "Homepage",
+        "value": "<a href=\"https://joinmastodon.org\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"\">joinmastodon.org</span><span class=\"invisible\"></span></a>",
+        "verified_at": "2018-10-31T04:11:00.076+00:00"
+       },
+       {
+        "name": "Source Code",
+        "value": "<a href=\"https://github.com/mastodon\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"\">github.com/mastodon</span><span class=\"invisible\"></span></a>",
+        "verified_at": "2023-07-21T13:27:45.996+00:00"
+       },
+       {
+        "name": "Blog",
+        "value": "<a href=\"https://blog.joinmastodon.org\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"\">blog.joinmastodon.org</span><span class=\"invisible\"></span></a>",
+        "verified_at": "2025-11-24T15:45:57.501+00:00"
+       },
+       {
+        "name": "Donate",
+        "value": "<a href=\"https://joinmastodon.org/sponsors#donate\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"ellipsis\">joinmastodon.org/sponsors#dona</span><span class=\"invisible\">te</span></a>",
+        "verified_at": "2025-11-24T15:37:03.351+00:00"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "poll": null,
+  "quote_approval": {
+   "automatic": [
+    "public"
+   ],
+   "manual": [],
+   "current_user": "denied"
+  }
+ },
+ {
+  "id": "117716520385486276",
+  "created_at": "2026-12-02T11:39:13.740Z",
+  "in_reply_to_id": null,
+  "in_reply_to_account_id": null,
+  "sensitive": false,
+  "spoiler_text": "",
+  "visibility": "public",
+  "language": null,
+  "uri": "https://mastodon.social/users/Mastodon/statuses/117716520385486276/activity",
+  "url": "https://mastodon.social/users/Mastodon/statuses/117716520385486276/activity",
+  "replies_count": 0,
+  "reblogs_count": 0,
+  "favourites_count": 0,
+  "quotes_count": 0,
+  "edited_at": null,
+  "content": "",
+  "reblog": {
+   "id": "117615280152329276",
+   "created_at": "2026-11-14T14:32:23.000Z",
+   "in_reply_to_id": null,
+   "in_reply_to_account_id": null,
+   "sensitive": false,
+   "spoiler_text": "",
+   "visibility": "public",
+   "language": "fi",
+   "uri": "https://mementomori.social/users/rolle/statuses/117615279686537182",
+   "url": "https://mementomori.social/@rolle/117615279686537182",
+   "replies_count": 8,
+   "reblogs_count": 30,
+   "favourites_count": 219,
+   "quotes_count": 0,
+   "edited_at": null,
+   "content": "<p>I'm seeing my animation on mastodon.social! 🥳<br><a href=\"https://github.com/mastodon/mastodon/pull/41573\" rel=\"nofollow noopener\" translate=\"no\" target=\"_blank\"><span class=\"invisible\">https://</span><span class=\"ellipsis\">github.com/mastodon/mastodon/p</span><span class=\"invisible\">ull/41573</span></a></p><p><a href=\"https://mementomori.social/tags/MastoAdmin\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>MastoAdmin</span></a> <a href=\"https://mementomori.social/tags/Mastodon\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>Mastodon</span></a> <a href=\"https://mementomori.social/tags/Mastodon5\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>Mastodon5</span></a> <a href=\"https://mementomori.social/tags/MastodonBeta\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>MastodonBeta</span></a></p>",
+   "reblog": null,
+   "account": {
+    "id": "109293156899332283",
+    "username": "rolle",
+    "acct": "rolle@mementomori.social",
+    "display_name": "Rolle Laukkarinen",
+    "locked": false,
+    "bot": false,
+    "discoverable": true,
+    "indexable": true,
+    "group": false,
+    "created_at": "2022-11-05T00:00:00.000Z",
+    "note": "<p>Chair at <span class=\"h-card\" translate=\"no\"><a href=\"https://mementomori.social/@dude\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>dude</span></a></span> + <span class=\"h-card\" translate=\"no\"><a href=\"https://mementomori.social/@ry\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>ry</span></a></span>, a programmer and administrator of several servers like this one, a *nix user, Mastodon-contributor. I work with servers, websites, and open-source projects for a living.</p>",
+    "url": "https://mementomori.social/@rolle",
+    "uri": "https://mementomori.social/users/rolle",
+    "avatar": "https://files.mastodon.social/cache/accounts/avatars/109/293/156/899/332/283/original/a411f2a3f928d9da.png",
+    "avatar_static": "https://files.mastodon.social/cache/accounts/avatars/109/293/156/899/332/283/original/a411f2a3f928d9da.png",
+    "avatar_description": "A man in dark neon light with round wooden eyewear, long hair, looking away from camera",
+    "header": "https://files.mastodon.social/cache/accounts/headers/109/293/156/899/332/283/original/2ea85154c7548bab.png",
+    "header_static": "https://files.mastodon.social/cache/accounts/headers/109/293/156/899/332/283/original/2ea85154c7548bab.png",
+    "header_description": "Gradient color from light blue to purple.",
+    "followers_count": 7833,
+    "following_count": 7628,
+    "statuses_count": 41304,
+    "last_status_at": "2026-12-28",
+    "hide_collections": false,
+    "show_media": true,
+    "show_media_replies": true,
+    "show_featured": true,
+    "feature_approval": {
+     "automatic": [
+      "public"
+     ],
+     "manual": [],
+     "current_user": "denied"
+    },
+    "emojis": [],
+    "fields": [
+     {
+      "name": "GitHub",
+      "value": "<a href=\"https://github.com/rollecode\" target=\"_blank\" rel=\"nofollow noopener\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"\">github.com/rollecode</span><span class=\"invisible\"></span></a>",
+      "verified_at": "2026-12-28T10:57:05.340+00:00"
+     },
+     {
+      "name": "Website",
+      "value": "<a href=\"https://rolle.social\" target=\"_blank\" rel=\"nofollow noopener\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"\">rolle.social</span><span class=\"invisible\"></span></a>",
+      "verified_at": "2026-12-28T10:57:05.709+00:00"
+     },
+     {
+      "name": "Website",
+      "value": "<a href=\"https://rolle.design\" target=\"_blank\" rel=\"nofollow noopener\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"\">rolle.design</span><span class=\"invisible\"></span></a>",
+      "verified_at": "2026-12-28T10:57:08.059+00:00"
+     }
+    ]
+   },
+   "media_attachments": [
+    {
+     "id": "117615280099183320",
+     "type": "gifv",
+     "url": "https://files.mastodon.social/cache/media_attachments/files/117/615/280/099/183/320/original/933b7e41746ca5f9.mp4",
+     "preview_url": "https://files.mastodon.social/cache/media_attachments/files/117/615/280/099/183/320/small/933b7e41746ca5f9.png",
+     "remote_url": "https://media.mementomori.social/media_attachments/files/117/615/275/235/876/328/original/a6d96acc33a245ce.mp4",
+     "preview_remote_url": null,
+     "text_url": null,
+     "meta": {
+      "focus": {
+       "x": -0.32,
+       "y": 0.0
+      },
+      "original": {
+       "width": 720,
+       "height": 620,
+       "frame_rate": "15/1",
+       "duration": 5.866667,
+       "bitrate": 256349
+      },
+      "small": {
+       "width": 640,
+       "height": 551,
+       "size": "640x551",
+       "aspect": 1.161524500907441
+      }
+     },
+     "description": "Heart burst animation in Mastodon",
+     "blurhash": "U04U:4ogIUogogfQayfQIUfR%MayogfQj[fQ"
+    }
+   ],
+   "mentions": [],
+   "tags": [
+    {
+     "name": "mastoadmin",
+     "url": "https://mastodon.social/tags/mastoadmin"
+    },
+    {
+     "name": "mastodon",
+     "url": "https://mastodon.social/tags/mastodon"
+    },
+    {
+     "name": "mastodon5",
+     "url": "https://mastodon.social/tags/mastodon5"
+    },
+    {
+     "name": "mastodonbeta",
+     "url": "https://mastodon.social/tags/mastodonbeta"
+    }
+   ],
+   "emojis": [],
+   "tagged_collections": [],
+   "quote": null,
+   "card": null,
+   "poll": null,
+   "quote_approval": {
+    "automatic": [
+     "public"
+    ],
+    "manual": [],
+    "current_user": "denied"
+   }
+  },
+  "application": null,
+  "account": {
+   "id": "13179",
+   "username": "Mastodon",
+   "acct": "Mastodon",
+   "display_name": "Mastodon",
+   "locked": false,
+   "bot": false,
+   "discoverable": true,
+   "indexable": true,
+   "group": false,
+   "created_at": "2016-11-23T00:00:00.000Z",
+   "note": "<p>Our mission is to connect the world through thriving online communities.</p><p>This is the primary account for the Mastodon project.</p><p>For technical software updates, follow <span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.social/@MastodonEngineering\" class=\"u-url mention\">@<span>MastodonEngineering</span></a></span></p><p>For news and updates on the Mastodon servers that we operate (like this one!), follow <span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.social/@staff\" class=\"u-url mention\">@<span>staff</span></a></span></p>",
+   "url": "https://mastodon.social/@Mastodon",
+   "uri": "https://mastodon.social/users/Mastodon",
+   "avatar": "https://files.mastodon.social/accounts/avatars/000/013/179/original/b4ceb19c9c54ec7e.png",
+   "avatar_static": "https://files.mastodon.social/accounts/avatars/000/013/179/original/b4ceb19c9c54ec7e.png",
+   "avatar_description": "The Mastodon logo: a white shape of a stylised elephant head; a bold lower-case m shape is cut out, showing a soothing purple gradient.",
+   "header": "https://files.mastodon.social/accounts/headers/000/013/179/original/1375be116fbe0f1d.png",
+   "header_static": "https://files.mastodon.social/accounts/headers/000/013/179/original/1375be116fbe0f1d.png",
+   "header_description": "An image of a mobile device displaying the Mastodon app, on a cartoon background featuring rolling hills and white fluffy clouds.",
+   "followers_count": 882669,
+   "following_count": 51,
+   "statuses_count": 575,
+   "last_status_at": "2026-12-21",
+   "hide_collections": false,
+   "show_media": true,
+   "show_media_replies": true,
+   "show_featured": true,
+   "noindex": false,
+   "feature_approval": {
+    "automatic": [
+     "public"
+    ],
+    "manual": [],
+    "current_user": "denied"
+   },
+   "emojis": [],
+   "roles": [],
+   "fields": [
+    {
+     "name": "Homepage",
+     "value": "<a href=\"https://joinmastodon.org\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"\">joinmastodon.org</span><span class=\"invisible\"></span></a>",
+     "verified_at": "2018-10-31T04:11:00.076+00:00"
+    },
+    {
+     "name": "Source Code",
+     "value": "<a href=\"https://github.com/mastodon\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"\">github.com/mastodon</span><span class=\"invisible\"></span></a>",
+     "verified_at": "2023-07-21T13:27:45.996+00:00"
+    },
+    {
+     "name": "Blog",
+     "value": "<a href=\"https://blog.joinmastodon.org\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"\">blog.joinmastodon.org</span><span class=\"invisible\"></span></a>",
+     "verified_at": "2025-11-24T15:45:57.501+00:00"
+    },
+    {
+     "name": "Donate",
+     "value": "<a href=\"https://joinmastodon.org/sponsors#donate\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"ellipsis\">joinmastodon.org/sponsors#dona</span><span class=\"invisible\">te</span></a>",
+     "verified_at": "2025-11-24T15:37:03.351+00:00"
+    }
+   ]
+  },
+  "media_attachments": [],
+  "mentions": [],
+  "tags": [],
+  "emojis": [],
+  "tagged_collections": [],
+  "quote": null,
+  "card": null,
+  "poll": null,
+  "quote_approval": {
+   "automatic": [
+    "public"
+   ],
+   "manual": [],
+   "current_user": "denied"
+  }
+ },
+ {
+  "id": "117711469137782691",
+  "created_at": "2026-12-01T14:14:37.811Z",
+  "in_reply_to_id": "117711464952153091",
+  "in_reply_to_account_id": "13179",
+  "sensitive": false,
+  "spoiler_text": "",
+  "visibility": "public",
+  "language": "en",
+  "uri": "https://mastodon.social/users/Mastodon/statuses/117711469137782691",
+  "url": "https://mastodon.social/@Mastodon/117711469137782691",
+  "replies_count": 3,
+  "reblogs_count": 82,
+  "favourites_count": 165,
+  "quotes_count": 2,
+  "edited_at": null,
+  "content": "<p>Here is the link to the statement: <a href=\"https://socialwebfoundation.org/wp-content/uploads/2026/11/Fediverse-Statement-on-KIDS-Act_final.pdf\" target=\"_blank\" rel=\"nofollow noopener\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"ellipsis\">socialwebfoundation.org/wp-con</span><span class=\"invisible\">tent/uploads/2026/11/Fediverse-Statement-on-KIDS-Act_final.pdf</span></a></p>",
+  "reblog": null,
+  "application": {
+   "name": "Web",
+   "website": null
+  },
+  "account": {
+   "id": "13179",
+   "username": "Mastodon",
+   "acct": "Mastodon",
+   "display_name": "Mastodon",
+   "locked": false,
+   "bot": false,
+   "discoverable": true,
+   "indexable": true,
+   "group": false,
+   "created_at": "2016-11-23T00:00:00.000Z",
+   "note": "<p>Our mission is to connect the world through thriving online communities.</p><p>This is the primary account for the Mastodon project.</p><p>For technical software updates, follow <span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.social/@MastodonEngineering\" class=\"u-url mention\">@<span>MastodonEngineering</span></a></span></p><p>For news and updates on the Mastodon servers that we operate (like this one!), follow <span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.social/@staff\" class=\"u-url mention\">@<span>staff</span></a></span></p>",
+   "url": "https://mastodon.social/@Mastodon",
+   "uri": "https://mastodon.social/users/Mastodon",
+   "avatar": "https://files.mastodon.social/accounts/avatars/000/013/179/original/b4ceb19c9c54ec7e.png",
+   "avatar_static": "https://files.mastodon.social/accounts/avatars/000/013/179/original/b4ceb19c9c54ec7e.png",
+   "avatar_description": "The Mastodon logo: a white shape of a stylised elephant head; a bold lower-case m shape is cut out, showing a soothing purple gradient.",
+   "header": "https://files.mastodon.social/accounts/headers/000/013/179/original/1375be116fbe0f1d.png",
+   "header_static": "https://files.mastodon.social/accounts/headers/000/013/179/original/1375be116fbe0f1d.png",
+   "header_description": "An image of a mobile device displaying the Mastodon app, on a cartoon background featuring rolling hills and white fluffy clouds.",
+   "followers_count": 882669,
+   "following_count": 51,
+   "statuses_count": 575,
+   "last_status_at": "2026-12-21",
+   "hide_collections": false,
+   "show_media": true,
+   "show_media_replies": true,
+   "show_featured": true,
+   "noindex": false,
+   "feature_approval": {
+    "automatic": [
+     "public"
+    ],
+    "manual": [],
+    "current_user": "denied"
+   },
+   "emojis": [],
+   "roles": [],
+   "fields": [
+    {
+     "name": "Homepage",
+     "value": "<a href=\"https://joinmastodon.org\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"\">joinmastodon.org</span><span class=\"invisible\"></span></a>",
+     "verified_at": "2018-10-31T04:11:00.076+00:00"
+    },
+    {
+     "name": "Source Code",
+     "value": "<a href=\"https://github.com/mastodon\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"\">github.com/mastodon</span><span class=\"invisible\"></span></a>",
+     "verified_at": "2023-07-21T13:27:45.996+00:00"
+    },
+    {
+     "name": "Blog",
+     "value": "<a href=\"https://blog.joinmastodon.org\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"\">blog.joinmastodon.org</span><span class=\"invisible\"></span></a>",
+     "verified_at": "2025-11-24T15:45:57.501+00:00"
+    },
+    {
+     "name": "Donate",
+     "value": "<a href=\"https://joinmastodon.org/sponsors#donate\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"ellipsis\">joinmastodon.org/sponsors#dona</span><span class=\"invisible\">te</span></a>",
+     "verified_at": "2025-11-24T15:37:03.351+00:00"
+    }
+   ]
+  },
+  "media_attachments": [],
+  "mentions": [],
+  "tags": [],
+  "emojis": [],
+  "tagged_collections": [],
+  "quote": null,
+  "card": null,
+  "poll": null,
+  "quote_approval": {
+   "automatic": [
+    "public"
+   ],
+   "manual": [],
+   "current_user": "denied"
+  }
+ },
+ {
+  "id": "117711464952153091",
+  "created_at": "2026-12-01T14:13:33.943Z",
+  "in_reply_to_id": null,
+  "in_reply_to_account_id": null,
+  "sensitive": false,
+  "spoiler_text": "",
+  "visibility": "public",
+  "language": "en",
+  "uri": "https://mastodon.social/users/Mastodon/statuses/117711464952153091",
+  "url": "https://mastodon.social/@Mastodon/117711464952153091",
+  "replies_count": 32,
+  "reblogs_count": 1082,
+  "favourites_count": 1187,
+  "quotes_count": 17,
+  "edited_at": null,
+  "content": "<p>The <span class=\"h-card\" translate=\"no\"><a href=\"https://ec.social-network.europa.eu/@EUCommission\" class=\"u-url mention\">@<span>EUCommission</span></a></span> has proposed the KIDS Act, a law meant to protect young people from harmful social media platforms. In practice it will fall short of that goal. The regulation’s complex requirements would be unfeasible to implement for smaller providers on the fediverse. The measures are also unlikely to provide meaningful protection for minors, as they can be easily bypassed by children and parents. We oppose the KIDS Act in its current form and sent a joint public letter to lawmakers today.</p>",
+  "reblog": null,
+  "application": {
+   "name": "Web",
+   "website": null
+  },
+  "account": {
+   "id": "13179",
+   "username": "Mastodon",
+   "acct": "Mastodon",
+   "display_name": "Mastodon",
+   "locked": false,
+   "bot": false,
+   "discoverable": true,
+   "indexable": true,
+   "group": false,
+   "created_at": "2016-11-23T00:00:00.000Z",
+   "note": "<p>Our mission is to connect the world through thriving online communities.</p><p>This is the primary account for the Mastodon project.</p><p>For technical software updates, follow <span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.social/@MastodonEngineering\" class=\"u-url mention\">@<span>MastodonEngineering</span></a></span></p><p>For news and updates on the Mastodon servers that we operate (like this one!), follow <span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.social/@staff\" class=\"u-url mention\">@<span>staff</span></a></span></p>",
+   "url": "https://mastodon.social/@Mastodon",
+   "uri": "https://mastodon.social/users/Mastodon",
+   "avatar": "https://files.mastodon.social/accounts/avatars/000/013/179/original/b4ceb19c9c54ec7e.png",
+   "avatar_static": "https://files.mastodon.social/accounts/avatars/000/013/179/original/b4ceb19c9c54ec7e.png",
+   "avatar_description": "The Mastodon logo: a white shape of a stylised elephant head; a bold lower-case m shape is cut out, showing a soothing purple gradient.",
+   "header": "https://files.mastodon.social/accounts/headers/000/013/179/original/1375be116fbe0f1d.png",
+   "header_static": "https://files.mastodon.social/accounts/headers/000/013/179/original/1375be116fbe0f1d.png",
+   "header_description": "An image of a mobile device displaying the Mastodon app, on a cartoon background featuring rolling hills and white fluffy clouds.",
+   "followers_count": 882669,
+   "following_count": 51,
+   "statuses_count": 575,
+   "last_status_at": "2026-12-21",
+   "hide_collections": false,
+   "show_media": true,
+   "show_media_replies": true,
+   "show_featured": true,
+   "noindex": false,
+   "feature_approval": {
+    "automatic": [
+     "public"
+    ],
+    "manual": [],
+    "current_user": "denied"
+   },
+   "emojis": [],
+   "roles": [],
+   "fields": [
+    {
+     "name": "Homepage",
+     "value": "<a href=\"https://joinmastodon.org\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"\">joinmastodon.org</span><span class=\"invisible\"></span></a>",
+     "verified_at": "2018-10-31T04:11:00.076+00:00"
+    },
+    {
+     "name": "Source Code",
+     "value": "<a href=\"https://github.com/mastodon\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"\">github.com/mastodon</span><span class=\"invisible\"></span></a>",
+     "verified_at": "2023-07-21T13:27:45.996+00:00"
+    },
+    {
+     "name": "Blog",
+     "value": "<a href=\"https://blog.joinmastodon.org\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"\">blog.joinmastodon.org</span><span class=\"invisible\"></span></a>",
+     "verified_at": "2025-11-24T15:45:57.501+00:00"
+    },
+    {
+     "name": "Donate",
+     "value": "<a href=\"https://joinmastodon.org/sponsors#donate\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"ellipsis\">joinmastodon.org/sponsors#dona</span><span class=\"invisible\">te</span></a>",
+     "verified_at": "2025-11-24T15:37:03.351+00:00"
+    }
+   ]
+  },
+  "media_attachments": [],
+  "mentions": [
+   {
+    "id": "112451713680179619",
+    "username": "EUCommission",
+    "url": "https://ec.social-network.europa.eu/@EUCommission",
+    "acct": "EUCommission@ec.social-network.europa.eu"
+   }
+  ],
+  "tags": [],
+  "emojis": [],
+  "tagged_collections": [],
+  "quote": null,
+  "card": null,
+  "poll": null,
+  "quote_approval": {
+   "automatic": [
+    "public"
+   ],
+   "manual": [],
+   "current_user": "denied"
+  }
+ },
+ {
+  "id": "117625790631441803",
+  "created_at": "2026-11-16T11:05:27.567Z",
+  "in_reply_to_id": null,
+  "in_reply_to_account_id": null,
+  "sensitive": false,
+  "spoiler_text": "",
+  "visibility": "public",
+  "language": "en",
+  "uri": "https://mastodon.social/users/Mastodon/statuses/117625790631441803",
+  "url": "https://mastodon.social/@Mastodon/117625790631441803",
+  "replies_count": 6,
+  "reblogs_count": 62,
+  "favourites_count": 148,
+  "quotes_count": 0,
+  "edited_at": null,
+  "content": "<p>Update on <a href=\"https://mastodon.social/tags/Plushtodon\" class=\"mention hashtag\" rel=\"tag\">#<span>Plushtodon</span></a> pre-orders: The plushies are going through German customs on the way to our warehouse, after which they’ll start getting shipped out. Unfortunately we could not meet the early November deadline that we promised due to delays outside our control. You will get an email once your order is dispatched. You can still pre-order if you haven’t yet!</p><p><a href=\"https://shop.joinmastodon.org/products/pre-order-mastodon-plushie-20cm-plushtodon\" target=\"_blank\" rel=\"nofollow noopener\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"ellipsis\">shop.joinmastodon.org/products</span><span class=\"invisible\">/pre-order-mastodon-plushie-20cm-plushtodon</span></a></p>",
+  "reblog": null,
+  "application": {
+   "name": "Web",
+   "website": null
+  },
+  "account": {
+   "id": "13179",
+   "username": "Mastodon",
+   "acct": "Mastodon",
+   "display_name": "Mastodon",
+   "locked": false,
+   "bot": false,
+   "discoverable": true,
+   "indexable": true,
+   "group": false,
+   "created_at": "2016-11-23T00:00:00.000Z",
+   "note": "<p>Our mission is to connect the world through thriving online communities.</p><p>This is the primary account for the Mastodon project.</p><p>For technical software updates, follow <span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.social/@MastodonEngineering\" class=\"u-url mention\">@<span>MastodonEngineering</span></a></span></p><p>For news and updates on the Mastodon servers that we operate (like this one!), follow <span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.social/@staff\" class=\"u-url mention\">@<span>staff</span></a></span></p>",
+   "url": "https://mastodon.social/@Mastodon",
+   "uri": "https://mastodon.social/users/Mastodon",
+   "avatar": "https://files.mastodon.social/accounts/avatars/000/013/179/original/b4ceb19c9c54ec7e.png",
+   "avatar_static": "https://files.mastodon.social/accounts/avatars/000/013/179/original/b4ceb19c9c54ec7e.png",
+   "avatar_description": "The Mastodon logo: a white shape of a stylised elephant head; a bold lower-case m shape is cut out, showing a soothing purple gradient.",
+   "header": "https://files.mastodon.social/accounts/headers/000/013/179/original/1375be116fbe0f1d.png",
+   "header_static": "https://files.mastodon.social/accounts/headers/000/013/179/original/1375be116fbe0f1d.png",
+   "header_description": "An image of a mobile device displaying the Mastodon app, on a cartoon background featuring rolling hills and white fluffy clouds.",
+   "followers_count": 882669,
+   "following_count": 51,
+   "statuses_count": 575,
+   "last_status_at": "2026-12-21",
+   "hide_collections": false,
+   "show_media": true,
+   "show_media_replies": true,
+   "show_featured": true,
+   "noindex": false,
+   "feature_approval": {
+    "automatic": [
+     "public"
+    ],
+    "manual": [],
+    "current_user": "denied"
+   },
+   "emojis": [],
+   "roles": [],
+   "fields": [
+    {
+     "name": "Homepage",
+     "value": "<a href=\"https://joinmastodon.org\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"\">joinmastodon.org</span><span class=\"invisible\"></span></a>",
+     "verified_at": "2018-10-31T04:11:00.076+00:00"
+    },
+    {
+     "name": "Source Code",
+     "value": "<a href=\"https://github.com/mastodon\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"\">github.com/mastodon</span><span class=\"invisible\"></span></a>",
+     "verified_at": "2023-07-21T13:27:45.996+00:00"
+    },
+    {
+     "name": "Blog",
+     "value": "<a href=\"https://blog.joinmastodon.org\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"\">blog.joinmastodon.org</span><span class=\"invisible\"></span></a>",
+     "verified_at": "2025-11-24T15:45:57.501+00:00"
+    },
+    {
+     "name": "Donate",
+     "value": "<a href=\"https://joinmastodon.org/sponsors#donate\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"ellipsis\">joinmastodon.org/sponsors#dona</span><span class=\"invisible\">te</span></a>",
+     "verified_at": "2025-11-24T15:37:03.351+00:00"
+    }
+   ]
+  },
+  "media_attachments": [],
+  "mentions": [],
+  "tags": [
+   {
+    "name": "plushtodon",
+    "url": "https://mastodon.social/tags/plushtodon"
+   }
+  ],
+  "emojis": [],
+  "tagged_collections": [],
+  "quote": null,
+  "card": {
+   "url": "https://shop.joinmastodon.org/products/pre-order-mastodon-plushie-20cm-plushtodon",
+   "title": "Mastodon plushie 20cm - Plushtodon",
+   "description": "",
+   "language": null,
+   "type": "link",
+   "author_name": "",
+   "author_url": "",
+   "provider_name": "",
+   "provider_url": "",
+   "html": "",
+   "width": 480,
+   "height": 480,
+   "image": "https://files.mastodon.social/cache/preview_cards/images/209/240/375/original/e3518ea34ac24079.jpg",
+   "image_description": "",
+   "embed_url": "",
+   "blurhash": "UYKL2TwQNtEdoMofa|kB.TNXjF$+R*bHjsae",
+   "published_at": null,
+   "authors": []
+  },
+  "poll": null,
+  "quote_approval": {
+   "automatic": [
+    "public"
+   ],
+   "manual": [],
+   "current_user": "denied"
+  }
+ },
+ {
+  "id": "117466985005297414",
+  "created_at": "2026-10-19T09:59:05.999Z",
+  "in_reply_to_id": "117466983307949301",
+  "in_reply_to_account_id": "13179",
+  "sensitive": false,
+  "spoiler_text": "",
+  "visibility": "public",
+  "language": "en",
+  "uri": "https://mastodon.social/users/Mastodon/statuses/117466985005297414",
+  "url": "https://mastodon.social/@Mastodon/117466985005297414",
+  "replies_count": 20,
+  "reblogs_count": 209,
+  "favourites_count": 449,
+  "quotes_count": 1,
+  "edited_at": null,
+  "content": "<p>We didn’t want to require you to have a GitHub profile to report issues or suggest ideas, so starting now you can do it on our new community forum. </p><p>You can also vote for other people’s ideas to keep things manageable. It’s the main place we’ll be looking for feedback!</p><p><a href=\"https://community.joinmastodon.org/\" target=\"_blank\" rel=\"nofollow noopener\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"\">community.joinmastodon.org/</span><span class=\"invisible\"></span></a></p>",
+  "reblog": null,
+  "application": {
+   "name": "Web",
+   "website": null
+  },
+  "account": {
+   "id": "13179",
+   "username": "Mastodon",
+   "acct": "Mastodon",
+   "display_name": "Mastodon",
+   "locked": false,
+   "bot": false,
+   "discoverable": true,
+   "indexable": true,
+   "group": false,
+   "created_at": "2016-11-23T00:00:00.000Z",
+   "note": "<p>Our mission is to connect the world through thriving online communities.</p><p>This is the primary account for the Mastodon project.</p><p>For technical software updates, follow <span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.social/@MastodonEngineering\" class=\"u-url mention\">@<span>MastodonEngineering</span></a></span></p><p>For news and updates on the Mastodon servers that we operate (like this one!), follow <span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.social/@staff\" class=\"u-url mention\">@<span>staff</span></a></span></p>",
+   "url": "https://mastodon.social/@Mastodon",
+   "uri": "https://mastodon.social/users/Mastodon",
+   "avatar": "https://files.mastodon.social/accounts/avatars/000/013/179/original/b4ceb19c9c54ec7e.png",
+   "avatar_static": "https://files.mastodon.social/accounts/avatars/000/013/179/original/b4ceb19c9c54ec7e.png",
+   "avatar_description": "The Mastodon logo: a white shape of a stylised elephant head; a bold lower-case m shape is cut out, showing a soothing purple gradient.",
+   "header": "https://files.mastodon.social/accounts/headers/000/013/179/original/1375be116fbe0f1d.png",
+   "header_static": "https://files.mastodon.social/accounts/headers/000/013/179/original/1375be116fbe0f1d.png",
+   "header_description": "An image of a mobile device displaying the Mastodon app, on a cartoon background featuring rolling hills and white fluffy clouds.",
+   "followers_count": 882669,
+   "following_count": 51,
+   "statuses_count": 575,
+   "last_status_at": "2026-12-21",
+   "hide_collections": false,
+   "show_media": true,
+   "show_media_replies": true,
+   "show_featured": true,
+   "noindex": false,
+   "feature_approval": {
+    "automatic": [
+     "public"
+    ],
+    "manual": [],
+    "current_user": "denied"
+   },
+   "emojis": [],
+   "roles": [],
+   "fields": [
+    {
+     "name": "Homepage",
+     "value": "<a href=\"https://joinmastodon.org\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"\">joinmastodon.org</span><span class=\"invisible\"></span></a>",
+     "verified_at": "2018-10-31T04:11:00.076+00:00"
+    },
+    {
+     "name": "Source Code",
+     "value": "<a href=\"https://github.com/mastodon\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"\">github.com/mastodon</span><span class=\"invisible\"></span></a>",
+     "verified_at": "2023-07-21T13:27:45.996+00:00"
+    },
+    {
+     "name": "Blog",
+     "value": "<a href=\"https://blog.joinmastodon.org\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"\">blog.joinmastodon.org</span><span class=\"invisible\"></span></a>",
+     "verified_at": "2025-11-24T15:45:57.501+00:00"
+    },
+    {
+     "name": "Donate",
+     "value": "<a href=\"https://joinmastodon.org/sponsors#donate\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"ellipsis\">joinmastodon.org/sponsors#dona</span><span class=\"invisible\">te</span></a>",
+     "verified_at": "2025-11-24T15:37:03.351+00:00"
+    }
+   ]
+  },
+  "media_attachments": [],
+  "mentions": [],
+  "tags": [],
+  "emojis": [],
+  "tagged_collections": [],
+  "quote": null,
+  "card": {
+   "url": "https://community.joinmastodon.org/",
+   "title": "Mastodon Community Forum",
+   "description": "",
+   "language": "en",
+   "type": "link",
+   "author_name": "",
+   "author_url": "",
+   "provider_name": "Mastodon Community Forum",
+   "provider_url": "",
+   "html": "",
+   "width": 0,
+   "height": 0,
+   "image": null,
+   "image_description": "",
+   "embed_url": "",
+   "blurhash": null,
+   "published_at": null,
+   "authors": []
+  },
+  "poll": null,
+  "quote_approval": {
+   "automatic": [
+    "public"
+   ],
+   "manual": [],
+   "current_user": "denied"
+  }
+ },
+ {
+  "id": "117466983307949301",
+  "created_at": "2026-10-19T09:58:40.113Z",
+  "in_reply_to_id": null,
+  "in_reply_to_account_id": null,
+  "sensitive": false,
+  "spoiler_text": "",
+  "visibility": "public",
+  "language": "en",
+  "uri": "https://mastodon.social/users/Mastodon/statuses/117466983307949301",
+  "url": "https://mastodon.social/@Mastodon/117466983307949301",
+  "replies_count": 64,
+  "reblogs_count": 430,
+  "favourites_count": 766,
+  "quotes_count": 36,
+  "edited_at": null,
+  "content": "<p><a href=\"https://mastodon.social/tags/Mastodon\" class=\"mention hashtag\" rel=\"tag\">#<span>Mastodon</span></a> is getting a new look in our upcoming 5.0 release.</p><p>We wrote a bit more about our design process and how we approach community input. If you’re on mastodon.social you will see the new design tomorrow, on Tuesday. We rely on your feedback!</p><p><a href=\"https://blog.joinmastodon.org/2026/10/5.0-a-closer-look/\" target=\"_blank\" rel=\"nofollow noopener\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"ellipsis\">blog.joinmastodon.org/2026/10/</span><span class=\"invisible\">5.0-a-closer-look/</span></a></p>",
+  "reblog": null,
+  "application": {
+   "name": "Web",
+   "website": null
+  },
+  "account": {
+   "id": "13179",
+   "username": "Mastodon",
+   "acct": "Mastodon",
+   "display_name": "Mastodon",
+   "locked": false,
+   "bot": false,
+   "discoverable": true,
+   "indexable": true,
+   "group": false,
+   "created_at": "2016-11-23T00:00:00.000Z",
+   "note": "<p>Our mission is to connect the world through thriving online communities.</p><p>This is the primary account for the Mastodon project.</p><p>For technical software updates, follow <span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.social/@MastodonEngineering\" class=\"u-url mention\">@<span>MastodonEngineering</span></a></span></p><p>For news and updates on the Mastodon servers that we operate (like this one!), follow <span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.social/@staff\" class=\"u-url mention\">@<span>staff</span></a></span></p>",
+   "url": "https://mastodon.social/@Mastodon",
+   "uri": "https://mastodon.social/users/Mastodon",
+   "avatar": "https://files.mastodon.social/accounts/avatars/000/013/179/original/b4ceb19c9c54ec7e.png",
+   "avatar_static": "https://files.mastodon.social/accounts/avatars/000/013/179/original/b4ceb19c9c54ec7e.png",
+   "avatar_description": "The Mastodon logo: a white shape of a stylised elephant head; a bold lower-case m shape is cut out, showing a soothing purple gradient.",
+   "header": "https://files.mastodon.social/accounts/headers/000/013/179/original/1375be116fbe0f1d.png",
+   "header_static": "https://files.mastodon.social/accounts/headers/000/013/179/original/1375be116fbe0f1d.png",
+   "header_description": "An image of a mobile device displaying the Mastodon app, on a cartoon background featuring rolling hills and white fluffy clouds.",
+   "followers_count": 882669,
+   "following_count": 51,
+   "statuses_count": 575,
+   "last_status_at": "2026-12-21",
+   "hide_collections": false,
+   "show_media": true,
+   "show_media_replies": true,
+   "show_featured": true,
+   "noindex": false,
+   "feature_approval": {
+    "automatic": [
+     "public"
+    ],
+    "manual": [],
+    "current_user": "denied"
+   },
+   "emojis": [],
+   "roles": [],
+   "fields": [
+    {
+     "name": "Homepage",
+     "value": "<a href=\"https://joinmastodon.org\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"\">joinmastodon.org</span><span class=\"invisible\"></span></a>",
+     "verified_at": "2018-10-31T04:11:00.076+00:00"
+    },
+    {
+     "name": "Source Code",
+     "value": "<a href=\"https://github.com/mastodon\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"\">github.com/mastodon</span><span class=\"invisible\"></span></a>",
+     "verified_at": "2023-07-21T13:27:45.996+00:00"
+    },
+    {
+     "name": "Blog",
+     "value": "<a href=\"https://blog.joinmastodon.org\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"\">blog.joinmastodon.org</span><span class=\"invisible\"></span></a>",
+     "verified_at": "2025-11-24T15:45:57.501+00:00"
+    },
+    {
+     "name": "Donate",
+     "value": "<a href=\"https://joinmastodon.org/sponsors#donate\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"ellipsis\">joinmastodon.org/sponsors#dona</span><span class=\"invisible\">te</span></a>",
+     "verified_at": "2025-11-24T15:37:03.351+00:00"
+    }
+   ]
+  },
+  "media_attachments": [],
+  "mentions": [],
+  "tags": [
+   {
+    "name": "mastodon",
+    "url": "https://mastodon.social/tags/mastodon"
+   }
+  ],
+  "emojis": [],
+  "tagged_collections": [],
+  "quote": null,
+  "card": {
+   "url": "https://blog.joinmastodon.org/2026/10/5.0-a-closer-look/",
+   "title": "5.0: A closer look",
+   "description": "October is here, and it's almost time for Mastodon's 5.0 release! We announced our plans for big changes back in August. In this companion article, we're hoping to shed light on some of the decisions behind this major UI overhaul.",
+   "language": "en",
+   "type": "link",
+   "author_name": "",
+   "author_url": "",
+   "provider_name": "Mastodon Blog",
+   "provider_url": "",
+   "html": "",
+   "width": 578,
+   "height": 399,
+   "image": "https://files.mastodon.social/cache/preview_cards/images/211/377/178/original/eaaa49b1d426e750.jpg",
+   "image_description": "",
+   "embed_url": "",
+   "blurhash": "UDQS}Dxw4p%N?wE2t6NL4nayRja~x^WYxuRi",
+   "published_at": null,
+   "authors": [
+    {
+     "name": "",
+     "url": "",
+     "account": {
+      "id": "114331875100396218",
+      "username": "imanijoy",
+      "acct": "imanijoy",
+      "display_name": "Imani",
+      "locked": false,
+      "bot": false,
+      "discoverable": true,
+      "indexable": true,
+      "group": false,
+      "created_at": "2025-04-13T00:00:00.000Z",
+      "note": "<p>Design @ Mastodon, slow traveler, and amateur ceramicist. </p><p>Please direct Mastodon UI questions and feedback to the forum (<a href=\"https://community.joinmastodon.org/\" target=\"_blank\" rel=\"nofollow noopener\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"\">community.joinmastodon.org/</span><span class=\"invisible\"></span></a>) instead of @-mentioning me. 🙏</p>",
+      "url": "https://mastodon.social/@imanijoy",
+      "uri": "https://mastodon.social/users/imanijoy",
+      "avatar": "https://files.mastodon.social/accounts/avatars/114/331/875/100/396/218/original/bbd0bef339b6c8dd.png",
+      "avatar_static": "https://files.mastodon.social/accounts/avatars/114/331/875/100/396/218/original/bbd0bef339b6c8dd.png",
+      "avatar_description": "",
+      "header": "https://files.mastodon.social/accounts/headers/114/331/875/100/396/218/original/d5b13336984011d1.png",
+      "header_static": "https://files.mastodon.social/accounts/headers/114/331/875/100/396/218/original/d5b13336984011d1.png",
+      "header_description": "",
+      "followers_count": 1880,
+      "following_count": 100,
+      "statuses_count": 301,
+      "last_status_at": "2026-12-28",
+      "hide_collections": false,
+      "show_media": false,
+      "show_media_replies": false,
+      "show_featured": false,
+      "noindex": false,
+      "feature_approval": {
+       "automatic": [
+        "public"
+       ],
+       "manual": [],
+       "current_user": "denied"
+      },
+      "emojis": [],
+      "roles": [],
+      "fields": [
+       {
+        "name": "Team",
+        "value": "<a href=\"https://joinmastodon.org/about\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"\">joinmastodon.org/about</span><span class=\"invisible\"></span></a>",
+        "verified_at": "2026-02-16T12:37:35.682+00:00"
+       },
+       {
+        "name": "Pronouns",
+        "value": "She/They",
+        "verified_at": null
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "poll": null,
+  "quote_approval": {
+   "automatic": [
+    "public"
+   ],
+   "manual": [],
+   "current_user": "denied"
+  }
+ }
+]

@@ -1,8 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:quax/bluesky/bluesky_client.dart';
-import 'package:quax/bluesky/bluesky_ids.dart';
 import 'package:quax/client/client.dart';
 import 'package:quax/generated/l10n.dart';
+import 'package:quax/network/social_network.dart';
 import 'package:quax/ui/users_screen.dart';
 import 'package:quax/user.dart';
 
@@ -14,8 +13,9 @@ UsersScreen profileFollowsScreen(BuildContext context, UserWithExtra user, {requ
     title: following ? l10n.following : l10n.followers,
     fetch: (cursor) async {
       final type = following ? 'following' : 'followers';
-      final result = isBlueskyActor(user.idStr)
-          ? await Bluesky.getFollows(user.idStr!, type, cursor: cursor)
+      final network = networkOfActor(user.idStr);
+      final result = network != null
+          ? await network.getFollows(user.idStr!, type, cursor: cursor)
           : await Twitter.getProfileFollows(user.idStr!, type, cursor: cursor, count: 20);
       final next = result.cursorBottom;
       final fresh = result.users.where((u) => u.idStr != null && seenIds.add(u.idStr!)).toList();

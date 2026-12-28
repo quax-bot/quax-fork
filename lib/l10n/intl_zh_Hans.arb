@@ -459,6 +459,8 @@
   "@loop_videos_description": {},
   "manage_folders": "管理文件夹",
   "@manage_folders": {},
+  "mastodon": "Mastodon",
+  "@mastodon": {},
   "media": "媒体",
   "@media": {},
   "media_grid_columns": "媒体网格列数",

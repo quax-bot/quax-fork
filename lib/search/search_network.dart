@@ -1,20 +1,30 @@
 import 'package:flutter_triple/flutter_triple.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pref/pref.dart';
-import 'package:quax/bluesky/bluesky_badge.dart';
+import 'package:quax/bluesky/bluesky_network.dart';
 import 'package:quax/constants.dart';
 import 'package:quax/generated/l10n.dart';
+import 'package:quax/mastodon/mastodon_network.dart';
+import 'package:quax/network/social_network.dart';
 import 'package:quax/ui/list_sheet.dart';
 import 'package:quax/ui/pills.dart';
 
 /// The social network a search is sent to.
 enum SearchNetwork {
   x,
-  bluesky;
+  bluesky(BlueskyNetwork()),
+  mastodon(MastodonNetwork());
+
+  const SearchNetwork([this.source]);
+
+  /// Where the search is sent, null for X.
+  final SocialNetwork? source;
 
   static SearchNetwork named(String? name) => values.asNameMap()[name] ?? x;
 
-  static Map<String, String> namesOf(L10n l10n) => {x.name: l10n.x, bluesky.name: l10n.bluesky};
+  static Map<String, String> namesOf(L10n l10n) => {
+    for (final network in values) network.name: network.source?.nameIn(l10n) ?? l10n.x,
+  };
 }
 
 /// The network picked on the search page. It starts with the one of the settings, and follows it when it changes.
@@ -67,9 +77,9 @@ class SearchNetworkButton extends StatelessWidget {
         tooltip: '${l10n.search_network} ${SearchNetwork.namesOf(l10n)[network.name]}',
         style: discStyle(context),
         onPressed: () => _pick(context),
-        icon: switch (network) {
-          SearchNetwork.x => ExcludeSemantics(child: Text(l10n.x, style: const TextStyle(fontSize: 17))),
-          SearchNetwork.bluesky => const Icon(blueskyIcon, color: blueskyColor),
+        icon: switch (network.source) {
+          null => ExcludeSemantics(child: Text(l10n.x, style: const TextStyle(fontSize: 17))),
+          final source => Icon(source.icon, color: source.color),
         },
       ),
     );

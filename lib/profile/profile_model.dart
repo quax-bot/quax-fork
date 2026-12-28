@@ -1,7 +1,6 @@
 import 'package:flutter_triple/flutter_triple.dart';
-import 'package:quax/bluesky/bluesky_client.dart';
-import 'package:quax/bluesky/bluesky_ids.dart';
 import 'package:quax/client/client.dart';
+import 'package:quax/network/social_network.dart';
 import 'package:quax/user.dart';
 
 class Profile {
@@ -17,13 +16,9 @@ class Profile {
 class ProfileModel extends Store<Profile> {
   ProfileModel() : super(Profile(UserWithExtra(), []));
 
-  Future<void> loadProfileById(String id) async {
-    await execute(() => isBlueskyActor(id) ? Bluesky.getProfile(id) : Twitter.getProfileById(id));
-  }
+  Future<void> loadProfileById(String id) =>
+      execute(() => networkOfActor(id)?.getProfile(id) ?? Twitter.getProfileById(id));
 
-  Future<void> loadProfileByScreenName(String screenName) async {
-    await execute(
-      () => isBlueskyActor(screenName) ? Bluesky.getProfile(screenName) : Twitter.getProfileByScreenName(screenName),
-    );
-  }
+  Future<void> loadProfileByScreenName(String screenName) =>
+      execute(() => networkOfActor(screenName)?.getProfile(screenName) ?? Twitter.getProfileByScreenName(screenName));
 }

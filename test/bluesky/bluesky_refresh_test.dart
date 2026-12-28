@@ -84,7 +84,7 @@ void main() {
     feed.model.retry(failure!);
     async.elapse(const Duration(seconds: 1));
 
-    expect(retried, hasLength(1), reason: 'The button of the card sends the request again');
+    expect(retried.searches, hasLength(1), reason: 'The button of the card sends the request again');
     expect(feed.model.state.chunkErrors, isEmpty, reason: 'The card goes once Bluesky answered');
   }));
 }

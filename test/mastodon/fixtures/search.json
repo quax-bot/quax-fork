@@ -1,0 +1,190 @@
+{
+ "accounts": [
+  {
+   "id": "13179",
+   "username": "Mastodon",
+   "acct": "Mastodon",
+   "display_name": "Mastodon",
+   "locked": false,
+   "bot": false,
+   "discoverable": true,
+   "indexable": true,
+   "group": false,
+   "created_at": "2016-11-23T00:00:00.000Z",
+   "note": "<p>Our mission is to connect the world through thriving online communities.</p><p>This is the primary account for the Mastodon project.</p><p>For technical software updates, follow <span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.social/@MastodonEngineering\" class=\"u-url mention\">@<span>MastodonEngineering</span></a></span></p><p>For news and updates on the Mastodon servers that we operate (like this one!), follow <span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.social/@staff\" class=\"u-url mention\">@<span>staff</span></a></span></p>",
+   "url": "https://mastodon.social/@Mastodon",
+   "uri": "https://mastodon.social/users/Mastodon",
+   "avatar": "https://files.mastodon.social/accounts/avatars/000/013/179/original/b4ceb19c9c54ec7e.png",
+   "avatar_static": "https://files.mastodon.social/accounts/avatars/000/013/179/original/b4ceb19c9c54ec7e.png",
+   "avatar_description": "The Mastodon logo: a white shape of a stylised elephant head; a bold lower-case m shape is cut out, showing a soothing purple gradient.",
+   "header": "https://files.mastodon.social/accounts/headers/000/013/179/original/1375be116fbe0f1d.png",
+   "header_static": "https://files.mastodon.social/accounts/headers/000/013/179/original/1375be116fbe0f1d.png",
+   "header_description": "An image of a mobile device displaying the Mastodon app, on a cartoon background featuring rolling hills and white fluffy clouds.",
+   "followers_count": 882669,
+   "following_count": 51,
+   "statuses_count": 575,
+   "last_status_at": "2026-12-21",
+   "hide_collections": false,
+   "show_media": true,
+   "show_media_replies": true,
+   "show_featured": true,
+   "noindex": false,
+   "feature_approval": {
+    "automatic": [
+     "public"
+    ],
+    "manual": [],
+    "current_user": "denied"
+   },
+   "emojis": [],
+   "roles": [],
+   "fields": [
+    {
+     "name": "Homepage",
+     "value": "<a href=\"https://joinmastodon.org\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"\">joinmastodon.org</span><span class=\"invisible\"></span></a>",
+     "verified_at": "2018-10-31T04:11:00.076+00:00"
+    },
+    {
+     "name": "Source Code",
+     "value": "<a href=\"https://github.com/mastodon\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"\">github.com/mastodon</span><span class=\"invisible\"></span></a>",
+     "verified_at": "2023-07-21T13:27:45.996+00:00"
+    },
+    {
+     "name": "Blog",
+     "value": "<a href=\"https://blog.joinmastodon.org\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"\">blog.joinmastodon.org</span><span class=\"invisible\"></span></a>",
+     "verified_at": "2025-11-24T15:45:57.501+00:00"
+    },
+    {
+     "name": "Donate",
+     "value": "<a href=\"https://joinmastodon.org/sponsors#donate\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"ellipsis\">joinmastodon.org/sponsors#dona</span><span class=\"invisible\">te</span></a>",
+     "verified_at": "2025-11-24T15:37:03.351+00:00"
+    }
+   ]
+  },
+  {
+   "id": "983247",
+   "username": "Mastodon",
+   "acct": "Mastodon@mstdn.social",
+   "display_name": "Mastodon :mastodon:",
+   "locked": false,
+   "bot": false,
+   "discoverable": true,
+   "indexable": false,
+   "group": false,
+   "created_at": "2019-11-08T00:00:00.000Z",
+   "note": "<p>Providing you with <a href=\"https://mstdn.social/tags/Mastodon\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>Mastodon</span></a> updates.</p><p>For questions please contact the server admin <span class=\"h-card\" translate=\"no\"><a href=\"https://mstdn.social/@stux\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>stux</span></a></span></p>",
+   "url": "https://mstdn.social/@Mastodon",
+   "uri": "https://mstdn.social/users/Mastodon",
+   "avatar": "https://files.mastodon.social/cache/accounts/avatars/000/983/247/original/402eeb4c419ee422.png",
+   "avatar_static": "https://files.mastodon.social/cache/accounts/avatars/000/983/247/original/402eeb4c419ee422.png",
+   "avatar_description": "",
+   "header": "https://files.mastodon.social/cache/accounts/headers/000/983/247/original/72c96a8501dba265.png",
+   "header_static": "https://files.mastodon.social/cache/accounts/headers/000/983/247/original/72c96a8501dba265.png",
+   "header_description": "",
+   "followers_count": 68808,
+   "following_count": 5,
+   "statuses_count": 147,
+   "last_status_at": "2022-03-10",
+   "hide_collections": false,
+   "show_media": true,
+   "show_media_replies": true,
+   "show_featured": true,
+   "feature_approval": {
+    "automatic": [
+     "public"
+    ],
+    "manual": [],
+    "current_user": "denied"
+   },
+   "emojis": [
+    {
+     "shortcode": "mastodon",
+     "url": "https://files.mastodon.social/cache/custom_emojis/images/000/151/178/original/a80884a638e0c9b0.png",
+     "static_url": "https://files.mastodon.social/cache/custom_emojis/images/000/151/178/static/a80884a638e0c9b0.png",
+     "visible_in_picker": true
+    }
+   ],
+   "fields": [
+    {
+     "name": ":mastodon:",
+     "value": "<a href=\"https://mstdn.social/about/more\" rel=\"nofollow noopener\" translate=\"no\" target=\"_blank\"><span class=\"invisible\">https://</span><span class=\"\">mstdn.social/about/more</span><span class=\"invisible\"></span></a>",
+     "verified_at": null
+    },
+    {
+     "name": "Maintainer",
+     "value": "<span class=\"h-card\" translate=\"no\"><a href=\"https://mstdn.social/@stux\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>stux</span></a></span>",
+     "verified_at": null
+    }
+   ]
+  },
+  {
+   "id": "109594194732886072",
+   "username": "amministratore",
+   "acct": "amministratore@mastodon.uno",
+   "display_name": ":mastodon: mastodon uno admin",
+   "locked": false,
+   "bot": false,
+   "discoverable": true,
+   "indexable": true,
+   "group": false,
+   "created_at": "2022-12-29T00:00:00.000Z",
+   "note": "<p>🌟 Account ufficiale di Mastodon.Uno: </p><p>:mastodon: Siamo fra le 3 principali istanze al mondo suggerite dagli sviluppatori di mastodon e unica istanza italiana autorizzata a usare mastodon nel dominio di 2° livello<br>✅ Parte dell'associazione noprofit: <span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.uno/@fedimedia\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>fedimedia</span></a></span><br>🌍 Server green in UE</p><p>Segui lo starter pack di Mastodon Uno: <a href=\"https://fedidevs.com/s/OTY2/\" rel=\"nofollow noopener\" translate=\"no\" target=\"_blank\"><span class=\"invisible\">https://</span><span class=\"\">fedidevs.com/s/OTY2/</span><span class=\"invisible\"></span></a></p><p>I nostri gruppi tematici: <a href=\"https://mastodon.uno/@diggita/117004017995936446\" rel=\"nofollow noopener\" translate=\"no\" target=\"_blank\"><span class=\"invisible\">https://</span><span class=\"ellipsis\">mastodon.uno/@diggita/11700401</span><span class=\"invisible\">7995936446</span></a></p><p>Segui gli account mastodon consigliati: <a href=\"https://fedidevs.com/s/NzQ2/\" rel=\"nofollow noopener\" translate=\"no\" target=\"_blank\"><span class=\"invisible\">https://</span><span class=\"\">fedidevs.com/s/NzQ2/</span><span class=\"invisible\"></span></a></p>",
+   "url": "https://mastodon.uno/@amministratore",
+   "uri": "https://mastodon.uno/users/amministratore",
+   "avatar": "https://files.mastodon.social/cache/accounts/avatars/109/594/194/732/886/072/original/6f4eafa406182853.png",
+   "avatar_static": "https://files.mastodon.social/cache/accounts/avatars/109/594/194/732/886/072/original/6f4eafa406182853.png",
+   "avatar_description": "",
+   "header": "https://files.mastodon.social/cache/accounts/headers/109/594/194/732/886/072/original/d99c0c00836642fe.jpeg",
+   "header_static": "https://files.mastodon.social/cache/accounts/headers/109/594/194/732/886/072/original/d99c0c00836642fe.jpeg",
+   "header_description": "",
+   "followers_count": 35693,
+   "following_count": 198,
+   "statuses_count": 4713,
+   "last_status_at": "2026-12-28",
+   "hide_collections": true,
+   "show_media": true,
+   "show_media_replies": true,
+   "show_featured": true,
+   "feature_approval": {
+    "automatic": [
+     "public"
+    ],
+    "manual": [],
+    "current_user": "denied"
+   },
+   "emojis": [
+    {
+     "shortcode": "mastodon",
+     "url": "https://files.mastodon.social/cache/custom_emojis/images/000/287/057/original/053dac0f00829fcd.png",
+     "static_url": "https://files.mastodon.social/cache/custom_emojis/images/000/287/057/static/053dac0f00829fcd.png",
+     "visible_in_picker": true
+    }
+   ],
+   "fields": [
+    {
+     "name": "Gruppo mastodon e fediverso",
+     "value": "<a href=\"https://mastodon.uno/@fediverso@diggita.com\" rel=\"nofollow noopener\" translate=\"no\" target=\"_blank\"><span class=\"invisible\">https://</span><span class=\"ellipsis\">mastodon.uno/@fediverso@diggit</span><span class=\"invisible\">a.com</span></a>",
+     "verified_at": null
+    },
+    {
+     "name": "Chi Siamo e Carta dei valori di Mastodon Uno",
+     "value": "<a href=\"https://noblogo.org/unosocial/chi-siamo\" rel=\"nofollow noopener\" translate=\"no\" target=\"_blank\"><span class=\"invisible\">https://</span><span class=\"\">noblogo.org/unosocial/chi-siamo</span><span class=\"invisible\"></span></a>",
+     "verified_at": null
+    },
+    {
+     "name": "Collezione dei moderatori di Mastodon.uno",
+     "value": "<a href=\"https://mastodon.uno/collections/116776230598071653\" rel=\"nofollow noopener\" translate=\"no\" target=\"_blank\"><span class=\"invisible\">https://</span><span class=\"ellipsis\">mastodon.uno/collections/11677</span><span class=\"invisible\">6230598071653</span></a>",
+     "verified_at": null
+    },
+    {
+     "name": "Come sostenere mastodon:",
+     "value": "<a href=\"https://noblogo.org/unosocial/sostienici\" rel=\"nofollow noopener\" translate=\"no\" target=\"_blank\"><span class=\"invisible\">https://</span><span class=\"ellipsis\">noblogo.org/unosocial/sostieni</span><span class=\"invisible\">ci</span></a>",
+     "verified_at": null
+    }
+   ]
+  }
+ ],
+ "statuses": [],
+ "hashtags": [],
+ "collections": []
+}

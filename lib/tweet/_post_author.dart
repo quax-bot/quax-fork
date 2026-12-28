@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:pref/pref.dart';
-import 'package:quax/bluesky/bluesky_badge.dart';
-import 'package:quax/bluesky/bluesky_ids.dart';
 import 'package:quax/client/client.dart';
 import 'package:quax/constants.dart';
+import 'package:quax/network/network_badge.dart';
+import 'package:quax/network/social_network.dart';
 import 'package:quax/ui/dates.dart';
 import 'package:quax/user.dart';
 
@@ -52,9 +52,9 @@ class AuthorLine extends StatelessWidget {
       style: muted,
       children: [
         // Before the handle, which is cut when the line is too short
-        if (!hidden && isBlueskyPost(tweet.idStr)) ...const [
-          WidgetSpan(alignment: PlaceholderAlignment.middle, child: BlueskyBadge(padding: EdgeInsets.zero)),
-          WidgetSpan(child: SizedBox(width: 4)),
+        if (networkOfPost(tweet.idStr) case final network? when !hidden) ...[
+          WidgetSpan(alignment: PlaceholderAlignment.middle, child: NetworkBadge(network, padding: EdgeInsets.zero)),
+          const WidgetSpan(child: SizedBox(width: 4)),
         ],
         TextSpan(text: hidden ? '' : '@${tweet.user!.screenName!}'),
       ],

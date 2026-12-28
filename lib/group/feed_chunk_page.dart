@@ -3,9 +3,11 @@ import 'package:quax/bluesky/bluesky_client.dart';
 import 'package:quax/client/client.dart';
 import 'package:quax/group/feed_chunk.dart';
 import 'package:quax/group/unrelated_tweets.dart';
+import 'package:quax/mastodon/mastodon_client.dart';
+import 'package:quax/mastodon/mastodon_latest_posts.dart';
 
-/// Asks X, or Bluesky, for the page of [chunk] at [cursor], the first one without, and does not store it. A page that leads nowhere
-/// has no next cursor.
+/// Asks X, or the network of [chunk], for its page at [cursor], the first one without, and does not store it. A page that
+/// leads nowhere has no next cursor.
 Future<TweetStatus> fetchChunkPage(
   FeedChunk chunk,
   String? cursor, {
@@ -26,6 +28,14 @@ Future<TweetStatus> _askChunkPage(FeedChunk chunk, String? cursor, Future<http.R
         Bluesky.searchLatestPage(ids, includeReplies: includeReplies, cursor: cursor),
       BlueskyFeedChunk(:final ids, :final includeReplies) =>
         Bluesky.searchLatestPosts(ids, includeReplies: includeReplies),
+      MastodonFeedChunk(:final account, :final includeReplies, :final includeReposts) => cursor == null
+          ? MastodonLatestPosts.load(account.id, includeReplies: includeReplies, includeReposts: includeReposts)
+          : Mastodon.getLatestPosts(
+              account.id,
+              includeReplies: includeReplies,
+              includeReposts: includeReposts,
+              cursor: cursor,
+            ),
     };
 
 /// The endpoint the pages of [chunk] are asked for on. X counts its quota.
@@ -33,6 +43,7 @@ String endpointOf(FeedChunk chunk) => switch (chunk) {
       SearchFeedChunk() => searchTimelinePath,
       CommunityFeedChunk() => communityTweetsPath,
       BlueskyFeedChunk() => blueskySearchMethod,
+      MastodonFeedChunk() => 'accounts/statuses',
     };
 
 /// Whether [page] holds posts of accounts the chunk does not search.
@@ -42,5 +53,5 @@ bool containsUnrelatedTweets(FeedChunk chunk, TweetStatus page) => switch (chunk
       CommunityFeedChunk() => false,
       // A list shows its members, who need not be followed in the group
       ListFeedChunk() => false,
-      BlueskyFeedChunk() => false,
+      NetworkFeedChunk() => false,
     };

@@ -459,6 +459,8 @@
   "@loop_videos_description": {},
   "manage_folders": "Управление папками",
   "@manage_folders": {},
+  "mastodon": "Mastodon",
+  "@mastodon": {},
   "media": "Медиа",
   "@media": {},
   "media_grid_columns": "Столбцы сетки медиа",

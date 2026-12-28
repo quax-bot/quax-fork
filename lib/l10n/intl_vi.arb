@@ -459,6 +459,8 @@
   "@loop_videos_description": {},
   "manage_folders": "Quản lý thư mục",
   "@manage_folders": {},
+  "mastodon": "Mastodon",
+  "@mastodon": {},
   "media": "Đa phương tiện",
   "@media": {},
   "media_grid_columns": "Số cột lưới phương tiện",

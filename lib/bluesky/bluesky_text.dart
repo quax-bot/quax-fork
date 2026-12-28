@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:dart_twitter_api/twitter_api.dart';
-import 'package:quax/bluesky/bluesky_parser.dart';
+import 'package:quax/network/network_json.dart';
 
 /// Turns the facets of a Bluesky post into the entities X uses for the same links and mentions.
 Entities blueskyEntities(String text, dynamic facets) {
@@ -26,9 +26,9 @@ Object? _entityOf(Uint8List bytes, Json facet) {
   final indices = [before, before + shown.runes.length];
 
   return switch (feature[r'$type']) {
-    'app.bsky.richtext.facet#link' => _link(shown, feature['uri'] as String?, indices),
+    'app.bsky.richtext.facet#link' => linkEntity(shown, feature['uri'] as String?, indices),
     // Not a hashtag entity, which would open the search of X
-    'app.bsky.richtext.facet#tag' => _link(
+    'app.bsky.richtext.facet#tag' => linkEntity(
       shown,
       Uri.https('bsky.app', '/hashtag/${feature['tag'] ?? ''}').toString(),
       indices,
@@ -42,12 +42,6 @@ Object? _entityOf(Uint8List bytes, Json facet) {
   };
 }
 
-Url _link(String shown, String? uri, List<int> indices) => Url()
-  ..url = uri
-  ..expandedUrl = uri
-  ..displayUrl = shown
-  ..indices = indices;
-
 final _webLink = RegExp(r'https?://[^\s<>"]*[^\s<>".,;:!?)\]]');
 
 /// Bluesky sends the description of an account as plain text, so its links are looked for here.
@@ -55,7 +49,7 @@ UserEntities blueskyDescriptionEntities(String description) {
   int runesUntil(int offset) => description.substring(0, offset).runes.length;
   final links = _webLink
       .allMatches(description)
-      .map((match) => _link(match[0]!, match[0], [runesUntil(match.start), runesUntil(match.end)]))
+      .map((match) => linkEntity(match[0]!, match[0], [runesUntil(match.start), runesUntil(match.end)]))
       .toList();
   return UserEntities()..description = (UserEntityUrl()..urls = links);
 }
@@ -65,5 +59,5 @@ Url? blueskyProfileLink(Json user) {
   final url = jsonObjects(user['links']).firstOrNull?['url'] as String? ?? user['website'] as String?;
   if (url == null || url.isEmpty) return null;
   final shown = url.replaceFirst(RegExp(r'^https?://'), '').replaceFirst(RegExp(r'/$'), '');
-  return _link(shown, url, const []);
+  return linkEntity(shown, url, const []);
 }

@@ -459,6 +459,8 @@
   "@loop_videos_description": {},
   "manage_folders": "Klasörleri yönet",
   "@manage_folders": {},
+  "mastodon": "Mastodon",
+  "@mastodon": {},
   "media": "Medya",
   "@media": {},
   "media_grid_columns": "Medya ızgarası sütunları",

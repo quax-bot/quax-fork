@@ -1,8 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:quax/bluesky/bluesky_client.dart';
-import 'package:quax/bluesky/bluesky_ids.dart';
 import 'package:quax/client/client.dart';
+import 'package:quax/network/social_network.dart';
 import 'package:quax/tweet/conversation.dart';
 import 'package:quax/tweet/tweet_card_style.dart';
 import 'package:quax/tweet/tweet_skeleton.dart';
@@ -60,8 +59,9 @@ class _ProfileTweetsState extends State<ProfileTweets> with AutomaticKeepAliveCl
 
   Future<CursorPage<String, TweetChain>> _fetchPage(String? cursor) async {
     final id = widget.user.idStr!;
-    final result = isBlueskyActor(id)
-        ? await Bluesky.getPosts(id, widget.type, includeReplies: widget.includeReplies, cursor: cursor)
+    final network = networkOfActor(id);
+    final result = network != null
+        ? await network.getPosts(id, widget.type, includeReplies: widget.includeReplies, cursor: cursor)
         : await Twitter.getTweets(
             id,
             widget.type,
