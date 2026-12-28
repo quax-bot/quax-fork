@@ -12,24 +12,18 @@ const blueskyFeedPath = '/xrpc/app.bsky.feed.getAuthorFeed';
 
 /// Reads the public API of Bluesky, which needs no account.
 class Bluesky {
-  static const _host = 'public.api.bsky.app';
-
-  /// The public host refuses the searches of posts.
-  static const _searchHost = 'api.bsky.app';
+  // public.api.bsky.app refuses the searches of posts, and is sometimes down when this one answers
+  static const _host = 'api.bsky.app';
   static const _timeout = Duration(seconds: 30);
   static const _pageSize = 30;
 
   static http.Client client = http.Client();
 
-  static Future<Map<String, dynamic>> _get(
-    String method,
-    Map<String, String?> parameters, {
-    String host = _host,
-  }) async {
+  static Future<Map<String, dynamic>> _get(String method, Map<String, String?> parameters) async {
     final query = {
       for (final MapEntry(:key, :value) in parameters.entries) key: ?value,
     };
-    final response = await client.get(Uri.https(host, '/xrpc/$method', query)).timeout(_timeout);
+    final response = await client.get(Uri.https(_host, '/xrpc/$method', query)).timeout(_timeout);
     if (response.statusCode != 200) {
       throw _errorOf(response);
     }
@@ -63,7 +57,7 @@ class Bluesky {
       'sort': product == 'Latest' ? 'recent' : 'top',
       'hasMedia': product == 'Media' ? 'true' : null,
       'limit': '100',
-    }, host: _searchHost);
+    });
     return parseBlueskySearch(body);
   }
 

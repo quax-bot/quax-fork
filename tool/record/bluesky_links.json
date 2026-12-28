@@ -217,8 +217,7 @@
     },
     {
       "name": "search_posts",
-      "description": "The posts found by a search, which another host answers, with replies among them",
-      "host": "api.bsky.app",
+      "description": "The posts found by a search, with replies among them",
       "method": "app.bsky.feed.searchPostsV2",
       "parameters": {
         "query": "flutter dev",

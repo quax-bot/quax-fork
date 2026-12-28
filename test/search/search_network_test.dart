@@ -196,7 +196,7 @@ void main() {
     final sent = _answerBluesky();
     final found = await Bluesky.searchPosts('flutter', product: 'Media');
 
-    expect(sent.single.host, 'api.bsky.app', reason: 'The public host refuses the searches of posts');
+    expect(sent.single.host, 'api.bsky.app', reason: 'public.api.bsky.app refuses the searches of posts');
     expect(sent.single.queryParameters, containsPair('hasMedia', 'true'), reason: 'The tab only shows media');
     expect(found.cursorBottom, isNull, reason: 'Bluesky refuses the next pages without an account');
     expect(
