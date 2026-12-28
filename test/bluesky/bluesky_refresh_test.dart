@@ -44,7 +44,7 @@ void main() {
   test('Should load the Bluesky accounts of a feed without any X account', () => fakeAsync((async) {
     final feed = _open(async, [_bluesky], accounts: []);
 
-    expect(feed.sent, hasLength(1), reason: 'Bluesky needs no account');
+    expect(feed.sent.searches, hasLength(1), reason: 'Bluesky needs no account');
     expect(feed.x.sent, isEmpty, reason: 'X has nothing to answer in this feed');
     expect(feed.model.state.toLoad, isEmpty, reason: 'The posts are there, so the skeleton should go');
     expect(feed.model.state.guestError, isNull, reason: 'No account of X is needed');
@@ -57,7 +57,7 @@ void main() {
     feed.model.refreshFeed({_fromX.hash, _bluesky.hash}).then((value) => answered = value);
     async.elapse(const Duration(minutes: 1));
 
-    expect(feed.sent, hasLength(2), reason: 'The feed loads when it opens, then on the pull');
+    expect(feed.sent.searches, hasLength(2), reason: 'The feed loads when it opens, then on the pull');
     expect(answered, isTrue, reason: 'The posts of Bluesky should show, whatever X answers');
   }));
 
@@ -69,7 +69,7 @@ void main() {
       async.elapse(const Duration(seconds: 30));
     }
 
-    expect(feed.sent, hasLength(1), reason: 'Bluesky only loads with the feed or on a pull');
+    expect(feed.sent.searches, hasLength(1), reason: 'Bluesky only loads with the feed or on a pull');
     expect(feed.x.sent.every((request) => request.uri.host.contains('x.com')), isTrue,
         reason: 'An X account should never be sent to Bluesky');
   }));

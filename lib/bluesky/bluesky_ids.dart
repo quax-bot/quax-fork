@@ -12,6 +12,9 @@ String blueskyPostUrl(String actor, String id) => '${blueskyProfileUrl(actor)}/p
 
 String blueskyPostId(String did, String recordKey) => 'at://$did/app.bsky.feed.post/$recordKey';
 
+/// The account that wrote the post [id].
+String? blueskyAuthorOf(String id) => id.split('/').elementAtOrNull(2);
+
 /// The page of what the record [uri] holds. [kind] is how the links of Bluesky name it.
 String? blueskySharedUrl(String uri, String kind) {
   final parts = uri.split('/');

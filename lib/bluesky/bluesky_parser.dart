@@ -1,5 +1,6 @@
 import 'package:dart_twitter_api/twitter_api.dart';
 import 'package:quax/bluesky/bluesky_embed.dart';
+import 'package:quax/bluesky/bluesky_ids.dart';
 import 'package:quax/bluesky/bluesky_text.dart';
 import 'package:quax/client/client.dart';
 import 'package:quax/user.dart';
@@ -129,8 +130,10 @@ TweetStatus parseBlueskySearch(Json body, {required bool hasNextPage}) => TweetS
 
 TweetChain _parseFoundPost(Json post) {
   final tweet = parseBlueskyPost(post);
-  // A search only tells the id of the post a reply answers
-  _setRepliedPost(tweet, post['record']?['reply']?['parent'] as Json?);
+  final repliedId = post['record']?['reply']?['parent']?['uri'] as String?;
+  tweet
+    ..inReplyToStatusIdStr = repliedId
+    ..inReplyToUserIdStr = repliedId == null ? null : blueskyAuthorOf(repliedId);
   return _chainOf(tweet);
 }
 

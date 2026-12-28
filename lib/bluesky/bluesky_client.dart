@@ -1,6 +1,7 @@
 import 'package:quax/bluesky/bluesky_account.dart';
 import 'package:quax/bluesky/bluesky_http.dart';
 import 'package:quax/bluesky/bluesky_parser.dart';
+import 'package:quax/bluesky/bluesky_replies.dart';
 import 'package:quax/bluesky/bluesky_trend.dart';
 import 'package:quax/client/client.dart';
 import 'package:quax/profile/profile_model.dart';
@@ -11,6 +12,9 @@ const blueskySearchMethod = 'app.bsky.feed.searchPostsV2';
 
 /// How many accounts share a search. Bluesky refuses more than about 250 of them.
 const maxBlueskyAuthors = 200;
+
+/// How many accounts Bluesky gives at once.
+const maxBlueskyProfiles = 25;
 
 /// Reads the public API of Bluesky, which needs no account but for the next pages of a search.
 class Bluesky {
@@ -23,6 +27,9 @@ class Bluesky {
 
   static Future<Profile> getProfile(String actor) async =>
       Profile(parseBlueskyUser(await _get('app.bsky.actor.getProfile', {'actor': actor})), const []);
+
+  static Future<List<UserWithExtra>> getUsers(List<String> ids) async =>
+      parseBlueskyUsers((await _get('app.bsky.actor.getProfiles', {'actors': ids}))['profiles']);
 
   static Future<String?> resolveHandle(String handle) async =>
       (await _get('com.atproto.identity.resolveHandle', {'handle': handle}))['did'] as String?;
@@ -52,7 +59,8 @@ class Bluesky {
         'hasMedia': product == 'Media' ? 'true' : null,
       }, cursor: cursor));
 
-  static TweetStatus _pageOf(Json body) => parseBlueskySearch(body, hasNextPage: blueskyAccount.isConnected);
+  static Future<TweetStatus> _pageOf(Json body) =>
+      withRepliedAccounts(parseBlueskySearch(body, hasNextPage: blueskyAccount.isConnected));
 
   static Future<List<BlueskyTrend>> getTrends() async =>
       parseBlueskyTrends(await _get('app.bsky.unspecced.getTrends', {'limit': '25'}));
@@ -107,9 +115,11 @@ class Bluesky {
 
   /// The latest posts of [authors], from the newest to the oldest, without their reposts, which searches leave out.
   static Future<TweetStatus> searchLatestPosts(List<String> authors, {required bool includeReplies}) async =>
-      mergeBlueskySearches(
-        await Future.wait(
-          authors.slices(_authorsPerSinglePage).map((some) => _searchAuthors(some, includeReplies: includeReplies)),
+      withRepliedAccounts(
+        mergeBlueskySearches(
+          await Future.wait(
+            authors.slices(_authorsPerSinglePage).map((some) => _searchAuthors(some, includeReplies: includeReplies)),
+          ),
         ),
       );
 

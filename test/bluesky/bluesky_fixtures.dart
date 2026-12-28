@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:http/http.dart';
 import 'package:http/testing.dart';
+import 'package:quax/bluesky/bluesky_client.dart';
 import 'package:quax/bluesky/bluesky_http.dart';
 
 /// An answer of the public API of Bluesky, recorded as `test/bluesky/fixtures/<name>.json`.
@@ -21,4 +22,9 @@ List<Uri> answerAsBluesky(Map<String, Map<String, dynamic>> answers, {int failur
         : Response.bytes(utf8.encode(jsonEncode(answer)), 200);
   });
   return sent;
+}
+
+extension BlueskySearches on List<Uri> {
+  /// The searches sent, without the requests for the names of the accounts they answer.
+  List<Uri> get searches => where((uri) => uri.pathSegments.last == blueskySearchMethod).toList();
 }

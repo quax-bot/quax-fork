@@ -44,9 +44,9 @@ void main() {
 
     final page = await fetchChunkPage(chunk, null);
 
-    expect(sent.single.queryParametersAll['authors'], hasLength(2), reason: 'One request should be enough');
+    expect(sent.searches.single.queryParametersAll['authors'], hasLength(2), reason: 'One request should be enough');
     expect(page.chains, isNotEmpty, reason: 'The posts found should show in the feed');
-    expect(sent.single.queryParameters, containsPair('allTime', 'true'),
+    expect(sent.searches.single.queryParameters, containsPair('allTime', 'true'),
         reason: 'An account that seldom posts should show too');
     expect(page.cursorBottom, isNull, reason: 'Bluesky refuses the next page without an account');
   });
@@ -56,7 +56,7 @@ void main() {
 
     await Bluesky.searchLatestPosts(['did:plc:bob'], includeReplies: false);
 
-    expect(sent.single.queryParameters, containsPair('excludeReplies', 'true'),
+    expect(sent.searches.single.queryParameters, containsPair('excludeReplies', 'true'),
         reason: 'The filter of the group applies to Bluesky too');
   });
 
@@ -66,9 +66,9 @@ void main() {
 
     await Bluesky.searchLatestPosts(accounts, includeReplies: true);
 
-    expect(sent.expand((uri) => uri.queryParametersAll['authors']!), unorderedEquals(accounts),
+    expect(sent.searches.expand((uri) => uri.queryParametersAll['authors']!), unorderedEquals(accounts),
         reason: 'Each account should be searched once');
-    expect(sent, hasLength(3), reason: 'Fewer accounts by search go back further');
+    expect(sent.searches, hasLength(3), reason: 'Fewer accounts by search go back further');
   });
 
   test('Should open the links of bsky.app', () async {

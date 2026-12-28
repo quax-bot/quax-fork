@@ -142,8 +142,8 @@ void main() {
       await pumpUntilLoaded(tester);
 
       expect(_shown(tester), SearchNetwork.bluesky, reason: 'The results should be those of the network picked');
-      expect(sent.last.queryParameters, containsPair('query', 'flutter'), reason: 'Bluesky should get the words');
-      expect(sent.last.queryParameters, containsPair('sort', 'top'), reason: 'The first tab shows the top posts');
+      expect(sent.searches.last.queryParameters, containsPair('query', 'flutter'), reason: 'Bluesky should get the words');
+      expect(sent.searches.last.queryParameters, containsPair('sort', 'top'), reason: 'The first tab shows the top posts');
       expect(find.byType(TweetConversation), findsWidgets, reason: 'The posts found should show');
     });
   });
@@ -154,8 +154,8 @@ void main() {
       await _openResults(tester, SearchTab.latest);
       await _pick(tester, 'Bluesky');
 
-      expect(sent.single.queryParameters, containsPair('query', 'flutter'), reason: 'The words should stay');
-      expect(sent.single.queryParameters, containsPair('sort', 'recent'), reason: 'The tab should stay');
+      expect(sent.searches.single.queryParameters, containsPair('query', 'flutter'), reason: 'The words should stay');
+      expect(sent.searches.single.queryParameters, containsPair('sort', 'recent'), reason: 'The tab should stay');
     });
 
     testWidgets('Should only show what Bluesky has', (tester) async {
@@ -172,7 +172,7 @@ void main() {
       final sent = _answerBluesky();
       await _openResults(tester, SearchTab.latest, query: 'flutter filter:links');
       await _pick(tester, 'Bluesky');
-      expect(sent.single.queryParameters['query'], 'flutter', reason: 'Bluesky should not get the filters of X');
+      expect(sent.searches.single.queryParameters['query'], 'flutter', reason: 'Bluesky should not get the filters of X');
 
       await _pick(tester, '𝕏');
 
@@ -188,7 +188,7 @@ void main() {
       await _openResults(tester, SearchTab.latest, query: '');
       await _pick(tester, 'Bluesky');
 
-      expect(sent, isEmpty, reason: 'There is nothing to search');
+      expect(sent.searches, isEmpty, reason: 'There is nothing to search');
     });
   });
 
@@ -196,8 +196,8 @@ void main() {
     final sent = _answerBluesky();
     final found = await Bluesky.searchPosts('flutter', product: 'Media');
 
-    expect(sent.single.host, 'api.bsky.app', reason: 'public.api.bsky.app refuses the searches of posts');
-    expect(sent.single.queryParameters, containsPair('hasMedia', 'true'), reason: 'The tab only shows media');
+    expect(sent.searches.single.host, 'api.bsky.app', reason: 'public.api.bsky.app refuses the searches of posts');
+    expect(sent.searches.single.queryParameters, containsPair('hasMedia', 'true'), reason: 'The tab only shows media');
     expect(found.cursorBottom, isNull, reason: 'Bluesky refuses the next pages without an account');
     expect(
       found.chains.map((chain) => chain.id),
