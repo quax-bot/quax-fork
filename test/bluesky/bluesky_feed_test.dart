@@ -46,6 +46,8 @@ void main() {
 
     expect(sent.single.queryParametersAll['authors'], hasLength(2), reason: 'One request should be enough');
     expect(page.chains, isNotEmpty, reason: 'The posts found should show in the feed');
+    expect(sent.single.queryParameters, containsPair('allTime', 'true'),
+        reason: 'An account that seldom posts should show too');
     expect(page.cursorBottom, isNull, reason: 'Bluesky refuses the next page without an account');
   });
 

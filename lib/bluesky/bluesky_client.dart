@@ -56,6 +56,7 @@ class Bluesky {
     final body = await _get(blueskySearchMethod, {
       'query': query,
       'sort': product == 'Latest' ? 'recent' : 'top',
+      'allTime': product == 'Latest' ? 'true' : null,
       'hasMedia': product == 'Media' ? 'true' : null,
       'limit': '100',
     });
@@ -127,6 +128,8 @@ class Bluesky {
         'query': '*',
         'sort': 'recent',
         'authors': authors,
+        // Or else the search leaves out the posts older than a month
+        'allTime': 'true',
         'excludeReplies': includeReplies ? null : 'true',
         'limit': '100',
       });
