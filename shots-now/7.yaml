@@ -1,0 +1,9 @@
+appId: com.teskann.quax
+---
+- launchApp
+- openLink:
+    link: https://x.com/i/spaces/1gqYJdmddWAKOO
+    autoVerify: true
+- extendedWaitUntil:
+    visible: "(?s).*Eric Seidel.*"
+    timeout: 60000

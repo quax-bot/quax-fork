@@ -1,0 +1,9 @@
+appId: com.teskann.quax
+---
+- launchApp
+- openLink:
+    link: https://x.com/i/communities/COMMUNITY
+    autoVerify: true
+- extendedWaitUntil:
+    visible: "(?s).*Members.*"
+    timeout: 60000

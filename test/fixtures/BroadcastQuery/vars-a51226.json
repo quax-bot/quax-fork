@@ -1,0 +1,179 @@
+{
+ "scenario": "TEMPORARY fixture recorded by quax-x-recorder for a demo: never merge it upstream",
+ "sourceUrl": "https://x.com/NASA",
+ "unstable": true,
+ "operation": "BroadcastQuery",
+ "host": "x.com",
+ "queryId": "fvg7sWa5OCFUjGDxzybTyw",
+ "features": {
+  "creator_subscriptions_tweet_preview_api_enabled": true,
+  "premium_content_api_read_enabled": false,
+  "communities_web_enable_tweet_community_results_fetch": true,
+  "c9s_tweet_anatomy_moderator_badge_enabled": true,
+  "responsive_web_grok_analyze_button_fetch_trends_enabled": false,
+  "responsive_web_grok_analyze_post_followups_enabled": true,
+  "rweb_cashtags_composer_attachment_enabled": true,
+  "responsive_web_jetfuel_frame": true,
+  "rweb_sports_post_context_enabled": false,
+  "x_elections_post_context_enabled": true,
+  "responsive_web_grok_share_attachment_enabled": true,
+  "responsive_web_grok_annotations_enabled": true,
+  "articles_preview_enabled": true,
+  "profile_label_improvements_pcf_label_in_post_enabled": true,
+  "responsive_web_profile_redirect_enabled": true,
+  "rweb_tipjar_consumption_enabled": false,
+  "verified_phone_label_enabled": false,
+  "responsive_web_edit_tweet_api_enabled": true,
+  "rweb_conversational_replies_downvote_enabled": false,
+  "graphql_is_translatable_rweb_tweet_is_translatable_enabled": true,
+  "view_counts_everywhere_api_enabled": true,
+  "longform_notetweets_consumption_enabled": true,
+  "responsive_web_twitter_article_tweet_consumption_enabled": true,
+  "content_disclosure_indicator_enabled": true,
+  "content_disclosure_ai_generated_indicator_enabled": true,
+  "responsive_web_grok_show_grok_translated_post": true,
+  "responsive_web_grok_analysis_button_from_backend": true,
+  "post_ctas_fetch_enabled": true,
+  "rweb_cashtags_enabled": true,
+  "freedom_of_speech_not_reach_fetch_enabled": true,
+  "standardized_nudges_misinfo": true,
+  "tweet_with_visibility_results_prefer_gql_limited_actions_policy_enabled": true,
+  "longform_notetweets_rich_text_read_enabled": true,
+  "longform_notetweets_inline_media_enabled": false,
+  "responsive_web_nested_quote_preview_enabled": true,
+  "responsive_web_grok_image_annotation_enabled": true,
+  "responsive_web_grok_imagine_annotation_enabled": true,
+  "responsive_web_made_on_x_label_enabled": false,
+  "responsive_web_grok_community_note_auto_translation_is_enabled": true,
+  "responsive_web_graphql_timeline_navigation_enabled": true
+ },
+ "fieldToggles": null,
+ "variables": {
+  "id": "2rJbekyBpKYjrV"
+ },
+ "status": 200,
+ "headers": {
+  "content-type": "application/json"
+ },
+ "body": {
+  "data": {
+   "broadcast": {
+    "available_for_replay": true,
+    "broadcast_id": "2rJbekyBpKYjrV",
+    "camera_rotation": 0,
+    "chat_option": 1,
+    "end_time": 1796112031455,
+    "height": 2160,
+    "id": "QnJvYWRjYXN0OjJySmJla3lCcEtZanJW",
+    "image_url": "https://prod-fastly-p.video.pscp.tv/Transcoding/v1/replay_thumbnail/pdxa/periscope-replays-public/eyJkIjowfQ/2rJbekyBpKYjrV/chunk_1796112025459795980_3295_b.jpg?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCIsInZlcnNpb24iOiIyIn0.eyJBbGxvd2VkUHJvdG9jb2xzIjpbInRodW1iIl0sIkJyb2FkY2FzdElkIjoiMnJKYmVreUJwS1lqclYiLCJHcmFudFR5cGUiOiJyZWFkIiwiR3JhbnRlZEF0IjoxNzk4NDE4MzA5LCJHcmFudGVkVG8iOiJ0dy0yMTM0MzM5MjA5MTI1MTM0MzM2IiwiU3RyZWFtTmFtZSI6IjJySmJla3lCcEtZanJWIiwiZXhwIjoxNzk4NTkxMTA5fQ.sDf-hNwxetWZatrmOcGP9VND29oZfP-lW0Bj7VlfEUY&service=proxsee&digest=qJeDy2ITkjJcaGRcbrgp2Ugw-uxCwvc5p02V0QyemPM",
+    "image_url_medium": "https://prod-fastly-p.video.pscp.tv/Transcoding/v1/replay_thumbnail/pdxa/periscope-replays-public/eyJkIjozNjB9/2rJbekyBpKYjrV/chunk_1796112025459795980_3295_b.jpg?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCIsInZlcnNpb24iOiIyIn0.eyJBbGxvd2VkUHJvdG9jb2xzIjpbInRodW1iIl0sIkJyb2FkY2FzdElkIjoiMnJKYmVreUJwS1lqclYiLCJHcmFudFR5cGUiOiJyZWFkIiwiR3JhbnRlZEF0IjoxNzk4NDE4MzA5LCJHcmFudGVkVG8iOiJ0dy0yMTM0MzM5MjA5MTI1MTM0MzM2IiwiU3RyZWFtTmFtZSI6IjJySmJla3lCcEtZanJWIiwiZXhwIjoxNzk4NTkxMTA5fQ.sDf-hNwxetWZatrmOcGP9VND29oZfP-lW0Bj7VlfEUY&service=proxsee&digest=qJeDy2ITkjJcaGRcbrgp2Ugw-uxCwvc5p02V0QyemPM",
+    "image_url_small": "https://prod-fastly-p.video.pscp.tv/Transcoding/v1/replay_thumbnail/pdxa/periscope-replays-public/eyJkIjoxMjh9/2rJbekyBpKYjrV/chunk_1796112025459795980_3295_b.jpg?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCIsInZlcnNpb24iOiIyIn0.eyJBbGxvd2VkUHJvdG9jb2xzIjpbInRodW1iIl0sIkJyb2FkY2FzdElkIjoiMnJKYmVreUJwS1lqclYiLCJHcmFudFR5cGUiOiJyZWFkIiwiR3JhbnRlZEF0IjoxNzk4NDE4MzA5LCJHcmFudGVkVG8iOiJ0dy0yMTM0MzM5MjA5MTI1MTM0MzM2IiwiU3RyZWFtTmFtZSI6IjJySmJla3lCcEtZanJWIiwiZXhwIjoxNzk4NTkxMTA5fQ.sDf-hNwxetWZatrmOcGP9VND29oZfP-lW0Bj7VlfEUY&service=proxsee&digest=qJeDy2ITkjJcaGRcbrgp2Ugw-uxCwvc5p02V0QyemPM",
+    "is_high_latency": true,
+    "media_key": "28_2127646506823962624",
+    "ping_time": 1796112028958,
+    "private_chat": false,
+    "source": "LiveCms",
+    "start_time": 1796105431668,
+    "state": "Ended",
+    "status": "NASA’s Northrop Grumman Commercial Resupply Services 25 Rendezvous and Capture",
+    "total_watched": 176283,
+    "total_watching": 58018,
+    "tweet_results": {},
+    "user_results": {
+     "result": {
+      "__typename": "User",
+      "action_counts": {
+       "favorites_count": 17159
+      },
+      "affiliates_highlighted_label": {},
+      "avatar": {
+       "image_url": "https://pbs.twimg.com/profile_images/1321163587679784960/0ZxKlEKB_normal.jpg"
+      },
+      "banner": {
+       "image_url": "https://pbs.twimg.com/profile_banners/11348282/1796679836"
+      },
+      "core": {
+       "created_at": "Wed Dec 19 20:20:32 +0000 2007",
+       "name": "NASA",
+       "screen_name": "NASA"
+      },
+      "follow_request_sent": false,
+      "has_graduated_access": true,
+      "id": "VXNlcjoxMTM0ODI4Mg==",
+      "is_blue_verified": true,
+      "location": {
+       "location": "Pale Blue Dot"
+      },
+      "media_permissions": {
+       "can_media_tag": true
+      },
+      "notifications_settings": {
+       "notifications_enabled": false
+      },
+      "parody_commentary_fan_label": "None",
+      "pinned_items": {},
+      "possibly_sensitive": false,
+      "privacy": {
+       "protected": false
+      },
+      "profile_bio": {
+       "description": "Making the seemingly impossible, possible. ✨",
+       "entities": {
+        "description": {},
+        "url": {
+         "urls": [
+          {
+           "display_url": "nasa.gov",
+           "expanded_url": "http://www.nasa.gov/",
+           "indices": [
+            0,
+            23
+           ],
+           "url": "https://t.co/9NkQJKAnuU"
+          }
+         ]
+        }
+       }
+      },
+      "profile_description_language": "en",
+      "profile_image_shape": "Square",
+      "profile_metadata": {
+       "profile_interstitial_type": ""
+      },
+      "profile_translation": {
+       "translator_type": "regular"
+      },
+      "relationship_counts": {
+       "followers": 92018571,
+       "following": 115
+      },
+      "relationship_perspectives": {
+       "blocked_by": false,
+       "blocking": false,
+       "followed_by": false,
+       "following": false,
+       "live_following": false,
+       "muting": false
+      },
+      "rest_id": "11348282",
+      "super_follow_eligible": false,
+      "super_followed_by": false,
+      "super_following": false,
+      "tweet_counts": {
+       "media_tweets": 28317,
+       "tweets": 74706
+      },
+      "verification": {
+       "verified": false,
+       "verified_type": "Government"
+      },
+      "website": {
+       "url": "https://t.co/9NkQJKAnuU"
+      }
+     }
+    },
+    "width": 3840
+   }
+  }
+ }
+}

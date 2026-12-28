@@ -1,0 +1,25 @@
+{
+ "scenario": "TEMPORARY fixture recorded by quax-x-recorder for a demo: never merge it upstream",
+ "sourceUrl": "https://x.com/search?q=astronomy&src=typed_query&f=list",
+ "unstable": true,
+ "operation": "GrokBotInXChatSettings",
+ "host": "x.com",
+ "queryId": "XtS8EPmt1MhRzzM8qJDkfw",
+ "features": null,
+ "fieldToggles": null,
+ "variables": {},
+ "status": 200,
+ "headers": {
+  "x-rate-limit-limit": "50",
+  "content-type": "application/json",
+  "x-rate-limit-remaining": "48",
+  "x-rate-limit-reset": "1798418950"
+ },
+ "body": {
+  "data": {
+   "grok_bot_in_x_chat_settings": {
+    "all_bots_push_enabled": false
+   }
+  }
+ }
+}

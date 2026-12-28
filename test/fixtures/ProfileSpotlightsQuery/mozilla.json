@@ -1,0 +1,49 @@
+{
+ "scenario": "TEMPORARY fixture recorded by quax-x-recorder for a demo: never merge it upstream",
+ "sourceUrl": "https://x.com/mozilla",
+ "unstable": true,
+ "operation": "ProfileSpotlightsQuery",
+ "host": "x.com",
+ "queryId": "mzoqrVGwk-YTSGME1dRfXQ",
+ "features": null,
+ "fieldToggles": null,
+ "variables": {
+  "screen_name": "mozilla"
+ },
+ "status": 200,
+ "headers": {
+  "x-rate-limit-limit": "500",
+  "content-type": "application/json",
+  "x-rate-limit-reset": "1798419203",
+  "x-rate-limit-remaining": "497"
+ },
+ "body": {
+  "data": {
+   "user_result_by_screen_name": {
+    "id": "VXNlclJlc3VsdHM6MTA2NjgyODUz",
+    "result": {
+     "__typename": "User",
+     "core": {
+      "name": "Mozilla",
+      "screen_name": "mozilla"
+     },
+     "id": "VXNlcjoxMDY2ODI4NTM=",
+     "is_verified_organization": false,
+     "privacy": {
+      "protected": false
+     },
+     "profilemodules": {
+      "v1": []
+     },
+     "relationship_perspectives": {
+      "blocked_by": false,
+      "blocking": false,
+      "followed_by": false,
+      "following": false
+     },
+     "rest_id": "106682853"
+    }
+   }
+  }
+ }
+}

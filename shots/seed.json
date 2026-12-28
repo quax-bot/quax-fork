@@ -1,0 +1,132 @@
+{
+ "subscription": [
+  {
+   "id": "11348282",
+   "screen_name": "NASA",
+   "name": "NASA",
+   "profile_image_url_https": "https://pbs.twimg.com/profile_images/1321163587679784960/0ZxKlEKB_normal.jpg",
+   "verified": 1,
+   "in_feed": 1,
+   "created_at": "2026-12-01 10:00:00"
+  },
+  {
+   "id": "21436960",
+   "screen_name": "esa",
+   "name": "European Space Agency",
+   "profile_image_url_https": "https://pbs.twimg.com/profile_images/2123416190970142720/SM028Bc1_normal.jpg",
+   "verified": 1,
+   "in_feed": 1,
+   "created_at": "2026-12-02 10:00:00"
+  },
+  {
+   "id": "29472803",
+   "screen_name": "NASAWebb",
+   "name": "NASA Webb Telescope",
+   "profile_image_url_https": "https://pbs.twimg.com/profile_images/1767989888916299776/hFYvpxZM_normal.jpg",
+   "verified": 1,
+   "in_feed": 1,
+   "created_at": "2026-12-03 10:00:00"
+  },
+  {
+   "id": "106682853",
+   "screen_name": "mozilla",
+   "name": "Mozilla",
+   "profile_image_url_https": "https://pbs.twimg.com/profile_images/1864419963831803905/59Y1PDdN_normal.jpg",
+   "verified": 1,
+   "in_feed": 1,
+   "created_at": "2026-12-04 10:00:00"
+  },
+  {
+   "id": "16173592",
+   "screen_name": "kdecommunity",
+   "name": "@kde@floss.social",
+   "profile_image_url_https": "https://pbs.twimg.com/profile_images/1774922976833449984/sXxfNCZz_normal.jpg",
+   "verified": 0,
+   "in_feed": 1,
+   "created_at": "2026-12-05 10:00:00"
+  },
+  {
+   "id": "420730316",
+   "screen_name": "FlutterDev",
+   "name": "Flutter",
+   "profile_image_url_https": "https://pbs.twimg.com/profile_images/1187814172307800064/MhnwJbxw_normal.jpg",
+   "verified": 1,
+   "in_feed": 1,
+   "created_at": "2026-12-06 10:00:00"
+  },
+  {
+   "id": "376585411",
+   "screen_name": "dart_lang",
+   "name": "Dart Language",
+   "profile_image_url_https": "https://pbs.twimg.com/profile_images/993555605078994945/Yr-pWI4G_normal.jpg",
+   "verified": 0,
+   "in_feed": 1,
+   "created_at": "2026-12-07 10:00:00"
+  }
+ ],
+ "subscription_group": [
+  {
+   "id": "astronomy",
+   "name": "Astronomy",
+   "icon": "{\"pack\": \"material\", \"key\": \"science\"}",
+   "color": 4281298910,
+   "created_at": "2026-12-01 10:00:00",
+   "include_replies": 0,
+   "include_retweets": 1
+  },
+  {
+   "id": "open-source",
+   "name": "Open source",
+   "icon": "{\"pack\": \"material\", \"key\": \"memory\"}",
+   "color": 4291839294,
+   "created_at": "2026-12-02 10:00:00",
+   "include_replies": 0,
+   "include_retweets": 1
+  },
+  {
+   "id": "-1",
+   "name": "All",
+   "icon": "{\"pack\": \"material\", \"key\": \"rss_feed\"}",
+   "created_at": "2026-12-01 09:00:00",
+   "include_replies": 0,
+   "include_retweets": 1
+  }
+ ],
+ "subscription_group_member": [
+  {
+   "group_id": "astronomy",
+   "profile_id": "11348282",
+   "kind": "user"
+  },
+  {
+   "group_id": "astronomy",
+   "profile_id": "21436960",
+   "kind": "user"
+  },
+  {
+   "group_id": "astronomy",
+   "profile_id": "29472803",
+   "kind": "user"
+  },
+  {
+   "group_id": "open-source",
+   "profile_id": "106682853",
+   "kind": "user"
+  },
+  {
+   "group_id": "open-source",
+   "profile_id": "16173592",
+   "kind": "user"
+  },
+  {
+   "group_id": "open-source",
+   "profile_id": "420730316",
+   "kind": "user"
+  },
+  {
+   "group_id": "open-source",
+   "profile_id": "376585411",
+   "kind": "user"
+  }
+ ]
+}

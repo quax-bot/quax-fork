@@ -100,6 +100,17 @@ Future<void> _prepareDevice(String apk, String package, int port) async {
   ]);
   await _run('adb', ['shell', 'cmd', 'uimode', 'night', 'yes']);
   await _run('adb', ['logcat', '-c']);
+  await _run('adb', ['shell', 'settings', 'put', 'global', 'sysui_demo_allowed', '1']);
+  for (final command in [
+    'enter',
+    'clock -e hhmm 1200',
+    'battery -e level 100 -e plugged false',
+    'network -e wifi show -e level 4 -e fully true',
+    'network -e mobile hide',
+    'notifications -e visible false',
+  ]) {
+    await _run('adb', ['shell', 'am broadcast -a com.android.systemui.demo -e command $command']);
+  }
 }
 
 Future<void> _writePreferences(String package) async {
@@ -131,6 +142,10 @@ Future<bool> _runFlow(File flow, String device, Directory out) async {
     flow.path,
   ], mode: ProcessStartMode.inheritStdio);
   final passed = await maestro.exitCode == 0;
+  // Leaves the pictures time to load
+  await Future<void>.delayed(const Duration(seconds: 8));
+  final shot = await Process.run('adb', ['exec-out', 'screencap', '-p'], stdoutEncoding: null);
+  await File('${out.path}/$name.png').writeAsBytes(shot.stdout as List<int>);
   await Process.run('adb', ['shell', 'pkill', '-INT', 'screenrecord']);
   await recorder.exitCode;
   final video = '${out.path}/$name.mp4';

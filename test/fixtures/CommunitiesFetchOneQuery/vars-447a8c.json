@@ -1,0 +1,753 @@
+{
+ "scenario": "TEMPORARY fixture recorded by quax-x-recorder for a demo: never merge it upstream",
+ "sourceUrl": "https://x.com/i/communities/1512498247063023616",
+ "unstable": true,
+ "operation": "CommunitiesFetchOneQuery",
+ "host": "x.com",
+ "queryId": "WP5rIK_ORn3JzCDlDzC1Cg",
+ "features": {
+  "profile_label_improvements_pcf_label_in_post_enabled": true,
+  "responsive_web_graphql_timeline_navigation_enabled": true,
+  "responsive_web_profile_redirect_enabled": true,
+  "rweb_tipjar_consumption_enabled": false,
+  "verified_phone_label_enabled": false
+ },
+ "fieldToggles": null,
+ "variables": {
+  "communityId": "1512498247063023616",
+  "withDmMuting": false,
+  "withGrokTranslatedBio": false,
+  "includeProfessionalCategory": true
+ },
+ "status": 200,
+ "headers": {
+  "x-rate-limit-limit": "500",
+  "content-type": "application/json",
+  "x-rate-limit-reset": "1798419982",
+  "x-rate-limit-remaining": "499"
+ },
+ "body": {
+  "data": {
+   "communityResults": {
+    "id": "Q29tbXVuaXR5UmVzdWx0czoxNTEyNDk4MjQ3MDYzMDIzNjE2",
+    "result": {
+     "__typename": "Community",
+     "actions": {
+      "delete_action_result": {
+       "__isCommunityDeleteActionResult": "CommunityDeleteActionUnavailable",
+       "__typename": "CommunityDeleteActionUnavailable",
+       "reason": "Unavailable"
+      },
+      "id": "Q29tbXVuaXR5QWN0aW9uczoxNTEyNDk4MjQ3MDYzMDIzNjE2",
+      "join_action_result": {
+       "__isCommunityJoinActionResult": "CommunityJoinActionUnavailable",
+       "__typename": "CommunityJoinActionUnavailable",
+       "message": "Your account state is not valid.",
+       "reason": "Unavailable"
+      },
+      "leave_action_result": {
+       "__isCommunityLeaveActionResult": "CommunityLeaveActionUnavailable",
+       "__typename": "CommunityLeaveActionUnavailable",
+       "message": "Not a member.",
+       "reason": "ViewerNotMember"
+      },
+      "pin_action_result": {
+       "__isCommunityTweetPinActionResult": "CommunityTweetPinActionUnavailable",
+       "__typename": "CommunityTweetPinActionUnavailable"
+      }
+     },
+     "admin_results": {
+      "id": "VXNlclJlc3VsdHM6NzcyNTA3NTc0",
+      "result": {
+       "__typename": "User",
+       "action_counts": {
+        "favorites_count": 41600
+       },
+       "affiliates_highlighted_label": {},
+       "avatar": {
+        "image_url": "https://pbs.twimg.com/profile_images/2093841893163479040/5bmC4K0z_normal.jpg"
+       },
+       "banner": {
+        "image_url": "https://pbs.twimg.com/profile_banners/772507574/1774921701"
+       },
+       "core": {
+        "created_at": "Tue Aug 21 23:54:23 +0000 2012",
+        "name": "Autie",
+        "screen_name": "autiodrip"
+       },
+       "follow_request_sent": false,
+       "has_graduated_access": true,
+       "id": "VXNlcjo3NzI1MDc1NzQ=",
+       "is_blue_verified": false,
+       "location": {
+        "location": "27"
+       },
+       "media_permissions": {
+        "can_media_tag": false
+       },
+       "notifications_settings": {
+        "notifications_enabled": false
+       },
+       "parody_commentary_fan_label": "None",
+       "pinned_items": {
+        "tweet_ids_str": [
+         "1748541016628502864"
+        ]
+       },
+       "possibly_sensitive": false,
+       "privacy": {
+        "protected": false
+       },
+       "profile_bio": {
+        "description": "ebb with the flow | PHL",
+        "entities": {
+         "description": {}
+        }
+       },
+       "profile_description_language": "en",
+       "profile_image_shape": "Circle",
+       "profile_metadata": {
+        "profile_interstitial_type": ""
+       },
+       "profile_translation": {
+        "translator_type": "none"
+       },
+       "relationship_counts": {
+        "followers": 7015,
+        "following": 905
+       },
+       "relationship_perspectives": {
+        "blocked_by": false,
+        "blocking": false,
+        "followed_by": false,
+        "following": false,
+        "live_following": false,
+        "muting": false
+       },
+       "rest_id": "772507574",
+       "super_follow_eligible": false,
+       "super_followed_by": false,
+       "super_following": false,
+       "tweet_counts": {
+        "media_tweets": 2922,
+        "tweets": 23222
+       },
+       "verification": {
+        "verified": false
+       },
+       "website": {
+        "url": ""
+       }
+      }
+     },
+     "created_at": 1649442657617,
+     "creator_results": {
+      "id": "VXNlclJlc3VsdHM6NzcyNTA3NTc0",
+      "result": {
+       "__typename": "User",
+       "action_counts": {
+        "favorites_count": 41600
+       },
+       "affiliates_highlighted_label": {},
+       "avatar": {
+        "image_url": "https://pbs.twimg.com/profile_images/2093841893163479040/5bmC4K0z_normal.jpg"
+       },
+       "banner": {
+        "image_url": "https://pbs.twimg.com/profile_banners/772507574/1774921701"
+       },
+       "core": {
+        "created_at": "Tue Aug 21 23:54:23 +0000 2012",
+        "name": "Autie",
+        "screen_name": "autiodrip"
+       },
+       "follow_request_sent": false,
+       "has_graduated_access": true,
+       "id": "VXNlcjo3NzI1MDc1NzQ=",
+       "is_blue_verified": false,
+       "location": {
+        "location": "27"
+       },
+       "media_permissions": {
+        "can_media_tag": false
+       },
+       "notifications_settings": {
+        "notifications_enabled": false
+       },
+       "parody_commentary_fan_label": "None",
+       "pinned_items": {
+        "tweet_ids_str": [
+         "1748541016628502864"
+        ]
+       },
+       "possibly_sensitive": false,
+       "privacy": {
+        "protected": false
+       },
+       "profile_bio": {
+        "description": "ebb with the flow | PHL",
+        "entities": {
+         "description": {}
+        }
+       },
+       "profile_description_language": "en",
+       "profile_image_shape": "Circle",
+       "profile_metadata": {
+        "profile_interstitial_type": ""
+       },
+       "profile_translation": {
+        "translator_type": "none"
+       },
+       "relationship_counts": {
+        "followers": 7015,
+        "following": 905
+       },
+       "relationship_perspectives": {
+        "blocked_by": false,
+        "blocking": false,
+        "followed_by": false,
+        "following": false,
+        "live_following": false,
+        "muting": false
+       },
+       "rest_id": "772507574",
+       "super_follow_eligible": false,
+       "super_followed_by": false,
+       "super_following": false,
+       "tweet_counts": {
+        "media_tweets": 2922,
+        "tweets": 23222
+       },
+       "verification": {
+        "verified": false
+       },
+       "website": {
+        "url": ""
+       }
+      }
+     },
+     "custom_banner_media": {
+      "id": "QXBpTWVkaWE6DAATCgABFP15ZmtXsBAAAA==",
+      "media_info": {
+       "__typename": "ApiImage",
+       "color_info": {
+        "palette": [
+         {
+          "percentage": 40.2,
+          "rgb": {
+           "blue": 128,
+           "green": 94,
+           "red": 90
+          }
+         },
+         {
+          "percentage": 18.95,
+          "rgb": {
+           "blue": 79,
+           "green": 79,
+           "red": 110
+          }
+         },
+         {
+          "percentage": 8.78,
+          "rgb": {
+           "blue": 70,
+           "green": 110,
+           "red": 154
+          }
+         },
+         {
+          "percentage": 7.18,
+          "rgb": {
+           "blue": 182,
+           "green": 182,
+           "red": 167
+          }
+         },
+         {
+          "percentage": 3.8,
+          "rgb": {
+           "blue": 146,
+           "green": 188,
+           "red": 187
+          }
+         }
+        ]
+       },
+       "original_img_height": 1012,
+       "original_img_url": "https://pbs.twimg.com/community_banner_img/1512498530660888592/0c_ALWXZ?format=jpg&name=orig",
+       "original_img_width": 2530,
+       "salient_rect": {
+        "height": 1,
+        "left": 1264,
+        "top": 505,
+        "width": 1
+       }
+      }
+     },
+     "default_banner_media": {
+      "id": "QXBpTWVkaWE6DAABCgABFECRNk0VIAcKAAITiFWq8lUQBAAA",
+      "media_info": {
+       "__typename": "ApiImage",
+       "color_info": {
+        "palette": [
+         {
+          "percentage": 49.53,
+          "rgb": {
+           "blue": 119,
+           "green": 85,
+           "red": 246
+          }
+         },
+         {
+          "percentage": 34.53,
+          "rgb": {
+           "blue": 193,
+           "green": 153,
+           "red": 252
+          }
+         },
+         {
+          "percentage": 6.4,
+          "rgb": {
+           "blue": 171,
+           "green": 118,
+           "red": 251
+          }
+         },
+         {
+          "percentage": 5.7,
+          "rgb": {
+           "blue": 135,
+           "green": 124,
+           "red": 248
+          }
+         },
+         {
+          "percentage": 3.58,
+          "rgb": {
+           "blue": 207,
+           "green": 188,
+           "red": 252
+          }
+         }
+        ]
+       },
+       "original_img_height": 480,
+       "original_img_url": "https://pbs.twimg.com/media/FECRNk0VIAckNa6.jpg",
+       "original_img_width": 1200
+      }
+     },
+     "description": "A space for lovers of physics and astronomy This is NOT a space for astrology so please, keep it on topic.",
+     "id": "Q29tbXVuaXR5OjE1MTI0OTgyNDcwNjMwMjM2MTY=",
+     "id_str": "1512498247063023616",
+     "invites_policy": "MemberInvitesAllowed",
+     "invites_result": {
+      "__isCommunityInvitesResult": "CommunityInvitesUnavailable",
+      "__typename": "CommunityInvitesUnavailable",
+      "message": "Must be a member of the Community to invite others.",
+      "reason": "Unavailable"
+     },
+     "is_nsfw": false,
+     "is_pinned": false,
+     "join_policy": "Open",
+     "join_requests_result": {
+      "__typename": "CommunityJoinRequestsUnavailable"
+     },
+     "member_count": 5194,
+     "members_facepile_results": [
+      {
+       "id": "VXNlclJlc3VsdHM6NzcyNTA3NTc0",
+       "result": {
+        "__typename": "User",
+        "action_counts": {
+         "favorites_count": 41600
+        },
+        "affiliates_highlighted_label": {},
+        "avatar": {
+         "image_url": "https://pbs.twimg.com/profile_images/2093841893163479040/5bmC4K0z_normal.jpg"
+        },
+        "banner": {
+         "image_url": "https://pbs.twimg.com/profile_banners/772507574/1774921701"
+        },
+        "core": {
+         "created_at": "Tue Aug 21 23:54:23 +0000 2012",
+         "name": "Autie",
+         "screen_name": "autiodrip"
+        },
+        "follow_request_sent": false,
+        "has_graduated_access": true,
+        "id": "VXNlcjo3NzI1MDc1NzQ=",
+        "is_blue_verified": false,
+        "location": {
+         "location": "27"
+        },
+        "media_permissions": {
+         "can_media_tag": false
+        },
+        "notifications_settings": {
+         "notifications_enabled": false
+        },
+        "parody_commentary_fan_label": "None",
+        "pinned_items": {
+         "tweet_ids_str": [
+          "1748541016628502864"
+         ]
+        },
+        "possibly_sensitive": false,
+        "privacy": {
+         "protected": false
+        },
+        "profile_bio": {
+         "description": "ebb with the flow | PHL",
+         "entities": {
+          "description": {}
+         }
+        },
+        "profile_description_language": "en",
+        "profile_image_shape": "Circle",
+        "profile_metadata": {
+         "profile_interstitial_type": ""
+        },
+        "profile_translation": {
+         "translator_type": "none"
+        },
+        "relationship_counts": {
+         "followers": 7015,
+         "following": 905
+        },
+        "relationship_perspectives": {
+         "blocked_by": false,
+         "blocking": false,
+         "followed_by": false,
+         "following": false,
+         "live_following": false,
+         "muting": false
+        },
+        "rest_id": "772507574",
+        "super_follow_eligible": false,
+        "super_followed_by": false,
+        "super_following": false,
+        "tweet_counts": {
+         "media_tweets": 2922,
+         "tweets": 23222
+        },
+        "verification": {
+         "verified": false
+        },
+        "website": {
+         "url": ""
+        }
+       }
+      },
+      {
+       "id": "VXNlclJlc3VsdHM6NzAzNTgyMTM5OTIxNDY5NDQw",
+       "result": {
+        "__typename": "User",
+        "action_counts": {
+         "favorites_count": 76669
+        },
+        "affiliates_highlighted_label": {},
+        "avatar": {
+         "image_url": "https://pbs.twimg.com/profile_images/2084815213245657088/lO0BPCud_normal.jpg"
+        },
+        "banner": {
+         "image_url": "https://pbs.twimg.com/profile_banners/703582139921469440/1790188269"
+        },
+        "core": {
+         "created_at": "Sat Feb 27 14:07:08 +0000 2016",
+         "name": "lyric 😽",
+         "screen_name": "1800dreamgirl"
+        },
+        "follow_request_sent": false,
+        "has_graduated_access": true,
+        "id": "VXNlcjo3MDM1ODIxMzk5MjE0Njk0NDA=",
+        "is_blue_verified": false,
+        "location": {
+         "location": ""
+        },
+        "media_permissions": {
+         "can_media_tag": false
+        },
+        "notifications_settings": {
+         "notifications_enabled": false
+        },
+        "parody_commentary_fan_label": "None",
+        "pinned_items": {
+         "tweet_ids_str": [
+          "2102796676708573393"
+         ]
+        },
+        "possibly_sensitive": false,
+        "privacy": {
+         "protected": false
+        },
+        "profile_bio": {
+         "description": "educated and beautiful | visit my links :) | MDNI ‼️",
+         "entities": {
+          "description": {},
+          "url": {
+           "urls": [
+            {
+             "display_url": "paa.ge/pixxie",
+             "expanded_url": "https://paa.ge/pixxie",
+             "indices": [
+              0,
+              23
+             ],
+             "url": "https://t.co/aYIFpQUIir"
+            }
+           ]
+          }
+         }
+        },
+        "profile_description_language": "en",
+        "profile_image_shape": "Circle",
+        "profile_metadata": {
+         "profile_interstitial_type": ""
+        },
+        "profile_translation": {
+         "translator_type": "none"
+        },
+        "relationship_counts": {
+         "followers": 1717,
+         "following": 1019
+        },
+        "relationship_perspectives": {
+         "blocked_by": false,
+         "blocking": false,
+         "followed_by": false,
+         "following": false,
+         "live_following": false,
+         "muting": false
+        },
+        "rest_id": "703582139921469440",
+        "super_follow_eligible": false,
+        "super_followed_by": false,
+        "super_following": false,
+        "tweet_counts": {
+         "media_tweets": 2260,
+         "tweets": 24804
+        },
+        "verification": {
+         "verified": false
+        },
+        "website": {
+         "url": "https://t.co/aYIFpQUIir"
+        }
+       }
+      },
+      {
+       "id": "VXNlclJlc3VsdHM6MTM5MzE5ODYyNzg4ODA2MjQ3Ng==",
+       "result": {
+        "__typename": "User",
+        "action_counts": {
+         "favorites_count": 50907
+        },
+        "affiliates_highlighted_label": {},
+        "avatar": {
+         "image_url": "https://pbs.twimg.com/profile_images/1861257040603082752/FlaYeyEh_normal.jpg"
+        },
+        "banner": {
+         "image_url": "https://pbs.twimg.com/profile_banners/1393198627888062476/1726631618"
+        },
+        "core": {
+         "created_at": "Fri May 14 13:36:59 +0000 2021",
+         "name": "THE lusty argonian maid",
+         "screen_name": "lindawg"
+        },
+        "follow_request_sent": false,
+        "has_graduated_access": true,
+        "id": "VXNlcjoxMzkzMTk4NjI3ODg4MDYyNDc2",
+        "is_blue_verified": false,
+        "location": {
+         "location": "midwest "
+        },
+        "media_permissions": {
+         "can_media_tag": false
+        },
+        "notifications_settings": {
+         "notifications_enabled": false
+        },
+        "parody_commentary_fan_label": "None",
+        "pinned_items": {},
+        "possibly_sensitive": false,
+        "privacy": {
+         "protected": false
+        },
+        "profile_bio": {
+         "description": "biiiiiiiiig skyrim guy. tattooer. jokester. hipshaker. it is illegal to be mean to me. do not check me out on twitch. 🛒",
+         "entities": {
+          "description": {}
+         }
+        },
+        "profile_description_language": "en",
+        "profile_image_shape": "Circle",
+        "profile_metadata": {
+         "profile_interstitial_type": ""
+        },
+        "profile_translation": {
+         "translator_type": "none"
+        },
+        "relationship_counts": {
+         "followers": 34496,
+         "following": 1924
+        },
+        "relationship_perspectives": {
+         "blocked_by": false,
+         "blocking": false,
+         "followed_by": false,
+         "following": false,
+         "live_following": false,
+         "muting": false
+        },
+        "rest_id": "1393198627888062476",
+        "super_follow_eligible": false,
+        "super_followed_by": false,
+        "super_following": false,
+        "tweet_counts": {
+         "media_tweets": 4383,
+         "tweets": 26484
+        },
+        "verification": {
+         "verified": false
+        },
+        "website": {
+         "url": ""
+        }
+       }
+      },
+      {
+       "id": "VXNlclJlc3VsdHM6MTQzNTM3MDk3NDg4MzU0OTE4OA==",
+       "result": {
+        "__typename": "User",
+        "action_counts": {
+         "favorites_count": 38173
+        },
+        "affiliates_highlighted_label": {},
+        "avatar": {
+         "image_url": "https://pbs.twimg.com/profile_images/1969770750308446208/btu65Uap_normal.jpg"
+        },
+        "banner": {
+         "image_url": "https://pbs.twimg.com/profile_banners/1435370974883549188/1633807612"
+        },
+        "core": {
+         "created_at": "Tue Sep 07 22:34:57 +0000 2021",
+         "name": "Elias Grigoriadis",
+         "screen_name": "theegrigoriadis"
+        },
+        "follow_request_sent": false,
+        "has_graduated_access": true,
+        "id": "VXNlcjoxNDM1MzcwOTc0ODgzNTQ5MTg4",
+        "is_blue_verified": false,
+        "location": {
+         "location": "Tiohtià:ke(mtl) | any pronouns"
+        },
+        "media_permissions": {
+         "can_media_tag": true
+        },
+        "notifications_settings": {
+         "notifications_enabled": false
+        },
+        "parody_commentary_fan_label": "None",
+        "pinned_items": {
+         "tweet_ids_str": [
+          "2080800060959326648"
+         ]
+        },
+        "possibly_sensitive": false,
+        "privacy": {
+         "protected": false
+        },
+        "profile_bio": {
+         "description": "@easterndoor\n#CFMTL for @CdnPressSports and @TBIRMontreal\nops are my own\nBLM|Land Back|🍉",
+         "entities": {
+          "description": {},
+          "url": {
+           "urls": [
+            {
+             "display_url": "linktr.ee/eliasgrigoriad…",
+             "expanded_url": "https://linktr.ee/eliasgrigoriadis",
+             "indices": [
+              0,
+              23
+             ],
+             "url": "https://t.co/E9sY1rz9sX"
+            }
+           ]
+          }
+         }
+        },
+        "profile_description_language": "en",
+        "profile_image_shape": "Circle",
+        "profile_metadata": {
+         "profile_interstitial_type": ""
+        },
+        "profile_translation": {
+         "translator_type": "none"
+        },
+        "relationship_counts": {
+         "followers": 909,
+         "following": 700
+        },
+        "relationship_perspectives": {
+         "blocked_by": false,
+         "blocking": false,
+         "followed_by": false,
+         "following": false,
+         "live_following": false,
+         "muting": false
+        },
+        "rest_id": "1435370974883549188",
+        "super_follow_eligible": false,
+        "super_followed_by": false,
+        "super_following": false,
+        "tweet_counts": {
+         "media_tweets": 879,
+         "tweets": 4206
+        },
+        "verification": {
+         "verified": false
+        },
+        "website": {
+         "url": "https://t.co/E9sY1rz9sX"
+        }
+       }
+      }
+     ],
+     "moderator_count": 1,
+     "name": "Astronomy & Physics Lovers",
+     "role": "NonMember",
+     "rules": [
+      {
+       "id": "Q29tbXVuaXR5UnVsZToxNTEyNDk4MjQ3MTM4NDI2ODgz",
+       "name": "Be kind and respectful.",
+       "rest_id": "1512498247138426883"
+      },
+      {
+       "id": "Q29tbXVuaXR5UnVsZToxNTEyNDk4MjQ3MTM4NDM1MDc5",
+       "name": "Keep Tweets on topic.",
+       "rest_id": "1512498247138435079"
+      },
+      {
+       "id": "Q29tbXVuaXR5UnVsZToxNTEyNDk4MjQ3MTQyNjgyNjMw",
+       "name": "Explore and share.",
+       "rest_id": "1512498247142682630"
+      },
+      {
+       "id": "Q29tbXVuaXR5UnVsZToxNTEyNDk4MzU3MDUwMjUzMzIx",
+       "name": "PG-13",
+       "rest_id": "1512498357050253321"
+      }
+     ],
+     "search_tags": [],
+     "viewer_relationship": {
+      "id": "VXNlckNvbW11bml0eVJlbGF0aW9uc2hpcDoKAAEdnrIz1heAAAoAAhT9eSRjl7AAAA==",
+      "moderation_state": {
+       "__typename": "CommunityUserDefaultModerationState"
+      }
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,10 @@
+appId: com.teskann.quax
+---
+- launchApp
+- extendedWaitUntil:
+    visible: "(?s).*Subscriptions.*"
+    timeout: 60000
+- tapOn: "(?s)Subscriptions.*"
+- extendedWaitUntil:
+    visible: "(?s).*Open source.*"
+    timeout: 60000

@@ -1,0 +1,262 @@
+{
+ "scenario": "TEMPORARY fixture recorded by quax-x-recorder for a demo: never merge it upstream",
+ "sourceUrl": "https://x.com/i/lists/1417605746901110787",
+ "unstable": true,
+ "operation": "ListByRestId",
+ "host": "x.com",
+ "queryId": "T-YE5ZY0cd0UVtWu8AP04Q",
+ "features": {
+  "profile_label_improvements_pcf_label_in_post_enabled": true,
+  "responsive_web_profile_redirect_enabled": true,
+  "rweb_tipjar_consumption_enabled": false,
+  "verified_phone_label_enabled": false,
+  "responsive_web_graphql_timeline_navigation_enabled": true
+ },
+ "fieldToggles": null,
+ "variables": {
+  "listId": "1417605746901110787"
+ },
+ "status": 200,
+ "headers": {
+  "x-rate-limit-limit": "500",
+  "content-type": "application/json",
+  "x-rate-limit-reset": "1798419451",
+  "x-rate-limit-remaining": "499"
+ },
+ "body": {
+  "data": {
+   "list": {
+    "created_at": 1626818522000,
+    "custom_banner_media": {
+     "media_info": {
+      "original_img_height": 500,
+      "original_img_url": "https://pbs.twimg.com/list_banner_img/1755496936394694656/MzkrOeJ3?format=jpg&name=orig",
+      "original_img_width": 1500,
+      "salient_rect": {
+       "height": 1,
+       "left": 750,
+       "top": 250,
+       "width": 1
+      }
+     }
+    },
+    "custom_banner_media_results": {
+     "result": {
+      "__typename": "ApiMedia",
+      "id": "QXBpTWVkaWE6DAAICgABGFzHKaIXoAAAAA==",
+      "media_id": "1755496936394694656",
+      "media_info": {
+       "__typename": "ApiImage",
+       "color_info": {
+        "palette": [
+         {
+          "percentage": 30.01,
+          "rgb": {
+           "blue": 131,
+           "green": 69,
+           "red": 36
+          }
+         },
+         {
+          "percentage": 26.71,
+          "rgb": {
+           "blue": 77,
+           "green": 103,
+           "red": 159
+          }
+         },
+         {
+          "percentage": 15.32,
+          "rgb": {
+           "blue": 49,
+           "green": 33,
+           "red": 33
+          }
+         },
+         {
+          "percentage": 4.56,
+          "rgb": {
+           "blue": 80,
+           "green": 130,
+           "red": 192
+          }
+         },
+         {
+          "percentage": 4.56,
+          "rgb": {
+           "blue": 45,
+           "green": 46,
+           "red": 85
+          }
+         }
+        ]
+       },
+       "original_img_height": 500,
+       "original_img_url": "https://pbs.twimg.com/list_banner_img/1755496936394694656/MzkrOeJ3?format=jpg&name=orig",
+       "original_img_width": 1500,
+       "salient_rect": {
+        "height": 1,
+        "left": 750,
+        "top": 250,
+        "width": 1
+       }
+      },
+      "media_key": "32_1755496936394694656"
+     }
+    },
+    "default_banner_media": {
+     "media_info": {
+      "original_img_height": 375,
+      "original_img_url": "https://pbs.twimg.com/media/GkIQ8I1XgAAKHEf.png",
+      "original_img_width": 1125,
+      "salient_rect": {
+       "height": 1,
+       "left": 562,
+       "top": 187,
+       "width": 1
+      }
+     }
+    },
+    "default_banner_media_results": {
+     "result": {
+      "__typename": "ApiMedia",
+      "id": "QXBpTWVkaWE6DAABCgABGkIQ8I1XgAAKAAIQF4A+eBQgAAAA",
+      "media_id": "1892093418798546944",
+      "media_info": {
+       "__typename": "ApiImage",
+       "color_info": {
+        "palette": [
+         {
+          "percentage": 87.7,
+          "rgb": {
+           "blue": 120,
+           "green": 205,
+           "red": 254
+          }
+         },
+         {
+          "percentage": 11.5,
+          "rgb": {
+           "blue": 57,
+           "green": 182,
+           "red": 254
+          }
+         },
+         {
+          "percentage": 0.8,
+          "rgb": {
+           "blue": 158,
+           "green": 219,
+           "red": 254
+          }
+         }
+        ]
+       },
+       "original_img_height": 375,
+       "original_img_url": "https://pbs.twimg.com/media/GkIQ8I1XgAAKHEf.png",
+       "original_img_width": 1125
+      },
+      "media_key": "3_1892093418798546944"
+     }
+    },
+    "description": "Astronomy News & Photos",
+    "facepile_urls": [
+     "https://pbs.twimg.com/profile_images/2069570798038196224/CAGnCb19_mini.jpg",
+     "https://pbs.twimg.com/profile_images/1603900963709804544/CtBxtyvw_mini.jpg",
+     "https://pbs.twimg.com/profile_images/1662123785170960385/FbMH48wd_mini.jpg"
+    ],
+    "followers_context": "627 followers including @maiz_julio",
+    "following": false,
+    "id": "TGlzdDoxNDE3NjA1NzQ2OTAxMTEwNzg3",
+    "id_str": "1417605746901110787",
+    "is_member": false,
+    "member_count": 145,
+    "members_context": "145 members",
+    "mode": "Public",
+    "muting": false,
+    "name": "Astronomy",
+    "pinning": false,
+    "subscriber_count": 627,
+    "user_results": {
+     "result": {
+      "__typename": "User",
+      "action_counts": {
+       "favorites_count": 41154
+      },
+      "affiliates_highlighted_label": {},
+      "avatar": {
+       "image_url": "https://pbs.twimg.com/profile_images/2882836142/3d5f0c02722b101f44baa8d513460b58_normal.jpeg"
+      },
+      "banner": {
+       "image_url": ""
+      },
+      "core": {
+       "created_at": "Thu Jan 05 23:10:37 +0000 2012",
+       "name": "Patxi Roca",
+       "screen_name": "PatxiRoca"
+      },
+      "follow_request_sent": false,
+      "has_graduated_access": true,
+      "id": "VXNlcjo0NTYxNjAyOTI=",
+      "is_blue_verified": false,
+      "location": {
+       "location": ""
+      },
+      "media_permissions": {
+       "can_media_tag": false
+      },
+      "notifications_settings": {
+       "notifications_enabled": false
+      },
+      "parody_commentary_fan_label": "None",
+      "pinned_items": {},
+      "possibly_sensitive": false,
+      "privacy": {
+       "protected": false
+      },
+      "profile_bio": {
+       "description": "Coffee, please.",
+       "entities": {
+        "description": {}
+       }
+      },
+      "profile_description_language": "en",
+      "profile_image_shape": "Circle",
+      "profile_metadata": {
+       "profile_interstitial_type": ""
+      },
+      "profile_translation": {
+       "translator_type": "none"
+      },
+      "relationship_counts": {
+       "followers": 272,
+       "following": 322
+      },
+      "relationship_perspectives": {
+       "blocked_by": false,
+       "blocking": false,
+       "followed_by": false,
+       "following": false,
+       "live_following": false,
+       "muting": false
+      },
+      "rest_id": "456160292",
+      "super_follow_eligible": false,
+      "super_followed_by": false,
+      "super_following": false,
+      "tweet_counts": {
+       "media_tweets": 469,
+       "tweets": 12157
+      },
+      "verification": {
+       "verified": false
+      },
+      "website": {
+       "url": ""
+      }
+     }
+    }
+   }
+  }
+ }
+}

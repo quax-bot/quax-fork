@@ -1,0 +1,1702 @@
+{
+ "scenario": "TEMPORARY fixture recorded by quax-x-recorder for a demo: never merge it upstream",
+ "sourceUrl": "https://x.com/i/communities/suggested?q=astronomy",
+ "unstable": true,
+ "operation": "CommunitiesSearchQuery",
+ "host": "x.com",
+ "queryId": "HKgnJbw10TZW41Na4ToaSw",
+ "features": null,
+ "fieldToggles": null,
+ "variables": {
+  "query": "astronomy",
+  "cursor": null
+ },
+ "status": 200,
+ "headers": {
+  "x-rate-limit-limit": "500",
+  "content-type": "application/json",
+  "x-rate-limit-reset": "1798419315",
+  "x-rate-limit-remaining": "499"
+ },
+ "body": {
+  "data": {
+   "communities_search_slice": {
+    "items_results": [
+     {
+      "id": "Q29tbXVuaXR5UmVzdWx0czoxNTM5MjMxMTY2NTY5NDEwNTYw",
+      "result": {
+       "__typename": "Community",
+       "custom_banner_media": {
+        "id": "QXBpTWVkaWE6DAATCgABFVxy16lXsAUAAA==",
+        "media_info": {
+         "__typename": "ApiImage",
+         "color_info": {
+          "palette": [
+           {
+            "percentage": 40.69,
+            "rgb": {
+             "blue": 74,
+             "green": 29,
+             "red": 28
+            }
+           },
+           {
+            "percentage": 18.81,
+            "rgb": {
+             "blue": 153,
+             "green": 67,
+             "red": 73
+            }
+           },
+           {
+            "percentage": 18.03,
+            "rgb": {
+             "blue": 230,
+             "green": 194,
+             "red": 207
+            }
+           },
+           {
+            "percentage": 12.15,
+            "rgb": {
+             "blue": 191,
+             "green": 129,
+             "red": 159
+            }
+           },
+           {
+            "percentage": 1.82,
+            "rgb": {
+             "blue": 238,
+             "green": 210,
+             "red": 180
+            }
+           }
+          ]
+         },
+         "original_img_height": 295,
+         "original_img_url": "https://pbs.twimg.com/community_banner_img/1539231443238498309/r340pxnx?format=jpg&name=orig",
+         "original_img_width": 739,
+         "salient_rect": {
+          "height": 1,
+          "left": 369,
+          "top": 147,
+          "width": 1
+         }
+        }
+       },
+       "default_banner_media": {
+        "id": "QXBpTWVkaWE6DAABCgABFECPvEdUcAcKAAITiFWq8lUQBAAA",
+        "media_info": {
+         "__typename": "ApiImage",
+         "color_info": {
+          "palette": [
+           {
+            "percentage": 76.84,
+            "rgb": {
+             "blue": 165,
+             "green": 205,
+             "red": 68
+            }
+           },
+           {
+            "percentage": 13.31,
+            "rgb": {
+             "blue": 254,
+             "green": 177,
+             "red": 188
+            }
+           },
+           {
+            "percentage": 3.57,
+            "rgb": {
+             "blue": 208,
+             "green": 198,
+             "red": 131
+            }
+           },
+           {
+            "percentage": 2.34,
+            "rgb": {
+             "blue": 249,
+             "green": 213,
+             "red": 208
+            }
+           },
+           {
+            "percentage": 1.47,
+            "rgb": {
+             "blue": 130,
+             "green": 189,
+             "red": 42
+            }
+           }
+          ]
+         },
+         "original_img_height": 480,
+         "original_img_url": "https://pbs.twimg.com/media/FECPvEdUcAcSfaA.jpg",
+         "original_img_width": 1200
+        }
+       },
+       "id": "Q29tbXVuaXR5OjE1MzkyMzExNjY1Njk0MTA1NjA=",
+       "is_nsfw": false,
+       "member_count": 19412,
+       "members_facepile_results": [
+        {
+         "id": "VXNlclJlc3VsdHM6MTQ4NTI1MjQ4NDk5ODM1Mjg5OQ==",
+         "result": {
+          "__typename": "User",
+          "avatar": {
+           "image_url": "https://pbs.twimg.com/profile_images/1501898847496196106/xDVn1G0B_normal.jpg"
+          },
+          "id": "VXNlcjoxNDg1MjUyNDg0OTk4MzUyODk5"
+         }
+        },
+        {
+         "id": "VXNlclJlc3VsdHM6MTM1OTk1NTQ2Njk0MDQ2NTE1Nw==",
+         "result": {
+          "__typename": "User",
+          "avatar": {
+           "image_url": "https://pbs.twimg.com/profile_images/1513914836538777608/HSOAxiVB_normal.jpg"
+          },
+          "id": "VXNlcjoxMzU5OTU1NDY2OTQwNDY1MTU3"
+         }
+        },
+        {
+         "id": "VXNlclJlc3VsdHM6MTMxMTE0NjcwMjY1MzUzMDExMw==",
+         "result": {
+          "__typename": "User",
+          "avatar": {
+           "image_url": "https://pbs.twimg.com/profile_images/2063475440048545792/PGizau1g_normal.jpg"
+          },
+          "id": "VXNlcjoxMzExMTQ2NzAyNjUzNTMwMTEz"
+         }
+        },
+        {
+         "id": "VXNlclJlc3VsdHM6ODMwOTEwMjQ5OTk3NTk0NjI0",
+         "result": {
+          "__typename": "User",
+          "avatar": {
+           "image_url": "https://pbs.twimg.com/profile_images/2010821432347877376/eWEGZ0XJ_normal.jpg"
+          },
+          "id": "VXNlcjo4MzA5MTAyNDk5OTc1OTQ2MjQ="
+         }
+        },
+        {
+         "id": "VXNlclJlc3VsdHM6MTM1OTg3MDg4OTExMDY0MjY5Nw==",
+         "result": {
+          "__typename": "User",
+          "avatar": {
+           "image_url": "https://pbs.twimg.com/profile_images/1531634819221794817/ibxFQ_hz_normal.jpg"
+          },
+          "id": "VXNlcjoxMzU5ODcwODg5MTEwNjQyNjk3"
+         }
+        }
+       ],
+       "name": "Science",
+       "primary_community_topic": {
+        "topic_name": "Science"
+       },
+       "rest_id": "1539231166569410560"
+      }
+     },
+     {
+      "id": "Q29tbXVuaXR5UmVzdWx0czoxNTEyNDk4MjQ3MDYzMDIzNjE2",
+      "result": {
+       "__typename": "Community",
+       "custom_banner_media": {
+        "id": "QXBpTWVkaWE6DAATCgABFP15ZmtXsBAAAA==",
+        "media_info": {
+         "__typename": "ApiImage",
+         "color_info": {
+          "palette": [
+           {
+            "percentage": 40.2,
+            "rgb": {
+             "blue": 128,
+             "green": 94,
+             "red": 90
+            }
+           },
+           {
+            "percentage": 18.95,
+            "rgb": {
+             "blue": 79,
+             "green": 79,
+             "red": 110
+            }
+           },
+           {
+            "percentage": 8.78,
+            "rgb": {
+             "blue": 70,
+             "green": 110,
+             "red": 154
+            }
+           },
+           {
+            "percentage": 7.18,
+            "rgb": {
+             "blue": 182,
+             "green": 182,
+             "red": 167
+            }
+           },
+           {
+            "percentage": 3.8,
+            "rgb": {
+             "blue": 146,
+             "green": 188,
+             "red": 187
+            }
+           }
+          ]
+         },
+         "original_img_height": 1012,
+         "original_img_url": "https://pbs.twimg.com/community_banner_img/1512498530660888592/0c_ALWXZ?format=jpg&name=orig",
+         "original_img_width": 2530,
+         "salient_rect": {
+          "height": 1,
+          "left": 1264,
+          "top": 505,
+          "width": 1
+         }
+        }
+       },
+       "default_banner_media": {
+        "id": "QXBpTWVkaWE6DAABCgABFECRNk0VIAcKAAITiFWq8lUQBAAA",
+        "media_info": {
+         "__typename": "ApiImage",
+         "color_info": {
+          "palette": [
+           {
+            "percentage": 49.53,
+            "rgb": {
+             "blue": 119,
+             "green": 85,
+             "red": 246
+            }
+           },
+           {
+            "percentage": 34.53,
+            "rgb": {
+             "blue": 193,
+             "green": 153,
+             "red": 252
+            }
+           },
+           {
+            "percentage": 6.4,
+            "rgb": {
+             "blue": 171,
+             "green": 118,
+             "red": 251
+            }
+           },
+           {
+            "percentage": 5.7,
+            "rgb": {
+             "blue": 135,
+             "green": 124,
+             "red": 248
+            }
+           },
+           {
+            "percentage": 3.58,
+            "rgb": {
+             "blue": 207,
+             "green": 188,
+             "red": 252
+            }
+           }
+          ]
+         },
+         "original_img_height": 480,
+         "original_img_url": "https://pbs.twimg.com/media/FECRNk0VIAckNa6.jpg",
+         "original_img_width": 1200
+        }
+       },
+       "id": "Q29tbXVuaXR5OjE1MTI0OTgyNDcwNjMwMjM2MTY=",
+       "is_nsfw": false,
+       "member_count": 5194,
+       "members_facepile_results": [
+        {
+         "id": "VXNlclJlc3VsdHM6NzcyNTA3NTc0",
+         "result": {
+          "__typename": "User",
+          "avatar": {
+           "image_url": "https://pbs.twimg.com/profile_images/2093841893163479040/5bmC4K0z_normal.jpg"
+          },
+          "id": "VXNlcjo3NzI1MDc1NzQ="
+         }
+        },
+        {
+         "id": "VXNlclJlc3VsdHM6NzAzNTgyMTM5OTIxNDY5NDQw",
+         "result": {
+          "__typename": "User",
+          "avatar": {
+           "image_url": "https://pbs.twimg.com/profile_images/2084815213245657088/lO0BPCud_normal.jpg"
+          },
+          "id": "VXNlcjo3MDM1ODIxMzk5MjE0Njk0NDA="
+         }
+        },
+        {
+         "id": "VXNlclJlc3VsdHM6MTM5MzE5ODYyNzg4ODA2MjQ3Ng==",
+         "result": {
+          "__typename": "User",
+          "avatar": {
+           "image_url": "https://pbs.twimg.com/profile_images/1861257040603082752/FlaYeyEh_normal.jpg"
+          },
+          "id": "VXNlcjoxMzkzMTk4NjI3ODg4MDYyNDc2"
+         }
+        },
+        {
+         "id": "VXNlclJlc3VsdHM6MTQzNTM3MDk3NDg4MzU0OTE4OA==",
+         "result": {
+          "__typename": "User",
+          "avatar": {
+           "image_url": "https://pbs.twimg.com/profile_images/1969770750308446208/btu65Uap_normal.jpg"
+          },
+          "id": "VXNlcjoxNDM1MzcwOTc0ODgzNTQ5MTg4"
+         }
+        }
+       ],
+       "name": "Astronomy & Physics Lovers",
+       "rest_id": "1512498247063023616"
+      }
+     },
+     {
+      "id": "Q29tbXVuaXR5UmVzdWx0czoxODQ5MTc0MjAwNjcxNDQ5MzQz",
+      "result": {
+       "__typename": "Community",
+       "custom_banner_media": {
+        "id": "QXBpTWVkaWE6DAATCgABGamtPSjWIAAAAA==",
+        "media_info": {
+         "__typename": "ApiImage",
+         "color_info": {
+          "palette": [
+           {
+            "percentage": 36.11,
+            "rgb": {
+             "blue": 18,
+             "green": 15,
+             "red": 51
+            }
+           },
+           {
+            "percentage": 26.7,
+            "rgb": {
+             "blue": 45,
+             "green": 34,
+             "red": 115
+            }
+           },
+           {
+            "percentage": 10.81,
+            "rgb": {
+             "blue": 23,
+             "green": 43,
+             "red": 135
+            }
+           },
+           {
+            "percentage": 10.42,
+            "rgb": {
+             "blue": 3,
+             "green": 1,
+             "red": 20
+            }
+           },
+           {
+            "percentage": 4.66,
+            "rgb": {
+             "blue": 214,
+             "green": 212,
+             "red": 218
+            }
+           }
+          ]
+         },
+         "original_img_height": 600,
+         "original_img_url": "https://pbs.twimg.com/community_banner_img/1849199600202031104/CYzn2LLH?format=jpg&name=orig",
+         "original_img_width": 1500,
+         "salient_rect": {
+          "height": 1,
+          "left": 750,
+          "top": 300,
+          "width": 1
+         }
+        }
+       },
+       "default_banner_media": {
+        "id": "QXBpTWVkaWE6DAABCgABFECS7TfVcAcKAAITiFWq8lUQBAAA",
+        "media_info": {
+         "__typename": "ApiImage",
+         "color_info": {
+          "palette": [
+           {
+            "percentage": 36.26,
+            "rgb": {
+             "blue": 254,
+             "green": 88,
+             "red": 118
+            }
+           },
+           {
+            "percentage": 24.89,
+            "rgb": {
+             "blue": 168,
+             "green": 101,
+             "red": 250
+            }
+           },
+           {
+            "percentage": 14.06,
+            "rgb": {
+             "blue": 246,
+             "green": 117,
+             "red": 150
+            }
+           },
+           {
+            "percentage": 7.08,
+            "rgb": {
+             "blue": 200,
+             "green": 148,
+             "red": 247
+            }
+           },
+           {
+            "percentage": 5.62,
+            "rgb": {
+             "blue": 255,
+             "green": 57,
+             "red": 85
+            }
+           }
+          ]
+         },
+         "original_img_height": 480,
+         "original_img_url": "https://pbs.twimg.com/media/FECS7TfVcAcCrj2.jpg",
+         "original_img_width": 1200
+        }
+       },
+       "id": "Q29tbXVuaXR5OjE4NDkxNzQyMDA2NzE0NDkzNDM=",
+       "is_nsfw": false,
+       "member_count": 39,
+       "members_facepile_results": [
+        {
+         "id": "VXNlclJlc3VsdHM6MTUwNjk1NDk1NTc5MzYxNjg5Ng==",
+         "result": {
+          "__typename": "User",
+          "avatar": {
+           "image_url": "https://pbs.twimg.com/profile_images/1919658667470622720/6BI57ywb_normal.jpg"
+          },
+          "id": "VXNlcjoxNTA2OTU0OTU1NzkzNjE2ODk2"
+         }
+        },
+        {
+         "id": "VXNlclJlc3VsdHM6MTYyNzg2Mjk1NDIyMDY1NDU5Mg==",
+         "result": {
+          "__typename": "User",
+          "avatar": {
+           "image_url": "https://pbs.twimg.com/profile_images/1919650431111659520/lvk4jHNT_normal.jpg"
+          },
+          "id": "VXNlcjoxNjI3ODYyOTU0MjIwNjU0NTky"
+         }
+        },
+        {
+         "id": "VXNlclJlc3VsdHM6MjU2NjY1NzEwNQ==",
+         "result": {
+          "__typename": "User",
+          "avatar": {
+           "image_url": "https://pbs.twimg.com/profile_images/1942913119686168576/TdXYZsX9_normal.jpg"
+          },
+          "id": "VXNlcjoyNTY2NjU3MTA1"
+         }
+        },
+        {
+         "id": "VXNlclJlc3VsdHM6MTg3OTkzODYyNzAzNzQ1ODQzMg==",
+         "result": {
+          "__typename": "User",
+          "avatar": {
+           "image_url": "https://abs.twimg.com/sticky/default_profile_images/default_profile_normal.png"
+          },
+          "id": "VXNlcjoxODc5OTM4NjI3MDM3NDU4NDMy"
+         }
+        },
+        {
+         "id": "VXNlclJlc3VsdHM6MTkxMTc2MDgxNzUzMzQwMzEzNg==",
+         "result": {
+          "__typename": "User",
+          "avatar": {
+           "image_url": "https://pbs.twimg.com/profile_images/1911760888647790592/Cf_Bb1Oh_normal.png"
+          },
+          "id": "VXNlcjoxOTExNzYwODE3NTMzNDAzMTM2"
+         }
+        }
+       ],
+       "name": "Astronomy - Cosmology - Space",
+       "primary_community_topic": {
+        "topic_name": "Science"
+       },
+       "rest_id": "1849174200671449343"
+      }
+     },
+     {
+      "id": "Q29tbXVuaXR5UmVzdWx0czoxODI0NTk3MTk3ODMwMDk5MzQ2",
+      "result": {
+       "__typename": "Community",
+       "custom_banner_media": {
+        "id": "QXBpTWVkaWE6DAATCgABGVJGehXWgAAAAA==",
+        "media_info": {
+         "__typename": "ApiImage",
+         "color_info": {
+          "palette": [
+           {
+            "percentage": 93.95,
+            "rgb": {
+             "blue": 41,
+             "green": 24,
+             "red": 25
+            }
+           },
+           {
+            "percentage": 4.58,
+            "rgb": {
+             "blue": 133,
+             "green": 104,
+             "red": 100
+            }
+           },
+           {
+            "percentage": 1.5,
+            "rgb": {
+             "blue": 213,
+             "green": 202,
+             "red": 205
+            }
+           },
+           {
+            "percentage": 0.37,
+            "rgb": {
+             "blue": 105,
+             "green": 67,
+             "red": 62
+            }
+           }
+          ]
+         },
+         "original_img_height": 399,
+         "original_img_url": "https://pbs.twimg.com/community_banner_img/1824598289204805632/JWUF0ixb?format=jpg&name=orig",
+         "original_img_width": 999,
+         "salient_rect": {
+          "height": 1,
+          "left": 799,
+          "top": 199,
+          "width": 1
+         }
+        }
+       },
+       "default_banner_media": {
+        "id": "QXBpTWVkaWE6DAABCgABFECRNk0VIAcKAAITiFWq8lUQBAAA",
+        "media_info": {
+         "__typename": "ApiImage",
+         "color_info": {
+          "palette": [
+           {
+            "percentage": 49.53,
+            "rgb": {
+             "blue": 119,
+             "green": 85,
+             "red": 246
+            }
+           },
+           {
+            "percentage": 34.53,
+            "rgb": {
+             "blue": 193,
+             "green": 153,
+             "red": 252
+            }
+           },
+           {
+            "percentage": 6.4,
+            "rgb": {
+             "blue": 171,
+             "green": 118,
+             "red": 251
+            }
+           },
+           {
+            "percentage": 5.7,
+            "rgb": {
+             "blue": 135,
+             "green": 124,
+             "red": 248
+            }
+           },
+           {
+            "percentage": 3.58,
+            "rgb": {
+             "blue": 207,
+             "green": 188,
+             "red": 252
+            }
+           }
+          ]
+         },
+         "original_img_height": 480,
+         "original_img_url": "https://pbs.twimg.com/media/FECRNk0VIAckNa6.jpg",
+         "original_img_width": 1200
+        }
+       },
+       "id": "Q29tbXVuaXR5OjE4MjQ1OTcxOTc4MzAwOTkzNDY=",
+       "is_nsfw": false,
+       "member_count": 2832,
+       "members_facepile_results": [
+        {
+         "id": "VXNlclJlc3VsdHM6MTc1NzcxMjAzMjY0MjU5Njg2NA==",
+         "result": {
+          "__typename": "User",
+          "avatar": {
+           "image_url": "https://pbs.twimg.com/profile_images/2118700192308355073/1Bhapxbb_normal.png"
+          },
+          "id": "VXNlcjoxNzU3NzEyMDMyNjQyNTk2ODY0"
+         }
+        },
+        {
+         "id": "VXNlclJlc3VsdHM6MTk0ODg0MjEwMDQxNTQ1OTMyOQ==",
+         "result": {
+          "__typename": "User",
+          "avatar": {
+           "image_url": "https://pbs.twimg.com/profile_images/2136015681652924416/nKCBVOgG_normal.jpg"
+          },
+          "id": "VXNlcjoxOTQ4ODQyMTAwNDE1NDU5MzI5"
+         }
+        },
+        {
+         "id": "VXNlclJlc3VsdHM6Mjg4OTQ0NjU3Nw==",
+         "result": {
+          "__typename": "User",
+          "avatar": {
+           "image_url": "https://pbs.twimg.com/profile_images/1438211651497598977/dWs_1qbr_normal.jpg"
+          },
+          "id": "VXNlcjoyODg5NDQ2NTc3"
+         }
+        },
+        {
+         "id": "VXNlclJlc3VsdHM6MTI4NzE0NDA0MzEzMTEzMzk1Mg==",
+         "result": {
+          "__typename": "User",
+          "avatar": {
+           "image_url": "https://pbs.twimg.com/profile_images/1961220001043562496/9-6MmPyu_normal.jpg"
+          },
+          "id": "VXNlcjoxMjg3MTQ0MDQzMTMxMTMzOTUy"
+         }
+        },
+        {
+         "id": "VXNlclJlc3VsdHM6MTA2ODg5NTc4ODc2NjU0Mzg3NA==",
+         "result": {
+          "__typename": "User",
+          "avatar": {
+           "image_url": "https://pbs.twimg.com/profile_images/1478889809745690625/_PLBbUyP_normal.jpg"
+          },
+          "id": "VXNlcjoxMDY4ODk1Nzg4NzY2NTQzODc0"
+         }
+        }
+       ],
+       "name": "Astronomy🔭 🪐",
+       "primary_community_topic": {
+        "topic_name": "Science"
+       },
+       "rest_id": "1824597197830099346"
+      }
+     },
+     {
+      "id": "Q29tbXVuaXR5UmVzdWx0czoxODMyODQ5OTIyMTc1MTY5MDEz",
+      "result": {
+       "__typename": "Community",
+       "custom_banner_media": {
+        "id": "QXBpTWVkaWE6DAATCgABGW+Yqb7WAAAAAA==",
+        "media_info": {
+         "__typename": "ApiImage",
+         "color_info": {
+          "palette": [
+           {
+            "percentage": 89.57,
+            "rgb": {
+             "blue": 2,
+             "green": 2,
+             "red": 2
+            }
+           },
+           {
+            "percentage": 8.03,
+            "rgb": {
+             "blue": 148,
+             "green": 149,
+             "red": 155
+            }
+           },
+           {
+            "percentage": 1.03,
+            "rgb": {
+             "blue": 95,
+             "green": 73,
+             "red": 66
+            }
+           },
+           {
+            "percentage": 0.46,
+            "rgb": {
+             "blue": 88,
+             "green": 105,
+             "red": 125
+            }
+           },
+           {
+            "percentage": 0.12,
+            "rgb": {
+             "blue": 45,
+             "green": 67,
+             "red": 89
+            }
+           }
+          ]
+         },
+         "original_img_height": 515,
+         "original_img_url": "https://pbs.twimg.com/community_banner_img/1832851428181671936/zN6cBwz6?format=jpg&name=orig",
+         "original_img_width": 1289,
+         "salient_rect": {
+          "height": 1,
+          "left": 643,
+          "top": 257,
+          "width": 1
+         }
+        }
+       },
+       "default_banner_media": {
+        "id": "QXBpTWVkaWE6DAABCgABFECSwGbVQAUKAAITiFWq8lUQBAAA",
+        "media_info": {
+         "__typename": "ApiImage",
+         "color_info": {
+          "palette": [
+           {
+            "percentage": 27.63,
+            "rgb": {
+             "blue": 254,
+             "green": 223,
+             "red": 142
+            }
+           },
+           {
+            "percentage": 26.76,
+            "rgb": {
+             "blue": 2,
+             "green": 158,
+             "red": 255
+            }
+           },
+           {
+            "percentage": 18.24,
+            "rgb": {
+             "blue": 4,
+             "green": 196,
+             "red": 254
+            }
+           },
+           {
+            "percentage": 7.49,
+            "rgb": {
+             "blue": 0,
+             "green": 128,
+             "red": 255
+            }
+           },
+           {
+            "percentage": 6.2,
+            "rgb": {
+             "blue": 209,
+             "green": 222,
+             "red": 189
+            }
+           }
+          ]
+         },
+         "original_img_height": 480,
+         "original_img_url": "https://pbs.twimg.com/media/FECSwGbVQAUJ5Cd.jpg",
+         "original_img_width": 1200
+        }
+       },
+       "id": "Q29tbXVuaXR5OjE4MzI4NDk5MjIxNzUxNjkwMTM=",
+       "is_nsfw": false,
+       "member_count": 64,
+       "members_facepile_results": [
+        {
+         "id": "VXNlclJlc3VsdHM6MTM2MTYwMDU1NzY4MTY4MDM4Nw==",
+         "result": {
+          "__typename": "User",
+          "avatar": {
+           "image_url": "https://pbs.twimg.com/profile_images/2080397137540448256/TEXzf_-v_normal.jpg"
+          },
+          "id": "VXNlcjoxMzYxNjAwNTU3NjgxNjgwMzg3"
+         }
+        },
+        {
+         "id": "VXNlclJlc3VsdHM6MTQ5MTIwNjU3NDMxMTk4MTA1Ng==",
+         "result": {
+          "__typename": "User",
+          "avatar": {
+           "image_url": "https://pbs.twimg.com/profile_images/1794792970647908352/EsYFeD3k_normal.jpg"
+          },
+          "id": "VXNlcjoxNDkxMjA2NTc0MzExOTgxMDU2"
+         }
+        }
+       ],
+       "name": "Astronomy",
+       "rest_id": "1832849922175169013"
+      }
+     },
+     {
+      "id": "Q29tbXVuaXR5UmVzdWx0czoxNTg3OTg1Mzg4NTc1OTU2OTkz",
+      "result": {
+       "__typename": "Community",
+       "custom_banner_media": {
+        "id": "QXBpTWVkaWE6DAATCgABGAyvZ0IXMAAAAA==",
+        "media_info": {
+         "__typename": "ApiImage",
+         "color_info": {
+          "palette": [
+           {
+            "percentage": 58.56,
+            "rgb": {
+             "blue": 49,
+             "green": 49,
+             "red": 48
+            }
+           },
+           {
+            "percentage": 21.02,
+            "rgb": {
+             "blue": 68,
+             "green": 58,
+             "red": 112
+            }
+           },
+           {
+            "percentage": 6.57,
+            "rgb": {
+             "blue": 114,
+             "green": 108,
+             "red": 122
+            }
+           },
+           {
+            "percentage": 5.45,
+            "rgb": {
+             "blue": 87,
+             "green": 68,
+             "red": 161
+            }
+           },
+           {
+            "percentage": 1.42,
+            "rgb": {
+             "blue": 40,
+             "green": 51,
+             "red": 66
+            }
+           }
+          ]
+         },
+         "original_img_height": 600,
+         "original_img_url": "https://pbs.twimg.com/community_banner_img/1732952814656106496/YCYVQUrj?format=jpg&name=orig",
+         "original_img_width": 1500,
+         "salient_rect": {
+          "height": 1,
+          "left": 845,
+          "top": 300,
+          "width": 1
+         }
+        }
+       },
+       "default_banner_media": {
+        "id": "QXBpTWVkaWE6DAABCgABFECSqInVQAIKAAITiFWq8lUQBAAA",
+        "media_info": {
+         "__typename": "ApiImage",
+         "color_info": {
+          "palette": [
+           {
+            "percentage": 44.72,
+            "rgb": {
+             "blue": 161,
+             "green": 91,
+             "red": 250
+            }
+           },
+           {
+            "percentage": 28.39,
+            "rgb": {
+             "blue": 234,
+             "green": 144,
+             "red": 31
+            }
+           },
+           {
+            "percentage": 6.1,
+            "rgb": {
+             "blue": 188,
+             "green": 124,
+             "red": 223
+            }
+           },
+           {
+            "percentage": 5.38,
+            "rgb": {
+             "blue": 183,
+             "green": 92,
+             "red": 69
+            }
+           },
+           {
+            "percentage": 4.92,
+            "rgb": {
+             "blue": 236,
+             "green": 185,
+             "red": 145
+            }
+           }
+          ]
+         },
+         "original_img_height": 480,
+         "original_img_url": "https://pbs.twimg.com/media/FECSqInVQAIMy4o.jpg",
+         "original_img_width": 1200
+        }
+       },
+       "id": "Q29tbXVuaXR5OjE1ODc5ODUzODg1NzU5NTY5OTM=",
+       "is_nsfw": false,
+       "member_count": 198,
+       "members_facepile_results": [
+        {
+         "id": "VXNlclJlc3VsdHM6MTI0OTYzNTAwNw==",
+         "result": {
+          "__typename": "User",
+          "avatar": {
+           "image_url": "https://pbs.twimg.com/profile_images/1138718356838555648/CU2VHROq_normal.jpg"
+          },
+          "id": "VXNlcjoxMjQ5NjM1MDA3"
+         }
+        },
+        {
+         "id": "VXNlclJlc3VsdHM6NDA1OTQ0MDk1",
+         "result": {
+          "__typename": "User",
+          "avatar": {
+           "image_url": "https://pbs.twimg.com/profile_images/1875078099190349824/7KpoC8F0_normal.jpg"
+          },
+          "id": "VXNlcjo0MDU5NDQwOTU="
+         }
+        },
+        {
+         "id": "VXNlclJlc3VsdHM6MTUxNTcwOTM2NTk0NDI2Njc1Mw==",
+         "result": {
+          "__typename": "User",
+          "avatar": {
+           "image_url": "https://pbs.twimg.com/profile_images/1515736593528770566/2GBXET3Q_normal.jpg"
+          },
+          "id": "VXNlcjoxNTE1NzA5MzY1OTQ0MjY2NzUz"
+         }
+        },
+        {
+         "id": "VXNlclJlc3VsdHM6MTUyOTU2MzY=",
+         "result": {
+          "__typename": "User",
+          "avatar": {
+           "image_url": "https://pbs.twimg.com/profile_images/1500059165938511872/-c288xZk_normal.jpg"
+          },
+          "id": "VXNlcjoxNTI5NTYzNg=="
+         }
+        }
+       ],
+       "name": "QHYCCD Astronomy Imaging",
+       "rest_id": "1587985388575956993"
+      }
+     },
+     {
+      "id": "Q29tbXVuaXR5UmVzdWx0czoxODk1NDkxMjMwNzg1NTY5MTM2",
+      "result": {
+       "__typename": "Community",
+       "custom_banner_media": {
+        "id": "QXBpTWVkaWE6DAATCgABGk5OaZcXsAAAAA==",
+        "media_info": {
+         "__typename": "ApiImage",
+         "color_info": {
+          "palette": [
+           {
+            "percentage": 17.97,
+            "rgb": {
+             "blue": 75,
+             "green": 52,
+             "red": 50
+            }
+           },
+           {
+            "percentage": 17.66,
+            "rgb": {
+             "blue": 153,
+             "green": 125,
+             "red": 90
+            }
+           },
+           {
+            "percentage": 14.09,
+            "rgb": {
+             "blue": 39,
+             "green": 45,
+             "red": 83
+            }
+           },
+           {
+            "percentage": 10.45,
+            "rgb": {
+             "blue": 102,
+             "green": 56,
+             "red": 95
+            }
+           },
+           {
+            "percentage": 6.05,
+            "rgb": {
+             "blue": 89,
+             "green": 144,
+             "red": 191
+            }
+           }
+          ]
+         },
+         "original_img_height": 600,
+         "original_img_url": "https://pbs.twimg.com/community_banner_img/1895538708583002112/zI44nIeG?format=jpg&name=orig",
+         "original_img_width": 1500,
+         "salient_rect": {
+          "height": 1,
+          "left": 750,
+          "top": 300,
+          "width": 1
+         }
+        }
+       },
+       "default_banner_media": {
+        "id": "QXBpTWVkaWE6DAABCgABFECSqInVQAIKAAITiFWq8lUQBAAA",
+        "media_info": {
+         "__typename": "ApiImage",
+         "color_info": {
+          "palette": [
+           {
+            "percentage": 44.72,
+            "rgb": {
+             "blue": 161,
+             "green": 91,
+             "red": 250
+            }
+           },
+           {
+            "percentage": 28.39,
+            "rgb": {
+             "blue": 234,
+             "green": 144,
+             "red": 31
+            }
+           },
+           {
+            "percentage": 6.1,
+            "rgb": {
+             "blue": 188,
+             "green": 124,
+             "red": 223
+            }
+           },
+           {
+            "percentage": 5.38,
+            "rgb": {
+             "blue": 183,
+             "green": 92,
+             "red": 69
+            }
+           },
+           {
+            "percentage": 4.92,
+            "rgb": {
+             "blue": 236,
+             "green": 185,
+             "red": 145
+            }
+           }
+          ]
+         },
+         "original_img_height": 480,
+         "original_img_url": "https://pbs.twimg.com/media/FECSqInVQAIMy4o.jpg",
+         "original_img_width": 1200
+        }
+       },
+       "id": "Q29tbXVuaXR5OjE4OTU0OTEyMzA3ODU1NjkxMzY=",
+       "is_nsfw": false,
+       "member_count": 153,
+       "members_facepile_results": [
+        {
+         "id": "VXNlclJlc3VsdHM6MTQyMDM5NzMwNjI3NzUwMjk4Mg==",
+         "result": {
+          "__typename": "User",
+          "avatar": {
+           "image_url": "https://pbs.twimg.com/profile_images/2115651898095046656/INzGac9h_normal.jpg"
+          },
+          "id": "VXNlcjoxNDIwMzk3MzA2Mjc3NTAyOTgy"
+         }
+        },
+        {
+         "id": "VXNlclJlc3VsdHM6MTA5MjMzNzAzOTQ5NDc5NTI2NA==",
+         "result": {
+          "__typename": "User",
+          "avatar": {
+           "image_url": "https://pbs.twimg.com/profile_images/1214883016184492034/vIlzzGh7_normal.jpg"
+          },
+          "id": "VXNlcjoxMDkyMzM3MDM5NDk0Nzk1MjY0"
+         }
+        },
+        {
+         "id": "VXNlclJlc3VsdHM6OTgxNjg1MjAwOTk1MzQ0Mzg2",
+         "result": {
+          "__typename": "User",
+          "avatar": {
+           "image_url": "https://pbs.twimg.com/profile_images/1471315269234552836/l92AOLZL_normal.jpg"
+          },
+          "id": "VXNlcjo5ODE2ODUyMDA5OTUzNDQzODY="
+         }
+        },
+        {
+         "id": "VXNlclJlc3VsdHM6MTEzMzQ1NDA4NjY5Nzg4NTY5Ng==",
+         "result": {
+          "__typename": "User",
+          "avatar": {
+           "image_url": "https://pbs.twimg.com/profile_images/1448131832634040322/b1qZcJQo_normal.jpg"
+          },
+          "id": "VXNlcjoxMTMzNDU0MDg2Njk3ODg1Njk2"
+         }
+        }
+       ],
+       "name": "AstroTraders 🌌",
+       "primary_community_topic": {
+        "topic_name": "Finance"
+       },
+       "rest_id": "1895491230785569136"
+      }
+     },
+     {
+      "id": "Q29tbXVuaXR5UmVzdWx0czoxOTQzOTU2MjIxNTM2NDI0Mjg3",
+      "result": {
+       "__typename": "Community",
+       "custom_banner_media": {
+        "id": "QXBpTWVkaWE6DAATCgABGvpSVC9WkAAAAA==",
+        "media_info": {
+         "__typename": "ApiImage",
+         "color_info": {
+          "palette": [
+           {
+            "percentage": 61.44,
+            "rgb": {
+             "blue": 34,
+             "green": 46,
+             "red": 55
+            }
+           },
+           {
+            "percentage": 24.4,
+            "rgb": {
+             "blue": 110,
+             "green": 136,
+             "red": 161
+            }
+           },
+           {
+            "percentage": 4.24,
+            "rgb": {
+             "blue": 46,
+             "green": 71,
+             "red": 95
+            }
+           },
+           {
+            "percentage": 2.3,
+            "rgb": {
+             "blue": 188,
+             "green": 205,
+             "red": 222
+            }
+           },
+           {
+            "percentage": 1.84,
+            "rgb": {
+             "blue": 93,
+             "green": 135,
+             "red": 116
+            }
+           }
+          ]
+         },
+         "original_img_height": 600,
+         "original_img_url": "https://pbs.twimg.com/community_banner_img/1943956710688722944/jNbTUzf9?format=jpg&name=orig",
+         "original_img_width": 1500,
+         "salient_rect": {
+          "height": 1,
+          "left": 893,
+          "top": 300,
+          "width": 1
+         }
+        }
+       },
+       "default_banner_media": {
+        "id": "QXBpTWVkaWE6DAABCgABFECRNk0VIAcKAAITiFWq8lUQBAAA",
+        "media_info": {
+         "__typename": "ApiImage",
+         "color_info": {
+          "palette": [
+           {
+            "percentage": 49.53,
+            "rgb": {
+             "blue": 119,
+             "green": 85,
+             "red": 246
+            }
+           },
+           {
+            "percentage": 34.53,
+            "rgb": {
+             "blue": 193,
+             "green": 153,
+             "red": 252
+            }
+           },
+           {
+            "percentage": 6.4,
+            "rgb": {
+             "blue": 171,
+             "green": 118,
+             "red": 251
+            }
+           },
+           {
+            "percentage": 5.7,
+            "rgb": {
+             "blue": 135,
+             "green": 124,
+             "red": 248
+            }
+           },
+           {
+            "percentage": 3.58,
+            "rgb": {
+             "blue": 207,
+             "green": 188,
+             "red": 252
+            }
+           }
+          ]
+         },
+         "original_img_height": 480,
+         "original_img_url": "https://pbs.twimg.com/media/FECRNk0VIAckNa6.jpg",
+         "original_img_width": 1200
+        }
+       },
+       "id": "Q29tbXVuaXR5OjE5NDM5NTYyMjE1MzY0MjQyODc=",
+       "is_nsfw": false,
+       "member_count": 370,
+       "members_facepile_results": [
+        {
+         "id": "VXNlclJlc3VsdHM6MTU4NjE4NTQwNzEzNzMzNzM0NA==",
+         "result": {
+          "__typename": "User",
+          "avatar": {
+           "image_url": "https://pbs.twimg.com/profile_images/1938990183875031040/Gi2UyRK4_normal.jpg"
+          },
+          "id": "VXNlcjoxNTg2MTg1NDA3MTM3MzM3MzQ0"
+         }
+        },
+        {
+         "id": "VXNlclJlc3VsdHM6MTY5MjExMzI5NTI3MTE3NDE0NA==",
+         "result": {
+          "__typename": "User",
+          "avatar": {
+           "image_url": "https://pbs.twimg.com/profile_images/2137128322274635777/QipH6Hhr_normal.jpg"
+          },
+          "id": "VXNlcjoxNjkyMTEzMjk1MjcxMTc0MTQ0"
+         }
+        },
+        {
+         "id": "VXNlclJlc3VsdHM6MTcwMTk2NzE4NjM4NDg3OTYxNg==",
+         "result": {
+          "__typename": "User",
+          "avatar": {
+           "image_url": "https://pbs.twimg.com/profile_images/1933418209379483648/FBnZDBFZ_normal.jpg"
+          },
+          "id": "VXNlcjoxNzAxOTY3MTg2Mzg0ODc5NjE2"
+         }
+        }
+       ],
+       "name": "Physics",
+       "primary_community_topic": {
+        "topic_name": "Science"
+       },
+       "rest_id": "1943956221536424287"
+      }
+     },
+     {
+      "id": "Q29tbXVuaXR5UmVzdWx0czoxODU4MDAwMzkyODYyMjE2MjI1",
+      "result": {
+       "__typename": "Community",
+       "custom_banner_media": {
+        "id": "QXBpTWVkaWE6DAATCgABGcjyN6WXcAAAAA==",
+        "media_info": {
+         "__typename": "ApiImage",
+         "color_info": {
+          "palette": [
+           {
+            "percentage": 60.63,
+            "rgb": {
+             "blue": 44,
+             "green": 36,
+             "red": 46
+            }
+           },
+           {
+            "percentage": 15.18,
+            "rgb": {
+             "blue": 79,
+             "green": 93,
+             "red": 168
+            }
+           },
+           {
+            "percentage": 13.34,
+            "rgb": {
+             "blue": 139,
+             "green": 184,
+             "red": 235
+            }
+           },
+           {
+            "percentage": 5.94,
+            "rgb": {
+             "blue": 81,
+             "green": 73,
+             "red": 126
+            }
+           },
+           {
+            "percentage": 0.8,
+            "rgb": {
+             "blue": 230,
+             "green": 249,
+             "red": 252
+            }
+           }
+          ]
+         },
+         "original_img_height": 410,
+         "original_img_url": "https://pbs.twimg.com/community_banner_img/1858001167105617920/tVNHlP3r?format=jpg&name=orig",
+         "original_img_width": 1024,
+         "salient_rect": {
+          "height": 1,
+          "left": 512,
+          "top": 205,
+          "width": 1
+         }
+        }
+       },
+       "default_banner_media": {
+        "id": "QXBpTWVkaWE6DAABCgABFECQwOLUYAEKAAITiFWq8lUQBAAA",
+        "media_info": {
+         "__typename": "ApiImage",
+         "color_info": {
+          "palette": [
+           {
+            "percentage": 45.62,
+            "rgb": {
+             "blue": 167,
+             "green": 205,
+             "red": 69
+            }
+           },
+           {
+            "percentage": 27.74,
+            "rgb": {
+             "blue": 254,
+             "green": 180,
+             "red": 189
+            }
+           },
+           {
+            "percentage": 10.6,
+            "rgb": {
+             "blue": 202,
+             "green": 196,
+             "red": 113
+            }
+           },
+           {
+            "percentage": 7.43,
+            "rgb": {
+             "blue": 249,
+             "green": 218,
+             "red": 214
+            }
+           },
+           {
+            "percentage": 4.5,
+            "rgb": {
+             "blue": 211,
+             "green": 166,
+             "red": 123
+            }
+           }
+          ]
+         },
+         "original_img_height": 480,
+         "original_img_url": "https://pbs.twimg.com/media/FECQwOLUYAEGLKF.jpg",
+         "original_img_width": 1200
+        }
+       },
+       "id": "Q29tbXVuaXR5OjE4NTgwMDAzOTI4NjIyMTYyMjU=",
+       "is_nsfw": false,
+       "member_count": 201,
+       "members_facepile_results": [
+        {
+         "id": "VXNlclJlc3VsdHM6MTgyMzczODA5MDYyNTg4NDE2Mw==",
+         "result": {
+          "__typename": "User",
+          "avatar": {
+           "image_url": "https://pbs.twimg.com/profile_images/2098429718790127616/JRAxwXpm_normal.jpg"
+          },
+          "id": "VXNlcjoxODIzNzM4MDkwNjI1ODg0MTYz"
+         }
+        },
+        {
+         "id": "VXNlclJlc3VsdHM6Nzc4Njg0NDk0NTkzMjA0MjI0",
+         "result": {
+          "__typename": "User",
+          "avatar": {
+           "image_url": "https://pbs.twimg.com/profile_images/1990188787453009920/SKXlgP3w_normal.jpg"
+          },
+          "id": "VXNlcjo3Nzg2ODQ0OTQ1OTMyMDQyMjQ="
+         }
+        },
+        {
+         "id": "VXNlclJlc3VsdHM6ODc0ODMxMTA2",
+         "result": {
+          "__typename": "User",
+          "avatar": {
+           "image_url": "https://pbs.twimg.com/profile_images/1429315019905200133/rx8JZ4-l_normal.jpg"
+          },
+          "id": "VXNlcjo4NzQ4MzExMDY="
+         }
+        },
+        {
+         "id": "VXNlclJlc3VsdHM6MTQ2MDU4ODc2OTg2NjgzMzkyMg==",
+         "result": {
+          "__typename": "User",
+          "avatar": {
+           "image_url": "https://pbs.twimg.com/profile_images/1845130950780289043/jh9Ca_yx_normal.jpg"
+          },
+          "id": "VXNlcjoxNDYwNTg4NzY5ODY2ODMzOTIy"
+         }
+        }
+       ],
+       "name": "Approachable Astrophysics",
+       "primary_community_topic": {
+        "topic_name": "Science"
+       },
+       "rest_id": "1858000392862216225"
+      }
+     },
+     {
+      "id": "Q29tbXVuaXR5UmVzdWx0czoxNTA4OTA0MDkxMDU2OTU5NDg4",
+      "result": {
+       "__typename": "Community",
+       "custom_banner_media": {
+        "id": "QXBpTWVkaWE6DAATCgABFPC6mMuaIAEAAA==",
+        "media_info": {
+         "__typename": "ApiImage",
+         "color_info": {
+          "palette": [
+           {
+            "percentage": 49.02,
+            "rgb": {
+             "blue": 0,
+             "green": 0,
+             "red": 0
+            }
+           },
+           {
+            "percentage": 21.86,
+            "rgb": {
+             "blue": 43,
+             "green": 100,
+             "red": 216
+            }
+           },
+           {
+            "percentage": 13.42,
+            "rgb": {
+             "blue": 196,
+             "green": 119,
+             "red": 74
+            }
+           },
+           {
+            "percentage": 6.25,
+            "rgb": {
+             "blue": 183,
+             "green": 163,
+             "red": 138
+            }
+           },
+           {
+            "percentage": 1.32,
+            "rgb": {
+             "blue": 55,
+             "green": 167,
+             "red": 240
+            }
+           }
+          ]
+         },
+         "original_img_height": 819,
+         "original_img_url": "https://pbs.twimg.com/community_banner_img/1508911040582787073/x81GlnC6?format=jpg&name=orig",
+         "original_img_width": 2047,
+         "salient_rect": {
+          "height": 1,
+          "left": 1023,
+          "top": 409,
+          "width": 1
+         }
+        }
+       },
+       "default_banner_media": {
+        "id": "QXBpTWVkaWE6DAABCgABFECPklzVUAEKAAITiFWq8lUQBAAA",
+        "media_info": {
+         "__typename": "ApiImage",
+         "color_info": {
+          "palette": [
+           {
+            "percentage": 73.9,
+            "rgb": {
+             "blue": 237,
+             "green": 223,
+             "red": 122
+            }
+           },
+           {
+            "percentage": 13.4,
+            "rgb": {
+             "blue": 63,
+             "green": 220,
+             "red": 254
+            }
+           },
+           {
+            "percentage": 3.63,
+            "rgb": {
+             "blue": 253,
+             "green": 231,
+             "red": 160
+            }
+           },
+           {
+            "percentage": 1.91,
+            "rgb": {
+             "blue": 125,
+             "green": 225,
+             "red": 241
+            }
+           },
+           {
+            "percentage": 1.61,
+            "rgb": {
+             "blue": 208,
+             "green": 240,
+             "red": 221
+            }
+           }
+          ]
+         },
+         "original_img_height": 480,
+         "original_img_url": "https://pbs.twimg.com/media/FECPklzVUAEYfqd.jpg",
+         "original_img_width": 1200
+        }
+       },
+       "id": "Q29tbXVuaXR5OjE1MDg5MDQwOTEwNTY5NTk0ODg=",
+       "is_nsfw": false,
+       "member_count": 65,
+       "members_facepile_results": [
+        {
+         "id": "VXNlclJlc3VsdHM6MjYxMjg3NTk=",
+         "result": {
+          "__typename": "User",
+          "avatar": {
+           "image_url": "https://pbs.twimg.com/profile_images/1612569187419033601/Ipr1aLeU_normal.jpg"
+          },
+          "id": "VXNlcjoyNjEyODc1OQ=="
+         }
+        },
+        {
+         "id": "VXNlclJlc3VsdHM6OTA1NzkxODI1NTQ5NTgyMzM2",
+         "result": {
+          "__typename": "User",
+          "avatar": {
+           "image_url": "https://pbs.twimg.com/profile_images/1316878748214423557/pZ4a2qsb_normal.jpg"
+          },
+          "id": "VXNlcjo5MDU3OTE4MjU1NDk1ODIzMzY="
+         }
+        },
+        {
+         "id": "VXNlclJlc3VsdHM6ODMzNDkxNzU=",
+         "result": {
+          "__typename": "User",
+          "avatar": {
+           "image_url": "https://pbs.twimg.com/profile_images/1483537004499718144/q8VzYht2_normal.jpg"
+          },
+          "id": "VXNlcjo4MzM0OTE3NQ=="
+         }
+        },
+        {
+         "id": "VXNlclJlc3VsdHM6MTY3MTc1NjkzMA==",
+         "result": {
+          "__typename": "User",
+          "avatar": {
+           "image_url": "https://pbs.twimg.com/profile_images/378800000299275272/fa8d757a699a4499ad23dafa75dcf3ab_normal.jpeg"
+          },
+          "id": "VXNlcjoxNjcxNzU2OTMw"
+         }
+        },
+        {
+         "id": "VXNlclJlc3VsdHM6MzgxOTc2MzI2",
+         "result": {
+          "__typename": "User",
+          "avatar": {
+           "image_url": "https://pbs.twimg.com/profile_images/1598421877785264130/Jz9ft_eN_normal.jpg"
+          },
+          "id": "VXNlcjozODE5NzYzMjY="
+         }
+        }
+       ],
+       "name": "Pulsar Astronomy!",
+       "rest_id": "1508904091056959488"
+      }
+     }
+    ],
+    "slice_info": {
+     "next_cursor": "Wzg4LjQxOTgxNSwxNTA4OTA0MDkxMDU2OTU5NDg4XQ=="
+    }
+   }
+  }
+ }
+}

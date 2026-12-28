@@ -1,0 +1,9 @@
+appId: com.teskann.quax
+---
+- launchApp
+- openLink:
+    link: https://x.com/NASA
+    autoVerify: true
+- extendedWaitUntil:
+    visible: "(?s).*@NASA.*"
+    timeout: 60000

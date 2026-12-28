@@ -1,0 +1,6 @@
+appId: com.teskann.quax
+---
+- launchApp
+- extendedWaitUntil:
+    visible: "(?s).*(NASA|@esa|@mozilla).*.*"
+    timeout: 60000

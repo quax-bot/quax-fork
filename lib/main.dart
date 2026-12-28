@@ -13,6 +13,7 @@ import 'package:quax/client/regulated_fetch.dart';
 
 import 'package:quax/constants.dart';
 import 'package:quax/database/repository.dart';
+import 'package:quax/_seed.dart';
 import 'package:quax/generated/l10n.dart';
 import 'package:quax/ui/image_skeleton.dart';
 import 'package:quax/ui/locale_fallback.dart';
@@ -289,6 +290,7 @@ Future<void> main() async {
     // Run the migrations early, so models work. We also do this later on so we can display errors to the user
     try {
       await Repository().migrate();
+      await seedForScreenshots();
     } catch (_) {
       // Ignore, as we'll catch it later instead
     }

@@ -1,0 +1,4935 @@
+{
+ "scenario": "TEMPORARY fixture recorded by quax-x-recorder for a demo: never merge it upstream",
+ "sourceUrl": "https://x.com/kdecommunity",
+ "unstable": true,
+ "operation": "UserOriginalsTimeline",
+ "host": "x.com",
+ "queryId": "keNl-IeO-93-eEGwf92lug",
+ "features": {
+  "rweb_video_screen_enabled": false,
+  "rweb_cashtags_enabled": true,
+  "responsive_web_jetfuel_supplementary_frame_enabled": false,
+  "profile_label_improvements_pcf_label_in_post_enabled": true,
+  "responsive_web_profile_redirect_enabled": true,
+  "rweb_tipjar_consumption_enabled": false,
+  "verified_phone_label_enabled": false,
+  "creator_subscriptions_tweet_preview_api_enabled": true,
+  "responsive_web_graphql_timeline_navigation_enabled": true,
+  "premium_content_api_read_enabled": false,
+  "communities_web_enable_tweet_community_results_fetch": true,
+  "c9s_tweet_anatomy_moderator_badge_enabled": true,
+  "responsive_web_grok_analyze_button_fetch_trends_enabled": false,
+  "responsive_web_grok_analyze_post_followups_enabled": true,
+  "rweb_cashtags_composer_attachment_enabled": true,
+  "responsive_web_jetfuel_frame": true,
+  "rweb_sports_post_context_enabled": false,
+  "x_elections_post_context_enabled": true,
+  "responsive_web_grok_share_attachment_enabled": true,
+  "responsive_web_grok_annotations_enabled": true,
+  "articles_preview_enabled": true,
+  "responsive_web_edit_tweet_api_enabled": true,
+  "rweb_conversational_replies_downvote_enabled": false,
+  "graphql_is_translatable_rweb_tweet_is_translatable_enabled": true,
+  "view_counts_everywhere_api_enabled": true,
+  "longform_notetweets_consumption_enabled": true,
+  "responsive_web_twitter_article_tweet_consumption_enabled": true,
+  "content_disclosure_indicator_enabled": true,
+  "content_disclosure_ai_generated_indicator_enabled": true,
+  "responsive_web_grok_show_grok_translated_post": true,
+  "responsive_web_grok_analysis_button_from_backend": true,
+  "post_ctas_fetch_enabled": true,
+  "freedom_of_speech_not_reach_fetch_enabled": true,
+  "standardized_nudges_misinfo": true,
+  "tweet_with_visibility_results_prefer_gql_limited_actions_policy_enabled": true,
+  "longform_notetweets_rich_text_read_enabled": true,
+  "longform_notetweets_inline_media_enabled": false,
+  "responsive_web_nested_quote_preview_enabled": true,
+  "responsive_web_grok_image_annotation_enabled": true,
+  "responsive_web_grok_imagine_annotation_enabled": true,
+  "responsive_web_made_on_x_label_enabled": false,
+  "responsive_web_grok_community_note_auto_translation_is_enabled": true,
+  "responsive_web_enhance_cards_enabled": false
+ },
+ "fieldToggles": {
+  "withPayments": false,
+  "withArticlePlainText": false
+ },
+ "variables": {
+  "userId": "16173592",
+  "count": 20,
+  "cursor": "DAAHCgABHalljNM__-kLAAIAAAATMTgzODkwNTYxMTIzODQyNDcwOAgAAwAAAAIAAA",
+  "includePromotedContent": true,
+  "withQuickPromoteEligibilityTweetFields": true,
+  "withVoice": true
+ },
+ "status": 200,
+ "headers": {
+  "x-rate-limit-limit": "250",
+  "content-type": "application/json",
+  "x-rate-limit-reset": "1798419203",
+  "x-rate-limit-remaining": "239"
+ },
+ "body": {
+  "data": {
+   "user": {
+    "result": {
+     "__typename": "User",
+     "timeline": {
+      "timeline": {
+       "instructions": [
+        {
+         "entry": {
+          "content": {
+           "__typename": "TimelineTimelineItem",
+           "clientEventInfo": {
+            "component": "pinned_tweets",
+            "element": "tweet"
+           },
+           "entryType": "TimelineTimelineItem",
+           "itemContent": {
+            "__typename": "TimelineTweet",
+            "itemType": "TimelineTweet",
+            "socialContext": {
+             "contextType": "Pin",
+             "text": "Pinned",
+             "type": "TimelineGeneralContext"
+            },
+            "tweetDisplayType": "Tweet",
+            "tweet_results": {
+             "result": {
+              "__typename": "TweetWithVisibilityResults",
+              "limitedActionResults": {
+               "limited_actions": [
+                {
+                 "action": "Reply",
+                 "prompt": {
+                  "__typename": "CtaLimitedActionPrompt",
+                  "cta_type": "SeeConversation",
+                  "headline": {
+                   "entities": [],
+                   "text": "Who can reply?"
+                  },
+                  "subtext": {
+                   "entities": [],
+                   "text": "Only some accounts can reply."
+                  }
+                 }
+                }
+               ]
+              },
+              "tweet": {
+               "card": {
+                "rest_id": "https://t.co/ZOtMnOV54E"
+               },
+               "cashtag_attachments": [],
+               "core": {
+                "user_results": {
+                 "result": {
+                  "__typename": "User",
+                  "action_counts": {
+                   "favorites_count": 8066
+                  },
+                  "affiliates_highlighted_label": {},
+                  "avatar": {
+                   "image_url": "https://pbs.twimg.com/profile_images/1774922976833449984/sXxfNCZz_normal.jpg"
+                  },
+                  "banner": {
+                   "image_url": "https://pbs.twimg.com/profile_banners/16173592/1712009590"
+                  },
+                  "core": {
+                   "created_at": "Sun Sep 07 20:52:59 +0000 2008",
+                   "name": "@kde@floss.social",
+                   "screen_name": "kdecommunity"
+                  },
+                  "follow_request_sent": false,
+                  "has_graduated_access": true,
+                  "id": "VXNlcjoxNjE3MzU5Mg==",
+                  "is_blue_verified": false,
+                  "location": {
+                   "location": "Worldwide"
+                  },
+                  "media_permissions": {
+                   "can_media_tag": true
+                  },
+                  "notifications_settings": {
+                   "notifications_enabled": false
+                  },
+                  "parody_commentary_fan_label": "None",
+                  "pinned_items": {
+                   "tweet_ids_str": [
+                    "1853711640463561197"
+                   ]
+                  },
+                  "possibly_sensitive": false,
+                  "privacy": {
+                   "protected": false
+                  },
+                  "profile_bio": {
+                   "description": "A FLOSS community creators of the Plasma desktop & tons of free and open source apps to control your digital life. Follow us on https://t.co/4A4XGna1dR",
+                   "entities": {
+                    "description": {
+                     "urls": [
+                      {
+                       "display_url": "floss.social/@kde",
+                       "expanded_url": "https://floss.social/@kde",
+                       "indices": [
+                        128,
+                        151
+                       ],
+                       "url": "https://t.co/4A4XGna1dR"
+                      }
+                     ]
+                    },
+                    "url": {
+                     "urls": [
+                      {
+                       "display_url": "kde.org",
+                       "expanded_url": "http://www.kde.org/",
+                       "indices": [
+                        0,
+                        23
+                       ],
+                       "url": "https://t.co/J8mFwb6GcY"
+                      }
+                     ]
+                    }
+                   }
+                  },
+                  "profile_description_language": "en",
+                  "profile_image_shape": "Circle",
+                  "profile_metadata": {
+                   "profile_interstitial_type": ""
+                  },
+                  "profile_translation": {
+                   "translator_type": "none"
+                  },
+                  "relationship_counts": {
+                   "followers": 117067,
+                   "following": 261
+                  },
+                  "relationship_perspectives": {
+                   "blocked_by": false,
+                   "blocking": false,
+                   "followed_by": false,
+                   "following": false,
+                   "live_following": false,
+                   "muting": false
+                  },
+                  "rest_id": "16173592",
+                  "super_follow_eligible": false,
+                  "super_followed_by": false,
+                  "super_following": false,
+                  "tweet_counts": {
+                   "media_tweets": 1392,
+                   "tweets": 5393
+                  },
+                  "verification": {
+                   "verified": false
+                  },
+                  "website": {
+                   "url": "https://t.co/J8mFwb6GcY"
+                  }
+                 }
+                }
+               },
+               "edit_control": {
+                "edit_tweet_ids": [
+                 "1853711640463561197"
+                ],
+                "editable_until_msecs": "1730797870000",
+                "edits_remaining": "5",
+                "is_edit_eligible": true
+               },
+               "grok_analysis_button": true,
+               "grok_annotations": {},
+               "grok_translated_post_with_availability": {
+                "is_available": false
+               },
+               "is_translatable": false,
+               "legacy": {
+                "bookmark_count": 4,
+                "bookmarked": false,
+                "conversation_control": {
+                 "conversation_owner_results": {
+                  "result": {
+                   "__typename": "User",
+                   "core": {
+                    "screen_name": "kdecommunity"
+                   }
+                  }
+                 },
+                 "policy": "ByInvitation"
+                },
+                "conversation_id_str": "1853711640463561197",
+                "created_at": "Tue Nov 05 08:11:10 +0000 2024",
+                "display_text_range": [
+                 0,
+                 277
+                ],
+                "entities": {
+                 "hashtags": [
+                  {
+                   "indices": [
+                    243,
+                    250
+                   ],
+                   "text": "donate"
+                  }
+                 ],
+                 "urls": [
+                  {
+                   "display_url": "floss.social/@kde/113429313…",
+                   "expanded_url": "https://floss.social/@kde/113429313358959827",
+                   "indices": [
+                    254,
+                    277
+                   ],
+                   "url": "https://t.co/ZOtMnOV54E"
+                  }
+                 ],
+                 "user_mentions": [
+                  {
+                   "id_str": "12579252",
+                   "indices": [
+                    52,
+                    58
+                   ],
+                   "name": "GNOME",
+                   "screen_name": "gnome"
+                  },
+                  {
+                   "id_str": "192303150",
+                   "indices": [
+                    67,
+                    74
+                   ],
+                   "name": "Document Foundation",
+                   "screen_name": "tdforg"
+                  }
+                 ]
+                },
+                "favorite_count": 57,
+                "favorited": false,
+                "full_text": "Donate to our Fundraiser and Support Good People! \n\n@gnome, @fsfe, @tdforg, and so many other community-driven Free and Open Source organizations are the Good People.  This year we are asking you to consider them (and also maybe us!) when you #donate. \n\nhttps://t.co/ZOtMnOV54E",
+                "id_str": "1853711640463561197",
+                "is_quote_status": false,
+                "lang": "en",
+                "possibly_sensitive": false,
+                "possibly_sensitive_editable": true,
+                "quote_count": 2,
+                "reply_count": 0,
+                "retweet_count": 10,
+                "retweeted": false,
+                "user_id_str": "16173592"
+               },
+               "quick_promote_eligibility": {
+                "eligibility": "IneligibleNotVerified"
+               },
+               "rest_id": "1853711640463561197",
+               "unmention_data": {},
+               "views": {
+                "count": "20925",
+                "state": "EnabledWithCount"
+               }
+              }
+             }
+            }
+           }
+          },
+          "entryId": "tweet-1853711640463561197",
+          "sortIndex": "2137351153678024681"
+         },
+         "type": "TimelinePinEntry"
+        },
+        {
+         "entries": [
+          {
+           "content": {
+            "__typename": "TimelineTimelineItem",
+            "clientEventInfo": {
+             "component": "organic_tweets",
+             "element": "tweet"
+            },
+            "entryType": "TimelineTimelineItem",
+            "itemContent": {
+             "__typename": "TimelineTweet",
+             "itemType": "TimelineTweet",
+             "tweetDisplayType": "Tweet",
+             "tweet_results": {
+              "result": {
+               "__typename": "Tweet",
+               "card": {
+                "rest_id": "https://t.co/EbXUOAkigi"
+               },
+               "cashtag_attachments": [],
+               "core": {
+                "user_results": {
+                 "result": {
+                  "__typename": "User",
+                  "action_counts": {
+                   "favorites_count": 8066
+                  },
+                  "affiliates_highlighted_label": {},
+                  "avatar": {
+                   "image_url": "https://pbs.twimg.com/profile_images/1774922976833449984/sXxfNCZz_normal.jpg"
+                  },
+                  "banner": {
+                   "image_url": "https://pbs.twimg.com/profile_banners/16173592/1712009590"
+                  },
+                  "core": {
+                   "created_at": "Sun Sep 07 20:52:59 +0000 2008",
+                   "name": "@kde@floss.social",
+                   "screen_name": "kdecommunity"
+                  },
+                  "follow_request_sent": false,
+                  "has_graduated_access": true,
+                  "id": "VXNlcjoxNjE3MzU5Mg==",
+                  "is_blue_verified": false,
+                  "location": {
+                   "location": "Worldwide"
+                  },
+                  "media_permissions": {
+                   "can_media_tag": true
+                  },
+                  "notifications_settings": {
+                   "notifications_enabled": false
+                  },
+                  "parody_commentary_fan_label": "None",
+                  "pinned_items": {
+                   "tweet_ids_str": [
+                    "1853711640463561197"
+                   ]
+                  },
+                  "possibly_sensitive": false,
+                  "privacy": {
+                   "protected": false
+                  },
+                  "profile_bio": {
+                   "description": "A FLOSS community creators of the Plasma desktop & tons of free and open source apps to control your digital life. Follow us on https://t.co/4A4XGna1dR",
+                   "entities": {
+                    "description": {
+                     "urls": [
+                      {
+                       "display_url": "floss.social/@kde",
+                       "expanded_url": "https://floss.social/@kde",
+                       "indices": [
+                        128,
+                        151
+                       ],
+                       "url": "https://t.co/4A4XGna1dR"
+                      }
+                     ]
+                    },
+                    "url": {
+                     "urls": [
+                      {
+                       "display_url": "kde.org",
+                       "expanded_url": "http://www.kde.org/",
+                       "indices": [
+                        0,
+                        23
+                       ],
+                       "url": "https://t.co/J8mFwb6GcY"
+                      }
+                     ]
+                    }
+                   }
+                  },
+                  "profile_description_language": "en",
+                  "profile_image_shape": "Circle",
+                  "profile_metadata": {
+                   "profile_interstitial_type": ""
+                  },
+                  "profile_translation": {
+                   "translator_type": "none"
+                  },
+                  "relationship_counts": {
+                   "followers": 117067,
+                   "following": 261
+                  },
+                  "relationship_perspectives": {
+                   "blocked_by": false,
+                   "blocking": false,
+                   "followed_by": false,
+                   "following": false,
+                   "live_following": false,
+                   "muting": false
+                  },
+                  "rest_id": "16173592",
+                  "super_follow_eligible": false,
+                  "super_followed_by": false,
+                  "super_following": false,
+                  "tweet_counts": {
+                   "media_tweets": 1392,
+                   "tweets": 5393
+                  },
+                  "verification": {
+                   "verified": false
+                  },
+                  "website": {
+                   "url": "https://t.co/J8mFwb6GcY"
+                  }
+                 }
+                }
+               },
+               "edit_control": {
+                "edit_tweet_ids": [
+                 "1838857558750089450"
+                ],
+                "editable_until_msecs": "1727256380000",
+                "edits_remaining": "5",
+                "is_edit_eligible": true
+               },
+               "grok_analysis_button": true,
+               "grok_annotations": {},
+               "grok_translated_post_with_availability": {
+                "is_available": false
+               },
+               "is_translatable": false,
+               "legacy": {
+                "bookmark_count": 0,
+                "bookmarked": false,
+                "conversation_id_str": "1838857558750089450",
+                "created_at": "Wed Sep 25 08:26:20 +0000 2024",
+                "display_text_range": [
+                 0,
+                 82
+                ],
+                "entities": {
+                 "urls": [
+                  {
+                   "display_url": "floss.social/@kde/113197233…",
+                   "expanded_url": "https://floss.social/@kde/113197233871226826",
+                   "indices": [
+                    59,
+                    82
+                   ],
+                   "url": "https://t.co/EbXUOAkigi"
+                  }
+                 ]
+                },
+                "favorite_count": 28,
+                "favorited": false,
+                "full_text": "Curious to know what is happening with current KDE Goals?\n\nhttps://t.co/EbXUOAkigi",
+                "id_str": "1838857558750089450",
+                "is_quote_status": false,
+                "lang": "en",
+                "possibly_sensitive": false,
+                "possibly_sensitive_editable": true,
+                "quote_count": 0,
+                "reply_count": 1,
+                "retweet_count": 3,
+                "retweeted": false,
+                "user_id_str": "16173592"
+               },
+               "quick_promote_eligibility": {
+                "eligibility": "IneligibleNotVerified"
+               },
+               "rest_id": "1838857558750089450",
+               "source": "<a href=\"https://mobile.twitter.com\" rel=\"nofollow\">Twitter Web App</a>",
+               "unmention_data": {},
+               "views": {
+                "count": "3635",
+                "state": "EnabledWithCount"
+               }
+              }
+             }
+            }
+           },
+           "entryId": "tweet-1838857558750089450",
+           "sortIndex": "2137351153678024680"
+          },
+          {
+           "content": {
+            "__typename": "TimelineTimelineItem",
+            "clientEventInfo": {
+             "component": "organic_tweets",
+             "element": "tweet"
+            },
+            "entryType": "TimelineTimelineItem",
+            "itemContent": {
+             "__typename": "TimelineTweet",
+             "itemType": "TimelineTweet",
+             "tweetDisplayType": "Tweet",
+             "tweet_results": {
+              "result": {
+               "__typename": "TweetWithVisibilityResults",
+               "limitedActionResults": {
+                "limited_actions": [
+                 {
+                  "action": "Reply",
+                  "prompt": {
+                   "__typename": "CtaLimitedActionPrompt",
+                   "cta_type": "SeeConversation",
+                   "headline": {
+                    "entities": [],
+                    "text": "Who can reply?"
+                   },
+                   "subtext": {
+                    "entities": [],
+                    "text": "Only some accounts can reply."
+                   }
+                  }
+                 }
+                ]
+               },
+               "tweet": {
+                "card": {
+                 "rest_id": "https://t.co/iXxBFqVEK1"
+                },
+                "cashtag_attachments": [],
+                "core": {
+                 "user_results": {
+                  "result": {
+                   "__typename": "User",
+                   "action_counts": {
+                    "favorites_count": 8066
+                   },
+                   "affiliates_highlighted_label": {},
+                   "avatar": {
+                    "image_url": "https://pbs.twimg.com/profile_images/1774922976833449984/sXxfNCZz_normal.jpg"
+                   },
+                   "banner": {
+                    "image_url": "https://pbs.twimg.com/profile_banners/16173592/1712009590"
+                   },
+                   "core": {
+                    "created_at": "Sun Sep 07 20:52:59 +0000 2008",
+                    "name": "@kde@floss.social",
+                    "screen_name": "kdecommunity"
+                   },
+                   "follow_request_sent": false,
+                   "has_graduated_access": true,
+                   "id": "VXNlcjoxNjE3MzU5Mg==",
+                   "is_blue_verified": false,
+                   "location": {
+                    "location": "Worldwide"
+                   },
+                   "media_permissions": {
+                    "can_media_tag": true
+                   },
+                   "notifications_settings": {
+                    "notifications_enabled": false
+                   },
+                   "parody_commentary_fan_label": "None",
+                   "pinned_items": {
+                    "tweet_ids_str": [
+                     "1853711640463561197"
+                    ]
+                   },
+                   "possibly_sensitive": false,
+                   "privacy": {
+                    "protected": false
+                   },
+                   "profile_bio": {
+                    "description": "A FLOSS community creators of the Plasma desktop & tons of free and open source apps to control your digital life. Follow us on https://t.co/4A4XGna1dR",
+                    "entities": {
+                     "description": {
+                      "urls": [
+                       {
+                        "display_url": "floss.social/@kde",
+                        "expanded_url": "https://floss.social/@kde",
+                        "indices": [
+                         128,
+                         151
+                        ],
+                        "url": "https://t.co/4A4XGna1dR"
+                       }
+                      ]
+                     },
+                     "url": {
+                      "urls": [
+                       {
+                        "display_url": "kde.org",
+                        "expanded_url": "http://www.kde.org/",
+                        "indices": [
+                         0,
+                         23
+                        ],
+                        "url": "https://t.co/J8mFwb6GcY"
+                       }
+                      ]
+                     }
+                    }
+                   },
+                   "profile_description_language": "en",
+                   "profile_image_shape": "Circle",
+                   "profile_metadata": {
+                    "profile_interstitial_type": ""
+                   },
+                   "profile_translation": {
+                    "translator_type": "none"
+                   },
+                   "relationship_counts": {
+                    "followers": 117067,
+                    "following": 261
+                   },
+                   "relationship_perspectives": {
+                    "blocked_by": false,
+                    "blocking": false,
+                    "followed_by": false,
+                    "following": false,
+                    "live_following": false,
+                    "muting": false
+                   },
+                   "rest_id": "16173592",
+                   "super_follow_eligible": false,
+                   "super_followed_by": false,
+                   "super_following": false,
+                   "tweet_counts": {
+                    "media_tweets": 1392,
+                    "tweets": 5393
+                   },
+                   "verification": {
+                    "verified": false
+                   },
+                   "website": {
+                    "url": "https://t.co/J8mFwb6GcY"
+                   }
+                  }
+                 }
+                },
+                "edit_control": {
+                 "edit_tweet_ids": [
+                  "1838553481923191267"
+                 ],
+                 "editable_until_msecs": "1727183883000",
+                 "edits_remaining": "5",
+                 "is_edit_eligible": true
+                },
+                "grok_analysis_button": true,
+                "grok_annotations": {},
+                "grok_translated_post_with_availability": {
+                 "is_available": false
+                },
+                "is_translatable": false,
+                "legacy": {
+                 "bookmark_count": 1,
+                 "bookmarked": false,
+                 "conversation_control": {
+                  "conversation_owner_results": {
+                   "result": {
+                    "__typename": "User",
+                    "core": {
+                     "screen_name": "kdecommunity"
+                    }
+                   }
+                  },
+                  "policy": "ByInvitation"
+                 },
+                 "conversation_id_str": "1838553481923191267",
+                 "created_at": "Tue Sep 24 12:18:03 +0000 2024",
+                 "display_text_range": [
+                  0,
+                  54
+                 ],
+                 "entities": {
+                  "urls": [
+                   {
+                    "display_url": "floss.social/@kde/113192475…",
+                    "expanded_url": "https://floss.social/@kde/113192475746749093",
+                    "indices": [
+                     31,
+                     54
+                    ],
+                    "url": "https://t.co/iXxBFqVEK1"
+                   }
+                  ]
+                 },
+                 "favorite_count": 33,
+                 "favorited": false,
+                 "full_text": "Help us test Plasma 6.2 Beta.\n\nhttps://t.co/iXxBFqVEK1",
+                 "id_str": "1838553481923191267",
+                 "is_quote_status": false,
+                 "lang": "en",
+                 "possibly_sensitive": false,
+                 "possibly_sensitive_editable": true,
+                 "quote_count": 1,
+                 "reply_count": 0,
+                 "retweet_count": 6,
+                 "retweeted": false,
+                 "user_id_str": "16173592"
+                },
+                "quick_promote_eligibility": {
+                 "eligibility": "IneligibleNotVerified"
+                },
+                "rest_id": "1838553481923191267",
+                "source": "<a href=\"https://mobile.twitter.com\" rel=\"nofollow\">Twitter Web App</a>",
+                "unmention_data": {},
+                "views": {
+                 "count": "3597",
+                 "state": "EnabledWithCount"
+                }
+               }
+              }
+             }
+            }
+           },
+           "entryId": "tweet-1838553481923191267",
+           "sortIndex": "2137351153678024679"
+          },
+          {
+           "content": {
+            "__typename": "TimelineTimelineItem",
+            "clientEventInfo": {
+             "component": "organic_tweets",
+             "element": "tweet"
+            },
+            "entryType": "TimelineTimelineItem",
+            "itemContent": {
+             "__typename": "TimelineTweet",
+             "itemType": "TimelineTweet",
+             "tweetDisplayType": "Tweet",
+             "tweet_results": {
+              "result": {
+               "__typename": "TweetWithVisibilityResults",
+               "limitedActionResults": {
+                "limited_actions": [
+                 {
+                  "action": "Reply",
+                  "prompt": {
+                   "__typename": "CtaLimitedActionPrompt",
+                   "cta_type": "SeeConversation",
+                   "headline": {
+                    "entities": [],
+                    "text": "Who can reply?"
+                   },
+                   "subtext": {
+                    "entities": [],
+                    "text": "Only some accounts can reply."
+                   }
+                  }
+                 }
+                ]
+               },
+               "tweet": {
+                "card": {
+                 "rest_id": "https://t.co/zw6Br04vDA"
+                },
+                "cashtag_attachments": [],
+                "core": {
+                 "user_results": {
+                  "result": {
+                   "__typename": "User",
+                   "action_counts": {
+                    "favorites_count": 8066
+                   },
+                   "affiliates_highlighted_label": {},
+                   "avatar": {
+                    "image_url": "https://pbs.twimg.com/profile_images/1774922976833449984/sXxfNCZz_normal.jpg"
+                   },
+                   "banner": {
+                    "image_url": "https://pbs.twimg.com/profile_banners/16173592/1712009590"
+                   },
+                   "core": {
+                    "created_at": "Sun Sep 07 20:52:59 +0000 2008",
+                    "name": "@kde@floss.social",
+                    "screen_name": "kdecommunity"
+                   },
+                   "follow_request_sent": false,
+                   "has_graduated_access": true,
+                   "id": "VXNlcjoxNjE3MzU5Mg==",
+                   "is_blue_verified": false,
+                   "location": {
+                    "location": "Worldwide"
+                   },
+                   "media_permissions": {
+                    "can_media_tag": true
+                   },
+                   "notifications_settings": {
+                    "notifications_enabled": false
+                   },
+                   "parody_commentary_fan_label": "None",
+                   "pinned_items": {
+                    "tweet_ids_str": [
+                     "1853711640463561197"
+                    ]
+                   },
+                   "possibly_sensitive": false,
+                   "privacy": {
+                    "protected": false
+                   },
+                   "profile_bio": {
+                    "description": "A FLOSS community creators of the Plasma desktop & tons of free and open source apps to control your digital life. Follow us on https://t.co/4A4XGna1dR",
+                    "entities": {
+                     "description": {
+                      "urls": [
+                       {
+                        "display_url": "floss.social/@kde",
+                        "expanded_url": "https://floss.social/@kde",
+                        "indices": [
+                         128,
+                         151
+                        ],
+                        "url": "https://t.co/4A4XGna1dR"
+                       }
+                      ]
+                     },
+                     "url": {
+                      "urls": [
+                       {
+                        "display_url": "kde.org",
+                        "expanded_url": "http://www.kde.org/",
+                        "indices": [
+                         0,
+                         23
+                        ],
+                        "url": "https://t.co/J8mFwb6GcY"
+                       }
+                      ]
+                     }
+                    }
+                   },
+                   "profile_description_language": "en",
+                   "profile_image_shape": "Circle",
+                   "profile_metadata": {
+                    "profile_interstitial_type": ""
+                   },
+                   "profile_translation": {
+                    "translator_type": "none"
+                   },
+                   "relationship_counts": {
+                    "followers": 117067,
+                    "following": 261
+                   },
+                   "relationship_perspectives": {
+                    "blocked_by": false,
+                    "blocking": false,
+                    "followed_by": false,
+                    "following": false,
+                    "live_following": false,
+                    "muting": false
+                   },
+                   "rest_id": "16173592",
+                   "super_follow_eligible": false,
+                   "super_followed_by": false,
+                   "super_following": false,
+                   "tweet_counts": {
+                    "media_tweets": 1392,
+                    "tweets": 5393
+                   },
+                   "verification": {
+                    "verified": false
+                   },
+                   "website": {
+                    "url": "https://t.co/J8mFwb6GcY"
+                   }
+                  }
+                 }
+                },
+                "edit_control": {
+                 "edit_tweet_ids": [
+                  "1837895223583662273"
+                 ],
+                 "editable_until_msecs": "1727026942000",
+                 "edits_remaining": "5",
+                 "is_edit_eligible": true
+                },
+                "grok_analysis_button": true,
+                "grok_annotations": {},
+                "grok_translated_post_with_availability": {
+                 "is_available": false
+                },
+                "is_translatable": false,
+                "legacy": {
+                 "bookmark_count": 3,
+                 "bookmarked": false,
+                 "conversation_control": {
+                  "conversation_owner_results": {
+                   "result": {
+                    "__typename": "User",
+                    "core": {
+                     "screen_name": "kdecommunity"
+                    }
+                   }
+                  },
+                  "policy": "ByInvitation"
+                 },
+                 "conversation_id_str": "1837895223583662273",
+                 "created_at": "Sun Sep 22 16:42:22 +0000 2024",
+                 "display_text_range": [
+                  0,
+                  79
+                 ],
+                 "entities": {
+                  "urls": [
+                   {
+                    "display_url": "social.opendesktop.org/@thisweekinkde…",
+                    "expanded_url": "https://social.opendesktop.org/@thisweekinkde_apps/113182074830483300",
+                    "indices": [
+                     56,
+                     79
+                    ],
+                    "url": "https://t.co/zw6Br04vDA"
+                   }
+                  ]
+                 },
+                 "favorite_count": 47,
+                 "favorited": false,
+                 "full_text": "The second episode of \"This Week in KDE Apps\" is here.\n\nhttps://t.co/zw6Br04vDA",
+                 "id_str": "1837895223583662273",
+                 "is_quote_status": false,
+                 "lang": "en",
+                 "possibly_sensitive": false,
+                 "possibly_sensitive_editable": true,
+                 "quote_count": 0,
+                 "reply_count": 0,
+                 "retweet_count": 6,
+                 "retweeted": false,
+                 "user_id_str": "16173592"
+                },
+                "quick_promote_eligibility": {
+                 "eligibility": "IneligibleNotVerified"
+                },
+                "rest_id": "1837895223583662273",
+                "source": "<a href=\"https://mobile.twitter.com\" rel=\"nofollow\">Twitter Web App</a>",
+                "unmention_data": {},
+                "views": {
+                 "count": "4857",
+                 "state": "EnabledWithCount"
+                }
+               }
+              }
+             }
+            }
+           },
+           "entryId": "tweet-1837895223583662273",
+           "sortIndex": "2137351153678024678"
+          },
+          {
+           "content": {
+            "__typename": "TimelineTimelineItem",
+            "clientEventInfo": {
+             "component": "organic_tweets",
+             "element": "tweet"
+            },
+            "entryType": "TimelineTimelineItem",
+            "itemContent": {
+             "__typename": "TimelineTweet",
+             "itemType": "TimelineTweet",
+             "tweetDisplayType": "Tweet",
+             "tweet_results": {
+              "result": {
+               "__typename": "TweetWithVisibilityResults",
+               "limitedActionResults": {
+                "limited_actions": [
+                 {
+                  "action": "Reply",
+                  "prompt": {
+                   "__typename": "CtaLimitedActionPrompt",
+                   "cta_type": "SeeConversation",
+                   "headline": {
+                    "entities": [],
+                    "text": "Who can reply?"
+                   },
+                   "subtext": {
+                    "entities": [],
+                    "text": "Only some accounts can reply."
+                   }
+                  }
+                 }
+                ]
+               },
+               "tweet": {
+                "cashtag_attachments": [],
+                "core": {
+                 "user_results": {
+                  "result": {
+                   "__typename": "User",
+                   "action_counts": {
+                    "favorites_count": 8066
+                   },
+                   "affiliates_highlighted_label": {},
+                   "avatar": {
+                    "image_url": "https://pbs.twimg.com/profile_images/1774922976833449984/sXxfNCZz_normal.jpg"
+                   },
+                   "banner": {
+                    "image_url": "https://pbs.twimg.com/profile_banners/16173592/1712009590"
+                   },
+                   "core": {
+                    "created_at": "Sun Sep 07 20:52:59 +0000 2008",
+                    "name": "@kde@floss.social",
+                    "screen_name": "kdecommunity"
+                   },
+                   "follow_request_sent": false,
+                   "has_graduated_access": true,
+                   "id": "VXNlcjoxNjE3MzU5Mg==",
+                   "is_blue_verified": false,
+                   "location": {
+                    "location": "Worldwide"
+                   },
+                   "media_permissions": {
+                    "can_media_tag": true
+                   },
+                   "notifications_settings": {
+                    "notifications_enabled": false
+                   },
+                   "parody_commentary_fan_label": "None",
+                   "pinned_items": {
+                    "tweet_ids_str": [
+                     "1853711640463561197"
+                    ]
+                   },
+                   "possibly_sensitive": false,
+                   "privacy": {
+                    "protected": false
+                   },
+                   "profile_bio": {
+                    "description": "A FLOSS community creators of the Plasma desktop & tons of free and open source apps to control your digital life. Follow us on https://t.co/4A4XGna1dR",
+                    "entities": {
+                     "description": {
+                      "urls": [
+                       {
+                        "display_url": "floss.social/@kde",
+                        "expanded_url": "https://floss.social/@kde",
+                        "indices": [
+                         128,
+                         151
+                        ],
+                        "url": "https://t.co/4A4XGna1dR"
+                       }
+                      ]
+                     },
+                     "url": {
+                      "urls": [
+                       {
+                        "display_url": "kde.org",
+                        "expanded_url": "http://www.kde.org/",
+                        "indices": [
+                         0,
+                         23
+                        ],
+                        "url": "https://t.co/J8mFwb6GcY"
+                       }
+                      ]
+                     }
+                    }
+                   },
+                   "profile_description_language": "en",
+                   "profile_image_shape": "Circle",
+                   "profile_metadata": {
+                    "profile_interstitial_type": ""
+                   },
+                   "profile_translation": {
+                    "translator_type": "none"
+                   },
+                   "relationship_counts": {
+                    "followers": 117067,
+                    "following": 261
+                   },
+                   "relationship_perspectives": {
+                    "blocked_by": false,
+                    "blocking": false,
+                    "followed_by": false,
+                    "following": false,
+                    "live_following": false,
+                    "muting": false
+                   },
+                   "rest_id": "16173592",
+                   "super_follow_eligible": false,
+                   "super_followed_by": false,
+                   "super_following": false,
+                   "tweet_counts": {
+                    "media_tweets": 1392,
+                    "tweets": 5393
+                   },
+                   "verification": {
+                    "verified": false
+                   },
+                   "website": {
+                    "url": "https://t.co/J8mFwb6GcY"
+                   }
+                  }
+                 }
+                },
+                "edit_control": {
+                 "edit_tweet_ids": [
+                  "1837085479298080824"
+                 ],
+                 "editable_until_msecs": "1726833884000",
+                 "edits_remaining": "5",
+                 "is_edit_eligible": true
+                },
+                "grok_analysis_button": true,
+                "grok_annotations": {},
+                "grok_translated_post_with_availability": {
+                 "is_available": false
+                },
+                "is_translatable": false,
+                "legacy": {
+                 "bookmark_count": 3,
+                 "bookmarked": false,
+                 "conversation_control": {
+                  "conversation_owner_results": {
+                   "result": {
+                    "__typename": "User",
+                    "core": {
+                     "screen_name": "kdecommunity"
+                    }
+                   }
+                  },
+                  "policy": "ByInvitation"
+                 },
+                 "conversation_id_str": "1837085479298080824",
+                 "created_at": "Fri Sep 20 11:04:44 +0000 2024",
+                 "display_text_range": [
+                  0,
+                  254
+                 ],
+                 "entities": {
+                  "urls": [
+                   {
+                    "display_url": "floss.social/@kde",
+                    "expanded_url": "https://floss.social/@kde",
+                    "indices": [
+                     95,
+                     118
+                    ],
+                    "url": "https://t.co/a9KU33Xmi0"
+                   },
+                   {
+                    "display_url": "lemmy.kde.social",
+                    "expanded_url": "https://lemmy.kde.social/",
+                    "indices": [
+                     119,
+                     142
+                    ],
+                    "url": "https://t.co/CDXZJUyNOA"
+                   }
+                  ]
+                 },
+                 "favorite_count": 43,
+                 "favorited": false,
+                 "full_text": "If you want up to date KDE news and interact with the community on social media, please visit\n\nhttps://t.co/a9KU33Xmi0\nhttps://t.co/CDXZJUyNOA\n\nWe do not check notifications nor do we allow comments on posts here.\n\nThis account will soon become inactive.",
+                 "id_str": "1837085479298080824",
+                 "is_quote_status": false,
+                 "lang": "en",
+                 "possibly_sensitive": false,
+                 "possibly_sensitive_editable": true,
+                 "quote_count": 0,
+                 "reply_count": 0,
+                 "retweet_count": 6,
+                 "retweeted": false,
+                 "user_id_str": "16173592"
+                },
+                "quick_promote_eligibility": {
+                 "eligibility": "IneligibleNotVerified"
+                },
+                "rest_id": "1837085479298080824",
+                "unmention_data": {},
+                "views": {
+                 "count": "4652",
+                 "state": "EnabledWithCount"
+                }
+               }
+              }
+             }
+            }
+           },
+           "entryId": "tweet-1837085479298080824",
+           "sortIndex": "2137351153678024677"
+          },
+          {
+           "content": {
+            "__typename": "TimelineTimelineItem",
+            "clientEventInfo": {
+             "component": "organic_tweets",
+             "element": "tweet"
+            },
+            "entryType": "TimelineTimelineItem",
+            "itemContent": {
+             "__typename": "TimelineTweet",
+             "itemType": "TimelineTweet",
+             "tweetDisplayType": "Tweet",
+             "tweet_results": {
+              "result": {
+               "__typename": "TweetWithVisibilityResults",
+               "limitedActionResults": {
+                "limited_actions": [
+                 {
+                  "action": "Reply",
+                  "prompt": {
+                   "__typename": "CtaLimitedActionPrompt",
+                   "cta_type": "SeeConversation",
+                   "headline": {
+                    "entities": [],
+                    "text": "Who can reply?"
+                   },
+                   "subtext": {
+                    "entities": [],
+                    "text": "Only some accounts can reply."
+                   }
+                  }
+                 }
+                ]
+               },
+               "tweet": {
+                "card": {
+                 "rest_id": "https://t.co/vxypQf7TNJ"
+                },
+                "cashtag_attachments": [],
+                "core": {
+                 "user_results": {
+                  "result": {
+                   "__typename": "User",
+                   "action_counts": {
+                    "favorites_count": 8066
+                   },
+                   "affiliates_highlighted_label": {},
+                   "avatar": {
+                    "image_url": "https://pbs.twimg.com/profile_images/1774922976833449984/sXxfNCZz_normal.jpg"
+                   },
+                   "banner": {
+                    "image_url": "https://pbs.twimg.com/profile_banners/16173592/1712009590"
+                   },
+                   "core": {
+                    "created_at": "Sun Sep 07 20:52:59 +0000 2008",
+                    "name": "@kde@floss.social",
+                    "screen_name": "kdecommunity"
+                   },
+                   "follow_request_sent": false,
+                   "has_graduated_access": true,
+                   "id": "VXNlcjoxNjE3MzU5Mg==",
+                   "is_blue_verified": false,
+                   "location": {
+                    "location": "Worldwide"
+                   },
+                   "media_permissions": {
+                    "can_media_tag": true
+                   },
+                   "notifications_settings": {
+                    "notifications_enabled": false
+                   },
+                   "parody_commentary_fan_label": "None",
+                   "pinned_items": {
+                    "tweet_ids_str": [
+                     "1853711640463561197"
+                    ]
+                   },
+                   "possibly_sensitive": false,
+                   "privacy": {
+                    "protected": false
+                   },
+                   "profile_bio": {
+                    "description": "A FLOSS community creators of the Plasma desktop & tons of free and open source apps to control your digital life. Follow us on https://t.co/4A4XGna1dR",
+                    "entities": {
+                     "description": {
+                      "urls": [
+                       {
+                        "display_url": "floss.social/@kde",
+                        "expanded_url": "https://floss.social/@kde",
+                        "indices": [
+                         128,
+                         151
+                        ],
+                        "url": "https://t.co/4A4XGna1dR"
+                       }
+                      ]
+                     },
+                     "url": {
+                      "urls": [
+                       {
+                        "display_url": "kde.org",
+                        "expanded_url": "http://www.kde.org/",
+                        "indices": [
+                         0,
+                         23
+                        ],
+                        "url": "https://t.co/J8mFwb6GcY"
+                       }
+                      ]
+                     }
+                    }
+                   },
+                   "profile_description_language": "en",
+                   "profile_image_shape": "Circle",
+                   "profile_metadata": {
+                    "profile_interstitial_type": ""
+                   },
+                   "profile_translation": {
+                    "translator_type": "none"
+                   },
+                   "relationship_counts": {
+                    "followers": 117067,
+                    "following": 261
+                   },
+                   "relationship_perspectives": {
+                    "blocked_by": false,
+                    "blocking": false,
+                    "followed_by": false,
+                    "following": false,
+                    "live_following": false,
+                    "muting": false
+                   },
+                   "rest_id": "16173592",
+                   "super_follow_eligible": false,
+                   "super_followed_by": false,
+                   "super_following": false,
+                   "tweet_counts": {
+                    "media_tweets": 1392,
+                    "tweets": 5393
+                   },
+                   "verification": {
+                    "verified": false
+                   },
+                   "website": {
+                    "url": "https://t.co/J8mFwb6GcY"
+                   }
+                  }
+                 }
+                },
+                "edit_control": {
+                 "edit_tweet_ids": [
+                  "1835683424549417322"
+                 ],
+                 "editable_until_msecs": "1726499608000",
+                 "edits_remaining": "5",
+                 "is_edit_eligible": true
+                },
+                "grok_analysis_button": true,
+                "grok_annotations": {},
+                "grok_translated_post_with_availability": {
+                 "is_available": false
+                },
+                "is_translatable": false,
+                "legacy": {
+                 "bookmark_count": 0,
+                 "bookmarked": false,
+                 "conversation_control": {
+                  "conversation_owner_results": {
+                   "result": {
+                    "__typename": "User",
+                    "core": {
+                     "screen_name": "kdecommunity"
+                    }
+                   }
+                  },
+                  "policy": "ByInvitation"
+                 },
+                 "conversation_id_str": "1835683424549417322",
+                 "created_at": "Mon Sep 16 14:13:28 +0000 2024",
+                 "display_text_range": [
+                  0,
+                  99
+                 ],
+                 "entities": {
+                  "urls": [
+                   {
+                    "display_url": "floss.social/@kde/113147637…",
+                    "expanded_url": "https://floss.social/@kde/113147637734392963",
+                    "indices": [
+                     76,
+                     99
+                    ],
+                    "url": "https://t.co/vxypQf7TNJ"
+                   }
+                  ]
+                 },
+                 "favorite_count": 31,
+                 "favorited": false,
+                 "full_text": "Get news coming out of the KDE apps projects with \"This Week in KDE Apps\".\n\nhttps://t.co/vxypQf7TNJ",
+                 "id_str": "1835683424549417322",
+                 "is_quote_status": false,
+                 "lang": "en",
+                 "possibly_sensitive": false,
+                 "possibly_sensitive_editable": true,
+                 "quote_count": 0,
+                 "reply_count": 0,
+                 "retweet_count": 2,
+                 "retweeted": false,
+                 "user_id_str": "16173592"
+                },
+                "quick_promote_eligibility": {
+                 "eligibility": "IneligibleNotVerified"
+                },
+                "rest_id": "1835683424549417322",
+                "source": "<a href=\"https://mobile.twitter.com\" rel=\"nofollow\">Twitter Web App</a>",
+                "unmention_data": {},
+                "views": {
+                 "count": "3401",
+                 "state": "EnabledWithCount"
+                }
+               }
+              }
+             }
+            }
+           },
+           "entryId": "tweet-1835683424549417322",
+           "sortIndex": "2137351153678024676"
+          },
+          {
+           "content": {
+            "__typename": "TimelineTimelineItem",
+            "clientEventInfo": {
+             "component": "organic_tweets",
+             "element": "tweet"
+            },
+            "entryType": "TimelineTimelineItem",
+            "itemContent": {
+             "__typename": "TimelineTweet",
+             "itemType": "TimelineTweet",
+             "tweetDisplayType": "Tweet",
+             "tweet_results": {
+              "result": {
+               "__typename": "TweetWithVisibilityResults",
+               "limitedActionResults": {
+                "limited_actions": [
+                 {
+                  "action": "Reply",
+                  "prompt": {
+                   "__typename": "CtaLimitedActionPrompt",
+                   "cta_type": "SeeConversation",
+                   "headline": {
+                    "entities": [],
+                    "text": "Who can reply?"
+                   },
+                   "subtext": {
+                    "entities": [],
+                    "text": "Only some accounts can reply."
+                   }
+                  }
+                 }
+                ]
+               },
+               "tweet": {
+                "card": {
+                 "rest_id": "https://t.co/2NoOOq99ED"
+                },
+                "cashtag_attachments": [],
+                "core": {
+                 "user_results": {
+                  "result": {
+                   "__typename": "User",
+                   "action_counts": {
+                    "favorites_count": 8066
+                   },
+                   "affiliates_highlighted_label": {},
+                   "avatar": {
+                    "image_url": "https://pbs.twimg.com/profile_images/1774922976833449984/sXxfNCZz_normal.jpg"
+                   },
+                   "banner": {
+                    "image_url": "https://pbs.twimg.com/profile_banners/16173592/1712009590"
+                   },
+                   "core": {
+                    "created_at": "Sun Sep 07 20:52:59 +0000 2008",
+                    "name": "@kde@floss.social",
+                    "screen_name": "kdecommunity"
+                   },
+                   "follow_request_sent": false,
+                   "has_graduated_access": true,
+                   "id": "VXNlcjoxNjE3MzU5Mg==",
+                   "is_blue_verified": false,
+                   "location": {
+                    "location": "Worldwide"
+                   },
+                   "media_permissions": {
+                    "can_media_tag": true
+                   },
+                   "notifications_settings": {
+                    "notifications_enabled": false
+                   },
+                   "parody_commentary_fan_label": "None",
+                   "pinned_items": {
+                    "tweet_ids_str": [
+                     "1853711640463561197"
+                    ]
+                   },
+                   "possibly_sensitive": false,
+                   "privacy": {
+                    "protected": false
+                   },
+                   "profile_bio": {
+                    "description": "A FLOSS community creators of the Plasma desktop & tons of free and open source apps to control your digital life. Follow us on https://t.co/4A4XGna1dR",
+                    "entities": {
+                     "description": {
+                      "urls": [
+                       {
+                        "display_url": "floss.social/@kde",
+                        "expanded_url": "https://floss.social/@kde",
+                        "indices": [
+                         128,
+                         151
+                        ],
+                        "url": "https://t.co/4A4XGna1dR"
+                       }
+                      ]
+                     },
+                     "url": {
+                      "urls": [
+                       {
+                        "display_url": "kde.org",
+                        "expanded_url": "http://www.kde.org/",
+                        "indices": [
+                         0,
+                         23
+                        ],
+                        "url": "https://t.co/J8mFwb6GcY"
+                       }
+                      ]
+                     }
+                    }
+                   },
+                   "profile_description_language": "en",
+                   "profile_image_shape": "Circle",
+                   "profile_metadata": {
+                    "profile_interstitial_type": ""
+                   },
+                   "profile_translation": {
+                    "translator_type": "none"
+                   },
+                   "relationship_counts": {
+                    "followers": 117067,
+                    "following": 261
+                   },
+                   "relationship_perspectives": {
+                    "blocked_by": false,
+                    "blocking": false,
+                    "followed_by": false,
+                    "following": false,
+                    "live_following": false,
+                    "muting": false
+                   },
+                   "rest_id": "16173592",
+                   "super_follow_eligible": false,
+                   "super_followed_by": false,
+                   "super_following": false,
+                   "tweet_counts": {
+                    "media_tweets": 1392,
+                    "tweets": 5393
+                   },
+                   "verification": {
+                    "verified": false
+                   },
+                   "website": {
+                    "url": "https://t.co/J8mFwb6GcY"
+                   }
+                  }
+                 }
+                },
+                "edit_control": {
+                 "edit_tweet_ids": [
+                  "1834298980441747637"
+                 ],
+                 "editable_until_msecs": "1726169531000",
+                 "edits_remaining": "5",
+                 "is_edit_eligible": true
+                },
+                "grok_analysis_button": true,
+                "grok_annotations": {},
+                "grok_translated_post_with_availability": {
+                 "is_available": false
+                },
+                "is_translatable": false,
+                "legacy": {
+                 "bookmark_count": 6,
+                 "bookmarked": false,
+                 "conversation_control": {
+                  "conversation_owner_results": {
+                   "result": {
+                    "__typename": "User",
+                    "core": {
+                     "screen_name": "kdecommunity"
+                    }
+                   }
+                  },
+                  "policy": "ByInvitation"
+                 },
+                 "conversation_id_str": "1834298980441747637",
+                 "created_at": "Thu Sep 12 18:32:11 +0000 2024",
+                 "display_text_range": [
+                  0,
+                  75
+                 ],
+                 "entities": {
+                  "urls": [
+                   {
+                    "display_url": "floss.social/@kde/113125985…",
+                    "expanded_url": "https://floss.social/@kde/113125985504212404",
+                    "indices": [
+                     52,
+                     75
+                    ],
+                    "url": "https://t.co/2NoOOq99ED"
+                   }
+                  ]
+                 },
+                 "favorite_count": 113,
+                 "favorited": false,
+                 "full_text": "Plasma 6.2 Beta has been released. Testers needed.\n\nhttps://t.co/2NoOOq99ED",
+                 "id_str": "1834298980441747637",
+                 "is_quote_status": false,
+                 "lang": "en",
+                 "possibly_sensitive": false,
+                 "possibly_sensitive_editable": true,
+                 "quote_count": 2,
+                 "reply_count": 0,
+                 "retweet_count": 16,
+                 "retweeted": false,
+                 "user_id_str": "16173592"
+                },
+                "quick_promote_eligibility": {
+                 "eligibility": "IneligibleNotVerified"
+                },
+                "rest_id": "1834298980441747637",
+                "source": "<a href=\"https://mobile.twitter.com\" rel=\"nofollow\">Twitter Web App</a>",
+                "unmention_data": {},
+                "views": {
+                 "count": "6289",
+                 "state": "EnabledWithCount"
+                }
+               }
+              }
+             }
+            }
+           },
+           "entryId": "tweet-1834298980441747637",
+           "sortIndex": "2137351153678024675"
+          },
+          {
+           "content": {
+            "__typename": "TimelineTimelineItem",
+            "clientEventInfo": {
+             "component": "organic_tweets",
+             "element": "tweet"
+            },
+            "entryType": "TimelineTimelineItem",
+            "itemContent": {
+             "__typename": "TimelineTweet",
+             "itemType": "TimelineTweet",
+             "tweetDisplayType": "Tweet",
+             "tweet_results": {
+              "result": {
+               "__typename": "Tweet",
+               "card": {
+                "rest_id": "https://t.co/FCOmj3QKiY"
+               },
+               "cashtag_attachments": [],
+               "core": {
+                "user_results": {
+                 "result": {
+                  "__typename": "User",
+                  "action_counts": {
+                   "favorites_count": 8066
+                  },
+                  "affiliates_highlighted_label": {},
+                  "avatar": {
+                   "image_url": "https://pbs.twimg.com/profile_images/1774922976833449984/sXxfNCZz_normal.jpg"
+                  },
+                  "banner": {
+                   "image_url": "https://pbs.twimg.com/profile_banners/16173592/1712009590"
+                  },
+                  "core": {
+                   "created_at": "Sun Sep 07 20:52:59 +0000 2008",
+                   "name": "@kde@floss.social",
+                   "screen_name": "kdecommunity"
+                  },
+                  "follow_request_sent": false,
+                  "has_graduated_access": true,
+                  "id": "VXNlcjoxNjE3MzU5Mg==",
+                  "is_blue_verified": false,
+                  "location": {
+                   "location": "Worldwide"
+                  },
+                  "media_permissions": {
+                   "can_media_tag": true
+                  },
+                  "notifications_settings": {
+                   "notifications_enabled": false
+                  },
+                  "parody_commentary_fan_label": "None",
+                  "pinned_items": {
+                   "tweet_ids_str": [
+                    "1853711640463561197"
+                   ]
+                  },
+                  "possibly_sensitive": false,
+                  "privacy": {
+                   "protected": false
+                  },
+                  "profile_bio": {
+                   "description": "A FLOSS community creators of the Plasma desktop & tons of free and open source apps to control your digital life. Follow us on https://t.co/4A4XGna1dR",
+                   "entities": {
+                    "description": {
+                     "urls": [
+                      {
+                       "display_url": "floss.social/@kde",
+                       "expanded_url": "https://floss.social/@kde",
+                       "indices": [
+                        128,
+                        151
+                       ],
+                       "url": "https://t.co/4A4XGna1dR"
+                      }
+                     ]
+                    },
+                    "url": {
+                     "urls": [
+                      {
+                       "display_url": "kde.org",
+                       "expanded_url": "http://www.kde.org/",
+                       "indices": [
+                        0,
+                        23
+                       ],
+                       "url": "https://t.co/J8mFwb6GcY"
+                      }
+                     ]
+                    }
+                   }
+                  },
+                  "profile_description_language": "en",
+                  "profile_image_shape": "Circle",
+                  "profile_metadata": {
+                   "profile_interstitial_type": ""
+                  },
+                  "profile_translation": {
+                   "translator_type": "none"
+                  },
+                  "relationship_counts": {
+                   "followers": 117067,
+                   "following": 261
+                  },
+                  "relationship_perspectives": {
+                   "blocked_by": false,
+                   "blocking": false,
+                   "followed_by": false,
+                   "following": false,
+                   "live_following": false,
+                   "muting": false
+                  },
+                  "rest_id": "16173592",
+                  "super_follow_eligible": false,
+                  "super_followed_by": false,
+                  "super_following": false,
+                  "tweet_counts": {
+                   "media_tweets": 1392,
+                   "tweets": 5393
+                  },
+                  "verification": {
+                   "verified": false
+                  },
+                  "website": {
+                   "url": "https://t.co/J8mFwb6GcY"
+                  }
+                 }
+                }
+               },
+               "edit_control": {
+                "edit_tweet_ids": [
+                 "1832804008907432208"
+                ],
+                "editable_until_msecs": "1725813102000",
+                "edits_remaining": "5",
+                "is_edit_eligible": true
+               },
+               "grok_analysis_button": true,
+               "grok_annotations": {},
+               "grok_translated_post_with_availability": {
+                "is_available": false
+               },
+               "is_translatable": false,
+               "legacy": {
+                "bookmark_count": 3,
+                "bookmarked": false,
+                "conversation_id_str": "1832804008907432208",
+                "created_at": "Sun Sep 08 15:31:42 +0000 2024",
+                "display_text_range": [
+                 0,
+                 79
+                ],
+                "entities": {
+                 "hashtags": [
+                  {
+                   "indices": [
+                    41,
+                    53
+                   ],
+                   "text": "Akademy2024"
+                  }
+                 ],
+                 "urls": [
+                  {
+                   "display_url": "floss.social/@akademy/11310…",
+                   "expanded_url": "https://floss.social/@akademy/113102611501847838",
+                   "indices": [
+                    56,
+                    79
+                   ],
+                   "url": "https://t.co/FCOmj3QKiY"
+                  }
+                 ]
+                },
+                "favorite_count": 35,
+                "favorited": false,
+                "full_text": "The new KDE Goals have been announced at #Akademy2024!\n\nhttps://t.co/FCOmj3QKiY",
+                "id_str": "1832804008907432208",
+                "is_quote_status": false,
+                "lang": "en",
+                "possibly_sensitive": false,
+                "possibly_sensitive_editable": true,
+                "quote_count": 0,
+                "reply_count": 1,
+                "retweet_count": 8,
+                "retweeted": false,
+                "user_id_str": "16173592"
+               },
+               "quick_promote_eligibility": {
+                "eligibility": "IneligibleNotVerified"
+               },
+               "rest_id": "1832804008907432208",
+               "source": "<a href=\"http://twitter.com/download/iphone\" rel=\"nofollow\">Twitter for iPhone</a>",
+               "unmention_data": {},
+               "views": {
+                "count": "4321",
+                "state": "EnabledWithCount"
+               }
+              }
+             }
+            }
+           },
+           "entryId": "tweet-1832804008907432208",
+           "sortIndex": "2137351153678024674"
+          },
+          {
+           "content": {
+            "__typename": "TimelineTimelineItem",
+            "clientEventInfo": {
+             "component": "organic_tweets",
+             "element": "tweet"
+            },
+            "entryType": "TimelineTimelineItem",
+            "itemContent": {
+             "__typename": "TimelineTweet",
+             "itemType": "TimelineTweet",
+             "tweetDisplayType": "Tweet",
+             "tweet_results": {
+              "result": {
+               "__typename": "Tweet",
+               "card": {
+                "rest_id": "https://t.co/7SXqnDdIvd"
+               },
+               "cashtag_attachments": [],
+               "core": {
+                "user_results": {
+                 "result": {
+                  "__typename": "User",
+                  "action_counts": {
+                   "favorites_count": 8066
+                  },
+                  "affiliates_highlighted_label": {},
+                  "avatar": {
+                   "image_url": "https://pbs.twimg.com/profile_images/1774922976833449984/sXxfNCZz_normal.jpg"
+                  },
+                  "banner": {
+                   "image_url": "https://pbs.twimg.com/profile_banners/16173592/1712009590"
+                  },
+                  "core": {
+                   "created_at": "Sun Sep 07 20:52:59 +0000 2008",
+                   "name": "@kde@floss.social",
+                   "screen_name": "kdecommunity"
+                  },
+                  "follow_request_sent": false,
+                  "has_graduated_access": true,
+                  "id": "VXNlcjoxNjE3MzU5Mg==",
+                  "is_blue_verified": false,
+                  "location": {
+                   "location": "Worldwide"
+                  },
+                  "media_permissions": {
+                   "can_media_tag": true
+                  },
+                  "notifications_settings": {
+                   "notifications_enabled": false
+                  },
+                  "parody_commentary_fan_label": "None",
+                  "pinned_items": {
+                   "tweet_ids_str": [
+                    "1853711640463561197"
+                   ]
+                  },
+                  "possibly_sensitive": false,
+                  "privacy": {
+                   "protected": false
+                  },
+                  "profile_bio": {
+                   "description": "A FLOSS community creators of the Plasma desktop & tons of free and open source apps to control your digital life. Follow us on https://t.co/4A4XGna1dR",
+                   "entities": {
+                    "description": {
+                     "urls": [
+                      {
+                       "display_url": "floss.social/@kde",
+                       "expanded_url": "https://floss.social/@kde",
+                       "indices": [
+                        128,
+                        151
+                       ],
+                       "url": "https://t.co/4A4XGna1dR"
+                      }
+                     ]
+                    },
+                    "url": {
+                     "urls": [
+                      {
+                       "display_url": "kde.org",
+                       "expanded_url": "http://www.kde.org/",
+                       "indices": [
+                        0,
+                        23
+                       ],
+                       "url": "https://t.co/J8mFwb6GcY"
+                      }
+                     ]
+                    }
+                   }
+                  },
+                  "profile_description_language": "en",
+                  "profile_image_shape": "Circle",
+                  "profile_metadata": {
+                   "profile_interstitial_type": ""
+                  },
+                  "profile_translation": {
+                   "translator_type": "none"
+                  },
+                  "relationship_counts": {
+                   "followers": 117067,
+                   "following": 261
+                  },
+                  "relationship_perspectives": {
+                   "blocked_by": false,
+                   "blocking": false,
+                   "followed_by": false,
+                   "following": false,
+                   "live_following": false,
+                   "muting": false
+                  },
+                  "rest_id": "16173592",
+                  "super_follow_eligible": false,
+                  "super_followed_by": false,
+                  "super_following": false,
+                  "tweet_counts": {
+                   "media_tweets": 1392,
+                   "tweets": 5393
+                  },
+                  "verification": {
+                   "verified": false
+                  },
+                  "website": {
+                   "url": "https://t.co/J8mFwb6GcY"
+                  }
+                 }
+                }
+               },
+               "edit_control": {
+                "edit_tweet_ids": [
+                 "1832356449361543195"
+                ],
+                "editable_until_msecs": "1725706395000",
+                "edits_remaining": "5",
+                "is_edit_eligible": true
+               },
+               "grok_analysis_button": true,
+               "grok_annotations": {},
+               "grok_translated_post_with_availability": {
+                "is_available": false
+               },
+               "is_translatable": false,
+               "legacy": {
+                "bookmark_count": 0,
+                "bookmarked": false,
+                "conversation_id_str": "1832356449361543195",
+                "created_at": "Sat Sep 07 09:53:15 +0000 2024",
+                "display_text_range": [
+                 0,
+                 84
+                ],
+                "entities": {
+                 "hashtags": [
+                  {
+                   "indices": [
+                    0,
+                    12
+                   ],
+                   "text": "Akademy2024"
+                  }
+                 ],
+                 "urls": [
+                  {
+                   "display_url": "floss.social/@akademy/11309…",
+                   "expanded_url": "https://floss.social/@akademy/113095414960560397",
+                   "indices": [
+                    61,
+                    84
+                   ],
+                   "url": "https://t.co/7SXqnDdIvd"
+                  }
+                 ]
+                },
+                "favorite_count": 8,
+                "favorited": false,
+                "full_text": "#Akademy2024 is happening now! Join us via the live stream.\n\nhttps://t.co/7SXqnDdIvd",
+                "id_str": "1832356449361543195",
+                "is_quote_status": false,
+                "lang": "en",
+                "possibly_sensitive": false,
+                "possibly_sensitive_editable": true,
+                "quote_count": 0,
+                "reply_count": 0,
+                "retweet_count": 0,
+                "retweeted": false,
+                "user_id_str": "16173592"
+               },
+               "quick_promote_eligibility": {
+                "eligibility": "IneligibleNotVerified"
+               },
+               "rest_id": "1832356449361543195",
+               "source": "<a href=\"http://twitter.com/download/iphone\" rel=\"nofollow\">Twitter for iPhone</a>",
+               "unmention_data": {},
+               "views": {
+                "count": "2690",
+                "state": "EnabledWithCount"
+               }
+              }
+             }
+            }
+           },
+           "entryId": "tweet-1832356449361543195",
+           "sortIndex": "2137351153678024673"
+          },
+          {
+           "content": {
+            "__typename": "TimelineTimelineItem",
+            "clientEventInfo": {
+             "component": "organic_tweets",
+             "element": "tweet"
+            },
+            "entryType": "TimelineTimelineItem",
+            "itemContent": {
+             "__typename": "TimelineTweet",
+             "itemType": "TimelineTweet",
+             "tweetDisplayType": "Tweet",
+             "tweet_results": {
+              "result": {
+               "__typename": "Tweet",
+               "card": {
+                "rest_id": "https://t.co/CoLV5Mtjvx"
+               },
+               "cashtag_attachments": [],
+               "core": {
+                "user_results": {
+                 "result": {
+                  "__typename": "User",
+                  "action_counts": {
+                   "favorites_count": 8066
+                  },
+                  "affiliates_highlighted_label": {},
+                  "avatar": {
+                   "image_url": "https://pbs.twimg.com/profile_images/1774922976833449984/sXxfNCZz_normal.jpg"
+                  },
+                  "banner": {
+                   "image_url": "https://pbs.twimg.com/profile_banners/16173592/1712009590"
+                  },
+                  "core": {
+                   "created_at": "Sun Sep 07 20:52:59 +0000 2008",
+                   "name": "@kde@floss.social",
+                   "screen_name": "kdecommunity"
+                  },
+                  "follow_request_sent": false,
+                  "has_graduated_access": true,
+                  "id": "VXNlcjoxNjE3MzU5Mg==",
+                  "is_blue_verified": false,
+                  "location": {
+                   "location": "Worldwide"
+                  },
+                  "media_permissions": {
+                   "can_media_tag": true
+                  },
+                  "notifications_settings": {
+                   "notifications_enabled": false
+                  },
+                  "parody_commentary_fan_label": "None",
+                  "pinned_items": {
+                   "tweet_ids_str": [
+                    "1853711640463561197"
+                   ]
+                  },
+                  "possibly_sensitive": false,
+                  "privacy": {
+                   "protected": false
+                  },
+                  "profile_bio": {
+                   "description": "A FLOSS community creators of the Plasma desktop & tons of free and open source apps to control your digital life. Follow us on https://t.co/4A4XGna1dR",
+                   "entities": {
+                    "description": {
+                     "urls": [
+                      {
+                       "display_url": "floss.social/@kde",
+                       "expanded_url": "https://floss.social/@kde",
+                       "indices": [
+                        128,
+                        151
+                       ],
+                       "url": "https://t.co/4A4XGna1dR"
+                      }
+                     ]
+                    },
+                    "url": {
+                     "urls": [
+                      {
+                       "display_url": "kde.org",
+                       "expanded_url": "http://www.kde.org/",
+                       "indices": [
+                        0,
+                        23
+                       ],
+                       "url": "https://t.co/J8mFwb6GcY"
+                      }
+                     ]
+                    }
+                   }
+                  },
+                  "profile_description_language": "en",
+                  "profile_image_shape": "Circle",
+                  "profile_metadata": {
+                   "profile_interstitial_type": ""
+                  },
+                  "profile_translation": {
+                   "translator_type": "none"
+                  },
+                  "relationship_counts": {
+                   "followers": 117067,
+                   "following": 261
+                  },
+                  "relationship_perspectives": {
+                   "blocked_by": false,
+                   "blocking": false,
+                   "followed_by": false,
+                   "following": false,
+                   "live_following": false,
+                   "muting": false
+                  },
+                  "rest_id": "16173592",
+                  "super_follow_eligible": false,
+                  "super_followed_by": false,
+                  "super_following": false,
+                  "tweet_counts": {
+                   "media_tweets": 1392,
+                   "tweets": 5393
+                  },
+                  "verification": {
+                   "verified": false
+                  },
+                  "website": {
+                   "url": "https://t.co/J8mFwb6GcY"
+                  }
+                 }
+                }
+               },
+               "edit_control": {
+                "edit_tweet_ids": [
+                 "1832323243362988405"
+                ],
+                "editable_until_msecs": "1725698478000",
+                "edits_remaining": "5",
+                "is_edit_eligible": true
+               },
+               "grok_analysis_button": true,
+               "grok_annotations": {},
+               "grok_translated_post_with_availability": {
+                "is_available": false
+               },
+               "is_translatable": false,
+               "legacy": {
+                "bookmark_count": 0,
+                "bookmarked": false,
+                "conversation_id_str": "1832323243362988405",
+                "created_at": "Sat Sep 07 07:41:18 +0000 2024",
+                "display_text_range": [
+                 0,
+                 95
+                ],
+                "entities": {
+                 "hashtags": [
+                  {
+                   "indices": [
+                    14,
+                    26
+                   ],
+                   "text": "Akademy2024"
+                  }
+                 ],
+                 "urls": [
+                  {
+                   "display_url": "floss.social/@akademy/11309…",
+                   "expanded_url": "https://floss.social/@akademy/113095100979673372",
+                   "indices": [
+                    72,
+                    95
+                   ],
+                   "url": "https://t.co/CoLV5Mtjvx"
+                  }
+                 ]
+                },
+                "favorite_count": 22,
+                "favorited": false,
+                "full_text": "Good morning!\n#Akademy2024 is starting today. Are you ready to join us?\nhttps://t.co/CoLV5Mtjvx",
+                "id_str": "1832323243362988405",
+                "is_quote_status": false,
+                "lang": "en",
+                "possibly_sensitive": false,
+                "possibly_sensitive_editable": true,
+                "quote_count": 0,
+                "reply_count": 1,
+                "retweet_count": 5,
+                "retweeted": false,
+                "user_id_str": "16173592"
+               },
+               "quick_promote_eligibility": {
+                "eligibility": "IneligibleNotVerified"
+               },
+               "rest_id": "1832323243362988405",
+               "source": "<a href=\"http://twitter.com/download/iphone\" rel=\"nofollow\">Twitter for iPhone</a>",
+               "unmention_data": {},
+               "views": {
+                "count": "3070",
+                "state": "EnabledWithCount"
+               }
+              }
+             }
+            }
+           },
+           "entryId": "tweet-1832323243362988405",
+           "sortIndex": "2137351153678024672"
+          },
+          {
+           "content": {
+            "__typename": "TimelineTimelineItem",
+            "clientEventInfo": {
+             "component": "organic_tweets",
+             "element": "tweet"
+            },
+            "entryType": "TimelineTimelineItem",
+            "itemContent": {
+             "__typename": "TimelineTweet",
+             "itemType": "TimelineTweet",
+             "tweetDisplayType": "Tweet",
+             "tweet_results": {
+              "result": {
+               "__typename": "Tweet",
+               "card": {
+                "legacy": {
+                 "binding_values": [
+                  {
+                   "key": "player_url",
+                   "value": {
+                    "string_value": "https://linuxrocks.online/media/113078676464937779/player",
+                    "type": "STRING"
+                   }
+                  },
+                  {
+                   "key": "player_image_large",
+                   "value": {
+                    "image_value": {
+                     "height": 320,
+                     "url": "https://pbs.twimg.com/card_img/2134871085770256384/OyvSpIZc?format=png&name=800x320_1",
+                     "width": 569
+                    },
+                    "type": "IMAGE"
+                   }
+                  },
+                  {
+                   "key": "player_image",
+                   "value": {
+                    "image_value": {
+                     "height": 158,
+                     "url": "https://pbs.twimg.com/card_img/2134871085770256384/OyvSpIZc?format=png&name=280x280",
+                     "width": 280
+                    },
+                    "type": "IMAGE"
+                   }
+                  },
+                  {
+                   "key": "description",
+                   "value": {
+                    "string_value": "Attached: 1 video 📢📢 New KDE Slimbook Plasma 6. Try it out live at #Akademy2024 of @kde@floss.social Don't miss the presentation on Saturday, September 7, at the Slimbook booth, after the evening...",
+                    "type": "STRING"
+                   }
+                  },
+                  {
+                   "key": "player_width",
+                   "value": {
+                    "string_value": "1920",
+                    "type": "STRING"
+                   }
+                  },
+                  {
+                   "key": "domain",
+                   "value": {
+                    "string_value": "linuxrocks.online",
+                    "type": "STRING"
+                   }
+                  },
+                  {
+                   "key": "player_image_original",
+                   "value": {
+                    "image_value": {
+                     "height": 360,
+                     "url": "https://pbs.twimg.com/card_img/2134871085770256384/OyvSpIZc?format=png&name=orig",
+                     "width": 640
+                    },
+                    "type": "IMAGE"
+                   }
+                  },
+                  {
+                   "key": "player_height",
+                   "value": {
+                    "string_value": "1080",
+                    "type": "STRING"
+                   }
+                  },
+                  {
+                   "key": "vanity_url",
+                   "value": {
+                    "scribe_key": "vanity_url",
+                    "string_value": "linuxrocks.online",
+                    "type": "STRING"
+                   }
+                  },
+                  {
+                   "key": "player_image_small",
+                   "value": {
+                    "image_value": {
+                     "height": 81,
+                     "url": "https://pbs.twimg.com/card_img/2134871085770256384/OyvSpIZc?format=png&name=144x144",
+                     "width": 144
+                    },
+                    "type": "IMAGE"
+                   }
+                  },
+                  {
+                   "key": "title",
+                   "value": {
+                    "string_value": "SLIMBOOK (Official) (@slimbook@linuxrocks.online)",
+                    "type": "STRING"
+                   }
+                  },
+                  {
+                   "key": "card_url",
+                   "value": {
+                    "scribe_key": "card_url",
+                    "string_value": "https://t.co/bOLnuCWRmO",
+                    "type": "STRING"
+                   }
+                  },
+                  {
+                   "key": "player_image_color",
+                   "value": {
+                    "image_color_value": {
+                     "palette": [
+                      {
+                       "percentage": 66.58,
+                       "rgb": {
+                        "blue": 173,
+                        "green": 172,
+                        "red": 173
+                       }
+                      },
+                      {
+                       "percentage": 27.86,
+                       "rgb": {
+                        "blue": 68,
+                        "green": 59,
+                        "red": 57
+                       }
+                      },
+                      {
+                       "percentage": 0.52,
+                       "rgb": {
+                        "blue": 84,
+                        "green": 98,
+                        "red": 156
+                       }
+                      }
+                     ]
+                    },
+                    "type": "IMAGE_COLOR"
+                   }
+                  },
+                  {
+                   "key": "player_image_x_large",
+                   "value": {
+                    "image_value": {
+                     "height": 360,
+                     "url": "https://pbs.twimg.com/card_img/2134871085770256384/OyvSpIZc?format=png&name=2048x2048_2_exp",
+                     "width": 640
+                    },
+                    "type": "IMAGE"
+                   }
+                  }
+                 ],
+                 "card_platform": {
+                  "platform": {
+                   "audience": {
+                    "name": "production"
+                   },
+                   "device": {
+                    "name": "Swift",
+                    "version": "12"
+                   }
+                  }
+                 },
+                 "name": "player",
+                 "url": "https://t.co/bOLnuCWRmO",
+                 "user_refs_results": []
+                },
+                "rest_id": "https://t.co/bOLnuCWRmO"
+               },
+               "cashtag_attachments": [],
+               "core": {
+                "user_results": {
+                 "result": {
+                  "__typename": "User",
+                  "action_counts": {
+                   "favorites_count": 8066
+                  },
+                  "affiliates_highlighted_label": {},
+                  "avatar": {
+                   "image_url": "https://pbs.twimg.com/profile_images/1774922976833449984/sXxfNCZz_normal.jpg"
+                  },
+                  "banner": {
+                   "image_url": "https://pbs.twimg.com/profile_banners/16173592/1712009590"
+                  },
+                  "core": {
+                   "created_at": "Sun Sep 07 20:52:59 +0000 2008",
+                   "name": "@kde@floss.social",
+                   "screen_name": "kdecommunity"
+                  },
+                  "follow_request_sent": false,
+                  "has_graduated_access": true,
+                  "id": "VXNlcjoxNjE3MzU5Mg==",
+                  "is_blue_verified": false,
+                  "location": {
+                   "location": "Worldwide"
+                  },
+                  "media_permissions": {
+                   "can_media_tag": true
+                  },
+                  "notifications_settings": {
+                   "notifications_enabled": false
+                  },
+                  "parody_commentary_fan_label": "None",
+                  "pinned_items": {
+                   "tweet_ids_str": [
+                    "1853711640463561197"
+                   ]
+                  },
+                  "possibly_sensitive": false,
+                  "privacy": {
+                   "protected": false
+                  },
+                  "profile_bio": {
+                   "description": "A FLOSS community creators of the Plasma desktop & tons of free and open source apps to control your digital life. Follow us on https://t.co/4A4XGna1dR",
+                   "entities": {
+                    "description": {
+                     "urls": [
+                      {
+                       "display_url": "floss.social/@kde",
+                       "expanded_url": "https://floss.social/@kde",
+                       "indices": [
+                        128,
+                        151
+                       ],
+                       "url": "https://t.co/4A4XGna1dR"
+                      }
+                     ]
+                    },
+                    "url": {
+                     "urls": [
+                      {
+                       "display_url": "kde.org",
+                       "expanded_url": "http://www.kde.org/",
+                       "indices": [
+                        0,
+                        23
+                       ],
+                       "url": "https://t.co/J8mFwb6GcY"
+                      }
+                     ]
+                    }
+                   }
+                  },
+                  "profile_description_language": "en",
+                  "profile_image_shape": "Circle",
+                  "profile_metadata": {
+                   "profile_interstitial_type": ""
+                  },
+                  "profile_translation": {
+                   "translator_type": "none"
+                  },
+                  "relationship_counts": {
+                   "followers": 117067,
+                   "following": 261
+                  },
+                  "relationship_perspectives": {
+                   "blocked_by": false,
+                   "blocking": false,
+                   "followed_by": false,
+                   "following": false,
+                   "live_following": false,
+                   "muting": false
+                  },
+                  "rest_id": "16173592",
+                  "super_follow_eligible": false,
+                  "super_followed_by": false,
+                  "super_following": false,
+                  "tweet_counts": {
+                   "media_tweets": 1392,
+                   "tweets": 5393
+                  },
+                  "verification": {
+                   "verified": false
+                  },
+                  "website": {
+                   "url": "https://t.co/J8mFwb6GcY"
+                  }
+                 }
+                }
+               },
+               "edit_control": {
+                "edit_tweet_ids": [
+                 "1831281776087412921"
+                ],
+                "editable_until_msecs": "1725450173000",
+                "edits_remaining": "5",
+                "is_edit_eligible": true
+               },
+               "grok_analysis_button": true,
+               "grok_annotations": {},
+               "grok_translated_post_with_availability": {
+                "is_available": false
+               },
+               "is_translatable": false,
+               "legacy": {
+                "bookmark_count": 2,
+                "bookmarked": false,
+                "conversation_id_str": "1831281776087412921",
+                "created_at": "Wed Sep 04 10:42:53 +0000 2024",
+                "display_text_range": [
+                 0,
+                 84
+                ],
+                "entities": {
+                 "hashtags": [
+                  {
+                   "indices": [
+                    47,
+                    59
+                   ],
+                   "text": "Akademy2024"
+                  }
+                 ],
+                 "urls": [
+                  {
+                   "display_url": "linuxrocks.online/@slimbook/1130…",
+                   "expanded_url": "https://linuxrocks.online/@slimbook/113078685381935093",
+                   "indices": [
+                    61,
+                    84
+                   ],
+                   "url": "https://t.co/bOLnuCWRmO"
+                  }
+                 ],
+                 "user_mentions": [
+                  {
+                   "id_str": "3373812033",
+                   "indices": [
+                    8,
+                    17
+                   ],
+                   "name": "SLIMBOOK",
+                   "screen_name": "Slimbook"
+                  }
+                 ]
+                },
+                "favorite_count": 62,
+                "favorited": false,
+                "full_text": "New KDE @Slimbook Plasma 6. Try it out live at #Akademy2024\n\nhttps://t.co/bOLnuCWRmO",
+                "id_str": "1831281776087412921",
+                "is_quote_status": false,
+                "lang": "en",
+                "possibly_sensitive": false,
+                "possibly_sensitive_editable": true,
+                "quote_count": 1,
+                "reply_count": 3,
+                "retweet_count": 12,
+                "retweeted": false,
+                "user_id_str": "16173592"
+               },
+               "quick_promote_eligibility": {
+                "eligibility": "IneligibleNotVerified"
+               },
+               "rest_id": "1831281776087412921",
+               "unmention_data": {},
+               "views": {
+                "count": "4970",
+                "state": "EnabledWithCount"
+               }
+              }
+             }
+            }
+           },
+           "entryId": "tweet-1831281776087412921",
+           "sortIndex": "2137351153678024671"
+          },
+          {
+           "content": {
+            "__typename": "TimelineTimelineItem",
+            "clientEventInfo": {
+             "component": "organic_tweets",
+             "element": "tweet"
+            },
+            "entryType": "TimelineTimelineItem",
+            "itemContent": {
+             "__typename": "TimelineTweet",
+             "itemType": "TimelineTweet",
+             "tweetDisplayType": "Tweet",
+             "tweet_results": {
+              "result": {
+               "__typename": "TweetWithVisibilityResults",
+               "limitedActionResults": {
+                "limited_actions": [
+                 {
+                  "action": "Reply",
+                  "prompt": {
+                   "__typename": "CtaLimitedActionPrompt",
+                   "cta_type": "SeeConversation",
+                   "headline": {
+                    "entities": [],
+                    "text": "Who can reply?"
+                   },
+                   "subtext": {
+                    "entities": [],
+                    "text": "Only some accounts can reply."
+                   }
+                  }
+                 }
+                ]
+               },
+               "tweet": {
+                "card": {
+                 "rest_id": "https://t.co/bYVcRJxUFH"
+                },
+                "cashtag_attachments": [],
+                "core": {
+                 "user_results": {
+                  "result": {
+                   "__typename": "User",
+                   "action_counts": {
+                    "favorites_count": 8066
+                   },
+                   "affiliates_highlighted_label": {},
+                   "avatar": {
+                    "image_url": "https://pbs.twimg.com/profile_images/1774922976833449984/sXxfNCZz_normal.jpg"
+                   },
+                   "banner": {
+                    "image_url": "https://pbs.twimg.com/profile_banners/16173592/1712009590"
+                   },
+                   "core": {
+                    "created_at": "Sun Sep 07 20:52:59 +0000 2008",
+                    "name": "@kde@floss.social",
+                    "screen_name": "kdecommunity"
+                   },
+                   "follow_request_sent": false,
+                   "has_graduated_access": true,
+                   "id": "VXNlcjoxNjE3MzU5Mg==",
+                   "is_blue_verified": false,
+                   "location": {
+                    "location": "Worldwide"
+                   },
+                   "media_permissions": {
+                    "can_media_tag": true
+                   },
+                   "notifications_settings": {
+                    "notifications_enabled": false
+                   },
+                   "parody_commentary_fan_label": "None",
+                   "pinned_items": {
+                    "tweet_ids_str": [
+                     "1853711640463561197"
+                    ]
+                   },
+                   "possibly_sensitive": false,
+                   "privacy": {
+                    "protected": false
+                   },
+                   "profile_bio": {
+                    "description": "A FLOSS community creators of the Plasma desktop & tons of free and open source apps to control your digital life. Follow us on https://t.co/4A4XGna1dR",
+                    "entities": {
+                     "description": {
+                      "urls": [
+                       {
+                        "display_url": "floss.social/@kde",
+                        "expanded_url": "https://floss.social/@kde",
+                        "indices": [
+                         128,
+                         151
+                        ],
+                        "url": "https://t.co/4A4XGna1dR"
+                       }
+                      ]
+                     },
+                     "url": {
+                      "urls": [
+                       {
+                        "display_url": "kde.org",
+                        "expanded_url": "http://www.kde.org/",
+                        "indices": [
+                         0,
+                         23
+                        ],
+                        "url": "https://t.co/J8mFwb6GcY"
+                       }
+                      ]
+                     }
+                    }
+                   },
+                   "profile_description_language": "en",
+                   "profile_image_shape": "Circle",
+                   "profile_metadata": {
+                    "profile_interstitial_type": ""
+                   },
+                   "profile_translation": {
+                    "translator_type": "none"
+                   },
+                   "relationship_counts": {
+                    "followers": 117067,
+                    "following": 261
+                   },
+                   "relationship_perspectives": {
+                    "blocked_by": false,
+                    "blocking": false,
+                    "followed_by": false,
+                    "following": false,
+                    "live_following": false,
+                    "muting": false
+                   },
+                   "rest_id": "16173592",
+                   "super_follow_eligible": false,
+                   "super_followed_by": false,
+                   "super_following": false,
+                   "tweet_counts": {
+                    "media_tweets": 1392,
+                    "tweets": 5393
+                   },
+                   "verification": {
+                    "verified": false
+                   },
+                   "website": {
+                    "url": "https://t.co/J8mFwb6GcY"
+                   }
+                  }
+                 }
+                },
+                "edit_control": {
+                 "edit_tweet_ids": [
+                  "1831056874676129887"
+                 ],
+                 "editable_until_msecs": "1725396552000",
+                 "edits_remaining": "5",
+                 "is_edit_eligible": true
+                },
+                "grok_analysis_button": true,
+                "grok_annotations": {},
+                "grok_translated_post_with_availability": {
+                 "is_available": false
+                },
+                "is_translatable": false,
+                "legacy": {
+                 "bookmark_count": 2,
+                 "bookmarked": false,
+                 "conversation_control": {
+                  "conversation_owner_results": {
+                   "result": {
+                    "__typename": "User",
+                    "core": {
+                     "screen_name": "kdecommunity"
+                    }
+                   }
+                  },
+                  "policy": "ByInvitation"
+                 },
+                 "conversation_id_str": "1831056874676129887",
+                 "created_at": "Tue Sep 03 19:49:12 +0000 2024",
+                 "display_text_range": [
+                  0,
+                  56
+                 ],
+                 "entities": {
+                  "urls": [
+                   {
+                    "display_url": "floss.social/@kde/113075345…",
+                    "expanded_url": "https://floss.social/@kde/113075345035746255",
+                    "indices": [
+                     33,
+                     56
+                    ],
+                    "url": "https://t.co/bYVcRJxUFH"
+                   }
+                  ]
+                 },
+                 "favorite_count": 23,
+                 "favorited": false,
+                 "full_text": "KDE's annual report 2023 is out\n\nhttps://t.co/bYVcRJxUFH",
+                 "id_str": "1831056874676129887",
+                 "is_quote_status": false,
+                 "lang": "en",
+                 "possibly_sensitive": false,
+                 "possibly_sensitive_editable": true,
+                 "quote_count": 0,
+                 "reply_count": 0,
+                 "retweet_count": 3,
+                 "retweeted": false,
+                 "user_id_str": "16173592"
+                },
+                "quick_promote_eligibility": {
+                 "eligibility": "IneligibleNotVerified"
+                },
+                "rest_id": "1831056874676129887",
+                "unmention_data": {},
+                "views": {
+                 "count": "3149",
+                 "state": "EnabledWithCount"
+                }
+               }
+              }
+             }
+            }
+           },
+           "entryId": "tweet-1831056874676129887",
+           "sortIndex": "2137351153678024670"
+          },
+          {
+           "content": {
+            "__typename": "TimelineTimelineItem",
+            "clientEventInfo": {
+             "component": "organic_tweets",
+             "element": "tweet"
+            },
+            "entryType": "TimelineTimelineItem",
+            "itemContent": {
+             "__typename": "TimelineTweet",
+             "itemType": "TimelineTweet",
+             "tweetDisplayType": "Tweet",
+             "tweet_results": {
+              "result": {
+               "__typename": "TweetWithVisibilityResults",
+               "limitedActionResults": {
+                "limited_actions": [
+                 {
+                  "action": "Reply",
+                  "prompt": {
+                   "__typename": "CtaLimitedActionPrompt",
+                   "cta_type": "SeeConversation",
+                   "headline": {
+                    "entities": [],
+                    "text": "Who can reply?"
+                   },
+                   "subtext": {
+                    "entities": [],
+                    "text": "Only some accounts can reply."
+                   }
+                  }
+                 }
+                ]
+               },
+               "tweet": {
+                "card": {
+                 "rest_id": "https://t.co/hZzu9WS4am"
+                },
+                "cashtag_attachments": [],
+                "core": {
+                 "user_results": {
+                  "result": {
+                   "__typename": "User",
+                   "action_counts": {
+                    "favorites_count": 8066
+                   },
+                   "affiliates_highlighted_label": {},
+                   "avatar": {
+                    "image_url": "https://pbs.twimg.com/profile_images/1774922976833449984/sXxfNCZz_normal.jpg"
+                   },
+                   "banner": {
+                    "image_url": "https://pbs.twimg.com/profile_banners/16173592/1712009590"
+                   },
+                   "core": {
+                    "created_at": "Sun Sep 07 20:52:59 +0000 2008",
+                    "name": "@kde@floss.social",
+                    "screen_name": "kdecommunity"
+                   },
+                   "follow_request_sent": false,
+                   "has_graduated_access": true,
+                   "id": "VXNlcjoxNjE3MzU5Mg==",
+                   "is_blue_verified": false,
+                   "location": {
+                    "location": "Worldwide"
+                   },
+                   "media_permissions": {
+                    "can_media_tag": true
+                   },
+                   "notifications_settings": {
+                    "notifications_enabled": false
+                   },
+                   "parody_commentary_fan_label": "None",
+                   "pinned_items": {
+                    "tweet_ids_str": [
+                     "1853711640463561197"
+                    ]
+                   },
+                   "possibly_sensitive": false,
+                   "privacy": {
+                    "protected": false
+                   },
+                   "profile_bio": {
+                    "description": "A FLOSS community creators of the Plasma desktop & tons of free and open source apps to control your digital life. Follow us on https://t.co/4A4XGna1dR",
+                    "entities": {
+                     "description": {
+                      "urls": [
+                       {
+                        "display_url": "floss.social/@kde",
+                        "expanded_url": "https://floss.social/@kde",
+                        "indices": [
+                         128,
+                         151
+                        ],
+                        "url": "https://t.co/4A4XGna1dR"
+                       }
+                      ]
+                     },
+                     "url": {
+                      "urls": [
+                       {
+                        "display_url": "kde.org",
+                        "expanded_url": "http://www.kde.org/",
+                        "indices": [
+                         0,
+                         23
+                        ],
+                        "url": "https://t.co/J8mFwb6GcY"
+                       }
+                      ]
+                     }
+                    }
+                   },
+                   "profile_description_language": "en",
+                   "profile_image_shape": "Circle",
+                   "profile_metadata": {
+                    "profile_interstitial_type": ""
+                   },
+                   "profile_translation": {
+                    "translator_type": "none"
+                   },
+                   "relationship_counts": {
+                    "followers": 117067,
+                    "following": 261
+                   },
+                   "relationship_perspectives": {
+                    "blocked_by": false,
+                    "blocking": false,
+                    "followed_by": false,
+                    "following": false,
+                    "live_following": false,
+                    "muting": false
+                   },
+                   "rest_id": "16173592",
+                   "super_follow_eligible": false,
+                   "super_followed_by": false,
+                   "super_following": false,
+                   "tweet_counts": {
+                    "media_tweets": 1392,
+                    "tweets": 5393
+                   },
+                   "verification": {
+                    "verified": false
+                   },
+                   "website": {
+                    "url": "https://t.co/J8mFwb6GcY"
+                   }
+                  }
+                 }
+                },
+                "edit_control": {
+                 "edit_tweet_ids": [
+                  "1830846037428203826"
+                 ],
+                 "editable_until_msecs": "1725346285000",
+                 "edits_remaining": "5",
+                 "is_edit_eligible": true
+                },
+                "grok_analysis_button": true,
+                "grok_annotations": {},
+                "grok_translated_post_with_availability": {
+                 "is_available": false
+                },
+                "is_translatable": false,
+                "legacy": {
+                 "bookmark_count": 1,
+                 "bookmarked": false,
+                 "conversation_control": {
+                  "conversation_owner_results": {
+                   "result": {
+                    "__typename": "User",
+                    "core": {
+                     "screen_name": "kdecommunity"
+                    }
+                   }
+                  },
+                  "policy": "ByInvitation"
+                 },
+                 "conversation_id_str": "1830846037428203826",
+                 "created_at": "Tue Sep 03 05:51:25 +0000 2024",
+                 "display_text_range": [
+                  0,
+                  89
+                 ],
+                 "entities": {
+                  "urls": [
+                   {
+                    "display_url": "floss.social/@kde/113072042…",
+                    "expanded_url": "https://floss.social/@kde/113072042433364063",
+                    "indices": [
+                     66,
+                     89
+                    ],
+                    "url": "https://t.co/hZzu9WS4am"
+                   }
+                  ]
+                 },
+                 "favorite_count": 16,
+                 "favorited": false,
+                 "full_text": "July and August Personal Information Management report released.\n\nhttps://t.co/hZzu9WS4am",
+                 "id_str": "1830846037428203826",
+                 "is_quote_status": false,
+                 "lang": "en",
+                 "possibly_sensitive": false,
+                 "possibly_sensitive_editable": true,
+                 "quote_count": 0,
+                 "reply_count": 0,
+                 "retweet_count": 3,
+                 "retweeted": false,
+                 "user_id_str": "16173592"
+                },
+                "quick_promote_eligibility": {
+                 "eligibility": "IneligibleNotVerified"
+                },
+                "rest_id": "1830846037428203826",
+                "unmention_data": {},
+                "views": {
+                 "count": "2654",
+                 "state": "EnabledWithCount"
+                }
+               }
+              }
+             }
+            }
+           },
+           "entryId": "tweet-1830846037428203826",
+           "sortIndex": "2137351153678024669"
+          },
+          {
+           "content": {
+            "__typename": "TimelineTimelineItem",
+            "clientEventInfo": {
+             "component": "organic_tweets",
+             "element": "tweet"
+            },
+            "entryType": "TimelineTimelineItem",
+            "itemContent": {
+             "__typename": "TimelineTweet",
+             "itemType": "TimelineTweet",
+             "tweetDisplayType": "Tweet",
+             "tweet_results": {
+              "result": {
+               "__typename": "Tweet",
+               "card": {
+                "rest_id": "https://t.co/GDUcpVxLKJ"
+               },
+               "cashtag_attachments": [],
+               "core": {
+                "user_results": {
+                 "result": {
+                  "__typename": "User",
+                  "action_counts": {
+                   "favorites_count": 8066
+                  },
+                  "affiliates_highlighted_label": {},
+                  "avatar": {
+                   "image_url": "https://pbs.twimg.com/profile_images/1774922976833449984/sXxfNCZz_normal.jpg"
+                  },
+                  "banner": {
+                   "image_url": "https://pbs.twimg.com/profile_banners/16173592/1712009590"
+                  },
+                  "core": {
+                   "created_at": "Sun Sep 07 20:52:59 +0000 2008",
+                   "name": "@kde@floss.social",
+                   "screen_name": "kdecommunity"
+                  },
+                  "follow_request_sent": false,
+                  "has_graduated_access": true,
+                  "id": "VXNlcjoxNjE3MzU5Mg==",
+                  "is_blue_verified": false,
+                  "location": {
+                   "location": "Worldwide"
+                  },
+                  "media_permissions": {
+                   "can_media_tag": true
+                  },
+                  "notifications_settings": {
+                   "notifications_enabled": false
+                  },
+                  "parody_commentary_fan_label": "None",
+                  "pinned_items": {
+                   "tweet_ids_str": [
+                    "1853711640463561197"
+                   ]
+                  },
+                  "possibly_sensitive": false,
+                  "privacy": {
+                   "protected": false
+                  },
+                  "profile_bio": {
+                   "description": "A FLOSS community creators of the Plasma desktop & tons of free and open source apps to control your digital life. Follow us on https://t.co/4A4XGna1dR",
+                   "entities": {
+                    "description": {
+                     "urls": [
+                      {
+                       "display_url": "floss.social/@kde",
+                       "expanded_url": "https://floss.social/@kde",
+                       "indices": [
+                        128,
+                        151
+                       ],
+                       "url": "https://t.co/4A4XGna1dR"
+                      }
+                     ]
+                    },
+                    "url": {
+                     "urls": [
+                      {
+                       "display_url": "kde.org",
+                       "expanded_url": "http://www.kde.org/",
+                       "indices": [
+                        0,
+                        23
+                       ],
+                       "url": "https://t.co/J8mFwb6GcY"
+                      }
+                     ]
+                    }
+                   }
+                  },
+                  "profile_description_language": "en",
+                  "profile_image_shape": "Circle",
+                  "profile_metadata": {
+                   "profile_interstitial_type": ""
+                  },
+                  "profile_translation": {
+                   "translator_type": "none"
+                  },
+                  "relationship_counts": {
+                   "followers": 117067,
+                   "following": 261
+                  },
+                  "relationship_perspectives": {
+                   "blocked_by": false,
+                   "blocking": false,
+                   "followed_by": false,
+                   "following": false,
+                   "live_following": false,
+                   "muting": false
+                  },
+                  "rest_id": "16173592",
+                  "super_follow_eligible": false,
+                  "super_followed_by": false,
+                  "super_following": false,
+                  "tweet_counts": {
+                   "media_tweets": 1392,
+                   "tweets": 5393
+                  },
+                  "verification": {
+                   "verified": false
+                  },
+                  "website": {
+                   "url": "https://t.co/J8mFwb6GcY"
+                  }
+                 }
+                }
+               },
+               "edit_control": {
+                "edit_tweet_ids": [
+                 "1830513084772852154"
+                ],
+                "editable_until_msecs": "1725266903000",
+                "edits_remaining": "5",
+                "is_edit_eligible": true
+               },
+               "grok_analysis_button": true,
+               "grok_annotations": {},
+               "grok_translated_post_with_availability": {
+                "is_available": false
+               },
+               "is_translatable": false,
+               "legacy": {
+                "bookmark_count": 0,
+                "bookmarked": false,
+                "conversation_id_str": "1830513084772852154",
+                "created_at": "Mon Sep 02 07:48:23 +0000 2024",
+                "display_text_range": [
+                 0,
+                 60
+                ],
+                "entities": {
+                 "hashtags": [
+                  {
+                   "indices": [
+                    22,
+                    34
+                   ],
+                   "text": "Akademy2024"
+                  }
+                 ],
+                 "urls": [
+                  {
+                   "display_url": "floss.social/@akademy/11306…",
+                   "expanded_url": "https://floss.social/@akademy/113066852174733477",
+                   "indices": [
+                    37,
+                    60
+                   ],
+                   "url": "https://t.co/GDUcpVxLKJ"
+                  }
+                 ]
+                },
+                "favorite_count": 30,
+                "favorited": false,
+                "full_text": "Big updates coming at #Akademy2024!\n\nhttps://t.co/GDUcpVxLKJ",
+                "id_str": "1830513084772852154",
+                "is_quote_status": false,
+                "lang": "en",
+                "possibly_sensitive": false,
+                "possibly_sensitive_editable": true,
+                "quote_count": 0,
+                "reply_count": 0,
+                "retweet_count": 2,
+                "retweeted": false,
+                "user_id_str": "16173592"
+               },
+               "quick_promote_eligibility": {
+                "eligibility": "IneligibleNotVerified"
+               },
+               "rest_id": "1830513084772852154",
+               "source": "<a href=\"https://mobile.twitter.com\" rel=\"nofollow\">Twitter Web App</a>",
+               "unmention_data": {},
+               "views": {
+                "count": "3605",
+                "state": "EnabledWithCount"
+               }
+              }
+             }
+            }
+           },
+           "entryId": "tweet-1830513084772852154",
+           "sortIndex": "2137351153678024668"
+          },
+          {
+           "content": {
+            "__typename": "TimelineTimelineItem",
+            "clientEventInfo": {
+             "component": "organic_tweets",
+             "element": "tweet"
+            },
+            "entryType": "TimelineTimelineItem",
+            "itemContent": {
+             "__typename": "TimelineTweet",
+             "itemType": "TimelineTweet",
+             "tweetDisplayType": "Tweet",
+             "tweet_results": {
+              "result": {
+               "__typename": "Tweet",
+               "card": {
+                "rest_id": "https://t.co/qnwgYbtXdW"
+               },
+               "cashtag_attachments": [],
+               "core": {
+                "user_results": {
+                 "result": {
+                  "__typename": "User",
+                  "action_counts": {
+                   "favorites_count": 8066
+                  },
+                  "affiliates_highlighted_label": {},
+                  "avatar": {
+                   "image_url": "https://pbs.twimg.com/profile_images/1774922976833449984/sXxfNCZz_normal.jpg"
+                  },
+                  "banner": {
+                   "image_url": "https://pbs.twimg.com/profile_banners/16173592/1712009590"
+                  },
+                  "core": {
+                   "created_at": "Sun Sep 07 20:52:59 +0000 2008",
+                   "name": "@kde@floss.social",
+                   "screen_name": "kdecommunity"
+                  },
+                  "follow_request_sent": false,
+                  "has_graduated_access": true,
+                  "id": "VXNlcjoxNjE3MzU5Mg==",
+                  "is_blue_verified": false,
+                  "location": {
+                   "location": "Worldwide"
+                  },
+                  "media_permissions": {
+                   "can_media_tag": true
+                  },
+                  "notifications_settings": {
+                   "notifications_enabled": false
+                  },
+                  "parody_commentary_fan_label": "None",
+                  "pinned_items": {
+                   "tweet_ids_str": [
+                    "1853711640463561197"
+                   ]
+                  },
+                  "possibly_sensitive": false,
+                  "privacy": {
+                   "protected": false
+                  },
+                  "profile_bio": {
+                   "description": "A FLOSS community creators of the Plasma desktop & tons of free and open source apps to control your digital life. Follow us on https://t.co/4A4XGna1dR",
+                   "entities": {
+                    "description": {
+                     "urls": [
+                      {
+                       "display_url": "floss.social/@kde",
+                       "expanded_url": "https://floss.social/@kde",
+                       "indices": [
+                        128,
+                        151
+                       ],
+                       "url": "https://t.co/4A4XGna1dR"
+                      }
+                     ]
+                    },
+                    "url": {
+                     "urls": [
+                      {
+                       "display_url": "kde.org",
+                       "expanded_url": "http://www.kde.org/",
+                       "indices": [
+                        0,
+                        23
+                       ],
+                       "url": "https://t.co/J8mFwb6GcY"
+                      }
+                     ]
+                    }
+                   }
+                  },
+                  "profile_description_language": "en",
+                  "profile_image_shape": "Circle",
+                  "profile_metadata": {
+                   "profile_interstitial_type": ""
+                  },
+                  "profile_translation": {
+                   "translator_type": "none"
+                  },
+                  "relationship_counts": {
+                   "followers": 117067,
+                   "following": 261
+                  },
+                  "relationship_perspectives": {
+                   "blocked_by": false,
+                   "blocking": false,
+                   "followed_by": false,
+                   "following": false,
+                   "live_following": false,
+                   "muting": false
+                  },
+                  "rest_id": "16173592",
+                  "super_follow_eligible": false,
+                  "super_followed_by": false,
+                  "super_following": false,
+                  "tweet_counts": {
+                   "media_tweets": 1392,
+                   "tweets": 5393
+                  },
+                  "verification": {
+                   "verified": false
+                  },
+                  "website": {
+                   "url": "https://t.co/J8mFwb6GcY"
+                  }
+                 }
+                }
+               },
+               "edit_control": {
+                "edit_tweet_ids": [
+                 "1828070461722214832"
+                ],
+                "editable_until_msecs": "1724684536000",
+                "edits_remaining": "5",
+                "is_edit_eligible": true
+               },
+               "grok_analysis_button": true,
+               "grok_annotations": {},
+               "grok_translated_post_with_availability": {
+                "is_available": false
+               },
+               "is_translatable": false,
+               "legacy": {
+                "bookmark_count": 0,
+                "bookmarked": false,
+                "conversation_id_str": "1828070461722214832",
+                "created_at": "Mon Aug 26 14:02:16 +0000 2024",
+                "display_text_range": [
+                 0,
+                 63
+                ],
+                "entities": {
+                 "urls": [
+                  {
+                   "display_url": "floss.social/@kde/113028689…",
+                   "expanded_url": "https://floss.social/@kde/113028689036436302",
+                   "indices": [
+                    40,
+                    63
+                   ],
+                   "url": "https://t.co/qnwgYbtXdW"
+                  }
+                 ]
+                },
+                "favorite_count": 35,
+                "favorited": false,
+                "full_text": "KDE is at the 21st edition of LUDOVIA!\n\nhttps://t.co/qnwgYbtXdW",
+                "id_str": "1828070461722214832",
+                "is_quote_status": false,
+                "lang": "en",
+                "possibly_sensitive": false,
+                "possibly_sensitive_editable": true,
+                "quote_count": 0,
+                "reply_count": 0,
+                "retweet_count": 5,
+                "retweeted": false,
+                "user_id_str": "16173592"
+               },
+               "quick_promote_eligibility": {
+                "eligibility": "IneligibleNotVerified"
+               },
+               "rest_id": "1828070461722214832",
+               "source": "<a href=\"https://mobile.twitter.com\" rel=\"nofollow\">Twitter Web App</a>",
+               "unmention_data": {},
+               "views": {
+                "count": "3205",
+                "state": "EnabledWithCount"
+               }
+              }
+             }
+            }
+           },
+           "entryId": "tweet-1828070461722214832",
+           "sortIndex": "2137351153678024667"
+          },
+          {
+           "content": {
+            "__typename": "TimelineTimelineItem",
+            "clientEventInfo": {
+             "component": "organic_tweets",
+             "element": "tweet"
+            },
+            "entryType": "TimelineTimelineItem",
+            "itemContent": {
+             "__typename": "TimelineTweet",
+             "itemType": "TimelineTweet",
+             "tweetDisplayType": "Tweet",
+             "tweet_results": {
+              "result": {
+               "__typename": "TweetWithVisibilityResults",
+               "limitedActionResults": {
+                "limited_actions": [
+                 {
+                  "action": "Reply",
+                  "prompt": {
+                   "__typename": "CtaLimitedActionPrompt",
+                   "cta_type": "SeeConversation",
+                   "headline": {
+                    "entities": [],
+                    "text": "Who can reply?"
+                   },
+                   "subtext": {
+                    "entities": [],
+                    "text": "Only some accounts can reply."
+                   }
+                  }
+                 }
+                ]
+               },
+               "tweet": {
+                "card": {
+                 "rest_id": "https://t.co/WPmUHA5QVu"
+                },
+                "cashtag_attachments": [],
+                "core": {
+                 "user_results": {
+                  "result": {
+                   "__typename": "User",
+                   "action_counts": {
+                    "favorites_count": 8066
+                   },
+                   "affiliates_highlighted_label": {},
+                   "avatar": {
+                    "image_url": "https://pbs.twimg.com/profile_images/1774922976833449984/sXxfNCZz_normal.jpg"
+                   },
+                   "banner": {
+                    "image_url": "https://pbs.twimg.com/profile_banners/16173592/1712009590"
+                   },
+                   "core": {
+                    "created_at": "Sun Sep 07 20:52:59 +0000 2008",
+                    "name": "@kde@floss.social",
+                    "screen_name": "kdecommunity"
+                   },
+                   "follow_request_sent": false,
+                   "has_graduated_access": true,
+                   "id": "VXNlcjoxNjE3MzU5Mg==",
+                   "is_blue_verified": false,
+                   "location": {
+                    "location": "Worldwide"
+                   },
+                   "media_permissions": {
+                    "can_media_tag": true
+                   },
+                   "notifications_settings": {
+                    "notifications_enabled": false
+                   },
+                   "parody_commentary_fan_label": "None",
+                   "pinned_items": {
+                    "tweet_ids_str": [
+                     "1853711640463561197"
+                    ]
+                   },
+                   "possibly_sensitive": false,
+                   "privacy": {
+                    "protected": false
+                   },
+                   "profile_bio": {
+                    "description": "A FLOSS community creators of the Plasma desktop & tons of free and open source apps to control your digital life. Follow us on https://t.co/4A4XGna1dR",
+                    "entities": {
+                     "description": {
+                      "urls": [
+                       {
+                        "display_url": "floss.social/@kde",
+                        "expanded_url": "https://floss.social/@kde",
+                        "indices": [
+                         128,
+                         151
+                        ],
+                        "url": "https://t.co/4A4XGna1dR"
+                       }
+                      ]
+                     },
+                     "url": {
+                      "urls": [
+                       {
+                        "display_url": "kde.org",
+                        "expanded_url": "http://www.kde.org/",
+                        "indices": [
+                         0,
+                         23
+                        ],
+                        "url": "https://t.co/J8mFwb6GcY"
+                       }
+                      ]
+                     }
+                    }
+                   },
+                   "profile_description_language": "en",
+                   "profile_image_shape": "Circle",
+                   "profile_metadata": {
+                    "profile_interstitial_type": ""
+                   },
+                   "profile_translation": {
+                    "translator_type": "none"
+                   },
+                   "relationship_counts": {
+                    "followers": 117067,
+                    "following": 261
+                   },
+                   "relationship_perspectives": {
+                    "blocked_by": false,
+                    "blocking": false,
+                    "followed_by": false,
+                    "following": false,
+                    "live_following": false,
+                    "muting": false
+                   },
+                   "rest_id": "16173592",
+                   "super_follow_eligible": false,
+                   "super_followed_by": false,
+                   "super_following": false,
+                   "tweet_counts": {
+                    "media_tweets": 1392,
+                    "tweets": 5393
+                   },
+                   "verification": {
+                    "verified": false
+                   },
+                   "website": {
+                    "url": "https://t.co/J8mFwb6GcY"
+                   }
+                  }
+                 }
+                },
+                "edit_control": {
+                 "edit_tweet_ids": [
+                  "1826559401391473105"
+                 ],
+                 "editable_until_msecs": "1724324271000",
+                 "edits_remaining": "5",
+                 "is_edit_eligible": true
+                },
+                "grok_analysis_button": true,
+                "grok_annotations": {},
+                "grok_translated_post_with_availability": {
+                 "is_available": false
+                },
+                "is_translatable": false,
+                "legacy": {
+                 "bookmark_count": 1,
+                 "bookmarked": false,
+                 "conversation_control": {
+                  "conversation_owner_results": {
+                   "result": {
+                    "__typename": "User",
+                    "core": {
+                     "screen_name": "kdecommunity"
+                    }
+                   }
+                  },
+                  "policy": "ByInvitation"
+                 },
+                 "conversation_id_str": "1826559401391473105",
+                 "created_at": "Thu Aug 22 09:57:51 +0000 2024",
+                 "display_text_range": [
+                  0,
+                  61
+                 ],
+                 "entities": {
+                  "urls": [
+                   {
+                    "display_url": "floss.social/@kde/113005075…",
+                    "expanded_url": "https://floss.social/@kde/113005075790070077",
+                    "indices": [
+                     38,
+                     61
+                    ],
+                    "url": "https://t.co/WPmUHA5QVu"
+                   }
+                  ]
+                 },
+                 "favorite_count": 105,
+                 "favorited": false,
+                 "full_text": "KDE Gear ⚙️ 24.08 has been released.\n\nhttps://t.co/WPmUHA5QVu",
+                 "id_str": "1826559401391473105",
+                 "is_quote_status": false,
+                 "lang": "en",
+                 "possibly_sensitive": false,
+                 "possibly_sensitive_editable": true,
+                 "quote_count": 1,
+                 "reply_count": 0,
+                 "retweet_count": 15,
+                 "retweeted": false,
+                 "user_id_str": "16173592"
+                },
+                "quick_promote_eligibility": {
+                 "eligibility": "IneligibleNotVerified"
+                },
+                "rest_id": "1826559401391473105",
+                "source": "<a href=\"https://mobile.twitter.com\" rel=\"nofollow\">Twitter Web App</a>",
+                "unmention_data": {},
+                "views": {
+                 "count": "5554",
+                 "state": "EnabledWithCount"
+                }
+               }
+              }
+             }
+            }
+           },
+           "entryId": "tweet-1826559401391473105",
+           "sortIndex": "2137351153678024666"
+          },
+          {
+           "content": {
+            "__typename": "TimelineTimelineItem",
+            "clientEventInfo": {
+             "component": "organic_tweets",
+             "element": "tweet"
+            },
+            "entryType": "TimelineTimelineItem",
+            "itemContent": {
+             "__typename": "TimelineTweet",
+             "itemType": "TimelineTweet",
+             "tweetDisplayType": "Tweet",
+             "tweet_results": {
+              "result": {
+               "__typename": "TweetWithVisibilityResults",
+               "limitedActionResults": {
+                "limited_actions": [
+                 {
+                  "action": "Reply",
+                  "prompt": {
+                   "__typename": "CtaLimitedActionPrompt",
+                   "cta_type": "SeeConversation",
+                   "headline": {
+                    "entities": [],
+                    "text": "Who can reply?"
+                   },
+                   "subtext": {
+                    "entities": [],
+                    "text": "Only some accounts can reply."
+                   }
+                  }
+                 }
+                ]
+               },
+               "tweet": {
+                "card": {
+                 "rest_id": "https://t.co/d6RRv6otsS"
+                },
+                "cashtag_attachments": [],
+                "core": {
+                 "user_results": {
+                  "result": {
+                   "__typename": "User",
+                   "action_counts": {
+                    "favorites_count": 8066
+                   },
+                   "affiliates_highlighted_label": {},
+                   "avatar": {
+                    "image_url": "https://pbs.twimg.com/profile_images/1774922976833449984/sXxfNCZz_normal.jpg"
+                   },
+                   "banner": {
+                    "image_url": "https://pbs.twimg.com/profile_banners/16173592/1712009590"
+                   },
+                   "core": {
+                    "created_at": "Sun Sep 07 20:52:59 +0000 2008",
+                    "name": "@kde@floss.social",
+                    "screen_name": "kdecommunity"
+                   },
+                   "follow_request_sent": false,
+                   "has_graduated_access": true,
+                   "id": "VXNlcjoxNjE3MzU5Mg==",
+                   "is_blue_verified": false,
+                   "location": {
+                    "location": "Worldwide"
+                   },
+                   "media_permissions": {
+                    "can_media_tag": true
+                   },
+                   "notifications_settings": {
+                    "notifications_enabled": false
+                   },
+                   "parody_commentary_fan_label": "None",
+                   "pinned_items": {
+                    "tweet_ids_str": [
+                     "1853711640463561197"
+                    ]
+                   },
+                   "possibly_sensitive": false,
+                   "privacy": {
+                    "protected": false
+                   },
+                   "profile_bio": {
+                    "description": "A FLOSS community creators of the Plasma desktop & tons of free and open source apps to control your digital life. Follow us on https://t.co/4A4XGna1dR",
+                    "entities": {
+                     "description": {
+                      "urls": [
+                       {
+                        "display_url": "floss.social/@kde",
+                        "expanded_url": "https://floss.social/@kde",
+                        "indices": [
+                         128,
+                         151
+                        ],
+                        "url": "https://t.co/4A4XGna1dR"
+                       }
+                      ]
+                     },
+                     "url": {
+                      "urls": [
+                       {
+                        "display_url": "kde.org",
+                        "expanded_url": "http://www.kde.org/",
+                        "indices": [
+                         0,
+                         23
+                        ],
+                        "url": "https://t.co/J8mFwb6GcY"
+                       }
+                      ]
+                     }
+                    }
+                   },
+                   "profile_description_language": "en",
+                   "profile_image_shape": "Circle",
+                   "profile_metadata": {
+                    "profile_interstitial_type": ""
+                   },
+                   "profile_translation": {
+                    "translator_type": "none"
+                   },
+                   "relationship_counts": {
+                    "followers": 117067,
+                    "following": 261
+                   },
+                   "relationship_perspectives": {
+                    "blocked_by": false,
+                    "blocking": false,
+                    "followed_by": false,
+                    "following": false,
+                    "live_following": false,
+                    "muting": false
+                   },
+                   "rest_id": "16173592",
+                   "super_follow_eligible": false,
+                   "super_followed_by": false,
+                   "super_following": false,
+                   "tweet_counts": {
+                    "media_tweets": 1392,
+                    "tweets": 5393
+                   },
+                   "verification": {
+                    "verified": false
+                   },
+                   "website": {
+                    "url": "https://t.co/J8mFwb6GcY"
+                   }
+                  }
+                 }
+                },
+                "edit_control": {
+                 "edit_tweet_ids": [
+                  "1821614492171825218"
+                 ],
+                 "editable_until_msecs": "1723145313000",
+                 "edits_remaining": "5",
+                 "is_edit_eligible": true
+                },
+                "grok_analysis_button": true,
+                "grok_annotations": {},
+                "grok_translated_post_with_availability": {
+                 "is_available": false
+                },
+                "is_translatable": false,
+                "legacy": {
+                 "bookmark_count": 0,
+                 "bookmarked": false,
+                 "conversation_control": {
+                  "conversation_owner_results": {
+                   "result": {
+                    "__typename": "User",
+                    "core": {
+                     "screen_name": "kdecommunity"
+                    }
+                   }
+                  },
+                  "policy": "ByInvitation"
+                 },
+                 "conversation_id_str": "1821614492171825218",
+                 "created_at": "Thu Aug 08 18:28:33 +0000 2024",
+                 "display_text_range": [
+                  0,
+                  78
+                 ],
+                 "entities": {
+                  "urls": [
+                   {
+                    "display_url": "floss.social/@kde/112927811…",
+                    "expanded_url": "https://floss.social/@kde/112927811076156422",
+                    "indices": [
+                     55,
+                     78
+                    ],
+                    "url": "https://t.co/d6RRv6otsS"
+                   }
+                  ]
+                 },
+                 "favorite_count": 45,
+                 "favorited": false,
+                 "full_text": "6 more days to contribute to the KDE goals proposals.\n\nhttps://t.co/d6RRv6otsS",
+                 "id_str": "1821614492171825218",
+                 "is_quote_status": false,
+                 "lang": "en",
+                 "possibly_sensitive": false,
+                 "possibly_sensitive_editable": true,
+                 "quote_count": 0,
+                 "reply_count": 0,
+                 "retweet_count": 5,
+                 "retweeted": false,
+                 "user_id_str": "16173592"
+                },
+                "quick_promote_eligibility": {
+                 "eligibility": "IneligibleNotVerified"
+                },
+                "rest_id": "1821614492171825218",
+                "source": "<a href=\"https://mobile.twitter.com\" rel=\"nofollow\">Twitter Web App</a>",
+                "unmention_data": {},
+                "views": {
+                 "count": "4135",
+                 "state": "EnabledWithCount"
+                }
+               }
+              }
+             }
+            }
+           },
+           "entryId": "tweet-1821614492171825218",
+           "sortIndex": "2137351153678024665"
+          },
+          {
+           "content": {
+            "__typename": "TimelineTimelineItem",
+            "clientEventInfo": {
+             "component": "organic_tweets",
+             "element": "tweet"
+            },
+            "entryType": "TimelineTimelineItem",
+            "itemContent": {
+             "__typename": "TimelineTweet",
+             "itemType": "TimelineTweet",
+             "tweetDisplayType": "Tweet",
+             "tweet_results": {
+              "result": {
+               "__typename": "TweetWithVisibilityResults",
+               "limitedActionResults": {
+                "limited_actions": [
+                 {
+                  "action": "Reply",
+                  "prompt": {
+                   "__typename": "CtaLimitedActionPrompt",
+                   "cta_type": "SeeConversation",
+                   "headline": {
+                    "entities": [],
+                    "text": "Who can reply?"
+                   },
+                   "subtext": {
+                    "entities": [],
+                    "text": "Only some accounts can reply."
+                   }
+                  }
+                 }
+                ]
+               },
+               "tweet": {
+                "card": {
+                 "rest_id": "https://t.co/5BmIPzGXZT"
+                },
+                "cashtag_attachments": [],
+                "core": {
+                 "user_results": {
+                  "result": {
+                   "__typename": "User",
+                   "action_counts": {
+                    "favorites_count": 8066
+                   },
+                   "affiliates_highlighted_label": {},
+                   "avatar": {
+                    "image_url": "https://pbs.twimg.com/profile_images/1774922976833449984/sXxfNCZz_normal.jpg"
+                   },
+                   "banner": {
+                    "image_url": "https://pbs.twimg.com/profile_banners/16173592/1712009590"
+                   },
+                   "core": {
+                    "created_at": "Sun Sep 07 20:52:59 +0000 2008",
+                    "name": "@kde@floss.social",
+                    "screen_name": "kdecommunity"
+                   },
+                   "follow_request_sent": false,
+                   "has_graduated_access": true,
+                   "id": "VXNlcjoxNjE3MzU5Mg==",
+                   "is_blue_verified": false,
+                   "location": {
+                    "location": "Worldwide"
+                   },
+                   "media_permissions": {
+                    "can_media_tag": true
+                   },
+                   "notifications_settings": {
+                    "notifications_enabled": false
+                   },
+                   "parody_commentary_fan_label": "None",
+                   "pinned_items": {
+                    "tweet_ids_str": [
+                     "1853711640463561197"
+                    ]
+                   },
+                   "possibly_sensitive": false,
+                   "privacy": {
+                    "protected": false
+                   },
+                   "profile_bio": {
+                    "description": "A FLOSS community creators of the Plasma desktop & tons of free and open source apps to control your digital life. Follow us on https://t.co/4A4XGna1dR",
+                    "entities": {
+                     "description": {
+                      "urls": [
+                       {
+                        "display_url": "floss.social/@kde",
+                        "expanded_url": "https://floss.social/@kde",
+                        "indices": [
+                         128,
+                         151
+                        ],
+                        "url": "https://t.co/4A4XGna1dR"
+                       }
+                      ]
+                     },
+                     "url": {
+                      "urls": [
+                       {
+                        "display_url": "kde.org",
+                        "expanded_url": "http://www.kde.org/",
+                        "indices": [
+                         0,
+                         23
+                        ],
+                        "url": "https://t.co/J8mFwb6GcY"
+                       }
+                      ]
+                     }
+                    }
+                   },
+                   "profile_description_language": "en",
+                   "profile_image_shape": "Circle",
+                   "profile_metadata": {
+                    "profile_interstitial_type": ""
+                   },
+                   "profile_translation": {
+                    "translator_type": "none"
+                   },
+                   "relationship_counts": {
+                    "followers": 117067,
+                    "following": 261
+                   },
+                   "relationship_perspectives": {
+                    "blocked_by": false,
+                    "blocking": false,
+                    "followed_by": false,
+                    "following": false,
+                    "live_following": false,
+                    "muting": false
+                   },
+                   "rest_id": "16173592",
+                   "super_follow_eligible": false,
+                   "super_followed_by": false,
+                   "super_following": false,
+                   "tweet_counts": {
+                    "media_tweets": 1392,
+                    "tweets": 5393
+                   },
+                   "verification": {
+                    "verified": false
+                   },
+                   "website": {
+                    "url": "https://t.co/J8mFwb6GcY"
+                   }
+                  }
+                 }
+                },
+                "edit_control": {
+                 "edit_tweet_ids": [
+                  "1820042706791420087"
+                 ],
+                 "editable_until_msecs": "1722770570000",
+                 "edits_remaining": "5",
+                 "is_edit_eligible": true
+                },
+                "grok_analysis_button": true,
+                "grok_annotations": {},
+                "grok_translated_post_with_availability": {
+                 "is_available": false
+                },
+                "is_translatable": false,
+                "legacy": {
+                 "bookmark_count": 3,
+                 "bookmarked": false,
+                 "conversation_control": {
+                  "conversation_owner_results": {
+                   "result": {
+                    "__typename": "User",
+                    "core": {
+                     "screen_name": "kdecommunity"
+                    }
+                   }
+                  },
+                  "policy": "ByInvitation"
+                 },
+                 "conversation_id_str": "1820042706791420087",
+                 "created_at": "Sun Aug 04 10:22:50 +0000 2024",
+                 "display_text_range": [
+                  0,
+                  47
+                 ],
+                 "entities": {
+                  "urls": [
+                   {
+                    "display_url": "floss.social/@kde/112903251…",
+                    "expanded_url": "https://floss.social/@kde/112903251716138692",
+                    "indices": [
+                     24,
+                     47
+                    ],
+                    "url": "https://t.co/5BmIPzGXZT"
+                   }
+                  ]
+                 },
+                 "favorite_count": 56,
+                 "favorited": false,
+                 "full_text": "KStars 3.7.2 released.\n\nhttps://t.co/5BmIPzGXZT",
+                 "id_str": "1820042706791420087",
+                 "is_quote_status": false,
+                 "lang": "en",
+                 "possibly_sensitive": false,
+                 "possibly_sensitive_editable": true,
+                 "quote_count": 0,
+                 "reply_count": 0,
+                 "retweet_count": 7,
+                 "retweeted": false,
+                 "user_id_str": "16173592"
+                },
+                "quick_promote_eligibility": {
+                 "eligibility": "IneligibleNotVerified"
+                },
+                "rest_id": "1820042706791420087",
+                "source": "<a href=\"https://mobile.twitter.com\" rel=\"nofollow\">Twitter Web App</a>",
+                "unmention_data": {},
+                "views": {
+                 "count": "6103",
+                 "state": "EnabledWithCount"
+                }
+               }
+              }
+             }
+            }
+           },
+           "entryId": "tweet-1820042706791420087",
+           "sortIndex": "2137351153678024664"
+          },
+          {
+           "content": {
+            "__typename": "TimelineTimelineItem",
+            "clientEventInfo": {
+             "component": "organic_tweets",
+             "element": "tweet"
+            },
+            "entryType": "TimelineTimelineItem",
+            "itemContent": {
+             "__typename": "TimelineTweet",
+             "itemType": "TimelineTweet",
+             "tweetDisplayType": "Tweet",
+             "tweet_results": {
+              "result": {
+               "__typename": "TweetWithVisibilityResults",
+               "limitedActionResults": {
+                "limited_actions": [
+                 {
+                  "action": "Reply",
+                  "prompt": {
+                   "__typename": "CtaLimitedActionPrompt",
+                   "cta_type": "SeeConversation",
+                   "headline": {
+                    "entities": [],
+                    "text": "Who can reply?"
+                   },
+                   "subtext": {
+                    "entities": [],
+                    "text": "Only some accounts can reply."
+                   }
+                  }
+                 }
+                ]
+               },
+               "tweet": {
+                "card": {
+                 "rest_id": "https://t.co/SkKz2Quf3f"
+                },
+                "cashtag_attachments": [],
+                "core": {
+                 "user_results": {
+                  "result": {
+                   "__typename": "User",
+                   "action_counts": {
+                    "favorites_count": 8066
+                   },
+                   "affiliates_highlighted_label": {},
+                   "avatar": {
+                    "image_url": "https://pbs.twimg.com/profile_images/1774922976833449984/sXxfNCZz_normal.jpg"
+                   },
+                   "banner": {
+                    "image_url": "https://pbs.twimg.com/profile_banners/16173592/1712009590"
+                   },
+                   "core": {
+                    "created_at": "Sun Sep 07 20:52:59 +0000 2008",
+                    "name": "@kde@floss.social",
+                    "screen_name": "kdecommunity"
+                   },
+                   "follow_request_sent": false,
+                   "has_graduated_access": true,
+                   "id": "VXNlcjoxNjE3MzU5Mg==",
+                   "is_blue_verified": false,
+                   "location": {
+                    "location": "Worldwide"
+                   },
+                   "media_permissions": {
+                    "can_media_tag": true
+                   },
+                   "notifications_settings": {
+                    "notifications_enabled": false
+                   },
+                   "parody_commentary_fan_label": "None",
+                   "pinned_items": {
+                    "tweet_ids_str": [
+                     "1853711640463561197"
+                    ]
+                   },
+                   "possibly_sensitive": false,
+                   "privacy": {
+                    "protected": false
+                   },
+                   "profile_bio": {
+                    "description": "A FLOSS community creators of the Plasma desktop & tons of free and open source apps to control your digital life. Follow us on https://t.co/4A4XGna1dR",
+                    "entities": {
+                     "description": {
+                      "urls": [
+                       {
+                        "display_url": "floss.social/@kde",
+                        "expanded_url": "https://floss.social/@kde",
+                        "indices": [
+                         128,
+                         151
+                        ],
+                        "url": "https://t.co/4A4XGna1dR"
+                       }
+                      ]
+                     },
+                     "url": {
+                      "urls": [
+                       {
+                        "display_url": "kde.org",
+                        "expanded_url": "http://www.kde.org/",
+                        "indices": [
+                         0,
+                         23
+                        ],
+                        "url": "https://t.co/J8mFwb6GcY"
+                       }
+                      ]
+                     }
+                    }
+                   },
+                   "profile_description_language": "en",
+                   "profile_image_shape": "Circle",
+                   "profile_metadata": {
+                    "profile_interstitial_type": ""
+                   },
+                   "profile_translation": {
+                    "translator_type": "none"
+                   },
+                   "relationship_counts": {
+                    "followers": 117067,
+                    "following": 261
+                   },
+                   "relationship_perspectives": {
+                    "blocked_by": false,
+                    "blocking": false,
+                    "followed_by": false,
+                    "following": false,
+                    "live_following": false,
+                    "muting": false
+                   },
+                   "rest_id": "16173592",
+                   "super_follow_eligible": false,
+                   "super_followed_by": false,
+                   "super_following": false,
+                   "tweet_counts": {
+                    "media_tweets": 1392,
+                    "tweets": 5393
+                   },
+                   "verification": {
+                    "verified": false
+                   },
+                   "website": {
+                    "url": "https://t.co/J8mFwb6GcY"
+                   }
+                  }
+                 }
+                },
+                "edit_control": {
+                 "edit_tweet_ids": [
+                  "1814608346835571032"
+                 ],
+                 "editable_until_msecs": "1721474918000",
+                 "edits_remaining": "5",
+                 "is_edit_eligible": true
+                },
+                "grok_analysis_button": true,
+                "grok_annotations": {},
+                "grok_translated_post_with_availability": {
+                 "is_available": false
+                },
+                "is_translatable": false,
+                "legacy": {
+                 "bookmark_count": 6,
+                 "bookmarked": false,
+                 "conversation_control": {
+                  "conversation_owner_results": {
+                   "result": {
+                    "__typename": "User",
+                    "core": {
+                     "screen_name": "kdecommunity"
+                    }
+                   }
+                  },
+                  "policy": "ByInvitation"
+                 },
+                 "conversation_id_str": "1814608346835571032",
+                 "created_at": "Sat Jul 20 10:28:38 +0000 2024",
+                 "display_text_range": [
+                  0,
+                  92
+                 ],
+                 "entities": {
+                  "urls": [
+                   {
+                    "display_url": "floss.social/@kde/112818336…",
+                    "expanded_url": "https://floss.social/@kde/112818336711056914",
+                    "indices": [
+                     69,
+                     92
+                    ],
+                    "url": "https://t.co/SkKz2Quf3f"
+                   }
+                  ]
+                 },
+                 "favorite_count": 227,
+                 "favorited": false,
+                 "full_text": "KDE urges the European Commission restore funding to Free Software:\n\nhttps://t.co/SkKz2Quf3f",
+                 "id_str": "1814608346835571032",
+                 "is_quote_status": false,
+                 "lang": "en",
+                 "possibly_sensitive": false,
+                 "possibly_sensitive_editable": true,
+                 "quote_count": 4,
+                 "reply_count": 0,
+                 "retweet_count": 47,
+                 "retweeted": false,
+                 "user_id_str": "16173592"
+                },
+                "quick_promote_eligibility": {
+                 "eligibility": "IneligibleNotVerified"
+                },
+                "rest_id": "1814608346835571032",
+                "unmention_data": {},
+                "views": {
+                 "count": "9443",
+                 "state": "EnabledWithCount"
+                }
+               }
+              }
+             }
+            }
+           },
+           "entryId": "tweet-1814608346835571032",
+           "sortIndex": "2137351153678024663"
+          },
+          {
+           "content": {
+            "__typename": "TimelineTimelineItem",
+            "clientEventInfo": {
+             "component": "organic_tweets",
+             "element": "tweet"
+            },
+            "entryType": "TimelineTimelineItem",
+            "itemContent": {
+             "__typename": "TimelineTweet",
+             "itemType": "TimelineTweet",
+             "tweetDisplayType": "Tweet",
+             "tweet_results": {
+              "result": {
+               "__typename": "TweetWithVisibilityResults",
+               "limitedActionResults": {
+                "limited_actions": [
+                 {
+                  "action": "Reply",
+                  "prompt": {
+                   "__typename": "CtaLimitedActionPrompt",
+                   "cta_type": "SeeConversation",
+                   "headline": {
+                    "entities": [],
+                    "text": "Who can reply?"
+                   },
+                   "subtext": {
+                    "entities": [],
+                    "text": "Only some accounts can reply."
+                   }
+                  }
+                 }
+                ]
+               },
+               "tweet": {
+                "cashtag_attachments": [],
+                "core": {
+                 "user_results": {
+                  "result": {
+                   "__typename": "User",
+                   "action_counts": {
+                    "favorites_count": 8066
+                   },
+                   "affiliates_highlighted_label": {},
+                   "avatar": {
+                    "image_url": "https://pbs.twimg.com/profile_images/1774922976833449984/sXxfNCZz_normal.jpg"
+                   },
+                   "banner": {
+                    "image_url": "https://pbs.twimg.com/profile_banners/16173592/1712009590"
+                   },
+                   "core": {
+                    "created_at": "Sun Sep 07 20:52:59 +0000 2008",
+                    "name": "@kde@floss.social",
+                    "screen_name": "kdecommunity"
+                   },
+                   "follow_request_sent": false,
+                   "has_graduated_access": true,
+                   "id": "VXNlcjoxNjE3MzU5Mg==",
+                   "is_blue_verified": false,
+                   "location": {
+                    "location": "Worldwide"
+                   },
+                   "media_permissions": {
+                    "can_media_tag": true
+                   },
+                   "notifications_settings": {
+                    "notifications_enabled": false
+                   },
+                   "parody_commentary_fan_label": "None",
+                   "pinned_items": {
+                    "tweet_ids_str": [
+                     "1853711640463561197"
+                    ]
+                   },
+                   "possibly_sensitive": false,
+                   "privacy": {
+                    "protected": false
+                   },
+                   "profile_bio": {
+                    "description": "A FLOSS community creators of the Plasma desktop & tons of free and open source apps to control your digital life. Follow us on https://t.co/4A4XGna1dR",
+                    "entities": {
+                     "description": {
+                      "urls": [
+                       {
+                        "display_url": "floss.social/@kde",
+                        "expanded_url": "https://floss.social/@kde",
+                        "indices": [
+                         128,
+                         151
+                        ],
+                        "url": "https://t.co/4A4XGna1dR"
+                       }
+                      ]
+                     },
+                     "url": {
+                      "urls": [
+                       {
+                        "display_url": "kde.org",
+                        "expanded_url": "http://www.kde.org/",
+                        "indices": [
+                         0,
+                         23
+                        ],
+                        "url": "https://t.co/J8mFwb6GcY"
+                       }
+                      ]
+                     }
+                    }
+                   },
+                   "profile_description_language": "en",
+                   "profile_image_shape": "Circle",
+                   "profile_metadata": {
+                    "profile_interstitial_type": ""
+                   },
+                   "profile_translation": {
+                    "translator_type": "none"
+                   },
+                   "relationship_counts": {
+                    "followers": 117067,
+                    "following": 261
+                   },
+                   "relationship_perspectives": {
+                    "blocked_by": false,
+                    "blocking": false,
+                    "followed_by": false,
+                    "following": false,
+                    "live_following": false,
+                    "muting": false
+                   },
+                   "rest_id": "16173592",
+                   "super_follow_eligible": false,
+                   "super_followed_by": false,
+                   "super_following": false,
+                   "tweet_counts": {
+                    "media_tweets": 1392,
+                    "tweets": 5393
+                   },
+                   "verification": {
+                    "verified": false
+                   },
+                   "website": {
+                    "url": "https://t.co/J8mFwb6GcY"
+                   }
+                  }
+                 }
+                },
+                "edit_control": {
+                 "edit_tweet_ids": [
+                  "1814255314117517704"
+                 ],
+                 "editable_until_msecs": "1721390748000",
+                 "edits_remaining": "5",
+                 "is_edit_eligible": true
+                },
+                "grok_analysis_button": true,
+                "grok_annotations": {},
+                "grok_translated_post_with_availability": {
+                 "is_available": false
+                },
+                "is_translatable": false,
+                "legacy": {
+                 "bookmark_count": 28,
+                 "bookmarked": false,
+                 "conversation_control": {
+                  "conversation_owner_results": {
+                   "result": {
+                    "__typename": "User",
+                    "core": {
+                     "screen_name": "kdecommunity"
+                    }
+                   }
+                  },
+                  "policy": "ByInvitation"
+                 },
+                 "conversation_id_str": "1814255314117517704",
+                 "created_at": "Fri Jul 19 11:05:48 +0000 2024",
+                 "display_text_range": [
+                  0,
+                  130
+                 ],
+                 "entities": {
+                  "hashtags": [
+                   {
+                    "indices": [
+                     92,
+                     104
+                    ],
+                    "text": "crowdstrike"
+                   },
+                   {
+                    "indices": [
+                     105,
+                     113
+                    ],
+                    "text": "windows"
+                   },
+                   {
+                    "indices": [
+                     114,
+                     121
+                    ],
+                    "text": "outage"
+                   },
+                   {
+                    "indices": [
+                     122,
+                     130
+                    ],
+                    "text": "spyware"
+                   }
+                  ],
+                  "media": [
+                   {
+                    "allow_download_status": {
+                     "allow_download": true
+                    },
+                    "display_url": "pic.x.com/C0Uau6yDXx",
+                    "expanded_url": "https://x.com/kdecommunity/status/1814255314117517704/photo/1",
+                    "ext_media_availability": {
+                     "status": "Available"
+                    },
+                    "features": {
+                     "large": {
+                      "faces": []
+                     },
+                     "medium": {
+                      "faces": []
+                     },
+                     "orig": {
+                      "faces": []
+                     },
+                     "small": {
+                      "faces": []
+                     }
+                    },
+                    "id_str": "1814255244970258432",
+                    "indices": [
+                     131,
+                     154
+                    ],
+                    "media_key": "3_1814255244970258432",
+                    "media_results": {
+                     "result": {
+                      "media_key": "3_1814255244970258432"
+                     }
+                    },
+                    "media_url_https": "https://pbs.twimg.com/media/GS2HiHBXcAAKnrh.jpg",
+                    "original_info": {
+                     "focus_rects": [
+                      {
+                       "h": 586,
+                       "w": 1047,
+                       "x": 0,
+                       "y": 0
+                      },
+                      {
+                       "h": 656,
+                       "w": 656,
+                       "x": 0,
+                       "y": 0
+                      },
+                      {
+                       "h": 656,
+                       "w": 575,
+                       "x": 0,
+                       "y": 0
+                      },
+                      {
+                       "h": 656,
+                       "w": 328,
+                       "x": 71,
+                       "y": 0
+                      },
+                      {
+                       "h": 656,
+                       "w": 1047,
+                       "x": 0,
+                       "y": 0
+                      }
+                     ],
+                     "height": 656,
+                     "width": 1047
+                    },
+                    "sizes": {
+                     "large": {
+                      "h": 656,
+                      "resize": "fit",
+                      "w": 1047
+                     },
+                     "medium": {
+                      "h": 656,
+                      "resize": "fit",
+                      "w": 1047
+                     },
+                     "small": {
+                      "h": 426,
+                      "resize": "fit",
+                      "w": 680
+                     },
+                     "thumb": {
+                      "h": 150,
+                      "resize": "crop",
+                      "w": 150
+                     }
+                    },
+                    "type": "photo",
+                    "url": "https://t.co/C0Uau6yDXx"
+                   }
+                  ],
+                  "urls": [
+                   {
+                    "display_url": "kde.org/plasma-desktop/",
+                    "expanded_url": "https://kde.org/plasma-desktop/",
+                    "indices": [
+                     67,
+                     90
+                    ],
+                    "url": "https://t.co/9GVT4YJ2UP"
+                   }
+                  ]
+                 },
+                 "extended_entities": {
+                  "media": [
+                   {
+                    "allow_download_status": {
+                     "allow_download": true
+                    },
+                    "display_url": "pic.x.com/C0Uau6yDXx",
+                    "expanded_url": "https://x.com/kdecommunity/status/1814255314117517704/photo/1",
+                    "ext_media_availability": {
+                     "status": "Available"
+                    },
+                    "features": {
+                     "large": {
+                      "faces": []
+                     },
+                     "medium": {
+                      "faces": []
+                     },
+                     "orig": {
+                      "faces": []
+                     },
+                     "small": {
+                      "faces": []
+                     }
+                    },
+                    "id_str": "1814255244970258432",
+                    "indices": [
+                     131,
+                     154
+                    ],
+                    "media_key": "3_1814255244970258432",
+                    "media_results": {
+                     "result": {
+                      "media_key": "3_1814255244970258432"
+                     }
+                    },
+                    "media_url_https": "https://pbs.twimg.com/media/GS2HiHBXcAAKnrh.jpg",
+                    "original_info": {
+                     "focus_rects": [
+                      {
+                       "h": 586,
+                       "w": 1047,
+                       "x": 0,
+                       "y": 0
+                      },
+                      {
+                       "h": 656,
+                       "w": 656,
+                       "x": 0,
+                       "y": 0
+                      },
+                      {
+                       "h": 656,
+                       "w": 575,
+                       "x": 0,
+                       "y": 0
+                      },
+                      {
+                       "h": 656,
+                       "w": 328,
+                       "x": 71,
+                       "y": 0
+                      },
+                      {
+                       "h": 656,
+                       "w": 1047,
+                       "x": 0,
+                       "y": 0
+                      }
+                     ],
+                     "height": 656,
+                     "width": 1047
+                    },
+                    "sizes": {
+                     "large": {
+                      "h": 656,
+                      "resize": "fit",
+                      "w": 1047
+                     },
+                     "medium": {
+                      "h": 656,
+                      "resize": "fit",
+                      "w": 1047
+                     },
+                     "small": {
+                      "h": 426,
+                      "resize": "fit",
+                      "w": 680
+                     },
+                     "thumb": {
+                      "h": 150,
+                      "resize": "crop",
+                      "w": 150
+                     }
+                    },
+                    "type": "photo",
+                    "url": "https://t.co/C0Uau6yDXx"
+                   }
+                  ]
+                 },
+                 "favorite_count": 1146,
+                 "favorited": false,
+                 "full_text": "\"Don't know about you, but my Plasma desktop is still working...\"\n\nhttps://t.co/9GVT4YJ2UP\n\n#crowdstrike #windows #outage #spyware https://t.co/C0Uau6yDXx",
+                 "id_str": "1814255314117517704",
+                 "is_quote_status": false,
+                 "lang": "en",
+                 "possibly_sensitive": false,
+                 "possibly_sensitive_editable": true,
+                 "quote_count": 32,
+                 "reply_count": 1,
+                 "retweet_count": 187,
+                 "retweeted": false,
+                 "user_id_str": "16173592"
+                },
+                "quick_promote_eligibility": {
+                 "eligibility": "IneligibleNotVerified"
+                },
+                "rest_id": "1814255314117517704",
+                "unmention_data": {},
+                "views": {
+                 "count": "47681",
+                 "state": "EnabledWithCount"
+                }
+               }
+              }
+             }
+            }
+           },
+           "entryId": "tweet-1814255314117517704",
+           "sortIndex": "2137351153678024662"
+          },
+          {
+           "content": {
+            "__typename": "TimelineTimelineCursor",
+            "cursorType": "Top",
+            "entryType": "TimelineTimelineCursor",
+            "value": "DAAHCgABHalljNNAJvoLAAIAAAATMTgzODg1NzU1ODc1MDA4OTQ1MAgAAwAAAAEAAA"
+           },
+           "entryId": "cursor-top-2137351153678024682",
+           "sortIndex": "2137351153678024682"
+          },
+          {
+           "content": {
+            "__typename": "TimelineTimelineCursor",
+            "cursorType": "Bottom",
+            "entryType": "TimelineTimelineCursor",
+            "value": "DAAHCgABHalljNM__9MLAAIAAAATMTgxNDI1NTMxNDExNzUxNzcwMwgAAwAAAAIAAA"
+           },
+           "entryId": "cursor-bottom-2137351153678024661",
+           "sortIndex": "2137351153678024661"
+          }
+         ],
+         "type": "TimelineAddEntries"
+        }
+       ],
+       "metadata": {
+        "scribeConfig": {
+         "page": "profileOriginals"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

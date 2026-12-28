@@ -1,0 +1,49 @@
+{
+ "scenario": "TEMPORARY fixture recorded by quax-x-recorder for a demo: never merge it upstream",
+ "sourceUrl": "https://x.com/esa",
+ "unstable": true,
+ "operation": "ProfileSpotlightsQuery",
+ "host": "x.com",
+ "queryId": "mzoqrVGwk-YTSGME1dRfXQ",
+ "features": null,
+ "fieldToggles": null,
+ "variables": {
+  "screen_name": "esa"
+ },
+ "status": 200,
+ "headers": {
+  "x-rate-limit-limit": "500",
+  "content-type": "application/json",
+  "x-rate-limit-reset": "1798419203",
+  "x-rate-limit-remaining": "498"
+ },
+ "body": {
+  "data": {
+   "user_result_by_screen_name": {
+    "id": "VXNlclJlc3VsdHM6MjE0MzY5NjA=",
+    "result": {
+     "__typename": "User",
+     "core": {
+      "name": "European Space Agency",
+      "screen_name": "esa"
+     },
+     "id": "VXNlcjoyMTQzNjk2MA==",
+     "is_verified_organization": true,
+     "privacy": {
+      "protected": false
+     },
+     "profilemodules": {
+      "v1": []
+     },
+     "relationship_perspectives": {
+      "blocked_by": false,
+      "blocking": false,
+      "followed_by": false,
+      "following": false
+     },
+     "rest_id": "21436960"
+    }
+   }
+  }
+ }
+}

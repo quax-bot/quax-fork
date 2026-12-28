@@ -1,0 +1,177 @@
+{
+ "scenario": "TEMPORARY fixture recorded by quax-x-recorder for a demo: never merge it upstream",
+ "sourceUrl": "https://x.com/NASA",
+ "unstable": true,
+ "operation": "UserByScreenName",
+ "host": "x.com",
+ "queryId": "AMIBMjtxEEATh4z8V9GtRg",
+ "features": {
+  "hidden_profile_subscriptions_enabled": true,
+  "profile_label_improvements_pcf_label_in_post_enabled": true,
+  "responsive_web_profile_redirect_enabled": true,
+  "rweb_tipjar_consumption_enabled": false,
+  "verified_phone_label_enabled": false,
+  "subscriptions_verification_info_is_identity_verified_enabled": true,
+  "subscriptions_verification_info_verified_since_enabled": true,
+  "highlights_tweets_tab_ui_enabled": true,
+  "responsive_web_twitter_article_notes_tab_enabled": true,
+  "subscriptions_feature_can_gift_premium": false,
+  "creator_subscriptions_tweet_preview_api_enabled": true,
+  "responsive_web_graphql_timeline_navigation_enabled": true
+ },
+ "fieldToggles": {
+  "withPayments": false,
+  "withAuxiliaryUserLabels": true
+ },
+ "variables": {
+  "screen_name": "nasa",
+  "withGrokTranslatedBio": true
+ },
+ "status": 200,
+ "headers": {
+  "x-rate-limit-limit": "150",
+  "content-type": "application/json",
+  "x-rate-limit-reset": "1798419203",
+  "x-rate-limit-remaining": "149"
+ },
+ "body": {
+  "data": {
+   "user": {
+    "result": {
+     "__typename": "User",
+     "action_counts": {
+      "favorites_count": 17159
+     },
+     "affiliates_highlighted_label": {},
+     "avatar": {
+      "image_url": "https://pbs.twimg.com/profile_images/1321163587679784960/0ZxKlEKB_normal.jpg"
+     },
+     "banner": {
+      "image_url": "https://pbs.twimg.com/profile_banners/11348282/1796679836"
+     },
+     "business_account": {
+      "affiliates_count": 85
+     },
+     "core": {
+      "created_at": "Wed Dec 19 20:20:32 +0000 2007",
+      "name": "NASA",
+      "screen_name": "NASA"
+     },
+     "creator_subscriptions_count": 0,
+     "follow_request_sent": false,
+     "grok_translated_bio_with_availability": {
+      "is_available": false
+     },
+     "has_graduated_access": true,
+     "has_hidden_subscriptions_on_profile": false,
+     "highlights_info": {
+      "can_highlight_tweets": true,
+      "highlighted_tweets": "301"
+     },
+     "id": "VXNlcjoxMTM0ODI4Mg==",
+     "is_blue_verified": true,
+     "is_profile_translatable": false,
+     "legacy_extended_profile": {
+      "birthdate": {
+       "day": 1,
+       "month": 10,
+       "visibility": "Public",
+       "year": 1958,
+       "year_visibility": "Public"
+      }
+     },
+     "location": {
+      "location": "Pale Blue Dot"
+     },
+     "media_permissions": {
+      "can_media_tag": true
+     },
+     "notifications_settings": {
+      "notifications_enabled": false
+     },
+     "parody_commentary_fan_label": "None",
+     "pinned_items": {},
+     "possibly_sensitive": false,
+     "privacy": {
+      "protected": false
+     },
+     "profile_bio": {
+      "description": "Making the seemingly impossible, possible. ✨",
+      "entities": {
+       "description": {},
+       "url": {
+        "urls": [
+         {
+          "display_url": "nasa.gov",
+          "expanded_url": "http://www.nasa.gov/",
+          "indices": [
+           0,
+           23
+          ],
+          "url": "https://t.co/9NkQJKAnuU"
+         }
+        ]
+       }
+      }
+     },
+     "profile_description_language": "en",
+     "profile_image_shape": "Square",
+     "profile_metadata": {
+      "profile_interstitial_type": ""
+     },
+     "profile_sort_enabled": true,
+     "profile_translation": {
+      "translator_type": "regular"
+     },
+     "relationship_counts": {
+      "followers": 92018571,
+      "following": 115
+     },
+     "relationship_perspectives": {
+      "blocked_by": false,
+      "blocking": false,
+      "followed_by": false,
+      "following": false,
+      "live_following": false,
+      "muting": false
+     },
+     "rest_id": "11348282",
+     "super_follow_eligible": false,
+     "super_followed_by": false,
+     "super_following": false,
+     "tweet_counts": {
+      "media_tweets": 28317,
+      "tweets": 74706
+     },
+     "user_seed_tweet_count": 0,
+     "verification": {
+      "verified": false,
+      "verified_type": "Government"
+     },
+     "verification_info": {
+      "is_identity_verified": false,
+      "reason": {
+       "description": {
+        "entities": [
+         {
+          "from_index": 91,
+          "ref": {
+           "url": "https://help.twitter.com/en/rules-and-policies/profile-labels",
+           "url_type": "ExternalUrl"
+          },
+          "to_index": 101
+         }
+        ],
+        "text": "This account is verified because it is a government or multilateral organization account.  Learn more"
+       },
+       "verified_since_msec": "1249674830941"
+      }
+     },
+     "website": {
+      "url": "https://t.co/9NkQJKAnuU"
+     }
+    }
+   }
+  }
+ }
+}

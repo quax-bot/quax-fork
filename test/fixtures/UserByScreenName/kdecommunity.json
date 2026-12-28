@@ -1,0 +1,166 @@
+{
+ "scenario": "TEMPORARY fixture recorded by quax-x-recorder for a demo: never merge it upstream",
+ "sourceUrl": "https://x.com/kdecommunity",
+ "unstable": true,
+ "operation": "UserByScreenName",
+ "host": "x.com",
+ "queryId": "AMIBMjtxEEATh4z8V9GtRg",
+ "features": {
+  "hidden_profile_subscriptions_enabled": true,
+  "profile_label_improvements_pcf_label_in_post_enabled": true,
+  "responsive_web_profile_redirect_enabled": true,
+  "rweb_tipjar_consumption_enabled": false,
+  "verified_phone_label_enabled": false,
+  "subscriptions_verification_info_is_identity_verified_enabled": true,
+  "subscriptions_verification_info_verified_since_enabled": true,
+  "highlights_tweets_tab_ui_enabled": true,
+  "responsive_web_twitter_article_notes_tab_enabled": true,
+  "subscriptions_feature_can_gift_premium": false,
+  "creator_subscriptions_tweet_preview_api_enabled": true,
+  "responsive_web_graphql_timeline_navigation_enabled": true
+ },
+ "fieldToggles": {
+  "withPayments": false,
+  "withAuxiliaryUserLabels": true
+ },
+ "variables": {
+  "screen_name": "kdecommunity",
+  "withGrokTranslatedBio": true
+ },
+ "status": 200,
+ "headers": {
+  "x-rate-limit-limit": "150",
+  "content-type": "application/json",
+  "x-rate-limit-reset": "1798419203",
+  "x-rate-limit-remaining": "146"
+ },
+ "body": {
+  "data": {
+   "user": {
+    "result": {
+     "__typename": "User",
+     "action_counts": {
+      "favorites_count": 8066
+     },
+     "affiliates_highlighted_label": {},
+     "avatar": {
+      "image_url": "https://pbs.twimg.com/profile_images/1774922976833449984/sXxfNCZz_normal.jpg"
+     },
+     "banner": {
+      "image_url": "https://pbs.twimg.com/profile_banners/16173592/1712009590"
+     },
+     "business_account": {},
+     "core": {
+      "created_at": "Sun Sep 07 20:52:59 +0000 2008",
+      "name": "@kde@floss.social",
+      "screen_name": "kdecommunity"
+     },
+     "creator_subscriptions_count": 0,
+     "follow_request_sent": false,
+     "grok_translated_bio_with_availability": {
+      "is_available": false
+     },
+     "has_graduated_access": true,
+     "has_hidden_subscriptions_on_profile": false,
+     "highlights_info": {
+      "can_highlight_tweets": false,
+      "highlighted_tweets": "0"
+     },
+     "id": "VXNlcjoxNjE3MzU5Mg==",
+     "is_blue_verified": false,
+     "is_profile_translatable": false,
+     "legacy_extended_profile": {},
+     "location": {
+      "location": "Worldwide"
+     },
+     "media_permissions": {
+      "can_media_tag": true
+     },
+     "notifications_settings": {
+      "notifications_enabled": false
+     },
+     "parody_commentary_fan_label": "None",
+     "pinned_items": {
+      "tweet_ids_str": [
+       "1853711640463561197"
+      ]
+     },
+     "possibly_sensitive": false,
+     "privacy": {
+      "protected": false
+     },
+     "profile_bio": {
+      "description": "A FLOSS community creators of the Plasma desktop & tons of free and open source apps to control your digital life. Follow us on https://t.co/4A4XGna1dR",
+      "entities": {
+       "description": {
+        "urls": [
+         {
+          "display_url": "floss.social/@kde",
+          "expanded_url": "https://floss.social/@kde",
+          "indices": [
+           128,
+           151
+          ],
+          "url": "https://t.co/4A4XGna1dR"
+         }
+        ]
+       },
+       "url": {
+        "urls": [
+         {
+          "display_url": "kde.org",
+          "expanded_url": "http://www.kde.org/",
+          "indices": [
+           0,
+           23
+          ],
+          "url": "https://t.co/J8mFwb6GcY"
+         }
+        ]
+       }
+      }
+     },
+     "profile_description_language": "en",
+     "profile_image_shape": "Circle",
+     "profile_metadata": {
+      "profile_interstitial_type": ""
+     },
+     "profile_sort_enabled": true,
+     "profile_translation": {
+      "translator_type": "none"
+     },
+     "relationship_counts": {
+      "followers": 117067,
+      "following": 261
+     },
+     "relationship_perspectives": {
+      "blocked_by": false,
+      "blocking": false,
+      "followed_by": false,
+      "following": false,
+      "live_following": false,
+      "muting": false
+     },
+     "rest_id": "16173592",
+     "super_follow_eligible": false,
+     "super_followed_by": false,
+     "super_following": false,
+     "tweet_counts": {
+      "media_tweets": 1392,
+      "tweets": 5393
+     },
+     "user_seed_tweet_count": 0,
+     "verification": {
+      "verified": false
+     },
+     "verification_info": {
+      "is_identity_verified": false
+     },
+     "website": {
+      "url": "https://t.co/J8mFwb6GcY"
+     }
+    }
+   }
+  }
+ }
+}

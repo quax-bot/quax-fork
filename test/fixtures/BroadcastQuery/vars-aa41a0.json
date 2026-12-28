@@ -1,0 +1,771 @@
+{
+ "scenario": "TEMPORARY fixture recorded by quax-x-recorder for a demo: never merge it upstream",
+ "sourceUrl": "https://x.com/mozilla",
+ "unstable": true,
+ "operation": "BroadcastQuery",
+ "host": "x.com",
+ "queryId": "fvg7sWa5OCFUjGDxzybTyw",
+ "features": {
+  "creator_subscriptions_tweet_preview_api_enabled": true,
+  "premium_content_api_read_enabled": false,
+  "communities_web_enable_tweet_community_results_fetch": true,
+  "c9s_tweet_anatomy_moderator_badge_enabled": true,
+  "responsive_web_grok_analyze_button_fetch_trends_enabled": false,
+  "responsive_web_grok_analyze_post_followups_enabled": true,
+  "rweb_cashtags_composer_attachment_enabled": true,
+  "responsive_web_jetfuel_frame": true,
+  "rweb_sports_post_context_enabled": false,
+  "x_elections_post_context_enabled": true,
+  "responsive_web_grok_share_attachment_enabled": true,
+  "responsive_web_grok_annotations_enabled": true,
+  "articles_preview_enabled": true,
+  "profile_label_improvements_pcf_label_in_post_enabled": true,
+  "responsive_web_profile_redirect_enabled": true,
+  "rweb_tipjar_consumption_enabled": false,
+  "verified_phone_label_enabled": false,
+  "responsive_web_edit_tweet_api_enabled": true,
+  "rweb_conversational_replies_downvote_enabled": false,
+  "graphql_is_translatable_rweb_tweet_is_translatable_enabled": true,
+  "view_counts_everywhere_api_enabled": true,
+  "longform_notetweets_consumption_enabled": true,
+  "responsive_web_twitter_article_tweet_consumption_enabled": true,
+  "content_disclosure_indicator_enabled": true,
+  "content_disclosure_ai_generated_indicator_enabled": true,
+  "responsive_web_grok_show_grok_translated_post": true,
+  "responsive_web_grok_analysis_button_from_backend": true,
+  "post_ctas_fetch_enabled": true,
+  "rweb_cashtags_enabled": true,
+  "freedom_of_speech_not_reach_fetch_enabled": true,
+  "standardized_nudges_misinfo": true,
+  "tweet_with_visibility_results_prefer_gql_limited_actions_policy_enabled": true,
+  "longform_notetweets_rich_text_read_enabled": true,
+  "longform_notetweets_inline_media_enabled": false,
+  "responsive_web_nested_quote_preview_enabled": true,
+  "responsive_web_grok_image_annotation_enabled": true,
+  "responsive_web_grok_imagine_annotation_enabled": true,
+  "responsive_web_made_on_x_label_enabled": false,
+  "responsive_web_grok_community_note_auto_translation_is_enabled": true,
+  "responsive_web_graphql_timeline_navigation_enabled": true
+ },
+ "fieldToggles": null,
+ "variables": {
+  "id": "1nGeLMNZPBvKX"
+ },
+ "status": 200,
+ "headers": {
+  "content-type": "application/json"
+ },
+ "body": {
+  "data": {
+   "broadcast": {
+    "available_for_replay": true,
+    "broadcast_id": "1nGeLMNZPBvKX",
+    "camera_rotation": 0,
+    "chat_option": 2,
+    "end_time": 1793273437518,
+    "height": 720,
+    "id": "QnJvYWRjYXN0OjFuR2VMTU5aUEJ2S1g=",
+    "image_url": "https://prod-fastly-p.video.pscp.tv/Transcoding/v1/replay_thumbnail/us-east-1/periscope-replay-direct-prod-us-east-1-public/eyJkIjowfQ/T7B-jTyy_kuPL2WJDPgFZgwBIMXGS5-7lpWWwTgME0B_GE487EjkR8teWDzF6sa9BEsCv_m5sfDPNF3nkKBk3A/chunk_1793273432212567300_934_a.jpg?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCIsInZlcnNpb24iOiIyIn0.eyJBbGxvd2VkUHJvdG9jb2xzIjpbInRodW1iIl0sIkJyb2FkY2FzdElkIjoiMW5HZUxNTlpQQnZLWCIsIkdyYW50VHlwZSI6InJlYWQiLCJHcmFudGVkQXQiOjE3OTg0MTg5NDcsIkdyYW50ZWRUbyI6InR3LTIxMzQzMzkyMDkxMjUxMzQzMzYiLCJTdHJlYW1OYW1lIjoiVDdCLWpUeXlfa3VQTDJXSkRQZ0ZaZ3dCSU1YR1M1LTdscFdXd1RnTUUwQl9HRTQ4N0Vqa1I4dGVXRHpGNnNhOUJFc0N2X201c2ZEUE5GM25rS0JrM0EiLCJleHAiOjE3OTg1OTE3NDd9.IWa-4RCicuC98vxtMvTSaX-i6K3HAcTYlDDphdZ8mBM&service=proxsee&digest=zZ-LXE53Y0QFrXkTwGHTng0rHai2tFeVfJuaGrFSB7c",
+    "image_url_medium": "https://prod-fastly-p.video.pscp.tv/Transcoding/v1/replay_thumbnail/us-east-1/periscope-replay-direct-prod-us-east-1-public/eyJkIjozNjB9/T7B-jTyy_kuPL2WJDPgFZgwBIMXGS5-7lpWWwTgME0B_GE487EjkR8teWDzF6sa9BEsCv_m5sfDPNF3nkKBk3A/chunk_1793273432212567300_934_a.jpg?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCIsInZlcnNpb24iOiIyIn0.eyJBbGxvd2VkUHJvdG9jb2xzIjpbInRodW1iIl0sIkJyb2FkY2FzdElkIjoiMW5HZUxNTlpQQnZLWCIsIkdyYW50VHlwZSI6InJlYWQiLCJHcmFudGVkQXQiOjE3OTg0MTg5NDcsIkdyYW50ZWRUbyI6InR3LTIxMzQzMzkyMDkxMjUxMzQzMzYiLCJTdHJlYW1OYW1lIjoiVDdCLWpUeXlfa3VQTDJXSkRQZ0ZaZ3dCSU1YR1M1LTdscFdXd1RnTUUwQl9HRTQ4N0Vqa1I4dGVXRHpGNnNhOUJFc0N2X201c2ZEUE5GM25rS0JrM0EiLCJleHAiOjE3OTg1OTE3NDd9.IWa-4RCicuC98vxtMvTSaX-i6K3HAcTYlDDphdZ8mBM&service=proxsee&digest=zZ-LXE53Y0QFrXkTwGHTng0rHai2tFeVfJuaGrFSB7c",
+    "image_url_small": "https://prod-fastly-p.video.pscp.tv/Transcoding/v1/replay_thumbnail/us-east-1/periscope-replay-direct-prod-us-east-1-public/eyJkIjoxMjh9/T7B-jTyy_kuPL2WJDPgFZgwBIMXGS5-7lpWWwTgME0B_GE487EjkR8teWDzF6sa9BEsCv_m5sfDPNF3nkKBk3A/chunk_1793273432212567300_934_a.jpg?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCIsInZlcnNpb24iOiIyIn0.eyJBbGxvd2VkUHJvdG9jb2xzIjpbInRodW1iIl0sIkJyb2FkY2FzdElkIjoiMW5HZUxNTlpQQnZLWCIsIkdyYW50VHlwZSI6InJlYWQiLCJHcmFudGVkQXQiOjE3OTg0MTg5NDcsIkdyYW50ZWRUbyI6InR3LTIxMzQzMzkyMDkxMjUxMzQzMzYiLCJTdHJlYW1OYW1lIjoiVDdCLWpUeXlfa3VQTDJXSkRQZ0ZaZ3dCSU1YR1M1LTdscFdXd1RnTUUwQl9HRTQ4N0Vqa1I4dGVXRHpGNnNhOUJFc0N2X201c2ZEUE5GM25rS0JrM0EiLCJleHAiOjE3OTg1OTE3NDd9.IWa-4RCicuC98vxtMvTSaX-i6K3HAcTYlDDphdZ8mBM&service=proxsee&digest=zZ-LXE53Y0QFrXkTwGHTng0rHai2tFeVfJuaGrFSB7c",
+    "is_high_latency": true,
+    "media_key": "28_2115760396716134400",
+    "ping_time": 1793273428099,
+    "private_chat": false,
+    "source": "Producer",
+    "start_time": 1793271562993,
+    "state": "Ended",
+    "status": "ONR IRL: We're Live at MozFest! Mozilla.ai Developers Chat Otari and OSAI!",
+    "total_watched": 868,
+    "total_watching": 97,
+    "tweet_results": {
+     "result": {
+      "__typename": "TweetWithVisibilityResults",
+      "limitedActionResults": {
+       "limited_actions": [
+        {
+         "action": "QuoteTweet"
+        },
+        {
+         "action": "CopyLink"
+        },
+        {
+         "action": "Like"
+        },
+        {
+         "action": "VoteOnPoll"
+        },
+        {
+         "action": "AddToMoment"
+        },
+        {
+         "action": "PinToProfile"
+        },
+        {
+         "action": "ShareTweetVia"
+        },
+        {
+         "action": "React"
+        },
+        {
+         "action": "Embed"
+        },
+        {
+         "action": "Retweet"
+        },
+        {
+         "action": "SendViaDm"
+        },
+        {
+         "action": "AddToBookmarks"
+        },
+        {
+         "action": "HideCommunityTweet"
+        },
+        {
+         "action": "Reply"
+        },
+        {
+         "action": "ViewTweetActivity"
+        }
+       ]
+      },
+      "tweet": {
+       "card": {
+        "legacy": {
+         "binding_values": [
+          {
+           "key": "photo_image_full_size_large",
+           "value": {
+            "image_value": {
+             "height": 419,
+             "url": "https://pbs.twimg.com/card_img/2136022069460537344/Cj991ubm?format=png&name=800x419",
+             "width": 800
+            },
+            "type": "IMAGE"
+           }
+          },
+          {
+           "key": "thumbnail_image",
+           "value": {
+            "image_value": {
+             "height": 147,
+             "url": "https://pbs.twimg.com/card_img/2136022069460537344/Cj991ubm?format=png&name=280x150",
+             "width": 280
+            },
+            "type": "IMAGE"
+           }
+          },
+          {
+           "key": "description",
+           "value": {
+            "string_value": "Mozilla AI is building AI that is trustworthy, transparent, and controllable. Explore Octonous to automate workflows, Otari to centralize LLM operations, and open-source libraries like any-llm,...",
+            "type": "STRING"
+           }
+          },
+          {
+           "key": "domain",
+           "value": {
+            "string_value": "www.mozilla.ai",
+            "type": "STRING"
+           }
+          },
+          {
+           "key": "thumbnail_image_large",
+           "value": {
+            "image_value": {
+             "height": 315,
+             "url": "https://pbs.twimg.com/card_img/2136022069460537344/Cj991ubm?format=png&name=600x600",
+             "width": 600
+            },
+            "type": "IMAGE"
+           }
+          },
+          {
+           "key": "summary_photo_image_small",
+           "value": {
+            "image_value": {
+             "height": 202,
+             "url": "https://pbs.twimg.com/card_img/2136022069460537344/Cj991ubm?format=png&name=386x202",
+             "width": 386
+            },
+            "type": "IMAGE"
+           }
+          },
+          {
+           "key": "thumbnail_image_original",
+           "value": {
+            "image_value": {
+             "height": 630,
+             "url": "https://pbs.twimg.com/card_img/2136022069460537344/Cj991ubm?format=png&name=orig",
+             "width": 1200
+            },
+            "type": "IMAGE"
+           }
+          },
+          {
+           "key": "photo_image_full_size_small",
+           "value": {
+            "image_value": {
+             "height": 202,
+             "url": "https://pbs.twimg.com/card_img/2136022069460537344/Cj991ubm?format=png&name=386x202",
+             "width": 386
+            },
+            "type": "IMAGE"
+           }
+          },
+          {
+           "key": "summary_photo_image_large",
+           "value": {
+            "image_value": {
+             "height": 419,
+             "url": "https://pbs.twimg.com/card_img/2136022069460537344/Cj991ubm?format=png&name=800x419",
+             "width": 800
+            },
+            "type": "IMAGE"
+           }
+          },
+          {
+           "key": "thumbnail_image_small",
+           "value": {
+            "image_value": {
+             "height": 76,
+             "url": "https://pbs.twimg.com/card_img/2136022069460537344/Cj991ubm?format=png&name=144x144",
+             "width": 144
+            },
+            "type": "IMAGE"
+           }
+          },
+          {
+           "key": "thumbnail_image_x_large",
+           "value": {
+            "image_value": {
+             "height": 630,
+             "url": "https://pbs.twimg.com/card_img/2136022069460537344/Cj991ubm?format=png&name=2048x2048_2_exp",
+             "width": 1200
+            },
+            "type": "IMAGE"
+           }
+          },
+          {
+           "key": "photo_image_full_size_original",
+           "value": {
+            "image_value": {
+             "height": 630,
+             "url": "https://pbs.twimg.com/card_img/2136022069460537344/Cj991ubm?format=png&name=orig",
+             "width": 1200
+            },
+            "type": "IMAGE"
+           }
+          },
+          {
+           "key": "vanity_url",
+           "value": {
+            "scribe_key": "vanity_url",
+            "string_value": "mozilla.ai",
+            "type": "STRING"
+           }
+          },
+          {
+           "key": "photo_image_full_size",
+           "value": {
+            "image_value": {
+             "height": 314,
+             "url": "https://pbs.twimg.com/card_img/2136022069460537344/Cj991ubm?format=png&name=600x314",
+             "width": 600
+            },
+            "type": "IMAGE"
+           }
+          },
+          {
+           "key": "thumbnail_image_color",
+           "value": {
+            "image_color_value": {
+             "palette": [
+              {
+               "percentage": 91.56,
+               "rgb": {
+                "blue": 255,
+                "green": 255,
+                "red": 255
+               }
+              },
+              {
+               "percentage": 3.63,
+               "rgb": {
+                "blue": 194,
+                "green": 241,
+                "red": 180
+               }
+              },
+              {
+               "percentage": 3.01,
+               "rgb": {
+                "blue": 125,
+                "green": 125,
+                "red": 125
+               }
+              },
+              {
+               "percentage": 1.68,
+               "rgb": {
+                "blue": 147,
+                "green": 231,
+                "red": 122
+               }
+              },
+              {
+               "percentage": 0.12,
+               "rgb": {
+                "blue": 105,
+                "green": 221,
+                "red": 71
+               }
+              }
+             ]
+            },
+            "type": "IMAGE_COLOR"
+           }
+          },
+          {
+           "key": "title",
+           "value": {
+            "string_value": "Mozilla AI - We’re Building AI You Can Trust in the Workplace",
+            "type": "STRING"
+           }
+          },
+          {
+           "key": "summary_photo_image_color",
+           "value": {
+            "image_color_value": {
+             "palette": [
+              {
+               "percentage": 91.56,
+               "rgb": {
+                "blue": 255,
+                "green": 255,
+                "red": 255
+               }
+              },
+              {
+               "percentage": 3.63,
+               "rgb": {
+                "blue": 194,
+                "green": 241,
+                "red": 180
+               }
+              },
+              {
+               "percentage": 3.01,
+               "rgb": {
+                "blue": 125,
+                "green": 125,
+                "red": 125
+               }
+              },
+              {
+               "percentage": 1.68,
+               "rgb": {
+                "blue": 147,
+                "green": 231,
+                "red": 122
+               }
+              },
+              {
+               "percentage": 0.12,
+               "rgb": {
+                "blue": 105,
+                "green": 221,
+                "red": 71
+               }
+              }
+             ]
+            },
+            "type": "IMAGE_COLOR"
+           }
+          },
+          {
+           "key": "summary_photo_image_x_large",
+           "value": {
+            "image_value": {
+             "height": 630,
+             "url": "https://pbs.twimg.com/card_img/2136022069460537344/Cj991ubm?format=png&name=2048x2048_2_exp",
+             "width": 1200
+            },
+            "type": "IMAGE"
+           }
+          },
+          {
+           "key": "summary_photo_image",
+           "value": {
+            "image_value": {
+             "height": 314,
+             "url": "https://pbs.twimg.com/card_img/2136022069460537344/Cj991ubm?format=png&name=600x314",
+             "width": 600
+            },
+            "type": "IMAGE"
+           }
+          },
+          {
+           "key": "photo_image_full_size_color",
+           "value": {
+            "image_color_value": {
+             "palette": [
+              {
+               "percentage": 91.56,
+               "rgb": {
+                "blue": 255,
+                "green": 255,
+                "red": 255
+               }
+              },
+              {
+               "percentage": 3.63,
+               "rgb": {
+                "blue": 194,
+                "green": 241,
+                "red": 180
+               }
+              },
+              {
+               "percentage": 3.01,
+               "rgb": {
+                "blue": 125,
+                "green": 125,
+                "red": 125
+               }
+              },
+              {
+               "percentage": 1.68,
+               "rgb": {
+                "blue": 147,
+                "green": 231,
+                "red": 122
+               }
+              },
+              {
+               "percentage": 0.12,
+               "rgb": {
+                "blue": 105,
+                "green": 221,
+                "red": 71
+               }
+              }
+             ]
+            },
+            "type": "IMAGE_COLOR"
+           }
+          },
+          {
+           "key": "photo_image_full_size_x_large",
+           "value": {
+            "image_value": {
+             "height": 630,
+             "url": "https://pbs.twimg.com/card_img/2136022069460537344/Cj991ubm?format=png&name=2048x2048_2_exp",
+             "width": 1200
+            },
+            "type": "IMAGE"
+           }
+          },
+          {
+           "key": "card_url",
+           "value": {
+            "scribe_key": "card_url",
+            "string_value": "https://t.co/gbUPfh46Zv",
+            "type": "STRING"
+           }
+          },
+          {
+           "key": "summary_photo_image_original",
+           "value": {
+            "image_value": {
+             "height": 630,
+             "url": "https://pbs.twimg.com/card_img/2136022069460537344/Cj991ubm?format=png&name=orig",
+             "width": 1200
+            },
+            "type": "IMAGE"
+           }
+          }
+         ],
+         "card_platform": {
+          "platform": {
+           "audience": {
+            "name": "production"
+           },
+           "device": {
+            "name": "Swift",
+            "version": "12"
+           }
+          }
+         },
+         "name": "summary_large_image",
+         "url": "https://t.co/gbUPfh46Zv",
+         "user_refs_results": []
+        },
+        "rest_id": "https://t.co/gbUPfh46Zv"
+       },
+       "cashtag_attachments": [],
+       "core": {
+        "user_results": {
+         "result": {
+          "__typename": "User",
+          "action_counts": {
+           "favorites_count": 12428
+          },
+          "affiliates_highlighted_label": {},
+          "avatar": {
+           "image_url": "https://pbs.twimg.com/profile_images/1864419963831803905/59Y1PDdN_normal.jpg"
+          },
+          "banner": {
+           "image_url": "https://pbs.twimg.com/profile_banners/106682853/1737054858"
+          },
+          "core": {
+           "created_at": "Wed Jan 20 09:48:33 +0000 2010",
+           "name": "Mozilla",
+           "screen_name": "mozilla"
+          },
+          "follow_request_sent": false,
+          "has_graduated_access": true,
+          "id": "VXNlcjoxMDY2ODI4NTM=",
+          "is_blue_verified": true,
+          "location": {
+           "location": "Internet"
+          },
+          "media_permissions": {
+           "can_media_tag": true
+          },
+          "notifications_settings": {
+           "notifications_enabled": false
+          },
+          "parody_commentary_fan_label": "None",
+          "pinned_items": {},
+          "possibly_sensitive": false,
+          "privacy": {
+           "protected": false
+          },
+          "profile_bio": {
+           "description": "Building a better internet.",
+           "entities": {
+            "description": {},
+            "url": {
+             "urls": [
+              {
+               "display_url": "mozilla.org",
+               "expanded_url": "http://mozilla.org",
+               "indices": [
+                0,
+                23
+               ],
+               "url": "https://t.co/fFMnkibGuk"
+              }
+             ]
+            }
+           }
+          },
+          "profile_description_language": "en",
+          "profile_image_shape": "Circle",
+          "profile_metadata": {
+           "profile_interstitial_type": ""
+          },
+          "profile_translation": {
+           "translator_type": "none"
+          },
+          "relationship_counts": {
+           "followers": 262658,
+           "following": 3498
+          },
+          "relationship_perspectives": {
+           "blocked_by": false,
+           "blocking": false,
+           "followed_by": false,
+           "following": false,
+           "live_following": false,
+           "muting": false
+          },
+          "rest_id": "106682853",
+          "super_follow_eligible": false,
+          "super_followed_by": false,
+          "super_following": false,
+          "tweet_counts": {
+           "media_tweets": 1957,
+           "tweets": 17113
+          },
+          "verification": {
+           "verified": false
+          },
+          "website": {
+           "url": "https://t.co/fFMnkibGuk"
+          }
+         }
+        }
+       },
+       "edit_control": {
+        "edit_tweet_ids": [
+         "2115760401321484472",
+         "2115763910498213928"
+        ],
+        "editable_until_msecs": "1793275163000",
+        "edits_remaining": "4",
+        "is_edit_eligible": false
+       },
+       "grok_analysis_button": false,
+       "grok_annotations": {
+        "is_image_editable_by_grok": false
+       },
+       "grok_translated_post_with_availability": {
+        "is_available": false
+       },
+       "is_translatable": false,
+       "legacy": {
+        "bookmark_count": 0,
+        "bookmarked": false,
+        "conversation_id_str": "2115760401321484472",
+        "created_at": "Thu Oct 29 10:59:23 +0000 2026",
+        "display_text_range": [
+         0,
+         111
+        ],
+        "entities": {
+         "urls": [
+          {
+           "display_url": "Mozilla.ai",
+           "expanded_url": "https://Mozilla.ai",
+           "indices": [
+            32,
+            55
+           ],
+           "url": "https://t.co/gbUPfh46Zv"
+          },
+          {
+           "display_url": "x.com/i/broadcasts/1…",
+           "expanded_url": "https://x.com/i/broadcasts/1nGeLMNZPBvKX",
+           "indices": [
+            88,
+            111
+           ],
+           "url": "https://t.co/XSS6vGTAu1"
+          }
+         ]
+        },
+        "favorite_count": 2,
+        "favorited": false,
+        "full_text": "ONR IRL: We're Live at MozFest! https://t.co/gbUPfh46Zv Developers Chat Otari and OSAI! https://t.co/XSS6vGTAu1",
+        "id_str": "2115760401321484472",
+        "is_quote_status": false,
+        "lang": "en",
+        "possibly_sensitive": false,
+        "possibly_sensitive_editable": true,
+        "quote_count": 0,
+        "reply_count": 0,
+        "retweet_count": 0,
+        "retweeted": false,
+        "user_id_str": "106682853"
+       },
+       "rest_id": "2115760401321484472",
+       "source": "<a href=\"http://erased8036141_052BSwz4Zo.com\" rel=\"nofollow\">erased8036141_052BSwz4Zo</a>",
+       "unmention_data": {},
+       "views": {
+        "count": "456",
+        "state": "EnabledWithCount"
+       }
+      }
+     }
+    },
+    "user_results": {
+     "result": {
+      "__typename": "User",
+      "action_counts": {
+       "favorites_count": 12428
+      },
+      "affiliates_highlighted_label": {},
+      "avatar": {
+       "image_url": "https://pbs.twimg.com/profile_images/1864419963831803905/59Y1PDdN_normal.jpg"
+      },
+      "banner": {
+       "image_url": "https://pbs.twimg.com/profile_banners/106682853/1737054858"
+      },
+      "core": {
+       "created_at": "Wed Jan 20 09:48:33 +0000 2010",
+       "name": "Mozilla",
+       "screen_name": "mozilla"
+      },
+      "follow_request_sent": false,
+      "has_graduated_access": true,
+      "id": "VXNlcjoxMDY2ODI4NTM=",
+      "is_blue_verified": true,
+      "location": {
+       "location": "Internet"
+      },
+      "media_permissions": {
+       "can_media_tag": true
+      },
+      "notifications_settings": {
+       "notifications_enabled": false
+      },
+      "parody_commentary_fan_label": "None",
+      "pinned_items": {},
+      "possibly_sensitive": false,
+      "privacy": {
+       "protected": false
+      },
+      "profile_bio": {
+       "description": "Building a better internet.",
+       "entities": {
+        "description": {},
+        "url": {
+         "urls": [
+          {
+           "display_url": "mozilla.org",
+           "expanded_url": "http://mozilla.org",
+           "indices": [
+            0,
+            23
+           ],
+           "url": "https://t.co/fFMnkibGuk"
+          }
+         ]
+        }
+       }
+      },
+      "profile_description_language": "en",
+      "profile_image_shape": "Circle",
+      "profile_metadata": {
+       "profile_interstitial_type": ""
+      },
+      "profile_translation": {
+       "translator_type": "none"
+      },
+      "relationship_counts": {
+       "followers": 262658,
+       "following": 3498
+      },
+      "relationship_perspectives": {
+       "blocked_by": false,
+       "blocking": false,
+       "followed_by": false,
+       "following": false,
+       "live_following": false,
+       "muting": false
+      },
+      "rest_id": "106682853",
+      "super_follow_eligible": false,
+      "super_followed_by": false,
+      "super_following": false,
+      "tweet_counts": {
+       "media_tweets": 1957,
+       "tweets": 17113
+      },
+      "verification": {
+       "verified": false
+      },
+      "website": {
+       "url": "https://t.co/fFMnkibGuk"
+      }
+     }
+    },
+    "version": 197,
+    "width": 1280
+   }
+  }
+ }
+}
