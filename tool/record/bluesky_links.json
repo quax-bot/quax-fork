@@ -1,0 +1,219 @@
+{
+  "_comment": [
+    "Capture scenarios of Bluesky, one per kind of content of its schema (app.bsky.embed.*, app.bsky.feed.defs).",
+    "Run:  fvm dart run tool/record/bluesky.dart",
+    "The posts belong to other people, so tests check their shape, never a name, a text or a count.",
+    "Not recorded, as no public post was found: app.bsky.embed.external#viewGallery and #viewLivestream.",
+    "feed.json, profile.json and thread.json were shortened by hand, so they are not listed here."
+  ],
+  "scenarios": [
+    {
+      "name": "images",
+      "description": "Photos",
+      "method": "app.bsky.feed.getPostThread",
+      "parameters": {
+        "uri": "at://did:plc:oky5czdrnfjpqslsw2a5iclo/app.bsky.feed.post/3n3ayhzmo4s2p",
+        "depth": "0",
+        "parentHeight": "50"
+      }
+    },
+    {
+      "name": "gallery",
+      "description": "A gallery, the newer kind of post with photos, which can hold more than four",
+      "method": "app.bsky.feed.getPostThread",
+      "parameters": {
+        "uri": "at://did:plc:mprdjqjluoswa7awzggaggj3/app.bsky.feed.post/3n3mfsyz4ms2h",
+        "depth": "0",
+        "parentHeight": "50"
+      }
+    },
+    {
+      "name": "gif",
+      "description": "A video shown as a GIF",
+      "method": "app.bsky.feed.getPostThread",
+      "parameters": {
+        "uri": "at://did:plc:dalbbospvxinrzc7a5clbnyj/app.bsky.feed.post/3n2xthjwiac22",
+        "depth": "0",
+        "parentHeight": "50"
+      }
+    },
+    {
+      "name": "link_article",
+      "description": "A link to an article, with its date and its publication",
+      "method": "app.bsky.feed.getPostThread",
+      "parameters": {
+        "uri": "at://did:plc:ewvi7nxzyoun6zhxrhs64oiz/app.bsky.feed.post/3n5ehukpixc2r",
+        "depth": "0",
+        "parentHeight": "50"
+      }
+    },
+    {
+      "name": "link_publication",
+      "description": "A link to a publication",
+      "method": "app.bsky.feed.getPostThread",
+      "parameters": {
+        "uri": "at://did:plc:vmt7o7y6titkqzzxav247zrn/app.bsky.feed.post/3mxhrasbkys2a",
+        "depth": "0",
+        "parentHeight": "50"
+      }
+    },
+    {
+      "name": "quote",
+      "description": "A quoted post",
+      "method": "app.bsky.feed.getPostThread",
+      "parameters": {
+        "uri": "at://did:plc:oky5czdrnfjpqslsw2a5iclo/app.bsky.feed.post/3n3bkvrgars25",
+        "depth": "0",
+        "parentHeight": "50"
+      }
+    },
+    {
+      "name": "quote_gallery",
+      "description": "A quoted post and a gallery",
+      "method": "app.bsky.feed.getPostThread",
+      "parameters": {
+        "uri": "at://did:plc:ayztmjuezmwh3dgo3ladv7ly/app.bsky.feed.post/3n57pvj4e2k2d",
+        "depth": "0",
+        "parentHeight": "50"
+      }
+    },
+    {
+      "name": "quote_video",
+      "description": "A quoted post and a video",
+      "method": "app.bsky.feed.getPostThread",
+      "parameters": {
+        "uri": "at://did:plc:xb2urvqt5f4zzccjs46hysbf/app.bsky.feed.post/3n5n6me6mwk2z",
+        "depth": "0",
+        "parentHeight": "50"
+      }
+    },
+    {
+      "name": "quote_link",
+      "description": "A quoted post and a link",
+      "method": "app.bsky.feed.getPostThread",
+      "parameters": {
+        "uri": "at://did:plc:kotkwo6pzqa4uoie3atjj2sn/app.bsky.feed.post/3mxwsrbliic2f",
+        "depth": "0",
+        "parentHeight": "50"
+      }
+    },
+    {
+      "name": "quote_deleted",
+      "description": "A quoted post that was deleted",
+      "method": "app.bsky.feed.getPostThread",
+      "parameters": {
+        "uri": "at://did:plc:i6y3jdklpvkjvynvsrnqfdoq/app.bsky.feed.post/3mdbpfsswus2f",
+        "depth": "0",
+        "parentHeight": "50"
+      }
+    },
+    {
+      "name": "quote_blocked",
+      "description": "A quoted post whose author and this one blocked each other, and a picture",
+      "method": "app.bsky.feed.getPostThread",
+      "parameters": {
+        "uri": "at://did:plc:y5xyloyy7s4a2bwfeimj7r3b/app.bsky.feed.post/3mxrlquvlt22c",
+        "depth": "0",
+        "parentHeight": "50"
+      }
+    },
+    {
+      "name": "quote_detached",
+      "description": "A quoted post whose author detached it from this one",
+      "method": "app.bsky.feed.getPostThread",
+      "parameters": {
+        "uri": "at://did:plc:44nzzrw5e5j2caxzz5jeil5w/app.bsky.feed.post/3n3uekvwugc2e",
+        "depth": "0",
+        "parentHeight": "50"
+      }
+    },
+    {
+      "name": "shared_feed",
+      "description": "A shared feed, in a reply",
+      "method": "app.bsky.feed.getPostThread",
+      "parameters": {
+        "uri": "at://did:plc:4nsduwlpivpuur4mqkbfvm6a/app.bsky.feed.post/3lxhstdvxrk2w",
+        "depth": "0",
+        "parentHeight": "50"
+      }
+    },
+    {
+      "name": "shared_list",
+      "description": "A shared list, in a reply",
+      "method": "app.bsky.feed.getPostThread",
+      "parameters": {
+        "uri": "at://did:plc:ugdiki2sjvpxvhzsvuvaygaw/app.bsky.feed.post/3mrg22ul62c2m",
+        "depth": "0",
+        "parentHeight": "50"
+      }
+    },
+    {
+      "name": "shared_starter_pack",
+      "description": "A shared starter pack, far down a thread of its author",
+      "method": "app.bsky.feed.getPostThread",
+      "parameters": {
+        "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3mzg7qrnwss2u",
+        "depth": "0",
+        "parentHeight": "50"
+      }
+    },
+    {
+      "name": "shared_labeler",
+      "description": "A shared moderation service",
+      "method": "app.bsky.feed.getPostThread",
+      "parameters": {
+        "uri": "at://did:plc:ia76kvnndjutgedggx2ibrem/app.bsky.feed.post/3lrhbopvrtcsi",
+        "depth": "0",
+        "parentHeight": "50"
+      }
+    },
+    {
+      "name": "mention",
+      "description": "A mention",
+      "method": "app.bsky.feed.getPostThread",
+      "parameters": {
+        "uri": "at://did:plc:v7lt2fu7igydcjszoexxrvl2/app.bsky.feed.post/3mxzudw5jg22x",
+        "depth": "0",
+        "parentHeight": "50"
+      }
+    },
+    {
+      "name": "hashtag",
+      "description": "A hashtag after emojis",
+      "method": "app.bsky.feed.getPostThread",
+      "parameters": {
+        "uri": "at://did:plc:2ziwq4hykj2yksqwviayrnnn/app.bsky.feed.post/3mxvi75tync2p",
+        "depth": "0",
+        "parentHeight": "50"
+      }
+    },
+    {
+      "name": "reply_to_deleted",
+      "description": "A reply to a post that was deleted",
+      "method": "app.bsky.feed.getPostThread",
+      "parameters": {
+        "uri": "at://did:plc:oky5czdrnfjpqslsw2a5iclo/app.bsky.feed.post/3mxwrljdejs2u",
+        "depth": "6",
+        "parentHeight": "50"
+      }
+    },
+    {
+      "name": "thread_of_author",
+      "description": "A post whose author answers their own post, among other replies",
+      "method": "app.bsky.feed.getPostThread",
+      "parameters": {
+        "uri": "at://did:plc:oky5czdrnfjpqslsw2a5iclo/app.bsky.feed.post/3n3bkvrgars25",
+        "depth": "6",
+        "parentHeight": "50"
+      }
+    },
+    {
+      "name": "profile_links",
+      "description": "An account with links on its profile",
+      "method": "app.bsky.actor.getProfile",
+      "parameters": {
+        "actor": "tangled.org"
+      }
+    }
+  ]
+}

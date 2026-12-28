@@ -11,3 +11,15 @@ String blueskyProfileUrl(String actor) => 'https://bsky.app/profile/$actor';
 String blueskyPostUrl(String actor, String id) => '${blueskyProfileUrl(actor)}/post/${id.split('/').last}';
 
 String blueskyPostId(String did, String recordKey) => 'at://$did/app.bsky.feed.post/$recordKey';
+
+/// The page of what the record [uri] holds. [kind] is how the links of Bluesky name it.
+String? blueskySharedUrl(String uri, String kind) {
+  final parts = uri.split('/');
+  if (parts.length != 5) return null;
+  final [_, _, did, _, key] = parts;
+  return switch (kind) {
+    'starter-pack' => 'https://bsky.app/starter-pack/$did/$key',
+    'labeler' => blueskyProfileUrl(did),
+    _ => '${blueskyProfileUrl(did)}/$kind/$key',
+  };
+}

@@ -1,0 +1,1735 @@
+{
+ "thread": {
+  "post": {
+   "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3mzg7qrnwss2u",
+   "cid": "bafyreiecmbrzgrcto63syfzwp53qgdqivfvvb4bucdcbfzpw5ozic3q37u",
+   "author": {
+    "did": "did:plc:z72i7hdynmk6r22z27h6tvur",
+    "handle": "bsky.app",
+    "displayName": "Bluesky",
+    "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:z72i7hdynmk6r22z27h6tvur/bafkreihwihm6kpd6zuwhhlro75p5qks5qtrcu55jp3gddbfjsieiv7wuka",
+    "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:z72i7hdynmk6r22z27h6tvur/bafkreichzyovokfzmymz36p5jibbjrhsur6n7hjnzxrpbt5jaydp2szvna",
+    "associated": {
+     "chat": {
+      "allowIncoming": "none"
+     },
+     "activitySubscription": {
+      "allowSubscriptions": "followers"
+     }
+    },
+    "labels": [],
+    "createdAt": "2023-04-12T04:53:57.057Z",
+    "verification": {
+     "verifications": [],
+     "verifiedStatus": "none",
+     "trustedVerifierStatus": "valid"
+    },
+    "status": {
+     "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.actor.status/self",
+     "cid": "bafyreihkojqw7p22odgjcbzjh5sh4vrntow24sd4nvntpqnddrd5pqma44",
+     "record": {
+      "$type": "app.bsky.actor.status",
+      "createdAt": "2026-10-20T16:00:37.680Z",
+      "durationMinutes": 60,
+      "embed": {
+       "$type": "app.bsky.embed.external",
+       "external": {
+        "$type": "app.bsky.embed.external#external",
+        "description": "Elon Take The Wheel Livestream: Alex Gibney, Director of \"MUSK\"",
+        "thumb": {
+         "$type": "blob",
+         "ref": {
+          "$link": "bafkreifbiu2m3dnnhmzq4dk6u4227p3xuq3zzqhhzvibhuojnz6unengny"
+         },
+         "mimeType": "image/jpeg",
+         "size": 195438
+        },
+        "title": "e.w. niedermeyer is live on Streamplace",
+        "uri": "https://stream.place/niedermeyer.online"
+       }
+      },
+      "status": "app.bsky.actor.status#live"
+     },
+     "status": "app.bsky.actor.status#live",
+     "embed": {
+      "external": {
+       "uri": "https://stream.place/niedermeyer.online",
+       "title": "e.w. niedermeyer is live on Streamplace",
+       "description": "Elon Take The Wheel Livestream: Alex Gibney, Director of \"MUSK\"",
+       "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:z72i7hdynmk6r22z27h6tvur/bafkreifbiu2m3dnnhmzq4dk6u4227p3xuq3zzqhhzvibhuojnz6unengny"
+      },
+      "$type": "app.bsky.embed.external#view"
+     },
+     "labels": [],
+     "expiresAt": "2026-10-20T17:00:37.680Z",
+     "isActive": false
+    }
+   },
+   "record": {
+    "$type": "app.bsky.feed.post",
+    "createdAt": "2026-11-03T16:05:13.439Z",
+    "embed": {
+     "$type": "app.bsky.embed.record",
+     "record": {
+      "cid": "bafyreihxxlzk3fezm2uxetafnxigcj73ggcudthz7fjp2273szpht6l7re",
+      "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.graph.starterpack/3mzdvlayjvk2i"
+     }
+    },
+    "facets": [
+     {
+      "$type": "app.bsky.richtext.facet",
+      "features": [
+       {
+        "$type": "app.bsky.richtext.facet#mention",
+        "did": "did:plc:i34es6mhnq6urasndlgl75np"
+       }
+      ],
+      "index": {
+       "byteEnd": 107,
+       "byteStart": 87
+      }
+     },
+     {
+      "$type": "app.bsky.richtext.facet",
+      "features": [
+       {
+        "$type": "app.bsky.richtext.facet#mention",
+        "did": "did:plc:6mu2m7poryyvepixjxhq7ngt"
+       }
+      ],
+      "index": {
+       "byteEnd": 133,
+       "byteStart": 109
+      }
+     },
+     {
+      "$type": "app.bsky.richtext.facet",
+      "features": [
+       {
+        "$type": "app.bsky.richtext.facet#mention",
+        "did": "did:plc:sqmnzr3anuw6kzcggoz46vfq"
+       }
+      ],
+      "index": {
+       "byteEnd": 144,
+       "byteStart": 135
+      }
+     },
+     {
+      "$type": "app.bsky.richtext.facet",
+      "features": [
+       {
+        "$type": "app.bsky.richtext.facet#mention",
+        "did": "did:plc:4tkmgatvahasmp2wa2unqahk"
+       }
+      ],
+      "index": {
+       "byteEnd": 175,
+       "byteStart": 150
+      }
+     }
+    ],
+    "langs": [
+     "en"
+    ],
+    "reply": {
+     "parent": {
+      "cid": "bafyreihemgnkdaazzcadeksb6k4yu3tdnl5voxljeywr43socfnux44uny",
+      "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3mzg7pduyv22u"
+     },
+     "root": {
+      "cid": "bafyreigd4pqhxjxcva43jxo3lleri67woip44kr65hc45qze5fzhpc4z4a",
+      "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3mzg7hgxgqk26"
+     }
+    },
+    "text": "Plains: Reporters and newsrooms covering races from the Dakotas to Oklahoma, including @kansasreflector.com, @iowacapitaldispatch.com, @kcur.org, and @readfrontier.bsky.social."
+   },
+   "embed": {
+    "record": {
+     "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.graph.starterpack/3mzdvlayjvk2i",
+     "cid": "bafyreihxxlzk3fezm2uxetafnxigcj73ggcudthz7fjp2273szpht6l7re",
+     "record": {
+      "$type": "app.bsky.graph.starterpack",
+      "createdAt": "2026-11-02T17:57:51.128Z",
+      "feeds": [
+       {
+        "acceptsInteractions": true,
+        "cid": "bafyreigmlyqbdtj5vvywm4mhrdj2wnuapv7nvjzjowoj7t6xgy7pdnmldq",
+        "creator": {
+         "associated": {
+          "activitySubscription": {
+           "allowSubscriptions": "followers"
+          },
+          "chat": {
+           "allowIncoming": "following"
+          },
+          "germ": {
+           "messageMeUrl": "https://landing.ger.mx/newUser",
+           "showButtonTo": "usersIFollow"
+          }
+         },
+         "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:qrllvid7s54k4hnwtqxwetrf/bafkreihknkschqffbspk4lk7qtf2y2bgx36sirxw3ygztyqe3te2vlhjla",
+         "createdAt": "2023-04-27T14:31:59.735Z",
+         "description": "Welcoming media and government (and everyone else!) to Bluesky. \n\n\"A nice gentleman\" —Eric Idle",
+         "did": "did:plc:qrllvid7s54k4hnwtqxwetrf",
+         "displayName": "Joshua J. Friedman",
+         "handle": "joshuajfriedman.com",
+         "indexedAt": "2026-10-23T01:27:47.772Z",
+         "labels": [],
+         "verification": {
+          "trustedVerifierStatus": "none",
+          "verifications": [
+           {
+            "createdAt": "2025-04-21T10:49:35.926Z",
+            "isValid": true,
+            "issuer": "did:plc:z72i7hdynmk6r22z27h6tvur",
+            "issuerDisplayName": "Bluesky",
+            "issuerHandle": "bsky.app",
+            "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.graph.verification/3lndpywo5do2z"
+           }
+          ],
+          "verifiedStatus": "valid"
+         },
+         "viewer": {
+          "blockedBy": false,
+          "followedBy": "at://did:plc:qrllvid7s54k4hnwtqxwetrf/app.bsky.graph.follow/3jufl6deya42p",
+          "muted": false,
+          "mutedOnlyQuoteposts": false,
+          "mutedOnlyReposts": false
+         }
+        },
+        "description": "Local reporters and newsrooms covering races throughout the Plains on Election Day 2026.",
+        "did": "did:web:attie.ai",
+        "displayName": "Election: Plains",
+        "indexedAt": "2026-11-02T22:27:42.270Z",
+        "labels": [],
+        "likeCount": 0,
+        "uri": "at://did:plc:qrllvid7s54k4hnwtqxwetrf/app.bsky.feed.generator/plains",
+        "viewer": {}
+       },
+       {
+        "acceptsInteractions": true,
+        "cid": "bafyreifrrgs2hdvnuvwdrkiqsumoockfce4ocfluq47edquiuyjqwoplxi",
+        "creator": {
+         "associated": {
+          "activitySubscription": {
+           "allowSubscriptions": "followers"
+          },
+          "chat": {
+           "allowIncoming": "following"
+          },
+          "germ": {
+           "messageMeUrl": "https://landing.ger.mx/newUser",
+           "showButtonTo": "usersIFollow"
+          }
+         },
+         "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:qrllvid7s54k4hnwtqxwetrf/bafkreihknkschqffbspk4lk7qtf2y2bgx36sirxw3ygztyqe3te2vlhjla",
+         "createdAt": "2023-04-27T14:31:59.735Z",
+         "description": "Welcoming media and government (and everyone else!) to Bluesky. \n\n\"A nice gentleman\" —Eric Idle",
+         "did": "did:plc:qrllvid7s54k4hnwtqxwetrf",
+         "displayName": "Joshua J. Friedman",
+         "handle": "joshuajfriedman.com",
+         "indexedAt": "2026-10-23T01:27:47.772Z",
+         "labels": [],
+         "verification": {
+          "trustedVerifierStatus": "none",
+          "verifications": [
+           {
+            "createdAt": "2025-04-21T10:49:35.926Z",
+            "isValid": true,
+            "issuer": "did:plc:z72i7hdynmk6r22z27h6tvur",
+            "issuerDisplayName": "Bluesky",
+            "issuerHandle": "bsky.app",
+            "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.graph.verification/3lndpywo5do2z"
+           }
+          ],
+          "verifiedStatus": "valid"
+         },
+         "viewer": {
+          "blockedBy": false,
+          "followedBy": "at://did:plc:qrllvid7s54k4hnwtqxwetrf/app.bsky.graph.follow/3jufl6deya42p",
+          "muted": false,
+          "mutedOnlyQuoteposts": false,
+          "mutedOnlyReposts": false
+         }
+        },
+        "description": "Bluesky's Midterms 2026 feed, including hundreds of local reporters and independent newsrooms from across the US, plus a selection of national reporters and analysts.",
+        "did": "did:web:attie.ai",
+        "displayName": "Midterms 2026",
+        "indexedAt": "2026-11-02T16:28:54.068Z",
+        "labels": [],
+        "likeCount": 17,
+        "uri": "at://did:plc:qrllvid7s54k4hnwtqxwetrf/app.bsky.feed.generator/midterms2026",
+        "viewer": {}
+       }
+      ],
+      "list": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.graph.list/3mzdvlahq5a2x",
+      "name": "Midterms 2026: Plains",
+      "updatedAt": "2026-11-03T00:22:27.255Z"
+     },
+     "creator": {
+      "did": "did:plc:z72i7hdynmk6r22z27h6tvur",
+      "handle": "bsky.app",
+      "displayName": "Bluesky",
+      "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:z72i7hdynmk6r22z27h6tvur/bafkreihwihm6kpd6zuwhhlro75p5qks5qtrcu55jp3gddbfjsieiv7wuka",
+      "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:z72i7hdynmk6r22z27h6tvur/bafkreichzyovokfzmymz36p5jibbjrhsur6n7hjnzxrpbt5jaydp2szvna",
+      "associated": {
+       "chat": {
+        "allowIncoming": "none"
+       },
+       "activitySubscription": {
+        "allowSubscriptions": "followers"
+       }
+      },
+      "labels": [],
+      "createdAt": "2023-04-12T04:53:57.057Z",
+      "verification": {
+       "verifications": [],
+       "verifiedStatus": "none",
+       "trustedVerifierStatus": "valid"
+      },
+      "status": {
+       "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.actor.status/self",
+       "cid": "bafyreihkojqw7p22odgjcbzjh5sh4vrntow24sd4nvntpqnddrd5pqma44",
+       "record": {
+        "$type": "app.bsky.actor.status",
+        "createdAt": "2026-10-20T16:00:37.680Z",
+        "durationMinutes": 60,
+        "embed": {
+         "$type": "app.bsky.embed.external",
+         "external": {
+          "$type": "app.bsky.embed.external#external",
+          "description": "Elon Take The Wheel Livestream: Alex Gibney, Director of \"MUSK\"",
+          "thumb": {
+           "$type": "blob",
+           "ref": {
+            "$link": "bafkreifbiu2m3dnnhmzq4dk6u4227p3xuq3zzqhhzvibhuojnz6unengny"
+           },
+           "mimeType": "image/jpeg",
+           "size": 195438
+          },
+          "title": "e.w. niedermeyer is live on Streamplace",
+          "uri": "https://stream.place/niedermeyer.online"
+         }
+        },
+        "status": "app.bsky.actor.status#live"
+       },
+       "status": "app.bsky.actor.status#live",
+       "embed": {
+        "external": {
+         "uri": "https://stream.place/niedermeyer.online",
+         "title": "e.w. niedermeyer is live on Streamplace",
+         "description": "Elon Take The Wheel Livestream: Alex Gibney, Director of \"MUSK\"",
+         "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:z72i7hdynmk6r22z27h6tvur/bafkreifbiu2m3dnnhmzq4dk6u4227p3xuq3zzqhhzvibhuojnz6unengny"
+        },
+        "$type": "app.bsky.embed.external#view"
+       },
+       "labels": [],
+       "expiresAt": "2026-10-20T17:00:37.680Z",
+       "isActive": false
+      }
+     },
+     "joinedAllTimeCount": 0,
+     "joinedWeekCount": 0,
+     "labels": [],
+     "indexedAt": "2026-11-03T00:22:27.382Z",
+     "$type": "app.bsky.graph.defs#starterPackViewBasic"
+    },
+    "$type": "app.bsky.embed.record#view"
+   },
+   "bookmarkCount": 3,
+   "replyCount": 2,
+   "repostCount": 29,
+   "likeCount": 903,
+   "quoteCount": 0,
+   "indexedAt": "2026-11-03T16:05:13.785Z",
+   "labels": []
+  },
+  "parent": {
+   "post": {
+    "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3mzg7pduyv22u",
+    "cid": "bafyreihemgnkdaazzcadeksb6k4yu3tdnl5voxljeywr43socfnux44uny",
+    "author": {
+     "did": "did:plc:z72i7hdynmk6r22z27h6tvur",
+     "handle": "bsky.app",
+     "displayName": "Bluesky",
+     "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:z72i7hdynmk6r22z27h6tvur/bafkreihwihm6kpd6zuwhhlro75p5qks5qtrcu55jp3gddbfjsieiv7wuka",
+     "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:z72i7hdynmk6r22z27h6tvur/bafkreichzyovokfzmymz36p5jibbjrhsur6n7hjnzxrpbt5jaydp2szvna",
+     "associated": {
+      "chat": {
+       "allowIncoming": "none"
+      },
+      "activitySubscription": {
+       "allowSubscriptions": "followers"
+      }
+     },
+     "labels": [],
+     "createdAt": "2023-04-12T04:53:57.057Z",
+     "verification": {
+      "verifications": [],
+      "verifiedStatus": "none",
+      "trustedVerifierStatus": "valid"
+     },
+     "status": {
+      "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.actor.status/self",
+      "cid": "bafyreihkojqw7p22odgjcbzjh5sh4vrntow24sd4nvntpqnddrd5pqma44",
+      "record": {
+       "$type": "app.bsky.actor.status",
+       "createdAt": "2026-10-20T16:00:37.680Z",
+       "durationMinutes": 60,
+       "embed": {
+        "$type": "app.bsky.embed.external",
+        "external": {
+         "$type": "app.bsky.embed.external#external",
+         "description": "Elon Take The Wheel Livestream: Alex Gibney, Director of \"MUSK\"",
+         "thumb": {
+          "$type": "blob",
+          "ref": {
+           "$link": "bafkreifbiu2m3dnnhmzq4dk6u4227p3xuq3zzqhhzvibhuojnz6unengny"
+          },
+          "mimeType": "image/jpeg",
+          "size": 195438
+         },
+         "title": "e.w. niedermeyer is live on Streamplace",
+         "uri": "https://stream.place/niedermeyer.online"
+        }
+       },
+       "status": "app.bsky.actor.status#live"
+      },
+      "status": "app.bsky.actor.status#live",
+      "embed": {
+       "external": {
+        "uri": "https://stream.place/niedermeyer.online",
+        "title": "e.w. niedermeyer is live on Streamplace",
+        "description": "Elon Take The Wheel Livestream: Alex Gibney, Director of \"MUSK\"",
+        "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:z72i7hdynmk6r22z27h6tvur/bafkreifbiu2m3dnnhmzq4dk6u4227p3xuq3zzqhhzvibhuojnz6unengny"
+       },
+       "$type": "app.bsky.embed.external#view"
+      },
+      "labels": [],
+      "expiresAt": "2026-10-20T17:00:37.680Z",
+      "isActive": false
+     }
+    },
+    "record": {
+     "$type": "app.bsky.feed.post",
+     "createdAt": "2026-11-03T16:04:25.437Z",
+     "embed": {
+      "$type": "app.bsky.embed.record",
+      "record": {
+       "cid": "bafyreigv77kp6zuwil4b53z6nkuycqs3hrytjiwj2bkno5ajzomhpjeeyq",
+       "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.graph.starterpack/3mzdvl764zp2w"
+      }
+     },
+     "facets": [
+      {
+       "$type": "app.bsky.richtext.facet",
+       "features": [
+        {
+         "$type": "app.bsky.richtext.facet#mention",
+         "did": "did:plc:xt7i3comh7mhbz53szvhrlv2"
+        }
+       ],
+       "index": {
+        "byteEnd": 99,
+        "byteStart": 86
+       }
+      },
+      {
+       "$type": "app.bsky.richtext.facet",
+       "features": [
+        {
+         "$type": "app.bsky.richtext.facet#mention",
+         "did": "did:plc:wobd7kca6ine2hjnyoaxsbai"
+        }
+       ],
+       "index": {
+        "byteEnd": 124,
+        "byteStart": 101
+       }
+      },
+      {
+       "$type": "app.bsky.richtext.facet",
+       "features": [
+        {
+         "$type": "app.bsky.richtext.facet#mention",
+         "did": "did:plc:kttkuxc264c4fkrhzxxw6q4p"
+        }
+       ],
+       "index": {
+        "byteEnd": 147,
+        "byteStart": 126
+       }
+      },
+      {
+       "$type": "app.bsky.richtext.facet",
+       "features": [
+        {
+         "$type": "app.bsky.richtext.facet#mention",
+         "did": "did:plc:rft4lsp7ze5tju4c7is3jjoh"
+        }
+       ],
+       "index": {
+        "byteEnd": 175,
+        "byteStart": 153
+       }
+      }
+     ],
+     "langs": [
+      "en"
+     ],
+     "reply": {
+      "parent": {
+       "cid": "bafyreiftpuaqn67yz3olduf5cqn4h6vssxlggafgxfawb5umobpzshpccy",
+       "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3mzg7n66d2c2u"
+      },
+      "root": {
+       "cid": "bafyreigd4pqhxjxcva43jxo3lleri67woip44kr65hc45qze5fzhpc4z4a",
+       "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3mzg7hgxgqk26"
+      }
+     },
+     "text": "Great Lakes: Reporters and newsrooms covering races from Minnesota to Ohio, including @bridgemi.com, @ohiocapitaljournal.com, @chicago.suntimes.com, and @minnesotareformer.com."
+    },
+    "embed": {
+     "record": {
+      "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.graph.starterpack/3mzdvl764zp2w",
+      "cid": "bafyreigv77kp6zuwil4b53z6nkuycqs3hrytjiwj2bkno5ajzomhpjeeyq",
+      "record": {
+       "$type": "app.bsky.graph.starterpack",
+       "createdAt": "2026-11-02T17:57:49.214Z",
+       "feeds": [
+        {
+         "acceptsInteractions": true,
+         "cid": "bafyreiafqmpohyqtu2jnhbzbtqvv4k7pvd4xeggrcckdqntq24sr6djz5i",
+         "creator": {
+          "associated": {
+           "activitySubscription": {
+            "allowSubscriptions": "followers"
+           },
+           "chat": {
+            "allowIncoming": "following"
+           },
+           "germ": {
+            "messageMeUrl": "https://landing.ger.mx/newUser",
+            "showButtonTo": "usersIFollow"
+           }
+          },
+          "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:qrllvid7s54k4hnwtqxwetrf/bafkreihknkschqffbspk4lk7qtf2y2bgx36sirxw3ygztyqe3te2vlhjla",
+          "createdAt": "2023-04-27T14:31:59.735Z",
+          "description": "Welcoming media and government (and everyone else!) to Bluesky. \n\n\"A nice gentleman\" —Eric Idle",
+          "did": "did:plc:qrllvid7s54k4hnwtqxwetrf",
+          "displayName": "Joshua J. Friedman",
+          "handle": "joshuajfriedman.com",
+          "indexedAt": "2026-10-23T01:27:47.772Z",
+          "labels": [],
+          "verification": {
+           "trustedVerifierStatus": "none",
+           "verifications": [
+            {
+             "createdAt": "2025-04-21T10:49:35.926Z",
+             "isValid": true,
+             "issuer": "did:plc:z72i7hdynmk6r22z27h6tvur",
+             "issuerDisplayName": "Bluesky",
+             "issuerHandle": "bsky.app",
+             "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.graph.verification/3lndpywo5do2z"
+            }
+           ],
+           "verifiedStatus": "valid"
+          },
+          "viewer": {
+           "blockedBy": false,
+           "followedBy": "at://did:plc:qrllvid7s54k4hnwtqxwetrf/app.bsky.graph.follow/3jufl6deya42p",
+           "muted": false,
+           "mutedOnlyQuoteposts": false,
+           "mutedOnlyReposts": false
+          }
+         },
+         "description": "Local reporters and newsrooms covering races throughout the Great Lakes on Election Day 2026.",
+         "did": "did:web:attie.ai",
+         "displayName": "Election: Great Lakes",
+         "indexedAt": "2026-11-02T22:27:46.464Z",
+         "labels": [],
+         "likeCount": 0,
+         "uri": "at://did:plc:qrllvid7s54k4hnwtqxwetrf/app.bsky.feed.generator/greatlakes",
+         "viewer": {}
+        },
+        {
+         "acceptsInteractions": true,
+         "cid": "bafyreifrrgs2hdvnuvwdrkiqsumoockfce4ocfluq47edquiuyjqwoplxi",
+         "creator": {
+          "associated": {
+           "activitySubscription": {
+            "allowSubscriptions": "followers"
+           },
+           "chat": {
+            "allowIncoming": "following"
+           },
+           "germ": {
+            "messageMeUrl": "https://landing.ger.mx/newUser",
+            "showButtonTo": "usersIFollow"
+           }
+          },
+          "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:qrllvid7s54k4hnwtqxwetrf/bafkreihknkschqffbspk4lk7qtf2y2bgx36sirxw3ygztyqe3te2vlhjla",
+          "createdAt": "2023-04-27T14:31:59.735Z",
+          "description": "Welcoming media and government (and everyone else!) to Bluesky. \n\n\"A nice gentleman\" —Eric Idle",
+          "did": "did:plc:qrllvid7s54k4hnwtqxwetrf",
+          "displayName": "Joshua J. Friedman",
+          "handle": "joshuajfriedman.com",
+          "indexedAt": "2026-10-23T01:27:47.772Z",
+          "labels": [],
+          "verification": {
+           "trustedVerifierStatus": "none",
+           "verifications": [
+            {
+             "createdAt": "2025-04-21T10:49:35.926Z",
+             "isValid": true,
+             "issuer": "did:plc:z72i7hdynmk6r22z27h6tvur",
+             "issuerDisplayName": "Bluesky",
+             "issuerHandle": "bsky.app",
+             "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.graph.verification/3lndpywo5do2z"
+            }
+           ],
+           "verifiedStatus": "valid"
+          },
+          "viewer": {
+           "blockedBy": false,
+           "followedBy": "at://did:plc:qrllvid7s54k4hnwtqxwetrf/app.bsky.graph.follow/3jufl6deya42p",
+           "muted": false,
+           "mutedOnlyQuoteposts": false,
+           "mutedOnlyReposts": false
+          }
+         },
+         "description": "Bluesky's Midterms 2026 feed, including hundreds of local reporters and independent newsrooms from across the US, plus a selection of national reporters and analysts.",
+         "did": "did:web:attie.ai",
+         "displayName": "Midterms 2026",
+         "indexedAt": "2026-11-02T16:28:54.068Z",
+         "labels": [],
+         "likeCount": 19,
+         "uri": "at://did:plc:qrllvid7s54k4hnwtqxwetrf/app.bsky.feed.generator/midterms2026",
+         "viewer": {}
+        }
+       ],
+       "list": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.graph.list/3mzdvl6ontj2r",
+       "name": "Midterms 2026: Great Lakes",
+       "updatedAt": "2026-11-03T03:49:59.447Z"
+      },
+      "creator": {
+       "did": "did:plc:z72i7hdynmk6r22z27h6tvur",
+       "handle": "bsky.app",
+       "displayName": "Bluesky",
+       "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:z72i7hdynmk6r22z27h6tvur/bafkreihwihm6kpd6zuwhhlro75p5qks5qtrcu55jp3gddbfjsieiv7wuka",
+       "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:z72i7hdynmk6r22z27h6tvur/bafkreichzyovokfzmymz36p5jibbjrhsur6n7hjnzxrpbt5jaydp2szvna",
+       "associated": {
+        "chat": {
+         "allowIncoming": "none"
+        },
+        "activitySubscription": {
+         "allowSubscriptions": "followers"
+        }
+       },
+       "labels": [],
+       "createdAt": "2023-04-12T04:53:57.057Z",
+       "verification": {
+        "verifications": [],
+        "verifiedStatus": "none",
+        "trustedVerifierStatus": "valid"
+       },
+       "status": {
+        "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.actor.status/self",
+        "cid": "bafyreihkojqw7p22odgjcbzjh5sh4vrntow24sd4nvntpqnddrd5pqma44",
+        "record": {
+         "$type": "app.bsky.actor.status",
+         "createdAt": "2026-10-20T16:00:37.680Z",
+         "durationMinutes": 60,
+         "embed": {
+          "$type": "app.bsky.embed.external",
+          "external": {
+           "$type": "app.bsky.embed.external#external",
+           "description": "Elon Take The Wheel Livestream: Alex Gibney, Director of \"MUSK\"",
+           "thumb": {
+            "$type": "blob",
+            "ref": {
+             "$link": "bafkreifbiu2m3dnnhmzq4dk6u4227p3xuq3zzqhhzvibhuojnz6unengny"
+            },
+            "mimeType": "image/jpeg",
+            "size": 195438
+           },
+           "title": "e.w. niedermeyer is live on Streamplace",
+           "uri": "https://stream.place/niedermeyer.online"
+          }
+         },
+         "status": "app.bsky.actor.status#live"
+        },
+        "status": "app.bsky.actor.status#live",
+        "embed": {
+         "external": {
+          "uri": "https://stream.place/niedermeyer.online",
+          "title": "e.w. niedermeyer is live on Streamplace",
+          "description": "Elon Take The Wheel Livestream: Alex Gibney, Director of \"MUSK\"",
+          "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:z72i7hdynmk6r22z27h6tvur/bafkreifbiu2m3dnnhmzq4dk6u4227p3xuq3zzqhhzvibhuojnz6unengny"
+         },
+         "$type": "app.bsky.embed.external#view"
+        },
+        "labels": [],
+        "expiresAt": "2026-10-20T17:00:37.680Z",
+        "isActive": false
+       }
+      },
+      "joinedAllTimeCount": 0,
+      "joinedWeekCount": 0,
+      "labels": [],
+      "indexedAt": "2026-11-03T03:49:59.676Z",
+      "$type": "app.bsky.graph.defs#starterPackViewBasic"
+     },
+     "$type": "app.bsky.embed.record#view"
+    },
+    "bookmarkCount": 6,
+    "replyCount": 2,
+    "repostCount": 22,
+    "likeCount": 902,
+    "quoteCount": 1,
+    "indexedAt": "2026-11-03T16:04:25.976Z",
+    "labels": []
+   },
+   "parent": {
+    "post": {
+     "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3mzg7n66d2c2u",
+     "cid": "bafyreiftpuaqn67yz3olduf5cqn4h6vssxlggafgxfawb5umobpzshpccy",
+     "author": {
+      "did": "did:plc:z72i7hdynmk6r22z27h6tvur",
+      "handle": "bsky.app",
+      "displayName": "Bluesky",
+      "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:z72i7hdynmk6r22z27h6tvur/bafkreihwihm6kpd6zuwhhlro75p5qks5qtrcu55jp3gddbfjsieiv7wuka",
+      "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:z72i7hdynmk6r22z27h6tvur/bafkreichzyovokfzmymz36p5jibbjrhsur6n7hjnzxrpbt5jaydp2szvna",
+      "associated": {
+       "chat": {
+        "allowIncoming": "none"
+       },
+       "activitySubscription": {
+        "allowSubscriptions": "followers"
+       }
+      },
+      "labels": [],
+      "createdAt": "2023-04-12T04:53:57.057Z",
+      "verification": {
+       "verifications": [],
+       "verifiedStatus": "none",
+       "trustedVerifierStatus": "valid"
+      },
+      "status": {
+       "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.actor.status/self",
+       "cid": "bafyreihkojqw7p22odgjcbzjh5sh4vrntow24sd4nvntpqnddrd5pqma44",
+       "record": {
+        "$type": "app.bsky.actor.status",
+        "createdAt": "2026-10-20T16:00:37.680Z",
+        "durationMinutes": 60,
+        "embed": {
+         "$type": "app.bsky.embed.external",
+         "external": {
+          "$type": "app.bsky.embed.external#external",
+          "description": "Elon Take The Wheel Livestream: Alex Gibney, Director of \"MUSK\"",
+          "thumb": {
+           "$type": "blob",
+           "ref": {
+            "$link": "bafkreifbiu2m3dnnhmzq4dk6u4227p3xuq3zzqhhzvibhuojnz6unengny"
+           },
+           "mimeType": "image/jpeg",
+           "size": 195438
+          },
+          "title": "e.w. niedermeyer is live on Streamplace",
+          "uri": "https://stream.place/niedermeyer.online"
+         }
+        },
+        "status": "app.bsky.actor.status#live"
+       },
+       "status": "app.bsky.actor.status#live",
+       "embed": {
+        "external": {
+         "uri": "https://stream.place/niedermeyer.online",
+         "title": "e.w. niedermeyer is live on Streamplace",
+         "description": "Elon Take The Wheel Livestream: Alex Gibney, Director of \"MUSK\"",
+         "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:z72i7hdynmk6r22z27h6tvur/bafkreifbiu2m3dnnhmzq4dk6u4227p3xuq3zzqhhzvibhuojnz6unengny"
+        },
+        "$type": "app.bsky.embed.external#view"
+       },
+       "labels": [],
+       "expiresAt": "2026-10-20T17:00:37.680Z",
+       "isActive": false
+      }
+     },
+     "record": {
+      "$type": "app.bsky.feed.post",
+      "createdAt": "2026-11-03T16:03:12.340Z",
+      "embed": {
+       "$type": "app.bsky.embed.record",
+       "record": {
+        "cid": "bafyreidfm7ozqommtuh5k2rop75wfx54ptaru3c75bgmav7cww4uqcijw4",
+        "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.graph.starterpack/3mzdvl4wteo24"
+       }
+      },
+      "facets": [
+       {
+        "$type": "app.bsky.richtext.facet",
+        "features": [
+         {
+          "$type": "app.bsky.richtext.facet#mention",
+          "did": "did:plc:wb4judvgfjbiqu646hkggjxc"
+         }
+        ],
+        "index": {
+         "byteEnd": 109,
+         "byteStart": 84
+        }
+       },
+       {
+        "$type": "app.bsky.richtext.facet",
+        "features": [
+         {
+          "$type": "app.bsky.richtext.facet#mention",
+          "did": "did:plc:igtkaualghs4sjh4kreza346"
+         }
+        ],
+        "index": {
+         "byteEnd": 119,
+         "byteStart": 111
+        }
+       },
+       {
+        "$type": "app.bsky.richtext.facet",
+        "features": [
+         {
+          "$type": "app.bsky.richtext.facet#mention",
+          "did": "did:plc:fzm6qm725tfxzatlxfzgrbrg"
+         }
+        ],
+        "index": {
+         "byteEnd": 145,
+         "byteStart": 121
+        }
+       },
+       {
+        "$type": "app.bsky.richtext.facet",
+        "features": [
+         {
+          "$type": "app.bsky.richtext.facet#mention",
+          "did": "did:plc:htbseopuihjycilu5xgf5tyj"
+         }
+        ],
+        "index": {
+         "byteEnd": 167,
+         "byteStart": 147
+        }
+       },
+       {
+        "$type": "app.bsky.richtext.facet",
+        "features": [
+         {
+          "$type": "app.bsky.richtext.facet#mention",
+          "did": "did:plc:q7wobv3vsv64kjkv3yzlrwnv"
+         }
+        ],
+        "index": {
+         "byteEnd": 182,
+         "byteStart": 173
+        }
+       }
+      ],
+      "langs": [
+       "en"
+      ],
+      "reply": {
+       "parent": {
+        "cid": "bafyreigv3v4m5eozf6ktqhuqr5irydenw5xfd2jt7gumtqlzo47evyerfy",
+        "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3mzg7jaaf2226"
+       },
+       "root": {
+        "cid": "bafyreigd4pqhxjxcva43jxo3lleri67woip44kr65hc45qze5fzhpc4z4a",
+        "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3mzg7hgxgqk26"
+       }
+      },
+      "text": "South: Reporters and newsrooms covering races from Virginia to Louisiana, including @mississippifreepress.org, @ajc.com, @kentuckypublicradio.org, @virginiamercury.com, and @wunc.org."
+     },
+     "embed": {
+      "record": {
+       "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.graph.starterpack/3mzdvl4wteo24",
+       "cid": "bafyreidfm7ozqommtuh5k2rop75wfx54ptaru3c75bgmav7cww4uqcijw4",
+       "record": {
+        "$type": "app.bsky.graph.starterpack",
+        "createdAt": "2026-11-02T17:57:46.877Z",
+        "feeds": [
+         {
+          "acceptsInteractions": true,
+          "cid": "bafyreibjubkthaqic7w32qjnfnnnzshmvc6eqvgfwuewssehdp5cbqm72e",
+          "creator": {
+           "associated": {
+            "activitySubscription": {
+             "allowSubscriptions": "followers"
+            },
+            "chat": {
+             "allowIncoming": "following"
+            },
+            "germ": {
+             "messageMeUrl": "https://landing.ger.mx/newUser",
+             "showButtonTo": "usersIFollow"
+            }
+           },
+           "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:qrllvid7s54k4hnwtqxwetrf/bafkreihknkschqffbspk4lk7qtf2y2bgx36sirxw3ygztyqe3te2vlhjla",
+           "createdAt": "2023-04-27T14:31:59.735Z",
+           "description": "Welcoming media and government (and everyone else!) to Bluesky. \n\n\"A nice gentleman\" —Eric Idle",
+           "did": "did:plc:qrllvid7s54k4hnwtqxwetrf",
+           "displayName": "Joshua J. Friedman",
+           "handle": "joshuajfriedman.com",
+           "indexedAt": "2026-10-23T01:27:47.772Z",
+           "labels": [],
+           "verification": {
+            "trustedVerifierStatus": "none",
+            "verifications": [
+             {
+              "createdAt": "2025-04-21T10:49:35.926Z",
+              "isValid": true,
+              "issuer": "did:plc:z72i7hdynmk6r22z27h6tvur",
+              "issuerDisplayName": "Bluesky",
+              "issuerHandle": "bsky.app",
+              "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.graph.verification/3lndpywo5do2z"
+             }
+            ],
+            "verifiedStatus": "valid"
+           },
+           "viewer": {
+            "blockedBy": false,
+            "followedBy": "at://did:plc:qrllvid7s54k4hnwtqxwetrf/app.bsky.graph.follow/3jufl6deya42p",
+            "muted": false,
+            "mutedOnlyQuoteposts": false,
+            "mutedOnlyReposts": false
+           }
+          },
+          "description": "Local reporters and newsrooms covering races throughout the South on Election Day 2026.",
+          "did": "did:web:attie.ai",
+          "displayName": "Election: South",
+          "indexedAt": "2026-11-02T22:27:36.770Z",
+          "labels": [],
+          "likeCount": 0,
+          "uri": "at://did:plc:qrllvid7s54k4hnwtqxwetrf/app.bsky.feed.generator/south",
+          "viewer": {}
+         },
+         {
+          "acceptsInteractions": true,
+          "cid": "bafyreifrrgs2hdvnuvwdrkiqsumoockfce4ocfluq47edquiuyjqwoplxi",
+          "creator": {
+           "associated": {
+            "activitySubscription": {
+             "allowSubscriptions": "followers"
+            },
+            "chat": {
+             "allowIncoming": "following"
+            },
+            "germ": {
+             "messageMeUrl": "https://landing.ger.mx/newUser",
+             "showButtonTo": "usersIFollow"
+            }
+           },
+           "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:qrllvid7s54k4hnwtqxwetrf/bafkreihknkschqffbspk4lk7qtf2y2bgx36sirxw3ygztyqe3te2vlhjla",
+           "createdAt": "2023-04-27T14:31:59.735Z",
+           "description": "Welcoming media and government (and everyone else!) to Bluesky. \n\n\"A nice gentleman\" —Eric Idle",
+           "did": "did:plc:qrllvid7s54k4hnwtqxwetrf",
+           "displayName": "Joshua J. Friedman",
+           "handle": "joshuajfriedman.com",
+           "indexedAt": "2026-10-23T01:27:47.772Z",
+           "labels": [],
+           "verification": {
+            "trustedVerifierStatus": "none",
+            "verifications": [
+             {
+              "createdAt": "2025-04-21T10:49:35.926Z",
+              "isValid": true,
+              "issuer": "did:plc:z72i7hdynmk6r22z27h6tvur",
+              "issuerDisplayName": "Bluesky",
+              "issuerHandle": "bsky.app",
+              "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.graph.verification/3lndpywo5do2z"
+             }
+            ],
+            "verifiedStatus": "valid"
+           },
+           "viewer": {
+            "blockedBy": false,
+            "followedBy": "at://did:plc:qrllvid7s54k4hnwtqxwetrf/app.bsky.graph.follow/3jufl6deya42p",
+            "muted": false,
+            "mutedOnlyQuoteposts": false,
+            "mutedOnlyReposts": false
+           }
+          },
+          "description": "Bluesky's Midterms 2026 feed, including hundreds of local reporters and independent newsrooms from across the US, plus a selection of national reporters and analysts.",
+          "did": "did:web:attie.ai",
+          "displayName": "Midterms 2026",
+          "indexedAt": "2026-11-02T16:28:54.068Z",
+          "labels": [],
+          "likeCount": 17,
+          "uri": "at://did:plc:qrllvid7s54k4hnwtqxwetrf/app.bsky.feed.generator/midterms2026",
+          "viewer": {}
+         }
+        ],
+        "list": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.graph.list/3mzdvl4i5rt2i",
+        "name": "Midterms 2026: South",
+        "updatedAt": "2026-11-03T00:24:10.309Z"
+       },
+       "creator": {
+        "did": "did:plc:z72i7hdynmk6r22z27h6tvur",
+        "handle": "bsky.app",
+        "displayName": "Bluesky",
+        "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:z72i7hdynmk6r22z27h6tvur/bafkreihwihm6kpd6zuwhhlro75p5qks5qtrcu55jp3gddbfjsieiv7wuka",
+        "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:z72i7hdynmk6r22z27h6tvur/bafkreichzyovokfzmymz36p5jibbjrhsur6n7hjnzxrpbt5jaydp2szvna",
+        "associated": {
+         "chat": {
+          "allowIncoming": "none"
+         },
+         "activitySubscription": {
+          "allowSubscriptions": "followers"
+         }
+        },
+        "labels": [],
+        "createdAt": "2023-04-12T04:53:57.057Z",
+        "verification": {
+         "verifications": [],
+         "verifiedStatus": "none",
+         "trustedVerifierStatus": "valid"
+        },
+        "status": {
+         "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.actor.status/self",
+         "cid": "bafyreihkojqw7p22odgjcbzjh5sh4vrntow24sd4nvntpqnddrd5pqma44",
+         "record": {
+          "$type": "app.bsky.actor.status",
+          "createdAt": "2026-10-20T16:00:37.680Z",
+          "durationMinutes": 60,
+          "embed": {
+           "$type": "app.bsky.embed.external",
+           "external": {
+            "$type": "app.bsky.embed.external#external",
+            "description": "Elon Take The Wheel Livestream: Alex Gibney, Director of \"MUSK\"",
+            "thumb": {
+             "$type": "blob",
+             "ref": {
+              "$link": "bafkreifbiu2m3dnnhmzq4dk6u4227p3xuq3zzqhhzvibhuojnz6unengny"
+             },
+             "mimeType": "image/jpeg",
+             "size": 195438
+            },
+            "title": "e.w. niedermeyer is live on Streamplace",
+            "uri": "https://stream.place/niedermeyer.online"
+           }
+          },
+          "status": "app.bsky.actor.status#live"
+         },
+         "status": "app.bsky.actor.status#live",
+         "embed": {
+          "external": {
+           "uri": "https://stream.place/niedermeyer.online",
+           "title": "e.w. niedermeyer is live on Streamplace",
+           "description": "Elon Take The Wheel Livestream: Alex Gibney, Director of \"MUSK\"",
+           "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:z72i7hdynmk6r22z27h6tvur/bafkreifbiu2m3dnnhmzq4dk6u4227p3xuq3zzqhhzvibhuojnz6unengny"
+          },
+          "$type": "app.bsky.embed.external#view"
+         },
+         "labels": [],
+         "expiresAt": "2026-10-20T17:00:37.680Z",
+         "isActive": false
+        }
+       },
+       "joinedAllTimeCount": 0,
+       "joinedWeekCount": 0,
+       "labels": [],
+       "indexedAt": "2026-11-03T00:24:10.480Z",
+       "$type": "app.bsky.graph.defs#starterPackViewBasic"
+      },
+      "$type": "app.bsky.embed.record#view"
+     },
+     "bookmarkCount": 5,
+     "replyCount": 5,
+     "repostCount": 23,
+     "likeCount": 918,
+     "quoteCount": 1,
+     "indexedAt": "2026-11-03T16:03:12.683Z",
+     "labels": []
+    },
+    "parent": {
+     "post": {
+      "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3mzg7jaaf2226",
+      "cid": "bafyreigv3v4m5eozf6ktqhuqr5irydenw5xfd2jt7gumtqlzo47evyerfy",
+      "author": {
+       "did": "did:plc:z72i7hdynmk6r22z27h6tvur",
+       "handle": "bsky.app",
+       "displayName": "Bluesky",
+       "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:z72i7hdynmk6r22z27h6tvur/bafkreihwihm6kpd6zuwhhlro75p5qks5qtrcu55jp3gddbfjsieiv7wuka",
+       "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:z72i7hdynmk6r22z27h6tvur/bafkreichzyovokfzmymz36p5jibbjrhsur6n7hjnzxrpbt5jaydp2szvna",
+       "associated": {
+        "chat": {
+         "allowIncoming": "none"
+        },
+        "activitySubscription": {
+         "allowSubscriptions": "followers"
+        }
+       },
+       "labels": [],
+       "createdAt": "2023-04-12T04:53:57.057Z",
+       "verification": {
+        "verifications": [],
+        "verifiedStatus": "none",
+        "trustedVerifierStatus": "valid"
+       },
+       "status": {
+        "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.actor.status/self",
+        "cid": "bafyreihkojqw7p22odgjcbzjh5sh4vrntow24sd4nvntpqnddrd5pqma44",
+        "record": {
+         "$type": "app.bsky.actor.status",
+         "createdAt": "2026-10-20T16:00:37.680Z",
+         "durationMinutes": 60,
+         "embed": {
+          "$type": "app.bsky.embed.external",
+          "external": {
+           "$type": "app.bsky.embed.external#external",
+           "description": "Elon Take The Wheel Livestream: Alex Gibney, Director of \"MUSK\"",
+           "thumb": {
+            "$type": "blob",
+            "ref": {
+             "$link": "bafkreifbiu2m3dnnhmzq4dk6u4227p3xuq3zzqhhzvibhuojnz6unengny"
+            },
+            "mimeType": "image/jpeg",
+            "size": 195438
+           },
+           "title": "e.w. niedermeyer is live on Streamplace",
+           "uri": "https://stream.place/niedermeyer.online"
+          }
+         },
+         "status": "app.bsky.actor.status#live"
+        },
+        "status": "app.bsky.actor.status#live",
+        "embed": {
+         "external": {
+          "uri": "https://stream.place/niedermeyer.online",
+          "title": "e.w. niedermeyer is live on Streamplace",
+          "description": "Elon Take The Wheel Livestream: Alex Gibney, Director of \"MUSK\"",
+          "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:z72i7hdynmk6r22z27h6tvur/bafkreifbiu2m3dnnhmzq4dk6u4227p3xuq3zzqhhzvibhuojnz6unengny"
+         },
+         "$type": "app.bsky.embed.external#view"
+        },
+        "labels": [],
+        "expiresAt": "2026-10-20T17:00:37.680Z",
+        "isActive": false
+       }
+      },
+      "record": {
+       "$type": "app.bsky.feed.post",
+       "createdAt": "2026-11-03T16:01:00.288Z",
+       "embed": {
+        "$type": "app.bsky.embed.record",
+        "record": {
+         "cid": "bafyreihiejb66fod2vfiy4ljssm4siblq2lj6ejhlw5makrqmwh22g7hgu",
+         "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.graph.starterpack/3mzdvl2go3c2i"
+        }
+       },
+       "facets": [
+        {
+         "$type": "app.bsky.richtext.facet",
+         "features": [
+          {
+           "$type": "app.bsky.richtext.facet#mention",
+           "did": "did:plc:vyx64uw6qfv5fqu4cecxdinp"
+          }
+         ],
+         "index": {
+          "byteEnd": 111,
+          "byteStart": 91
+         }
+        },
+        {
+         "$type": "app.bsky.richtext.facet",
+         "features": [
+          {
+           "$type": "app.bsky.richtext.facet#mention",
+           "did": "did:plc:fhfcgh73g7y4wjk7tx647lnp"
+          }
+         ],
+         "index": {
+          "byteEnd": 129,
+          "byteStart": 113
+         }
+        },
+        {
+         "$type": "app.bsky.richtext.facet",
+         "features": [
+          {
+           "$type": "app.bsky.richtext.facet#mention",
+           "did": "did:plc:dv5spjpqtyui6kpqktnsfh57"
+          }
+         ],
+         "index": {
+          "byteEnd": 149,
+          "byteStart": 131
+         }
+        },
+        {
+         "$type": "app.bsky.richtext.facet",
+         "features": [
+          {
+           "$type": "app.bsky.richtext.facet#mention",
+           "did": "did:plc:yfmsl73ryoitvecltfl6lkjd"
+          }
+         ],
+         "index": {
+          "byteEnd": 167,
+          "byteStart": 151
+         }
+        },
+        {
+         "$type": "app.bsky.richtext.facet",
+         "features": [
+          {
+           "$type": "app.bsky.richtext.facet#mention",
+           "did": "did:plc:e4pvftikrav25n6nkhdtivnk"
+          }
+         ],
+         "index": {
+          "byteEnd": 189,
+          "byteStart": 173
+         }
+        }
+       ],
+       "langs": [
+        "en"
+       ],
+       "reply": {
+        "parent": {
+         "cid": "bafyreigd4pqhxjxcva43jxo3lleri67woip44kr65hc45qze5fzhpc4z4a",
+         "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3mzg7hgxgqk26"
+        },
+        "root": {
+         "cid": "bafyreigd4pqhxjxcva43jxo3lleri67woip44kr65hc45qze5fzhpc4z4a",
+         "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3mzg7hgxgqk26"
+        }
+       },
+       "text": "Northeast: Reporters and newsrooms covering races from Maine to Maryland and DC, including @thecityreporter.nyc, @mainepublic.org, @washingtonsun.com, @bostonglobe.com, and @spotlightpa.org."
+      },
+      "embed": {
+       "record": {
+        "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.graph.starterpack/3mzdvl2go3c2i",
+        "cid": "bafyreihiejb66fod2vfiy4ljssm4siblq2lj6ejhlw5makrqmwh22g7hgu",
+        "record": {
+         "$type": "app.bsky.graph.starterpack",
+         "createdAt": "2026-11-02T17:57:44.251Z",
+         "feeds": [
+          {
+           "acceptsInteractions": true,
+           "cid": "bafyreie6ragb4aive7naae7mbsktex6tvs2ls2bu545l6gjdw5rvwxso7i",
+           "creator": {
+            "associated": {
+             "activitySubscription": {
+              "allowSubscriptions": "followers"
+             },
+             "chat": {
+              "allowIncoming": "following"
+             },
+             "germ": {
+              "messageMeUrl": "https://landing.ger.mx/newUser",
+              "showButtonTo": "usersIFollow"
+             }
+            },
+            "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:qrllvid7s54k4hnwtqxwetrf/bafkreihknkschqffbspk4lk7qtf2y2bgx36sirxw3ygztyqe3te2vlhjla",
+            "createdAt": "2023-04-27T14:31:59.735Z",
+            "description": "Welcoming media and government (and everyone else!) to Bluesky. \n\n\"A nice gentleman\" —Eric Idle",
+            "did": "did:plc:qrllvid7s54k4hnwtqxwetrf",
+            "displayName": "Joshua J. Friedman",
+            "handle": "joshuajfriedman.com",
+            "indexedAt": "2026-10-23T01:27:47.772Z",
+            "labels": [],
+            "verification": {
+             "trustedVerifierStatus": "none",
+             "verifications": [
+              {
+               "createdAt": "2025-04-21T10:49:35.926Z",
+               "isValid": true,
+               "issuer": "did:plc:z72i7hdynmk6r22z27h6tvur",
+               "issuerDisplayName": "Bluesky",
+               "issuerHandle": "bsky.app",
+               "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.graph.verification/3lndpywo5do2z"
+              }
+             ],
+             "verifiedStatus": "valid"
+            },
+            "viewer": {
+             "blockedBy": false,
+             "followedBy": "at://did:plc:qrllvid7s54k4hnwtqxwetrf/app.bsky.graph.follow/3jufl6deya42p",
+             "muted": false,
+             "mutedOnlyQuoteposts": false,
+             "mutedOnlyReposts": false
+            }
+           },
+           "description": "Local reporters and newsrooms covering races throughout the Northeast on Election Day 2026.",
+           "did": "did:web:attie.ai",
+           "displayName": "Election: Northeast",
+           "indexedAt": "2026-11-02T22:27:33.066Z",
+           "labels": [],
+           "likeCount": 0,
+           "uri": "at://did:plc:qrllvid7s54k4hnwtqxwetrf/app.bsky.feed.generator/northeast",
+           "viewer": {}
+          },
+          {
+           "acceptsInteractions": true,
+           "cid": "bafyreifrrgs2hdvnuvwdrkiqsumoockfce4ocfluq47edquiuyjqwoplxi",
+           "creator": {
+            "associated": {
+             "activitySubscription": {
+              "allowSubscriptions": "followers"
+             },
+             "chat": {
+              "allowIncoming": "following"
+             },
+             "germ": {
+              "messageMeUrl": "https://landing.ger.mx/newUser",
+              "showButtonTo": "usersIFollow"
+             }
+            },
+            "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:qrllvid7s54k4hnwtqxwetrf/bafkreihknkschqffbspk4lk7qtf2y2bgx36sirxw3ygztyqe3te2vlhjla",
+            "createdAt": "2023-04-27T14:31:59.735Z",
+            "description": "Welcoming media and government (and everyone else!) to Bluesky. \n\n\"A nice gentleman\" —Eric Idle",
+            "did": "did:plc:qrllvid7s54k4hnwtqxwetrf",
+            "displayName": "Joshua J. Friedman",
+            "handle": "joshuajfriedman.com",
+            "indexedAt": "2026-10-23T01:27:47.772Z",
+            "labels": [],
+            "verification": {
+             "trustedVerifierStatus": "none",
+             "verifications": [
+              {
+               "createdAt": "2025-04-21T10:49:35.926Z",
+               "isValid": true,
+               "issuer": "did:plc:z72i7hdynmk6r22z27h6tvur",
+               "issuerDisplayName": "Bluesky",
+               "issuerHandle": "bsky.app",
+               "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.graph.verification/3lndpywo5do2z"
+              }
+             ],
+             "verifiedStatus": "valid"
+            },
+            "viewer": {
+             "blockedBy": false,
+             "followedBy": "at://did:plc:qrllvid7s54k4hnwtqxwetrf/app.bsky.graph.follow/3jufl6deya42p",
+             "muted": false,
+             "mutedOnlyQuoteposts": false,
+             "mutedOnlyReposts": false
+            }
+           },
+           "description": "Bluesky's Midterms 2026 feed, including hundreds of local reporters and independent newsrooms from across the US, plus a selection of national reporters and analysts.",
+           "did": "did:web:attie.ai",
+           "displayName": "Midterms 2026",
+           "indexedAt": "2026-11-02T16:28:54.068Z",
+           "labels": [],
+           "likeCount": 17,
+           "uri": "at://did:plc:qrllvid7s54k4hnwtqxwetrf/app.bsky.feed.generator/midterms2026",
+           "viewer": {}
+          }
+         ],
+         "list": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.graph.list/3mzdvkzzchq23",
+         "name": "Midterms 2026: Northeast",
+         "updatedAt": "2026-11-03T00:25:04.132Z"
+        },
+        "creator": {
+         "did": "did:plc:z72i7hdynmk6r22z27h6tvur",
+         "handle": "bsky.app",
+         "displayName": "Bluesky",
+         "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:z72i7hdynmk6r22z27h6tvur/bafkreihwihm6kpd6zuwhhlro75p5qks5qtrcu55jp3gddbfjsieiv7wuka",
+         "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:z72i7hdynmk6r22z27h6tvur/bafkreichzyovokfzmymz36p5jibbjrhsur6n7hjnzxrpbt5jaydp2szvna",
+         "associated": {
+          "chat": {
+           "allowIncoming": "none"
+          },
+          "activitySubscription": {
+           "allowSubscriptions": "followers"
+          }
+         },
+         "labels": [],
+         "createdAt": "2023-04-12T04:53:57.057Z",
+         "verification": {
+          "verifications": [],
+          "verifiedStatus": "none",
+          "trustedVerifierStatus": "valid"
+         },
+         "status": {
+          "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.actor.status/self",
+          "cid": "bafyreihkojqw7p22odgjcbzjh5sh4vrntow24sd4nvntpqnddrd5pqma44",
+          "record": {
+           "$type": "app.bsky.actor.status",
+           "createdAt": "2026-10-20T16:00:37.680Z",
+           "durationMinutes": 60,
+           "embed": {
+            "$type": "app.bsky.embed.external",
+            "external": {
+             "$type": "app.bsky.embed.external#external",
+             "description": "Elon Take The Wheel Livestream: Alex Gibney, Director of \"MUSK\"",
+             "thumb": {
+              "$type": "blob",
+              "ref": {
+               "$link": "bafkreifbiu2m3dnnhmzq4dk6u4227p3xuq3zzqhhzvibhuojnz6unengny"
+              },
+              "mimeType": "image/jpeg",
+              "size": 195438
+             },
+             "title": "e.w. niedermeyer is live on Streamplace",
+             "uri": "https://stream.place/niedermeyer.online"
+            }
+           },
+           "status": "app.bsky.actor.status#live"
+          },
+          "status": "app.bsky.actor.status#live",
+          "embed": {
+           "external": {
+            "uri": "https://stream.place/niedermeyer.online",
+            "title": "e.w. niedermeyer is live on Streamplace",
+            "description": "Elon Take The Wheel Livestream: Alex Gibney, Director of \"MUSK\"",
+            "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:z72i7hdynmk6r22z27h6tvur/bafkreifbiu2m3dnnhmzq4dk6u4227p3xuq3zzqhhzvibhuojnz6unengny"
+           },
+           "$type": "app.bsky.embed.external#view"
+          },
+          "labels": [],
+          "expiresAt": "2026-10-20T17:00:37.680Z",
+          "isActive": false
+         }
+        },
+        "joinedAllTimeCount": 0,
+        "joinedWeekCount": 0,
+        "labels": [],
+        "indexedAt": "2026-11-03T00:25:05.800Z",
+        "$type": "app.bsky.graph.defs#starterPackViewBasic"
+       },
+       "$type": "app.bsky.embed.record#view"
+      },
+      "bookmarkCount": 7,
+      "replyCount": 3,
+      "repostCount": 29,
+      "likeCount": 956,
+      "quoteCount": 1,
+      "indexedAt": "2026-11-03T16:01:00.685Z",
+      "labels": []
+     },
+     "parent": {
+      "post": {
+       "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3mzg7hgxgqk26",
+       "cid": "bafyreigd4pqhxjxcva43jxo3lleri67woip44kr65hc45qze5fzhpc4z4a",
+       "author": {
+        "did": "did:plc:z72i7hdynmk6r22z27h6tvur",
+        "handle": "bsky.app",
+        "displayName": "Bluesky",
+        "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:z72i7hdynmk6r22z27h6tvur/bafkreihwihm6kpd6zuwhhlro75p5qks5qtrcu55jp3gddbfjsieiv7wuka",
+        "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:z72i7hdynmk6r22z27h6tvur/bafkreichzyovokfzmymz36p5jibbjrhsur6n7hjnzxrpbt5jaydp2szvna",
+        "associated": {
+         "chat": {
+          "allowIncoming": "none"
+         },
+         "activitySubscription": {
+          "allowSubscriptions": "followers"
+         }
+        },
+        "labels": [],
+        "createdAt": "2023-04-12T04:53:57.057Z",
+        "verification": {
+         "verifications": [],
+         "verifiedStatus": "none",
+         "trustedVerifierStatus": "valid"
+        },
+        "status": {
+         "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.actor.status/self",
+         "cid": "bafyreihkojqw7p22odgjcbzjh5sh4vrntow24sd4nvntpqnddrd5pqma44",
+         "record": {
+          "$type": "app.bsky.actor.status",
+          "createdAt": "2026-10-20T16:00:37.680Z",
+          "durationMinutes": 60,
+          "embed": {
+           "$type": "app.bsky.embed.external",
+           "external": {
+            "$type": "app.bsky.embed.external#external",
+            "description": "Elon Take The Wheel Livestream: Alex Gibney, Director of \"MUSK\"",
+            "thumb": {
+             "$type": "blob",
+             "ref": {
+              "$link": "bafkreifbiu2m3dnnhmzq4dk6u4227p3xuq3zzqhhzvibhuojnz6unengny"
+             },
+             "mimeType": "image/jpeg",
+             "size": 195438
+            },
+            "title": "e.w. niedermeyer is live on Streamplace",
+            "uri": "https://stream.place/niedermeyer.online"
+           }
+          },
+          "status": "app.bsky.actor.status#live"
+         },
+         "status": "app.bsky.actor.status#live",
+         "embed": {
+          "external": {
+           "uri": "https://stream.place/niedermeyer.online",
+           "title": "e.w. niedermeyer is live on Streamplace",
+           "description": "Elon Take The Wheel Livestream: Alex Gibney, Director of \"MUSK\"",
+           "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:z72i7hdynmk6r22z27h6tvur/bafkreifbiu2m3dnnhmzq4dk6u4227p3xuq3zzqhhzvibhuojnz6unengny"
+          },
+          "$type": "app.bsky.embed.external#view"
+         },
+         "labels": [],
+         "expiresAt": "2026-10-20T17:00:37.680Z",
+         "isActive": false
+        }
+       },
+       "record": {
+        "$type": "app.bsky.feed.post",
+        "createdAt": "2026-11-03T16:00:00.226Z",
+        "embed": {
+         "$type": "app.bsky.embed.record",
+         "record": {
+          "cid": "bafyreiam3t3xzfyhpctoz3hsvca6xybasugtkrasycq7mnzomgvgkqj6w4",
+          "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.graph.starterpack/3mzdvli2fkq23"
+         }
+        },
+        "langs": [
+         "en"
+        ],
+        "text": "Bluesky’s Election Day feed features 700+ local reporters and newsrooms covering all 50 states and DC, many of them independent or nonprofit.\n\nWant to keep up with their reporting today and year-round? Follow this battleground Starter Pack or any of the regional packs in the thread below. 🧵"
+       },
+       "embed": {
+        "record": {
+         "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.graph.starterpack/3mzdvli2fkq23",
+         "cid": "bafyreib3qzothdjrpu3zf2t6qkvnkoitgusvgksotlbf7yyvys5xnegcfi",
+         "record": {
+          "$type": "app.bsky.graph.starterpack",
+          "createdAt": "2026-11-02T17:57:58.528Z",
+          "feeds": [
+           {
+            "acceptsInteractions": true,
+            "cid": "bafyreig7nhplg6mxpnlfimabgrotiddfnyyoeu2aqfmy2ofnul5qxozcwq",
+            "creator": {
+             "associated": {
+              "activitySubscription": {
+               "allowSubscriptions": "followers"
+              },
+              "chat": {
+               "allowIncoming": "following"
+              },
+              "germ": {
+               "messageMeUrl": "https://landing.ger.mx/newUser",
+               "showButtonTo": "usersIFollow"
+              }
+             },
+             "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:qrllvid7s54k4hnwtqxwetrf/bafkreihknkschqffbspk4lk7qtf2y2bgx36sirxw3ygztyqe3te2vlhjla",
+             "createdAt": "2023-04-27T14:31:59.735Z",
+             "description": "Welcoming media and government (and everyone else!) to Bluesky. \n\n\"A nice gentleman\" —Eric Idle",
+             "did": "did:plc:qrllvid7s54k4hnwtqxwetrf",
+             "displayName": "Joshua J. Friedman",
+             "handle": "joshuajfriedman.com",
+             "indexedAt": "2026-10-23T01:27:47.772Z",
+             "labels": [],
+             "verification": {
+              "trustedVerifierStatus": "none",
+              "verifications": [
+               {
+                "createdAt": "2025-04-21T10:49:35.926Z",
+                "isValid": true,
+                "issuer": "did:plc:z72i7hdynmk6r22z27h6tvur",
+                "issuerDisplayName": "Bluesky",
+                "issuerHandle": "bsky.app",
+                "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.graph.verification/3lndpywo5do2z"
+               }
+              ],
+              "verifiedStatus": "valid"
+             },
+             "viewer": {
+              "blockedBy": false,
+              "followedBy": "at://did:plc:qrllvid7s54k4hnwtqxwetrf/app.bsky.graph.follow/3jufl6deya42p",
+              "muted": false,
+              "mutedOnlyQuoteposts": false,
+              "mutedOnlyReposts": false
+             }
+            },
+            "description": "Local reporters and newsrooms covering the most competitive races on Election Day 2026.",
+            "did": "did:web:attie.ai",
+            "displayName": "Election: Battleground",
+            "indexedAt": "2026-11-02T22:27:28.673Z",
+            "labels": [],
+            "likeCount": 2,
+            "uri": "at://did:plc:qrllvid7s54k4hnwtqxwetrf/app.bsky.feed.generator/battleground",
+            "viewer": {}
+           },
+           {
+            "acceptsInteractions": true,
+            "cid": "bafyreifrrgs2hdvnuvwdrkiqsumoockfce4ocfluq47edquiuyjqwoplxi",
+            "creator": {
+             "associated": {
+              "activitySubscription": {
+               "allowSubscriptions": "followers"
+              },
+              "chat": {
+               "allowIncoming": "following"
+              },
+              "germ": {
+               "messageMeUrl": "https://landing.ger.mx/newUser",
+               "showButtonTo": "usersIFollow"
+              }
+             },
+             "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:qrllvid7s54k4hnwtqxwetrf/bafkreihknkschqffbspk4lk7qtf2y2bgx36sirxw3ygztyqe3te2vlhjla",
+             "createdAt": "2023-04-27T14:31:59.735Z",
+             "description": "Welcoming media and government (and everyone else!) to Bluesky. \n\n\"A nice gentleman\" —Eric Idle",
+             "did": "did:plc:qrllvid7s54k4hnwtqxwetrf",
+             "displayName": "Joshua J. Friedman",
+             "handle": "joshuajfriedman.com",
+             "indexedAt": "2026-10-23T01:27:47.772Z",
+             "labels": [],
+             "verification": {
+              "trustedVerifierStatus": "none",
+              "verifications": [
+               {
+                "createdAt": "2025-04-21T10:49:35.926Z",
+                "isValid": true,
+                "issuer": "did:plc:z72i7hdynmk6r22z27h6tvur",
+                "issuerDisplayName": "Bluesky",
+                "issuerHandle": "bsky.app",
+                "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.graph.verification/3lndpywo5do2z"
+               }
+              ],
+              "verifiedStatus": "valid"
+             },
+             "viewer": {
+              "blockedBy": false,
+              "followedBy": "at://did:plc:qrllvid7s54k4hnwtqxwetrf/app.bsky.graph.follow/3jufl6deya42p",
+              "muted": false,
+              "mutedOnlyQuoteposts": false,
+              "mutedOnlyReposts": false
+             }
+            },
+            "description": "Bluesky's Midterms 2026 feed, including hundreds of local reporters and independent newsrooms from across the US, plus a selection of national reporters and analysts.",
+            "did": "did:web:attie.ai",
+            "displayName": "Midterms 2026",
+            "indexedAt": "2026-11-02T16:28:54.068Z",
+            "labels": [],
+            "likeCount": 67,
+            "uri": "at://did:plc:qrllvid7s54k4hnwtqxwetrf/app.bsky.feed.generator/midterms2026",
+            "viewer": {}
+           }
+          ],
+          "list": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.graph.list/3mzdvlhcw5l2g",
+          "name": "Midterms 2026: Battleground",
+          "updatedAt": "2026-11-03T20:32:38.803Z"
+         },
+         "creator": {
+          "did": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "handle": "bsky.app",
+          "displayName": "Bluesky",
+          "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:z72i7hdynmk6r22z27h6tvur/bafkreihwihm6kpd6zuwhhlro75p5qks5qtrcu55jp3gddbfjsieiv7wuka",
+          "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:z72i7hdynmk6r22z27h6tvur/bafkreichzyovokfzmymz36p5jibbjrhsur6n7hjnzxrpbt5jaydp2szvna",
+          "associated": {
+           "chat": {
+            "allowIncoming": "none"
+           },
+           "activitySubscription": {
+            "allowSubscriptions": "followers"
+           }
+          },
+          "labels": [],
+          "createdAt": "2023-04-12T04:53:57.057Z",
+          "verification": {
+           "verifications": [],
+           "verifiedStatus": "none",
+           "trustedVerifierStatus": "valid"
+          },
+          "status": {
+           "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.actor.status/self",
+           "cid": "bafyreihkojqw7p22odgjcbzjh5sh4vrntow24sd4nvntpqnddrd5pqma44",
+           "record": {
+            "$type": "app.bsky.actor.status",
+            "createdAt": "2026-10-20T16:00:37.680Z",
+            "durationMinutes": 60,
+            "embed": {
+             "$type": "app.bsky.embed.external",
+             "external": {
+              "$type": "app.bsky.embed.external#external",
+              "description": "Elon Take The Wheel Livestream: Alex Gibney, Director of \"MUSK\"",
+              "thumb": {
+               "$type": "blob",
+               "ref": {
+                "$link": "bafkreifbiu2m3dnnhmzq4dk6u4227p3xuq3zzqhhzvibhuojnz6unengny"
+               },
+               "mimeType": "image/jpeg",
+               "size": 195438
+              },
+              "title": "e.w. niedermeyer is live on Streamplace",
+              "uri": "https://stream.place/niedermeyer.online"
+             }
+            },
+            "status": "app.bsky.actor.status#live"
+           },
+           "status": "app.bsky.actor.status#live",
+           "embed": {
+            "external": {
+             "uri": "https://stream.place/niedermeyer.online",
+             "title": "e.w. niedermeyer is live on Streamplace",
+             "description": "Elon Take The Wheel Livestream: Alex Gibney, Director of \"MUSK\"",
+             "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:z72i7hdynmk6r22z27h6tvur/bafkreifbiu2m3dnnhmzq4dk6u4227p3xuq3zzqhhzvibhuojnz6unengny"
+            },
+            "$type": "app.bsky.embed.external#view"
+           },
+           "labels": [],
+           "expiresAt": "2026-10-20T17:00:37.680Z",
+           "isActive": false
+          }
+         },
+         "joinedAllTimeCount": 9,
+         "joinedWeekCount": 0,
+         "labels": [],
+         "indexedAt": "2026-11-03T20:32:39.080Z",
+         "$type": "app.bsky.graph.defs#starterPackViewBasic"
+        },
+        "$type": "app.bsky.embed.record#view"
+       },
+       "bookmarkCount": 195,
+       "replyCount": 76,
+       "repostCount": 435,
+       "likeCount": 2616,
+       "quoteCount": 41,
+       "indexedAt": "2026-11-03T16:00:00.478Z",
+       "labels": [],
+       "threadgate": {
+        "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.threadgate/3mzg7hgxgqk26",
+        "cid": "bafyreicdz2m5y7xbr5zvribqoefnzyubhxqleapltj47l6kcfyivv7ly7a",
+        "record": {
+         "$type": "app.bsky.feed.threadgate",
+         "createdAt": "2026-11-03T16:02:15.300Z",
+         "hiddenReplies": [
+          "at://did:plc:yygnzp5deljnyrdmuftbpoii/app.bsky.feed.post/3mzg7k62gdk2b"
+         ],
+         "post": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3mzg7hgxgqk26"
+        },
+        "lists": []
+       }
+      },
+      "threadContext": {},
+      "$type": "app.bsky.feed.defs#threadViewPost"
+     },
+     "threadContext": {},
+     "$type": "app.bsky.feed.defs#threadViewPost"
+    },
+    "threadContext": {},
+    "$type": "app.bsky.feed.defs#threadViewPost"
+   },
+   "threadContext": {},
+   "$type": "app.bsky.feed.defs#threadViewPost"
+  },
+  "threadContext": {},
+  "$type": "app.bsky.feed.defs#threadViewPost"
+ },
+ "threadgate": {
+  "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.threadgate/3mzg7hgxgqk26",
+  "cid": "bafyreicdz2m5y7xbr5zvribqoefnzyubhxqleapltj47l6kcfyivv7ly7a",
+  "record": {
+   "$type": "app.bsky.feed.threadgate",
+   "createdAt": "2026-11-03T16:02:15.300Z",
+   "hiddenReplies": [
+    "at://did:plc:yygnzp5deljnyrdmuftbpoii/app.bsky.feed.post/3mzg7k62gdk2b"
+   ],
+   "post": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3mzg7hgxgqk26"
+  },
+  "lists": []
+ }
+}

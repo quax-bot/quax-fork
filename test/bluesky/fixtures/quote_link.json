@@ -1,0 +1,225 @@
+{
+ "thread": {
+  "post": {
+   "uri": "at://did:plc:kotkwo6pzqa4uoie3atjj2sn/app.bsky.feed.post/3mxwsrbliic2f",
+   "cid": "bafyreibrbzwagpd6w5yd2gifgxf2fjqhzi7j2ve3pyczizgrec7dui4jh4",
+   "author": {
+    "did": "did:plc:kotkwo6pzqa4uoie3atjj2sn",
+    "handle": "amanda.omg.lol",
+    "displayName": "Amanda Silberling",
+    "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:kotkwo6pzqa4uoie3atjj2sn/bafkreiatqmxroxqedxomnp45bsllytua3lswkjactm5h5xgrb2ie5geefa",
+    "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:kotkwo6pzqa4uoie3atjj2sn/bafkreief3rsc2zleuvutn2rghvtamz4srxtivcpanjxmtyjw4pcgqhcvia",
+    "associated": {
+     "chat": {
+      "allowIncoming": "following"
+     },
+     "activitySubscription": {
+      "allowSubscriptions": "followers"
+     }
+    },
+    "labels": [],
+    "createdAt": "2023-04-26T03:45:47.997Z",
+    "verification": {
+     "verifications": [
+      {
+       "issuer": "did:plc:z72i7hdynmk6r22z27h6tvur",
+       "issuerDisplayName": "Bluesky",
+       "issuerHandle": "bsky.app",
+       "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.graph.verification/3lsf4dfh3b22q",
+       "isValid": true,
+       "createdAt": "2025-06-24T22:08:49.628Z"
+      }
+     ],
+     "verifiedStatus": "valid",
+     "trustedVerifierStatus": "none"
+    }
+   },
+   "record": {
+    "$type": "app.bsky.feed.post",
+    "createdAt": "2026-10-15T19:37:43.788Z",
+    "embed": {
+     "$type": "app.bsky.embed.recordWithMedia",
+     "media": {
+      "$type": "app.bsky.embed.external",
+      "external": {
+       "creator": "did:plc:kotkwo6pzqa4uoie3atjj2sn",
+       "description": "Play Anthony Ha's Tetris Test — clear lines, chase the high score, and don't be late to the Disrupt stage.",
+       "thumb": {
+        "$type": "blob",
+        "ref": {
+         "$link": "bafkreigoaexrsla6sfem4532e4g5br4r3iuidwbusishfnhmw44af3k2yy"
+        },
+        "mimeType": "image/jpeg",
+        "size": 166937
+       },
+       "title": "The Face of TechCrunch: Tetris",
+       "uri": "https://bubbling-gleeful-dell.attie.site"
+      }
+     },
+     "record": {
+      "$type": "app.bsky.embed.record",
+      "record": {
+       "cid": "bafyreiane7klqxrsrpquiky3c7wk3cpr2cp5rd4y56mitpu3bkp62mg73a",
+       "uri": "at://did:plc:kotkwo6pzqa4uoie3atjj2sn/app.bsky.feed.post/3mxuf2znhjs26"
+      }
+     }
+    },
+    "facets": [
+     {
+      "$type": "app.bsky.richtext.facet",
+      "features": [
+       {
+        "$type": "app.bsky.richtext.facet#mention",
+        "did": "did:plc:tui2e2i7qre574w36qpqilxd"
+       }
+      ],
+      "index": {
+       "byteEnd": 59,
+       "byteStart": 37
+      }
+     },
+     {
+      "features": [
+       {
+        "$type": "app.bsky.richtext.facet#link",
+        "uri": "https://bubbling-gleeful-dell.attie.site"
+       }
+      ],
+      "index": {
+       "byteEnd": 125,
+       "byteStart": 93
+      }
+     }
+    ],
+    "langs": [
+     "en"
+    ],
+    "text": "wanted to test this out so i made my @anthonyha.bsky.social fever dream into a game, idk man bubbling-gleeful-dell.attie.site"
+   },
+   "embed": {
+    "media": {
+     "external": {
+      "uri": "https://bubbling-gleeful-dell.attie.site",
+      "title": "The Face of TechCrunch: Tetris",
+      "description": "Play Anthony Ha's Tetris Test — clear lines, chase the high score, and don't be late to the Disrupt stage.",
+      "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:kotkwo6pzqa4uoie3atjj2sn/bafkreigoaexrsla6sfem4532e4g5br4r3iuidwbusishfnhmw44af3k2yy"
+     },
+     "$type": "app.bsky.embed.external#view"
+    },
+    "record": {
+     "record": {
+      "uri": "at://did:plc:kotkwo6pzqa4uoie3atjj2sn/app.bsky.feed.post/3mxuf2znhjs26",
+      "cid": "bafyreiane7klqxrsrpquiky3c7wk3cpr2cp5rd4y56mitpu3bkp62mg73a",
+      "author": {
+       "did": "did:plc:kotkwo6pzqa4uoie3atjj2sn",
+       "handle": "amanda.omg.lol",
+       "displayName": "Amanda Silberling",
+       "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:kotkwo6pzqa4uoie3atjj2sn/bafkreiatqmxroxqedxomnp45bsllytua3lswkjactm5h5xgrb2ie5geefa",
+       "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:kotkwo6pzqa4uoie3atjj2sn/bafkreief3rsc2zleuvutn2rghvtamz4srxtivcpanjxmtyjw4pcgqhcvia",
+       "associated": {
+        "chat": {
+         "allowIncoming": "following"
+        },
+        "activitySubscription": {
+         "allowSubscriptions": "followers"
+        }
+       },
+       "labels": [],
+       "createdAt": "2023-04-26T03:45:47.997Z",
+       "verification": {
+        "verifications": [
+         {
+          "issuer": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "issuerDisplayName": "Bluesky",
+          "issuerHandle": "bsky.app",
+          "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.graph.verification/3lsf4dfh3b22q",
+          "isValid": true,
+          "createdAt": "2025-06-24T22:08:49.628Z"
+         }
+        ],
+        "verifiedStatus": "valid",
+        "trustedVerifierStatus": "none"
+       }
+      },
+      "value": {
+       "$type": "app.bsky.feed.post",
+       "createdAt": "2026-10-14T20:27:19.145Z",
+       "embed": {
+        "$type": "app.bsky.embed.images",
+        "images": [
+         {
+          "alt": "a weird photo edit of anthony sitting and smiling with a psychedelic background and word art that says the face of techcrunch",
+          "aspectRatio": {
+           "height": 400,
+           "width": 497
+          },
+          "image": {
+           "$type": "blob",
+           "ref": {
+            "$link": "bafkreievjb7ileksqs37stu46jhehncupiz7v5ycagcdpjurdbwe4ouxby"
+           },
+           "mimeType": "image/jpeg",
+           "size": 215974
+          }
+         }
+        ]
+       },
+       "facets": [
+        {
+         "$type": "app.bsky.richtext.facet",
+         "features": [
+          {
+           "$type": "app.bsky.richtext.facet#mention",
+           "did": "did:plc:tui2e2i7qre574w36qpqilxd"
+          }
+         ],
+         "index": {
+          "byteEnd": 36,
+          "byteStart": 14
+         }
+        }
+       ],
+       "langs": [
+        "en"
+       ],
+       "text": "this image of @anthonyha.bsky.social came to me in a vision (it's the middle of disrupt and my brain hurts)"
+      },
+      "labels": [],
+      "likeCount": 7,
+      "replyCount": 0,
+      "repostCount": 1,
+      "quoteCount": 2,
+      "indexedAt": "2026-10-14T20:27:20.659Z",
+      "embeds": [
+       {
+        "images": [
+         {
+          "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:kotkwo6pzqa4uoie3atjj2sn/bafkreievjb7ileksqs37stu46jhehncupiz7v5ycagcdpjurdbwe4ouxby",
+          "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:kotkwo6pzqa4uoie3atjj2sn/bafkreievjb7ileksqs37stu46jhehncupiz7v5ycagcdpjurdbwe4ouxby",
+          "alt": "a weird photo edit of anthony sitting and smiling with a psychedelic background and word art that says the face of techcrunch",
+          "aspectRatio": {
+           "height": 400,
+           "width": 497
+          }
+         }
+        ],
+        "$type": "app.bsky.embed.images#view"
+       }
+      ],
+      "$type": "app.bsky.embed.record#viewRecord"
+     }
+    },
+    "$type": "app.bsky.embed.recordWithMedia#view"
+   },
+   "bookmarkCount": 5,
+   "replyCount": 5,
+   "repostCount": 11,
+   "likeCount": 35,
+   "quoteCount": 0,
+   "indexedAt": "2026-10-15T19:37:45.354Z",
+   "labels": []
+  },
+  "threadContext": {},
+  "$type": "app.bsky.feed.defs#threadViewPost"
+ }
+}

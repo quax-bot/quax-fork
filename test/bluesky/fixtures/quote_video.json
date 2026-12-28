@@ -1,0 +1,170 @@
+{
+ "thread": {
+  "post": {
+   "uri": "at://did:plc:xb2urvqt5f4zzccjs46hysbf/app.bsky.feed.post/3n5n6me6mwk2z",
+   "cid": "bafyreig2vrftw73hrximgknixvej6etmn5kyv3owlfug4ggt6nkkef52nq",
+   "author": {
+    "did": "did:plc:xb2urvqt5f4zzccjs46hysbf",
+    "handle": "cee.wtf",
+    "displayName": "cee",
+    "pronouns": "any",
+    "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:xb2urvqt5f4zzccjs46hysbf/bafkreigyfwcdlgfoo73jsjas2mtmcwzugmg37gdobl6psgfmz47lwuvncu",
+    "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:xb2urvqt5f4zzccjs46hysbf/bafkreiec2nh2xlxs6rinhtetbsiqqtivoech2ftsh5nb6erazrmpxiduti",
+    "associated": {
+     "activitySubscription": {
+      "allowSubscriptions": "followers"
+     }
+    },
+    "labels": [],
+    "createdAt": "2024-11-14T02:19:10.084Z"
+   },
+   "record": {
+    "$type": "app.bsky.feed.post",
+    "createdAt": "2026-12-27T08:14:16.027Z",
+    "embed": {
+     "$type": "app.bsky.embed.recordWithMedia",
+     "media": {
+      "$type": "app.bsky.embed.video",
+      "alt": "a video game where the player draws cards of their tweets and a digital audience hoots and hollers",
+      "aspectRatio": {
+       "height": 1280,
+       "width": 2498
+      },
+      "presentation": "default",
+      "video": {
+       "$type": "blob",
+       "ref": {
+        "$link": "bafkreifmmqbmta5fvruntsmpcapu55vtnmwghqqjxp6piptpsci66dtx7e"
+       },
+       "mimeType": "video/mp4",
+       "size": 25118695
+      }
+     },
+     "record": {
+      "$type": "app.bsky.embed.record",
+      "record": {
+       "cid": "bafyreidhn766adpghilnfqhwohxyikqbvaiax4ivwybw7gifvquk22toxm",
+       "uri": "at://did:plc:xb2urvqt5f4zzccjs46hysbf/app.bsky.feed.post/3n5m2tfci222r"
+      }
+     }
+    },
+    "facets": [
+     {
+      "features": [
+       {
+        "$type": "app.bsky.richtext.facet#link",
+        "uri": "https://full-house.cee.wtf/"
+       }
+      ],
+      "index": {
+       "byteEnd": 89,
+       "byteStart": 71
+      }
+     }
+    ],
+    "langs": [
+     "en"
+    ],
+    "text": "update: an accurate number of audience claps and cheers for your posts full-house.cee.wtf"
+   },
+   "embed": {
+    "media": {
+     "cid": "bafkreifmmqbmta5fvruntsmpcapu55vtnmwghqqjxp6piptpsci66dtx7e",
+     "playlist": "https://video.bsky.app/watch/did%3Aplc%3Axb2urvqt5f4zzccjs46hysbf/bafkreifmmqbmta5fvruntsmpcapu55vtnmwghqqjxp6piptpsci66dtx7e/playlist.m3u8",
+     "thumbnail": "https://video.bsky.app/watch/did%3Aplc%3Axb2urvqt5f4zzccjs46hysbf/bafkreifmmqbmta5fvruntsmpcapu55vtnmwghqqjxp6piptpsci66dtx7e/thumbnail.jpg",
+     "alt": "a video game where the player draws cards of their tweets and a digital audience hoots and hollers",
+     "aspectRatio": {
+      "height": 1280,
+      "width": 2498
+     },
+     "presentation": "default",
+     "$type": "app.bsky.embed.video#view"
+    },
+    "record": {
+     "record": {
+      "uri": "at://did:plc:xb2urvqt5f4zzccjs46hysbf/app.bsky.feed.post/3n5m2tfci222r",
+      "cid": "bafyreidhn766adpghilnfqhwohxyikqbvaiax4ivwybw7gifvquk22toxm",
+      "author": {
+       "did": "did:plc:xb2urvqt5f4zzccjs46hysbf",
+       "handle": "cee.wtf",
+       "displayName": "cee",
+       "pronouns": "any",
+       "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:xb2urvqt5f4zzccjs46hysbf/bafkreigyfwcdlgfoo73jsjas2mtmcwzugmg37gdobl6psgfmz47lwuvncu",
+       "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:xb2urvqt5f4zzccjs46hysbf/bafkreiec2nh2xlxs6rinhtetbsiqqtivoech2ftsh5nb6erazrmpxiduti",
+       "associated": {
+        "activitySubscription": {
+         "allowSubscriptions": "followers"
+        }
+       },
+       "labels": [],
+       "createdAt": "2024-11-14T02:19:10.084Z"
+      },
+      "value": {
+       "$type": "app.bsky.feed.post",
+       "createdAt": "2026-12-26T21:33:57.365Z",
+       "embed": {
+        "$type": "app.bsky.embed.images",
+        "images": [
+         {
+          "alt": "A Jenga tower sits on a small table on a stage in front of a large, stadium-style auditorium filled with a crowd. On the right side of the screen, a social media post reads: cee @cee.wtt. Boner weak? No! Boner week! Dec 19, 2026.",
+          "aspectRatio": {
+           "height": 1283,
+           "width": 2531
+          },
+          "image": {
+           "$type": "blob",
+           "ref": {
+            "$link": "bafkreiatpiaevncj4v2qzgi7jxbcwfzjuan5j3qxprllkxzqjyqnbnmh5y"
+           },
+           "mimeType": "image/jpeg",
+           "size": 1801846
+          }
+         }
+        ]
+       },
+       "langs": [
+        "en"
+       ],
+       "text": "creating another realistic social anxiety simulator"
+      },
+      "labels": [],
+      "likeCount": 133,
+      "replyCount": 5,
+      "repostCount": 5,
+      "quoteCount": 4,
+      "opThreadPostIndex": 1,
+      "opThreadPostCount": 4,
+      "indexedAt": "2026-12-26T21:34:00.648Z",
+      "embeds": [
+       {
+        "images": [
+         {
+          "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:xb2urvqt5f4zzccjs46hysbf/bafkreiatpiaevncj4v2qzgi7jxbcwfzjuan5j3qxprllkxzqjyqnbnmh5y",
+          "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:xb2urvqt5f4zzccjs46hysbf/bafkreiatpiaevncj4v2qzgi7jxbcwfzjuan5j3qxprllkxzqjyqnbnmh5y",
+          "alt": "A Jenga tower sits on a small table on a stage in front of a large, stadium-style auditorium filled with a crowd. On the right side of the screen, a social media post reads: cee @cee.wtt. Boner weak? No! Boner week! Dec 19, 2026.",
+          "aspectRatio": {
+           "height": 1283,
+           "width": 2531
+          }
+         }
+        ],
+        "$type": "app.bsky.embed.images#view"
+       }
+      ],
+      "$type": "app.bsky.embed.record#viewRecord"
+     }
+    },
+    "$type": "app.bsky.embed.recordWithMedia#view"
+   },
+   "bookmarkCount": 16,
+   "replyCount": 11,
+   "repostCount": 11,
+   "likeCount": 184,
+   "quoteCount": 12,
+   "indexedAt": "2026-12-27T08:14:19.946Z",
+   "labels": []
+  },
+  "threadContext": {},
+  "$type": "app.bsky.feed.defs#threadViewPost"
+ }
+}

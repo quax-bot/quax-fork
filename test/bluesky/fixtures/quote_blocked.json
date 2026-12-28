@@ -1,0 +1,119 @@
+{
+ "thread": {
+  "post": {
+   "uri": "at://did:plc:y5xyloyy7s4a2bwfeimj7r3b/app.bsky.feed.post/3mxrlquvlt22c",
+   "cid": "bafyreidc6k7hzzjtbqxpib6qutraokol5adhgtlqojygvmmzzsrkmwgstm",
+   "author": {
+    "did": "did:plc:y5xyloyy7s4a2bwfeimj7r3b",
+    "handle": "mcuban.bsky.social",
+    "displayName": "Mark Cuban",
+    "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:y5xyloyy7s4a2bwfeimj7r3b/bafkreihxddlkbnblytjdbajg5qopawdfcabg5e7ppwja6zmm3lvnedzojm",
+    "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:y5xyloyy7s4a2bwfeimj7r3b/bafkreif6ztdhaxtd26x33m67sdphgqvwc6ssmzecreqh2djcrt6mqxwiae",
+    "associated": {
+     "chat": {
+      "allowIncoming": "none"
+     },
+     "activitySubscription": {
+      "allowSubscriptions": "followers"
+     }
+    },
+    "labels": [],
+    "createdAt": "2023-05-02T06:18:19.464Z",
+    "verification": {
+     "verifications": [
+      {
+       "issuer": "did:plc:z72i7hdynmk6r22z27h6tvur",
+       "issuerDisplayName": "Bluesky",
+       "issuerHandle": "bsky.app",
+       "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.graph.verification/3lndprfjyfq2f",
+       "isValid": true,
+       "createdAt": "2025-04-21T10:45:23.115Z"
+      }
+     ],
+     "verifiedStatus": "valid",
+     "trustedVerifierStatus": "none"
+    }
+   },
+   "record": {
+    "$type": "app.bsky.feed.post",
+    "createdAt": "2026-10-13T17:48:55.601Z",
+    "embed": {
+     "$type": "app.bsky.embed.recordWithMedia",
+     "media": {
+      "$type": "app.bsky.embed.external",
+      "external": {
+       "description": "Browse and publish transparent direct-to-employer healthcare contracts. Upfront pricing, no intermediaries, no hidden fees.",
+       "thumb": {
+        "$type": "blob",
+        "ref": {
+         "$link": "bafkreibn7sps5catrnojst5rshvm45hc2q35fwk7xvkb7rg64ufpyk5yse"
+        },
+        "mimeType": "image/jpeg",
+        "size": 90902
+       },
+       "title": "Direct-to-employer Healthcare Contracts",
+       "uri": "https://Costpluswellness.com"
+      }
+     },
+     "record": {
+      "$type": "app.bsky.embed.record",
+      "record": {
+       "cid": "bafyreie6ghlihdw5keblot77c2glcdbnepk4r4jnojr6zlzihkqihioee4",
+       "uri": "at://did:plc:peca5bfppkco3luu754tt56c/app.bsky.feed.post/3mxqpjzdsp22f"
+      }
+     }
+    },
+    "facets": [
+     {
+      "features": [
+       {
+        "$type": "app.bsky.richtext.facet#link",
+        "uri": "https://Costpluswellness.com"
+       }
+      ],
+      "index": {
+       "byteEnd": 110,
+       "byteStart": 90
+      }
+     }
+    ],
+    "langs": [
+     "en"
+    ],
+    "text": "One more media company is so much more important than making healthcare more affordable \n\nCostpluswellness.com"
+   },
+   "embed": {
+    "media": {
+     "external": {
+      "uri": "https://Costpluswellness.com",
+      "title": "Direct-to-employer Healthcare Contracts",
+      "description": "Browse and publish transparent direct-to-employer healthcare contracts. Upfront pricing, no intermediaries, no hidden fees.",
+      "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:y5xyloyy7s4a2bwfeimj7r3b/bafkreibn7sps5catrnojst5rshvm45hc2q35fwk7xvkb7rg64ufpyk5yse"
+     },
+     "$type": "app.bsky.embed.external#view"
+    },
+    "record": {
+     "record": {
+      "uri": "at://did:plc:peca5bfppkco3luu754tt56c/app.bsky.feed.post/3mxqpjzdsp22f",
+      "blocked": true,
+      "author": {
+       "did": "did:plc:peca5bfppkco3luu754tt56c"
+      },
+      "$type": "app.bsky.embed.record#viewBlocked"
+     },
+     "$type": "app.bsky.embed.record#view"
+    },
+    "$type": "app.bsky.embed.recordWithMedia#view"
+   },
+   "bookmarkCount": 7,
+   "replyCount": 68,
+   "repostCount": 26,
+   "likeCount": 278,
+   "quoteCount": 9,
+   "indexedAt": "2026-10-13T17:48:56.970Z",
+   "labels": []
+  },
+  "threadContext": {},
+  "$type": "app.bsky.feed.defs#threadViewPost"
+ }
+}

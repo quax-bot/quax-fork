@@ -1,0 +1,210 @@
+{
+ "thread": {
+  "post": {
+   "uri": "at://did:plc:ugdiki2sjvpxvhzsvuvaygaw/app.bsky.feed.post/3mrg22ul62c2m",
+   "cid": "bafyreid67rmnfvzzmdczscwjckclfdycoefksittm7sgqjlruw7ybjmhmi",
+   "author": {
+    "did": "did:plc:ugdiki2sjvpxvhzsvuvaygaw",
+    "handle": "larry.earth",
+    "displayName": "larry.earth 8647",
+    "pronouns": "he/him",
+    "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:ugdiki2sjvpxvhzsvuvaygaw/bafkreigjiegprzm2rww5gmv7xxrhrqjijtyaxizhi5d66a2fyxzyqqp32m",
+    "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:ugdiki2sjvpxvhzsvuvaygaw/bafkreibp5ymygilf352xg6yqapyn32ki6ro2mn7u2vhpo6pilflunxsj2u",
+    "associated": {
+     "chat": {
+      "allowIncoming": "none",
+      "allowGroupInvites": "none"
+     },
+     "activitySubscription": {
+      "allowSubscriptions": "followers"
+     }
+    },
+    "labels": [],
+    "createdAt": "2023-05-15T14:26:28.144Z"
+   },
+   "record": {
+    "$type": "app.bsky.feed.post",
+    "createdAt": "2026-07-24T19:01:56.565Z",
+    "embed": {
+     "$type": "app.bsky.embed.record",
+     "record": {
+      "cid": "bafyreiab4jyjloxqbanwd32xxzsdgtemej5n7glmmuih4l2wcivwvrp6fu",
+      "uri": "at://did:plc:ragtjsm2j2vknwkz3zp4oxrd/app.bsky.graph.list/3mrfuuvunx42u"
+     }
+    },
+    "facets": [
+     {
+      "features": [
+       {
+        "$type": "app.bsky.richtext.facet#link",
+        "uri": "https://bsky.app/profile/did:plc:ragtjsm2j2vknwkz3zp4oxrd/lists/3mrfuuvunx42u"
+       }
+      ],
+      "index": {
+       "byteEnd": 44,
+       "byteStart": 20
+      }
+     }
+    ],
+    "langs": [
+     "en"
+    ],
+    "reply": {
+     "parent": {
+      "cid": "bafyreighgowojkja2primol5gmyrx7sk5l7ez3pi4vtmrv7oijt3mxylhy",
+      "uri": "at://did:plc:ugdiki2sjvpxvhzsvuvaygaw/app.bsky.feed.post/3mrfzuid3mt2c"
+     },
+     "root": {
+      "cid": "bafyreighgowojkja2primol5gmyrx7sk5l7ez3pi4vtmrv7oijt3mxylhy",
+      "uri": "at://did:plc:ugdiki2sjvpxvhzsvuvaygaw/app.bsky.feed.post/3mrfzuid3mt2c"
+     }
+    },
+    "text": "Oh, here's the list bsky.app/profile/did:..."
+   },
+   "embed": {
+    "record": {
+     "uri": "at://did:plc:ragtjsm2j2vknwkz3zp4oxrd/app.bsky.graph.list/3mrfuuvunx42u",
+     "cid": "bafyreiab4jyjloxqbanwd32xxzsdgtemej5n7glmmuih4l2wcivwvrp6fu",
+     "name": "Followed by Bluesky team",
+     "purpose": "app.bsky.graph.defs#curatelist",
+     "listItemCount": 592,
+     "indexedAt": "2026-07-24T17:29:08.075Z",
+     "labels": [],
+     "creator": {
+      "did": "did:plc:ragtjsm2j2vknwkz3zp4oxrd",
+      "handle": "pfrazee.com",
+      "displayName": "P(aul) Frazee",
+      "pronouns": "he/him",
+      "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:ragtjsm2j2vknwkz3zp4oxrd/bafkreiavsw7yv2krrcv6oac7miximpti6a5fi4zcjlxdttvsa42vmvzhb4",
+      "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:ragtjsm2j2vknwkz3zp4oxrd/bafkreiai3mohqwakra23zdvgihyvyizjdfnf2plev7er5qbzkttgqm5nsy",
+      "associated": {
+       "chat": {
+        "allowIncoming": "following"
+       },
+       "activitySubscription": {
+        "allowSubscriptions": "followers"
+       }
+      },
+      "labels": [],
+      "createdAt": "2022-11-17T00:35:16.391Z",
+      "verification": {
+       "verifications": [
+        {
+         "issuer": "did:plc:z72i7hdynmk6r22z27h6tvur",
+         "issuerDisplayName": "Bluesky",
+         "issuerHandle": "bsky.app",
+         "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.graph.verification/3mvl2gly6is2j",
+         "isValid": true,
+         "createdAt": "2026-09-15T16:32:35.223Z"
+        }
+       ],
+       "verifiedStatus": "valid",
+       "trustedVerifierStatus": "none"
+      },
+      "description": "CTO at Bluesky. Not a nerd.",
+      "indexedAt": "2026-11-05T15:32:17.285Z"
+     },
+     "description": "Union of accounts followed by members of the source list.",
+     "$type": "app.bsky.graph.defs#listView"
+    },
+    "$type": "app.bsky.embed.record#view"
+   },
+   "bookmarkCount": 0,
+   "replyCount": 1,
+   "repostCount": 0,
+   "likeCount": 1,
+   "quoteCount": 0,
+   "indexedAt": "2026-07-24T19:01:56.768Z",
+   "labels": []
+  },
+  "parent": {
+   "post": {
+    "uri": "at://did:plc:ugdiki2sjvpxvhzsvuvaygaw/app.bsky.feed.post/3mrfzuid3mt2c",
+    "cid": "bafyreighgowojkja2primol5gmyrx7sk5l7ez3pi4vtmrv7oijt3mxylhy",
+    "author": {
+     "did": "did:plc:ugdiki2sjvpxvhzsvuvaygaw",
+     "handle": "larry.earth",
+     "displayName": "larry.earth 8647",
+     "pronouns": "he/him",
+     "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:ugdiki2sjvpxvhzsvuvaygaw/bafkreigjiegprzm2rww5gmv7xxrhrqjijtyaxizhi5d66a2fyxzyqqp32m",
+     "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:ugdiki2sjvpxvhzsvuvaygaw/bafkreibp5ymygilf352xg6yqapyn32ki6ro2mn7u2vhpo6pilflunxsj2u",
+     "associated": {
+      "chat": {
+       "allowIncoming": "none",
+       "allowGroupInvites": "none"
+      },
+      "activitySubscription": {
+       "allowSubscriptions": "followers"
+      }
+     },
+     "labels": [],
+     "createdAt": "2023-05-15T14:26:28.144Z"
+    },
+    "record": {
+     "$type": "app.bsky.feed.post",
+     "createdAt": "2026-07-24T18:58:22Z",
+     "embed": {
+      "$type": "app.bsky.embed.images",
+      "images": [
+       {
+        "alt": "A dark-themed notification message. It reads \"@pfrazee.com has added you to the \"Followed by Bluesky team\" custom feed list\" with the handle shown as a blue hyperlink. Below is a blue hyperlink reading \"bsky.app/profile/did:...\" (truncated).",
+        "aspectRatio": {
+         "height": 174,
+         "width": 884
+        },
+        "image": {
+         "$type": "blob",
+         "ref": {
+          "$link": "bafkreien3f2kdrzjnvpnz3hg6djsmnx5nqvhiltk75azk24oczinhtk7im"
+         },
+         "mimeType": "image/png",
+         "size": 38200
+        }
+       }
+      ]
+     },
+     "facets": [
+      {
+       "features": [
+        {
+         "$type": "app.bsky.richtext.facet#mention",
+         "did": "did:plc:ragtjsm2j2vknwkz3zp4oxrd"
+        }
+       ],
+       "index": {
+        "byteEnd": 30,
+        "byteStart": 18
+       }
+      }
+     ],
+     "text": "How cool is this? @pfrazee.com added me to a feed!"
+    },
+    "embed": {
+     "images": [
+      {
+       "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:ugdiki2sjvpxvhzsvuvaygaw/bafkreien3f2kdrzjnvpnz3hg6djsmnx5nqvhiltk75azk24oczinhtk7im",
+       "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:ugdiki2sjvpxvhzsvuvaygaw/bafkreien3f2kdrzjnvpnz3hg6djsmnx5nqvhiltk75azk24oczinhtk7im",
+       "alt": "A dark-themed notification message. It reads \"@pfrazee.com has added you to the \"Followed by Bluesky team\" custom feed list\" with the handle shown as a blue hyperlink. Below is a blue hyperlink reading \"bsky.app/profile/did:...\" (truncated).",
+       "aspectRatio": {
+        "height": 174,
+        "width": 884
+       }
+      }
+     ],
+     "$type": "app.bsky.embed.images#view"
+    },
+    "bookmarkCount": 0,
+    "replyCount": 1,
+    "repostCount": 1,
+    "likeCount": 4,
+    "quoteCount": 0,
+    "indexedAt": "2026-07-24T18:58:22.865Z",
+    "labels": []
+   },
+   "threadContext": {},
+   "$type": "app.bsky.feed.defs#threadViewPost"
+  },
+  "threadContext": {},
+  "$type": "app.bsky.feed.defs#threadViewPost"
+ }
+}

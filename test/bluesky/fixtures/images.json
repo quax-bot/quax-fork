@@ -1,0 +1,90 @@
+{
+ "thread": {
+  "post": {
+   "uri": "at://did:plc:oky5czdrnfjpqslsw2a5iclo/app.bsky.feed.post/3n3ayhzmo4s2p",
+   "cid": "bafyreidkjqvlix6drgvhr7xu2wihvl2gdi4f6gtzqgitjmpoazxtn5ijwi",
+   "author": {
+    "did": "did:plc:oky5czdrnfjpqslsw2a5iclo",
+    "handle": "jay.bsky.team",
+    "displayName": "Jay 🦋",
+    "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:oky5czdrnfjpqslsw2a5iclo/bafkreihxtnc37g7jqdcgidtkknwuswtjiijcdnc6cx4imc4oq33cnsc5da",
+    "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:oky5czdrnfjpqslsw2a5iclo/bafkreicgnmvhtmj4arcvwhueygbwvkucd3odvom3lxtfmn6wlqbh3yf7p4",
+    "associated": {
+     "chat": {
+      "allowIncoming": "following"
+     },
+     "activitySubscription": {
+      "allowSubscriptions": "followers"
+     }
+    },
+    "labels": [],
+    "createdAt": "2022-11-17T06:31:40.296Z",
+    "verification": {
+     "verifications": [
+      {
+       "issuer": "did:plc:z72i7hdynmk6r22z27h6tvur",
+       "issuerDisplayName": "Bluesky",
+       "issuerHandle": "bsky.app",
+       "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.graph.verification/3lndslpegeo2f",
+       "isValid": true,
+       "createdAt": "2025-04-21T11:35:53.359Z"
+      }
+     ],
+     "verifiedStatus": "valid",
+     "trustedVerifierStatus": "none"
+    }
+   },
+   "record": {
+    "$type": "app.bsky.feed.post",
+    "createdAt": "2026-11-27T01:02:08.164Z",
+    "embed": {
+     "$type": "app.bsky.embed.images",
+     "images": [
+      {
+       "alt": "bison statue in front of red leaves",
+       "aspectRatio": {
+        "height": 4000,
+        "width": 3000
+       },
+       "image": {
+        "$type": "blob",
+        "ref": {
+         "$link": "bafkreib3sk7i3qc5evwqwwwxwho4x3bgt35n4q6qcqamnbuf2pwmawcd24"
+        },
+        "mimeType": "image/jpeg",
+        "size": 1852790
+       }
+      }
+     ]
+    },
+    "langs": [
+     "en"
+    ],
+    "text": "happy thanksgiving! 🦃🍁🍽\n\ni forgot to take a picture of the pie so here’s a bison. share your best meal pics!"
+   },
+   "embed": {
+    "images": [
+     {
+      "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:oky5czdrnfjpqslsw2a5iclo/bafkreib3sk7i3qc5evwqwwwxwho4x3bgt35n4q6qcqamnbuf2pwmawcd24",
+      "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:oky5czdrnfjpqslsw2a5iclo/bafkreib3sk7i3qc5evwqwwwxwho4x3bgt35n4q6qcqamnbuf2pwmawcd24",
+      "alt": "bison statue in front of red leaves",
+      "aspectRatio": {
+       "height": 4000,
+       "width": 3000
+      }
+     }
+    ],
+    "$type": "app.bsky.embed.images#view"
+   },
+   "bookmarkCount": 2,
+   "replyCount": 48,
+   "repostCount": 23,
+   "likeCount": 502,
+   "quoteCount": 1,
+   "indexedAt": "2026-11-27T01:02:09.947Z",
+   "labels": []
+  },
+  "threadContext": {},
+  "$type": "app.bsky.feed.defs#threadViewPost"
+ }
+}

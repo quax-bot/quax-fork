@@ -1,0 +1,197 @@
+{
+ "thread": {
+  "post": {
+   "uri": "at://did:plc:mprdjqjluoswa7awzggaggj3/app.bsky.feed.post/3n3mfsyz4ms2h",
+   "cid": "bafyreicxetq6wbve3rby4sg3s3fgwuwijumjnroxm3w4xtas2mq6fv3rma",
+   "author": {
+    "did": "did:plc:mprdjqjluoswa7awzggaggj3",
+    "handle": "colibri.social",
+    "displayName": "Colibri Social",
+    "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:mprdjqjluoswa7awzggaggj3/bafkreig2q5yn3h5zb54pssip55aucicrujjiadjexknggtbj6a45jmtpfm",
+    "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:mprdjqjluoswa7awzggaggj3/bafkreiec7bnkzn3lubqz2w7qhp6zvywn53lpluzjlfnd42rdppbd3f7uua",
+    "associated": {
+     "chat": {
+      "allowIncoming": "all",
+      "allowGroupInvites": "none"
+     },
+     "activitySubscription": {
+      "allowSubscriptions": "followers"
+     }
+    },
+    "labels": [],
+    "createdAt": "2026-02-28T06:30:56.945Z"
+   },
+   "record": {
+    "$type": "app.bsky.feed.post",
+    "createdAt": "2026-12-01T14:00:12.392Z",
+    "embed": {
+     "$type": "app.bsky.embed.gallery",
+     "items": [
+      {
+       "$type": "app.bsky.embed.gallery#image",
+       "alt": "A teaser image with the headline \"Let your community spread its wings\". Above this text, it has the Colibri logo with the text \"colibri.social\". Below, an image of a Discord-style chat app with a glowing purple to irange outline is shown. It shows an example community with people chatting about.",
+       "aspectRatio": {
+        "height": 2160,
+        "width": 3840
+       },
+       "image": {
+        "$type": "blob",
+        "ref": {
+         "$link": "bafkreifc2agpqd6yygy4yvrbg2p3ssbqdgt5xgx5skljpowgmeatp57xki"
+        },
+        "mimeType": "image/jpeg",
+        "size": 1939776
+       }
+      },
+      {
+       "$type": "app.bsky.embed.gallery#image",
+       "alt": "The text \"New Apps\" is sat above an illuminated card, containing an image of a MacBook with the new Colibri app and an iPhone with the mobile version. Below the mockup, the text reads:\n\n\"Rebuilt from Scratch\"\n\"We’ve put in the hours and built a new client from the ground up. It’s not Electron, runs smooth like butter, and is available for each of your devices!\"\n\nBelow this, the Colibri logo and a link to the website are seen, and next to that, the Windows, Apple, Linux, and Android logos can be seen.",
+       "aspectRatio": {
+        "height": 2400,
+        "width": 2400
+       },
+       "image": {
+        "$type": "blob",
+        "ref": {
+         "$link": "bafkreice7tlq3vnh5cyggjdvq42ipvhfrjvrofg47czrb5p6z62guehbk4"
+        },
+        "mimeType": "image/jpeg",
+        "size": 1797490
+       }
+      },
+      {
+       "$type": "app.bsky.embed.gallery#image",
+       "alt": "The text \"Custom Emoji\" is sat above an illuminated card, containing multiple popular emotes from Better Twitch TV, like an Among Us crewmate, Joel, catKISS, catJAM, and others. Below this image, the text reads:\n\n\"Express yourself with custom emoji\"\n\"Colibri supports custom emoji, static and animated, without you having to pay for either. Make packs and share them with friends!\"\n\nBelow this, the Colibri logo and a link to the website are seen.",
+       "aspectRatio": {
+        "height": 1200,
+        "width": 1200
+       },
+       "image": {
+        "$type": "blob",
+        "ref": {
+         "$link": "bafkreicljq6iwxkobyh2nzmqcqxq4ed6ioqgwfxuypqjvmue4z62tx2j6u"
+        },
+        "mimeType": "image/jpeg",
+        "size": 526362
+       }
+      },
+      {
+       "$type": "app.bsky.embed.gallery#image",
+       "alt": "The text \"Threads\" is sat above an illuminated card, containing a screenshot from the Colibri app. It shows a text channel, \"Food fanatics\", with three threads formed below it: \"Soup squad\", \"Salad savants\", and \"Burger bros\". Below this image, the text reads:\n\n\"Got 3+ topics at once going on?\"\n\"Colibri has got you covered with threads, allowing you to split different conversation topics with ease. Mods can even move messages after the fact to organize!\"\n\nBelow this, the Colibri logo and a link to the website are seen.",
+       "aspectRatio": {
+        "height": 2400,
+        "width": 2400
+       },
+       "image": {
+        "$type": "blob",
+        "ref": {
+         "$link": "bafkreie67irwr2hacixaxrhinbtbdxghpbjubz3bgbjorhqylub6tjyccq"
+        },
+        "mimeType": "image/jpeg",
+        "size": 1722163
+       }
+      },
+      {
+       "$type": "app.bsky.embed.gallery#image",
+       "alt": "The text \"Listening Status\" is sat above an illuminated card, containing a picture of a Colibri profile. The user in this profile is listening to teal.fm: \"blooming (again)\" by \"The Vanished People\". Below this image, the text reads:\n\n\"Vibe with the Atmosphere\"\n\"Colibri can show others what you’re currently listening to! It supports teal.fm, Rocksky, and atradio.fm records, so you can keep using what you’re using 🎵\"\n\nBelow this, the Colibri logo and a link to the website are seen.",
+       "aspectRatio": {
+        "height": 2400,
+        "width": 2400
+       },
+       "image": {
+        "$type": "blob",
+        "ref": {
+         "$link": "bafkreic2ttp7hjqg55yd6is43wnnvtjpb3clfru3zmivhafuncuawt5bxe"
+        },
+        "mimeType": "image/jpeg",
+        "size": 1788793
+       }
+      }
+     ]
+    },
+    "facets": [
+     {
+      "features": [
+       {
+        "$type": "app.bsky.richtext.facet#link",
+        "uri": "https://colibri.social/blog/3n3mfbejsb22b"
+       }
+      ],
+      "index": {
+       "byteEnd": 89,
+       "byteStart": 59
+      }
+     }
+    ],
+    "langs": [
+     "en"
+    ],
+    "text": "The wait is over. Welcome to the Colibri Social Beta 🥳\n\ncolibri.social/blog/3n3mfbe...\n\nWe've been working hard throughout the entirety of 2026 to bring you an app where you can call, chat, and hang out! We hope you enjoy this new chapter and are excited to keep developing it."
+   },
+   "embed": {
+    "items": [
+     {
+      "thumbnail": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:mprdjqjluoswa7awzggaggj3/bafkreifc2agpqd6yygy4yvrbg2p3ssbqdgt5xgx5skljpowgmeatp57xki",
+      "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:mprdjqjluoswa7awzggaggj3/bafkreifc2agpqd6yygy4yvrbg2p3ssbqdgt5xgx5skljpowgmeatp57xki",
+      "alt": "A teaser image with the headline \"Let your community spread its wings\". Above this text, it has the Colibri logo with the text \"colibri.social\". Below, an image of a Discord-style chat app with a glowing purple to irange outline is shown. It shows an example community with people chatting about.",
+      "aspectRatio": {
+       "height": 2160,
+       "width": 3840
+      },
+      "$type": "app.bsky.embed.gallery#viewImage"
+     },
+     {
+      "thumbnail": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:mprdjqjluoswa7awzggaggj3/bafkreice7tlq3vnh5cyggjdvq42ipvhfrjvrofg47czrb5p6z62guehbk4",
+      "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:mprdjqjluoswa7awzggaggj3/bafkreice7tlq3vnh5cyggjdvq42ipvhfrjvrofg47czrb5p6z62guehbk4",
+      "alt": "The text \"New Apps\" is sat above an illuminated card, containing an image of a MacBook with the new Colibri app and an iPhone with the mobile version. Below the mockup, the text reads:\n\n\"Rebuilt from Scratch\"\n\"We’ve put in the hours and built a new client from the ground up. It’s not Electron, runs smooth like butter, and is available for each of your devices!\"\n\nBelow this, the Colibri logo and a link to the website are seen, and next to that, the Windows, Apple, Linux, and Android logos can be seen.",
+      "aspectRatio": {
+       "height": 2400,
+       "width": 2400
+      },
+      "$type": "app.bsky.embed.gallery#viewImage"
+     },
+     {
+      "thumbnail": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:mprdjqjluoswa7awzggaggj3/bafkreicljq6iwxkobyh2nzmqcqxq4ed6ioqgwfxuypqjvmue4z62tx2j6u",
+      "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:mprdjqjluoswa7awzggaggj3/bafkreicljq6iwxkobyh2nzmqcqxq4ed6ioqgwfxuypqjvmue4z62tx2j6u",
+      "alt": "The text \"Custom Emoji\" is sat above an illuminated card, containing multiple popular emotes from Better Twitch TV, like an Among Us crewmate, Joel, catKISS, catJAM, and others. Below this image, the text reads:\n\n\"Express yourself with custom emoji\"\n\"Colibri supports custom emoji, static and animated, without you having to pay for either. Make packs and share them with friends!\"\n\nBelow this, the Colibri logo and a link to the website are seen.",
+      "aspectRatio": {
+       "height": 1200,
+       "width": 1200
+      },
+      "$type": "app.bsky.embed.gallery#viewImage"
+     },
+     {
+      "thumbnail": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:mprdjqjluoswa7awzggaggj3/bafkreie67irwr2hacixaxrhinbtbdxghpbjubz3bgbjorhqylub6tjyccq",
+      "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:mprdjqjluoswa7awzggaggj3/bafkreie67irwr2hacixaxrhinbtbdxghpbjubz3bgbjorhqylub6tjyccq",
+      "alt": "The text \"Threads\" is sat above an illuminated card, containing a screenshot from the Colibri app. It shows a text channel, \"Food fanatics\", with three threads formed below it: \"Soup squad\", \"Salad savants\", and \"Burger bros\". Below this image, the text reads:\n\n\"Got 3+ topics at once going on?\"\n\"Colibri has got you covered with threads, allowing you to split different conversation topics with ease. Mods can even move messages after the fact to organize!\"\n\nBelow this, the Colibri logo and a link to the website are seen.",
+      "aspectRatio": {
+       "height": 2400,
+       "width": 2400
+      },
+      "$type": "app.bsky.embed.gallery#viewImage"
+     },
+     {
+      "thumbnail": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:mprdjqjluoswa7awzggaggj3/bafkreic2ttp7hjqg55yd6is43wnnvtjpb3clfru3zmivhafuncuawt5bxe",
+      "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:mprdjqjluoswa7awzggaggj3/bafkreic2ttp7hjqg55yd6is43wnnvtjpb3clfru3zmivhafuncuawt5bxe",
+      "alt": "The text \"Listening Status\" is sat above an illuminated card, containing a picture of a Colibri profile. The user in this profile is listening to teal.fm: \"blooming (again)\" by \"The Vanished People\". Below this image, the text reads:\n\n\"Vibe with the Atmosphere\"\n\"Colibri can show others what you’re currently listening to! It supports teal.fm, Rocksky, and atradio.fm records, so you can keep using what you’re using 🎵\"\n\nBelow this, the Colibri logo and a link to the website are seen.",
+      "aspectRatio": {
+       "height": 2400,
+       "width": 2400
+      },
+      "$type": "app.bsky.embed.gallery#viewImage"
+     }
+    ],
+    "$type": "app.bsky.embed.gallery#view"
+   },
+   "bookmarkCount": 114,
+   "replyCount": 13,
+   "repostCount": 123,
+   "likeCount": 397,
+   "quoteCount": 48,
+   "indexedAt": "2026-12-01T14:00:15.147Z",
+   "labels": []
+  },
+  "threadContext": {},
+  "$type": "app.bsky.feed.defs#threadViewPost"
+ }
+}

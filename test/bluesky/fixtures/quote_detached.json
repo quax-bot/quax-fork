@@ -1,0 +1,54 @@
+{
+ "thread": {
+  "post": {
+   "uri": "at://did:plc:44nzzrw5e5j2caxzz5jeil5w/app.bsky.feed.post/3n3uekvwugc2e",
+   "cid": "bafyreigphxn67uwyvryjhznxbmr4b6vg5ndfriwj232yianqoe4bds4mlu",
+   "author": {
+    "did": "did:plc:44nzzrw5e5j2caxzz5jeil5w",
+    "handle": "oceanivox.bsky.social",
+    "displayName": "🪐Oceans Marvel☀️",
+    "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:44nzzrw5e5j2caxzz5jeil5w/bafkreicngsatrp46vedefylrk7nesem5yjrm7esppoctpyz5mzrckzdogq",
+    "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:44nzzrw5e5j2caxzz5jeil5w/bafkreiewobbvfmxh5tuxto5ywu4yuonwysw67ezdcqhjl75vvbx6ca7c64",
+    "associated": {
+     "activitySubscription": {
+      "allowSubscriptions": "followers"
+     }
+    },
+    "labels": [],
+    "createdAt": "2023-07-29T14:34:31.304Z"
+   },
+   "record": {
+    "$type": "app.bsky.feed.post",
+    "createdAt": "2026-12-04T17:59:04.895Z",
+    "embed": {
+     "$type": "app.bsky.embed.record",
+     "record": {
+      "cid": "bafyreig7nlezz3xsljo6enx3yneon2kcw3q44ulyusxq65w42udvwfs6vu",
+      "uri": "at://did:plc:qfd25sfwkpm2gkzuqfocay5z/app.bsky.feed.post/3n3svinzya22y"
+     }
+    },
+    "langs": [
+     "en"
+    ],
+    "text": "As opposed to...."
+   },
+   "embed": {
+    "record": {
+     "uri": "at://did:plc:qfd25sfwkpm2gkzuqfocay5z/app.bsky.feed.post/3n3svinzya22y",
+     "detached": true,
+     "$type": "app.bsky.embed.record#viewDetached"
+    },
+    "$type": "app.bsky.embed.record#view"
+   },
+   "bookmarkCount": 0,
+   "replyCount": 0,
+   "repostCount": 0,
+   "likeCount": 0,
+   "quoteCount": 0,
+   "indexedAt": "2026-12-04T17:59:04.253Z",
+   "labels": []
+  },
+  "threadContext": {},
+  "$type": "app.bsky.feed.defs#threadViewPost"
+ }
+}

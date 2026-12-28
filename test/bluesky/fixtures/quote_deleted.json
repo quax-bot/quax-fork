@@ -1,0 +1,99 @@
+{
+ "thread": {
+  "post": {
+   "uri": "at://did:plc:i6y3jdklpvkjvynvsrnqfdoq/app.bsky.feed.post/3mdbpfsswus2f",
+   "cid": "bafyreifqwaqbxgzhcwfopkqhji5q3qbe7k4u2dsk4435iryq4zplscdjlq",
+   "author": {
+    "did": "did:plc:i6y3jdklpvkjvynvsrnqfdoq",
+    "handle": "graze.social",
+    "displayName": "Graze Social",
+    "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:i6y3jdklpvkjvynvsrnqfdoq/bafkreiacbpvn3haio6rvweerjhuxe35dry4g5fa625l2wf3afxpsrutlpa",
+    "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:i6y3jdklpvkjvynvsrnqfdoq/bafkreidhs4dhl3tt3ekfczfks6bjtumbimmfju4kk2tdougoiei7umr5au",
+    "associated": {
+     "chat": {
+      "allowIncoming": "all"
+     },
+     "activitySubscription": {
+      "allowSubscriptions": "followers"
+     }
+    },
+    "labels": [],
+    "createdAt": "2024-11-28T20:38:23.346Z",
+    "verification": {
+     "verifications": [
+      {
+       "issuer": "did:plc:z72i7hdynmk6r22z27h6tvur",
+       "issuerDisplayName": "Bluesky",
+       "issuerHandle": "bsky.app",
+       "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.graph.verification/3lndpwvfeqp2i",
+       "isValid": true,
+       "createdAt": "2025-04-21T10:48:27.508Z"
+      }
+     ],
+     "verifiedStatus": "valid",
+     "trustedVerifierStatus": "none"
+    }
+   },
+   "record": {
+    "$type": "app.bsky.feed.post",
+    "createdAt": "2026-01-25T21:47:50.918Z",
+    "embed": {
+     "$type": "app.bsky.embed.record",
+     "record": {
+      "cid": "bafyreib4xzhb2yv3q2u4fqdr3tihdoj5qz3r7xbjkchli5aczyge7xxuh4",
+      "uri": "at://did:plc:an5cb3ab3cjswxhb3czqqjov/app.bsky.feed.generator/NFL"
+     }
+    },
+    "facets": [
+     {
+      "$type": "app.bsky.richtext.facet",
+      "features": [
+       {
+        "$type": "app.bsky.richtext.facet#mention",
+        "did": "did:plc:an5cb3ab3cjswxhb3czqqjov"
+       }
+      ],
+      "index": {
+       "byteEnd": 44,
+       "byteStart": 30
+      }
+     },
+     {
+      "$type": "app.bsky.richtext.facet",
+      "features": [
+       {
+        "$type": "app.bsky.richtext.facet#mention",
+        "did": "did:plc:z72i7hdynmk6r22z27h6tvur"
+       }
+      ],
+      "index": {
+       "byteEnd": 103,
+       "byteStart": 94
+      }
+     }
+    ],
+    "langs": [
+     "en"
+    ],
+    "text": "We're delighted to be hosting @richferro.com's NFL Playoffs custom feed in collaboration with @bsky.app today! This is a shining example of something only the open social web can do, and why open social will win 🧵"
+   },
+   "embed": {
+    "record": {
+     "uri": "at://did:plc:an5cb3ab3cjswxhb3czqqjov/app.bsky.feed.generator/NFL",
+     "notFound": true,
+     "$type": "app.bsky.embed.record#viewNotFound"
+    },
+    "$type": "app.bsky.embed.record#view"
+   },
+   "bookmarkCount": 9,
+   "replyCount": 6,
+   "repostCount": 39,
+   "likeCount": 127,
+   "quoteCount": 8,
+   "indexedAt": "2026-01-25T21:48:23.257Z",
+   "labels": []
+  },
+  "threadContext": {},
+  "$type": "app.bsky.feed.defs#threadViewPost"
+ }
+}

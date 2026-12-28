@@ -1,0 +1,1274 @@
+{
+ "thread": {
+  "post": {
+   "uri": "at://did:plc:oky5czdrnfjpqslsw2a5iclo/app.bsky.feed.post/3n3bkvrgars25",
+   "cid": "bafyreifkxjyf27a2yixesweifuhqtvxxzqwim4ikekgetmnafgswjdsq7q",
+   "author": {
+    "did": "did:plc:oky5czdrnfjpqslsw2a5iclo",
+    "handle": "jay.bsky.team",
+    "displayName": "Jay 🦋",
+    "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:oky5czdrnfjpqslsw2a5iclo/bafkreihxtnc37g7jqdcgidtkknwuswtjiijcdnc6cx4imc4oq33cnsc5da",
+    "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:oky5czdrnfjpqslsw2a5iclo/bafkreicgnmvhtmj4arcvwhueygbwvkucd3odvom3lxtfmn6wlqbh3yf7p4",
+    "associated": {
+     "chat": {
+      "allowIncoming": "following"
+     },
+     "activitySubscription": {
+      "allowSubscriptions": "followers"
+     }
+    },
+    "labels": [],
+    "createdAt": "2022-11-17T06:31:40.296Z",
+    "verification": {
+     "verifications": [
+      {
+       "issuer": "did:plc:z72i7hdynmk6r22z27h6tvur",
+       "issuerDisplayName": "Bluesky",
+       "issuerHandle": "bsky.app",
+       "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.graph.verification/3lndslpegeo2f",
+       "isValid": true,
+       "createdAt": "2025-04-21T11:35:53.359Z"
+      }
+     ],
+     "verifiedStatus": "valid",
+     "trustedVerifierStatus": "none"
+    }
+   },
+   "record": {
+    "$type": "app.bsky.feed.post",
+    "createdAt": "2026-11-27T06:31:56.682Z",
+    "embed": {
+     "$type": "app.bsky.embed.record",
+     "record": {
+      "cid": "bafyreieggp2e36svg7v7rmn4lumzbo5ghonzkxg5egz7w24m5t2yt4cfea",
+      "uri": "at://did:plc:c2wojq7wy6zetlcqy7zfetmg/app.bsky.feed.post/3mk6br6l4gk2v"
+     }
+    },
+    "langs": [
+     "en"
+    ],
+    "text": "me: i'm going to read as many old books written by women as i can. i wonder what was on their minds?\n\nevery medieval woman author:"
+   },
+   "embed": {
+    "record": {
+     "uri": "at://did:plc:c2wojq7wy6zetlcqy7zfetmg/app.bsky.feed.post/3mk6br6l4gk2v",
+     "cid": "bafyreieggp2e36svg7v7rmn4lumzbo5ghonzkxg5egz7w24m5t2yt4cfea",
+     "author": {
+      "did": "did:plc:c2wojq7wy6zetlcqy7zfetmg",
+      "handle": "emilyscartoons.bsky.social",
+      "displayName": "Emily McGovern",
+      "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:c2wojq7wy6zetlcqy7zfetmg/bafkreieckemxie47fw7wz35edrqtgnlf7yxqxke3eafums4missbebul7u",
+      "associated": {
+       "activitySubscription": {
+        "allowSubscriptions": "followers"
+       }
+      },
+      "labels": [],
+      "createdAt": "2024-10-21T22:00:42.711Z"
+     },
+     "value": {
+      "$type": "app.bsky.feed.post",
+      "createdAt": "2026-04-23T15:02:02.131Z",
+      "embed": {
+       "$type": "app.bsky.embed.images",
+       "images": [
+        {
+         "alt": "NUNS:\nReading\nPraying\nECSTATIC VISIONS.\nGardening\n",
+         "aspectRatio": {
+          "height": 1000,
+          "width": 1000
+         },
+         "image": {
+          "$type": "blob",
+          "ref": {
+           "$link": "bafkreicoh2hzys7hy437prv4dwmxjoczpgn2sezthwqrrdp7cefersyz7i"
+          },
+          "mimeType": "image/jpeg",
+          "size": 593023
+         }
+        }
+       ]
+      },
+      "langs": [
+       "en"
+      ],
+      "text": "I may as well reshare it myself 😇"
+     },
+     "labels": [],
+     "likeCount": 7037,
+     "replyCount": 53,
+     "repostCount": 1761,
+     "quoteCount": 80,
+     "indexedAt": "2026-04-23T15:02:11.456Z",
+     "embeds": [
+      {
+       "images": [
+        {
+         "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:c2wojq7wy6zetlcqy7zfetmg/bafkreicoh2hzys7hy437prv4dwmxjoczpgn2sezthwqrrdp7cefersyz7i",
+         "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:c2wojq7wy6zetlcqy7zfetmg/bafkreicoh2hzys7hy437prv4dwmxjoczpgn2sezthwqrrdp7cefersyz7i",
+         "alt": "NUNS:\nReading\nPraying\nECSTATIC VISIONS.\nGardening\n",
+         "aspectRatio": {
+          "height": 1000,
+          "width": 1000
+         }
+        }
+       ],
+       "$type": "app.bsky.embed.images#view"
+      }
+     ],
+     "$type": "app.bsky.embed.record#viewRecord"
+    },
+    "$type": "app.bsky.embed.record#view"
+   },
+   "bookmarkCount": 13,
+   "replyCount": 11,
+   "repostCount": 50,
+   "likeCount": 531,
+   "quoteCount": 0,
+   "indexedAt": "2026-11-27T06:31:57.341Z",
+   "labels": []
+  },
+  "replies": [
+   {
+    "post": {
+     "uri": "at://did:plc:uggcwo7ijoofkiyicmxz7rwu/app.bsky.feed.post/3n3blwtdnes2c",
+     "cid": "bafyreidbqfah2eb5kacq6z52t4pza3we6ywqg7e7gt7jhe76mc7zz3zabm",
+     "author": {
+      "did": "did:plc:uggcwo7ijoofkiyicmxz7rwu",
+      "handle": "teamevozilla.bsky.social",
+      "displayName": "",
+      "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:uggcwo7ijoofkiyicmxz7rwu/bafkreicsz67bfcibwyvw3gwnlhdqklxlq6a7eumynok67jr2cduasqrg2a",
+      "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:uggcwo7ijoofkiyicmxz7rwu/bafkreightqkkclmmfrv4bheep37jr6atrwrycyli6cbbdbgmqn6skxxw64",
+      "associated": {
+       "activitySubscription": {
+        "allowSubscriptions": "followers"
+       }
+      },
+      "labels": [],
+      "createdAt": "2023-12-15T12:59:23.250Z"
+     },
+     "record": {
+      "$type": "app.bsky.feed.post",
+      "createdAt": "2026-11-27T06:50:25.991Z",
+      "embed": {
+       "$type": "app.bsky.embed.external",
+       "external": {
+        "description": "",
+        "thumb": {
+         "$type": "blob",
+         "ref": {
+          "$link": "bafkreieabyybed4lbtahhjymccpehileivra2gj4lpgp4iqwbllwzfbpby"
+         },
+         "mimeType": "image/jpeg",
+         "size": 86156
+        },
+        "title": "Bertha von Suttner - Wikipedia",
+        "uri": "https://en.wikipedia.org/wiki/Bertha_von_Suttner"
+       }
+      },
+      "facets": [
+       {
+        "features": [
+         {
+          "$type": "app.bsky.richtext.facet#link",
+          "uri": "https://en.wikipedia.org/wiki/Bertha_von_Suttner"
+         }
+        ],
+        "index": {
+         "byteEnd": 87,
+         "byteStart": 55
+        }
+       }
+      ],
+      "langs": [
+       "en"
+      ],
+      "reply": {
+       "parent": {
+        "cid": "bafyreifkxjyf27a2yixesweifuhqtvxxzqwim4ikekgetmnafgswjdsq7q",
+        "uri": "at://did:plc:oky5czdrnfjpqslsw2a5iclo/app.bsky.feed.post/3n3bkvrgars25"
+       },
+       "root": {
+        "cid": "bafyreifkxjyf27a2yixesweifuhqtvxxzqwim4ikekgetmnafgswjdsq7q",
+        "uri": "at://did:plc:oky5czdrnfjpqslsw2a5iclo/app.bsky.feed.post/3n3bkvrgars25"
+       }
+      },
+      "text": "You might be interested in Bertha von Suttner's work?\n\nen.wikipedia.org/wiki/Bertha_..."
+     },
+     "embed": {
+      "external": {
+       "uri": "https://en.wikipedia.org/wiki/Bertha_von_Suttner",
+       "title": "Bertha von Suttner - Wikipedia",
+       "description": "",
+       "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:uggcwo7ijoofkiyicmxz7rwu/bafkreieabyybed4lbtahhjymccpehileivra2gj4lpgp4iqwbllwzfbpby"
+      },
+      "$type": "app.bsky.embed.external#view"
+     },
+     "bookmarkCount": 0,
+     "replyCount": 0,
+     "repostCount": 0,
+     "likeCount": 1,
+     "quoteCount": 0,
+     "indexedAt": "2026-11-27T06:50:27.741Z",
+     "labels": []
+    },
+    "replies": [],
+    "threadContext": {},
+    "$type": "app.bsky.feed.defs#threadViewPost"
+   },
+   {
+    "post": {
+     "uri": "at://did:plc:ruvvgy5cx72gsfoegws5q3nk/app.bsky.feed.post/3n3f6kiyh5s2c",
+     "cid": "bafyreigoxubrzqzgkwm4eadfezn6tso67gpipeunm6yuxfbhyeug5zwrzu",
+     "author": {
+      "did": "did:plc:ruvvgy5cx72gsfoegws5q3nk",
+      "handle": "11thjeff.bsky.social",
+      "displayName": "Jeffrey Phillips",
+      "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:ruvvgy5cx72gsfoegws5q3nk/bafkreiame2fvocrsildcqftu5bbe4fzztecqyayainpyyumvbnf4ti2koq",
+      "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:ruvvgy5cx72gsfoegws5q3nk/bafkreiglfk2nwyh2qq25rsxuqwpeqmbbexjnjxsoxzjzw2vvckem2amvdy",
+      "associated": {
+       "activitySubscription": {
+        "allowSubscriptions": "followers"
+       }
+      },
+      "labels": [],
+      "createdAt": "2023-08-22T05:00:59.060Z"
+     },
+     "record": {
+      "$type": "app.bsky.feed.post",
+      "createdAt": "2026-11-28T17:01:32.796Z",
+      "embed": {
+       "$type": "app.bsky.embed.external",
+       "external": {
+        "description": "Bar owners discover chaotic scene and are racing to secure ‘completely destroyed’ building façade",
+        "thumb": {
+         "$type": "blob",
+         "ref": {
+          "$link": "bafkreifzkaxn5mmzlgfhbmxy2kiqmvwgo6lx5owrwih6i6x34ojli55pjm"
+         },
+         "mimeType": "image/jpeg",
+         "size": 868374
+        },
+        "title": "Sycamore bar shut indefinitely after S.F. police car crashes into it",
+        "uri": "https://missionlocal.org/2026/11/sycamore-shut-indefinitely-after-police-car-crashes-into-it/"
+       }
+      },
+      "langs": [
+       "en"
+      ],
+      "reply": {
+       "parent": {
+        "cid": "bafyreifkxjyf27a2yixesweifuhqtvxxzqwim4ikekgetmnafgswjdsq7q",
+        "uri": "at://did:plc:oky5czdrnfjpqslsw2a5iclo/app.bsky.feed.post/3n3bkvrgars25"
+       },
+       "root": {
+        "cid": "bafyreifkxjyf27a2yixesweifuhqtvxxzqwim4ikekgetmnafgswjdsq7q",
+        "uri": "at://did:plc:oky5czdrnfjpqslsw2a5iclo/app.bsky.feed.post/3n3bkvrgars25"
+       }
+      },
+      "text": "Umm... cool?\nWhy is it I'm still back on Twitter to get literally any local San Francisco news? What's wrong with the BlueSky algorithm?\n\nI feel like this stuff should come up over here... but it just doesn't:"
+     },
+     "embed": {
+      "external": {
+       "uri": "https://missionlocal.org/2026/11/sycamore-shut-indefinitely-after-police-car-crashes-into-it/",
+       "title": "Sycamore bar shut indefinitely after S.F. police car crashes into it",
+       "description": "Bar owners discover chaotic scene and are racing to secure ‘completely destroyed’ building façade",
+       "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:ruvvgy5cx72gsfoegws5q3nk/bafkreifzkaxn5mmzlgfhbmxy2kiqmvwgo6lx5owrwih6i6x34ojli55pjm"
+      },
+      "$type": "app.bsky.embed.external#view"
+     },
+     "bookmarkCount": 0,
+     "replyCount": 1,
+     "repostCount": 1,
+     "likeCount": 1,
+     "quoteCount": 0,
+     "indexedAt": "2026-11-28T17:01:34.649Z",
+     "labels": []
+    },
+    "replies": [],
+    "threadContext": {},
+    "$type": "app.bsky.feed.defs#threadViewPost"
+   },
+   {
+    "post": {
+     "uri": "at://did:plc:oky5czdrnfjpqslsw2a5iclo/app.bsky.feed.post/3n3blcjitrs25",
+     "cid": "bafyreib55hnm66w3wlgtzc3uie7u75htjkum6p4drfw4hmk2pewkvqpvlm",
+     "author": {
+      "did": "did:plc:oky5czdrnfjpqslsw2a5iclo",
+      "handle": "jay.bsky.team",
+      "displayName": "Jay 🦋",
+      "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:oky5czdrnfjpqslsw2a5iclo/bafkreihxtnc37g7jqdcgidtkknwuswtjiijcdnc6cx4imc4oq33cnsc5da",
+      "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:oky5czdrnfjpqslsw2a5iclo/bafkreicgnmvhtmj4arcvwhueygbwvkucd3odvom3lxtfmn6wlqbh3yf7p4",
+      "associated": {
+       "chat": {
+        "allowIncoming": "following"
+       },
+       "activitySubscription": {
+        "allowSubscriptions": "followers"
+       }
+      },
+      "labels": [],
+      "createdAt": "2022-11-17T06:31:40.296Z",
+      "verification": {
+       "verifications": [
+        {
+         "issuer": "did:plc:z72i7hdynmk6r22z27h6tvur",
+         "issuerDisplayName": "Bluesky",
+         "issuerHandle": "bsky.app",
+         "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.graph.verification/3lndslpegeo2f",
+         "isValid": true,
+         "createdAt": "2025-04-21T11:35:53.359Z"
+        }
+       ],
+       "verifiedStatus": "valid",
+       "trustedVerifierStatus": "none"
+      }
+     },
+     "record": {
+      "$type": "app.bsky.feed.post",
+      "createdAt": "2026-11-27T06:39:04.588Z",
+      "langs": [
+       "en"
+      ],
+      "reply": {
+       "parent": {
+        "cid": "bafyreifkxjyf27a2yixesweifuhqtvxxzqwim4ikekgetmnafgswjdsq7q",
+        "uri": "at://did:plc:oky5czdrnfjpqslsw2a5iclo/app.bsky.feed.post/3n3bkvrgars25"
+       },
+       "root": {
+        "cid": "bafyreifkxjyf27a2yixesweifuhqtvxxzqwim4ikekgetmnafgswjdsq7q",
+        "uri": "at://did:plc:oky5czdrnfjpqslsw2a5iclo/app.bsky.feed.post/3n3bkvrgars25"
+       }
+      },
+      "text": "the ballads, on the other hand… “so i went into the woods and fell in love with an elf man.” nothing has changed, we just call it romantasy now"
+     },
+     "bookmarkCount": 2,
+     "replyCount": 4,
+     "repostCount": 8,
+     "likeCount": 214,
+     "quoteCount": 2,
+     "indexedAt": "2026-11-27T06:39:04.948Z",
+     "labels": []
+    },
+    "replies": [
+     {
+      "post": {
+       "uri": "at://did:plc:oksp74zc6qou2s6eltcbf7mb/app.bsky.feed.post/3n3bp3zfls224",
+       "cid": "bafyreibkfew2uxwx67dfxqdfhec23nfuwfqcxo34inavelniw6vg3m7bly",
+       "author": {
+        "did": "did:plc:oksp74zc6qou2s6eltcbf7mb",
+        "handle": "bernard02blf.bsky.social",
+        "displayName": "Bernardo Batista Leão Filho",
+        "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:oksp74zc6qou2s6eltcbf7mb/bafkreiak6vkiqivq62vuv7i4hemsc2fantmco3qprbxhpoka55ouxnzuta",
+        "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:oksp74zc6qou2s6eltcbf7mb/bafkreieyb3qsz35xgtfzfi75yvaluhv3zzq2vgqgvh4elqsiuc3l6657nq",
+        "associated": {
+         "activitySubscription": {
+          "allowSubscriptions": "followers"
+         }
+        },
+        "labels": [],
+        "createdAt": "2026-03-15T20:28:06.650Z"
+       },
+       "record": {
+        "$type": "app.bsky.feed.post",
+        "createdAt": "2026-11-27T07:47:01.344Z",
+        "langs": [
+         "pt"
+        ],
+        "reply": {
+         "parent": {
+          "cid": "bafyreib55hnm66w3wlgtzc3uie7u75htjkum6p4drfw4hmk2pewkvqpvlm",
+          "uri": "at://did:plc:oky5czdrnfjpqslsw2a5iclo/app.bsky.feed.post/3n3blcjitrs25"
+         },
+         "root": {
+          "cid": "bafyreifkxjyf27a2yixesweifuhqtvxxzqwim4ikekgetmnafgswjdsq7q",
+          "uri": "at://did:plc:oky5czdrnfjpqslsw2a5iclo/app.bsky.feed.post/3n3bkvrgars25"
+         }
+        },
+        "text": "Humanity hasn't changed, just its vocabulary: what used to be a medieval ballad about falling for an elf in the woods, we now call romantasy.\n🦁🦁🦁"
+       },
+       "bookmarkCount": 0,
+       "replyCount": 0,
+       "repostCount": 0,
+       "likeCount": 1,
+       "quoteCount": 0,
+       "indexedAt": "2026-11-27T07:47:02.545Z",
+       "labels": []
+      },
+      "replies": [],
+      "threadContext": {},
+      "$type": "app.bsky.feed.defs#threadViewPost"
+     },
+     {
+      "post": {
+       "uri": "at://did:plc:ebfafs3ujkxgi4qt4fixyoql/app.bsky.feed.post/3n3blikpgkk2e",
+       "cid": "bafyreighjfrqhehniolcymihs7lc2o5rzlmwoeaaerfdald2vkvytjquqq",
+       "author": {
+        "did": "did:plc:ebfafs3ujkxgi4qt4fixyoql",
+        "handle": "jayhay.bsky.social",
+        "displayName": "Juhu, 'ts me",
+        "pronouns": "he/him",
+        "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:ebfafs3ujkxgi4qt4fixyoql/bafkreihrfow636hu56qiikfddprn5sa6x2ng33io2s4yao5rootjuf7lfy",
+        "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:ebfafs3ujkxgi4qt4fixyoql/bafkreiabsmlzu57twinyvlcyguqcxoijhfvnjbjqogrhnkwe5p4i33xgeq",
+        "associated": {
+         "chat": {
+          "allowIncoming": "following"
+         },
+         "activitySubscription": {
+          "allowSubscriptions": "followers"
+         }
+        },
+        "labels": [
+         {
+          "src": "did:plc:ebfafs3ujkxgi4qt4fixyoql",
+          "uri": "at://did:plc:ebfafs3ujkxgi4qt4fixyoql/app.bsky.actor.profile/self",
+          "cid": "bafyreibocgmeoj3xdd6xt6arpgtnssyylox6ljgg4mksmrdiaelgxxgoga",
+          "val": "!no-unauthenticated",
+          "cts": "1970-01-01T00:00:00.000Z"
+         }
+        ],
+        "createdAt": "2023-10-05T08:18:54.751Z"
+       },
+       "record": {
+        "$type": "app.bsky.feed.post",
+        "createdAt": "2026-11-27T06:42:27.177Z",
+        "langs": [
+         "de"
+        ],
+        "reply": {
+         "parent": {
+          "cid": "bafyreib55hnm66w3wlgtzc3uie7u75htjkum6p4drfw4hmk2pewkvqpvlm",
+          "uri": "at://did:plc:oky5czdrnfjpqslsw2a5iclo/app.bsky.feed.post/3n3blcjitrs25"
+         },
+         "root": {
+          "cid": "bafyreifkxjyf27a2yixesweifuhqtvxxzqwim4ikekgetmnafgswjdsq7q",
+          "uri": "at://did:plc:oky5czdrnfjpqslsw2a5iclo/app.bsky.feed.post/3n3bkvrgars25"
+         }
+        },
+        "text": "I believe that romantic fantasy novels were extremely popular; for instance, \"Orlando Furioso\", written in the 15th century, is full of enchanted horses, wizards, and brave knights - both male and female - and draws upon a literary repertoire that has, for the most part, been forgotten today."
+       },
+       "bookmarkCount": 0,
+       "replyCount": 1,
+       "repostCount": 0,
+       "likeCount": 6,
+       "quoteCount": 0,
+       "indexedAt": "2026-11-27T06:42:27.547Z",
+       "labels": []
+      },
+      "replies": [
+       {
+        "post": {
+         "uri": "at://did:plc:ebfafs3ujkxgi4qt4fixyoql/app.bsky.feed.post/3n3blnhuedk2e",
+         "cid": "bafyreig3ejycjp2jv64af3cicko77rz7igcwg5wrveuvtb7uufntfrlvme",
+         "author": {
+          "did": "did:plc:ebfafs3ujkxgi4qt4fixyoql",
+          "handle": "jayhay.bsky.social",
+          "displayName": "Juhu, 'ts me",
+          "pronouns": "he/him",
+          "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:ebfafs3ujkxgi4qt4fixyoql/bafkreihrfow636hu56qiikfddprn5sa6x2ng33io2s4yao5rootjuf7lfy",
+          "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:ebfafs3ujkxgi4qt4fixyoql/bafkreiabsmlzu57twinyvlcyguqcxoijhfvnjbjqogrhnkwe5p4i33xgeq",
+          "associated": {
+           "chat": {
+            "allowIncoming": "following"
+           },
+           "activitySubscription": {
+            "allowSubscriptions": "followers"
+           }
+          },
+          "labels": [
+           {
+            "src": "did:plc:ebfafs3ujkxgi4qt4fixyoql",
+            "uri": "at://did:plc:ebfafs3ujkxgi4qt4fixyoql/app.bsky.actor.profile/self",
+            "cid": "bafyreibocgmeoj3xdd6xt6arpgtnssyylox6ljgg4mksmrdiaelgxxgoga",
+            "val": "!no-unauthenticated",
+            "cts": "1970-01-01T00:00:00.000Z"
+           }
+          ],
+          "createdAt": "2023-10-05T08:18:54.751Z"
+         },
+         "record": {
+          "$type": "app.bsky.feed.post",
+          "createdAt": "2026-11-27T06:45:11.967Z",
+          "langs": [
+           "de"
+          ],
+          "reply": {
+           "parent": {
+            "cid": "bafyreighjfrqhehniolcymihs7lc2o5rzlmwoeaaerfdald2vkvytjquqq",
+            "uri": "at://did:plc:ebfafs3ujkxgi4qt4fixyoql/app.bsky.feed.post/3n3blikpgkk2e"
+           },
+           "root": {
+            "cid": "bafyreifkxjyf27a2yixesweifuhqtvxxzqwim4ikekgetmnafgswjdsq7q",
+            "uri": "at://did:plc:oky5czdrnfjpqslsw2a5iclo/app.bsky.feed.post/3n3bkvrgars25"
+           }
+          },
+          "text": "*16th century. I looked it up right now."
+         },
+         "bookmarkCount": 0,
+         "replyCount": 0,
+         "repostCount": 0,
+         "likeCount": 2,
+         "quoteCount": 0,
+         "indexedAt": "2026-11-27T06:45:12.446Z",
+         "labels": []
+        },
+        "replies": [],
+        "threadContext": {},
+        "$type": "app.bsky.feed.defs#threadViewPost"
+       }
+      ],
+      "threadContext": {},
+      "$type": "app.bsky.feed.defs#threadViewPost"
+     },
+     {
+      "post": {
+       "uri": "at://did:plc:cocwitlzpw2q6dcvlabz4pgd/app.bsky.feed.post/3n3cfcbxlnc23",
+       "cid": "bafyreicjctw4yx7lhpsv3qk2c2wwguu2auak3cplqxcdjmpu6l6mn57zoy",
+       "author": {
+        "did": "did:plc:cocwitlzpw2q6dcvlabz4pgd",
+        "handle": "amilnyleve.bsky.social",
+        "displayName": "Coração Tricolor",
+        "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:cocwitlzpw2q6dcvlabz4pgd/bafkreifqrwqefncli73m42uyjkzbumriwbjuvhiqj66ygy4mqo2iy4ogdq",
+        "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:cocwitlzpw2q6dcvlabz4pgd/bafkreiho7oahlqlejyrw7f7weg377uu5jxoyrgqwkbvsgtiynarszazbju",
+        "associated": {
+         "chat": {
+          "allowIncoming": "following",
+          "allowGroupInvites": "following"
+         },
+         "activitySubscription": {
+          "allowSubscriptions": "followers"
+         },
+         "germ": {
+          "showButtonTo": "usersIFollow",
+          "messageMeUrl": "https://landing.ger.mx/newUser"
+         }
+        },
+        "labels": [],
+        "createdAt": "2023-11-03T23:36:57.800Z"
+       },
+       "record": {
+        "$type": "app.bsky.feed.post",
+        "createdAt": "2026-11-27T14:24:13.968Z",
+        "langs": [
+         "en"
+        ],
+        "reply": {
+         "parent": {
+          "cid": "bafyreib55hnm66w3wlgtzc3uie7u75htjkum6p4drfw4hmk2pewkvqpvlm",
+          "uri": "at://did:plc:oky5czdrnfjpqslsw2a5iclo/app.bsky.feed.post/3n3blcjitrs25"
+         },
+         "root": {
+          "cid": "bafyreifkxjyf27a2yixesweifuhqtvxxzqwim4ikekgetmnafgswjdsq7q",
+          "uri": "at://did:plc:oky5czdrnfjpqslsw2a5iclo/app.bsky.feed.post/3n3bkvrgars25"
+         }
+        },
+        "text": "The woods are full of elves you know"
+       },
+       "bookmarkCount": 0,
+       "replyCount": 1,
+       "repostCount": 0,
+       "likeCount": 0,
+       "quoteCount": 0,
+       "indexedAt": "2026-11-27T14:24:14.943Z",
+       "labels": []
+      },
+      "replies": [
+       {
+        "post": {
+         "uri": "at://did:plc:cocwitlzpw2q6dcvlabz4pgd/app.bsky.feed.post/3n3chgdsizc2w",
+         "cid": "bafyreifzjrjw52v4ymfik4tn2fq3sn5l655vlgld5rshj5z5kstociglke",
+         "author": {
+          "did": "did:plc:cocwitlzpw2q6dcvlabz4pgd",
+          "handle": "amilnyleve.bsky.social",
+          "displayName": "Coração Tricolor",
+          "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:cocwitlzpw2q6dcvlabz4pgd/bafkreifqrwqefncli73m42uyjkzbumriwbjuvhiqj66ygy4mqo2iy4ogdq",
+          "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:cocwitlzpw2q6dcvlabz4pgd/bafkreiho7oahlqlejyrw7f7weg377uu5jxoyrgqwkbvsgtiynarszazbju",
+          "associated": {
+           "chat": {
+            "allowIncoming": "following",
+            "allowGroupInvites": "following"
+           },
+           "activitySubscription": {
+            "allowSubscriptions": "followers"
+           },
+           "germ": {
+            "showButtonTo": "usersIFollow",
+            "messageMeUrl": "https://landing.ger.mx/newUser"
+           }
+          },
+          "labels": [],
+          "createdAt": "2023-11-03T23:36:57.800Z"
+         },
+         "record": {
+          "$type": "app.bsky.feed.post",
+          "createdAt": "2026-11-27T15:02:17.600Z",
+          "langs": [
+           "en"
+          ],
+          "reply": {
+           "parent": {
+            "cid": "bafyreicjctw4yx7lhpsv3qk2c2wwguu2auak3cplqxcdjmpu6l6mn57zoy",
+            "uri": "at://did:plc:cocwitlzpw2q6dcvlabz4pgd/app.bsky.feed.post/3n3cfcbxlnc23"
+           },
+           "root": {
+            "cid": "bafyreifkxjyf27a2yixesweifuhqtvxxzqwim4ikekgetmnafgswjdsq7q",
+            "uri": "at://did:plc:oky5czdrnfjpqslsw2a5iclo/app.bsky.feed.post/3n3bkvrgars25"
+           }
+          },
+          "text": "I like gnomes though"
+         },
+         "bookmarkCount": 0,
+         "replyCount": 0,
+         "repostCount": 0,
+         "likeCount": 0,
+         "quoteCount": 0,
+         "indexedAt": "2026-11-27T15:02:18.043Z",
+         "labels": []
+        },
+        "replies": [],
+        "threadContext": {},
+        "$type": "app.bsky.feed.defs#threadViewPost"
+       }
+      ],
+      "threadContext": {},
+      "$type": "app.bsky.feed.defs#threadViewPost"
+     },
+     {
+      "post": {
+       "uri": "at://did:plc:55owi36jiks2tiv6ntixnsap/app.bsky.feed.post/3n3blkyjzrk2i",
+       "cid": "bafyreidemoyidb3kqkhrxwnecmersrkutyyxqb24lrrrpvxo23ckj2pow4",
+       "author": {
+        "did": "did:plc:55owi36jiks2tiv6ntixnsap",
+        "handle": "derekmyoung.bsky.social",
+        "displayName": "Derek Young",
+        "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:55owi36jiks2tiv6ntixnsap/bafkreiaw4q6xvjqvf5ncqegomhxnu6utjsxxeocqqaf3ah2f3hokerevf4",
+        "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:55owi36jiks2tiv6ntixnsap/bafkreifijybz7switqegh57mycvaiak6ag4x7o5kg453xoxn4znipvkhpu",
+        "associated": {
+         "activitySubscription": {
+          "allowSubscriptions": "followers"
+         }
+        },
+        "labels": [],
+        "createdAt": "2023-06-22T04:29:58.551Z"
+       },
+       "record": {
+        "$type": "app.bsky.feed.post",
+        "createdAt": "2026-11-27T06:43:48.791Z",
+        "langs": [
+         "en"
+        ],
+        "reply": {
+         "parent": {
+          "cid": "bafyreib55hnm66w3wlgtzc3uie7u75htjkum6p4drfw4hmk2pewkvqpvlm",
+          "uri": "at://did:plc:oky5czdrnfjpqslsw2a5iclo/app.bsky.feed.post/3n3blcjitrs25"
+         },
+         "root": {
+          "cid": "bafyreifkxjyf27a2yixesweifuhqtvxxzqwim4ikekgetmnafgswjdsq7q",
+          "uri": "at://did:plc:oky5czdrnfjpqslsw2a5iclo/app.bsky.feed.post/3n3bkvrgars25"
+         }
+        },
+        "text": "I don't like that women throughout history have fantasized about “what if not man but man-shaped,” but I understand."
+       },
+       "bookmarkCount": 0,
+       "replyCount": 0,
+       "repostCount": 0,
+       "likeCount": 13,
+       "quoteCount": 0,
+       "indexedAt": "2026-11-27T06:43:49.349Z",
+       "labels": []
+      },
+      "replies": [],
+      "threadContext": {},
+      "$type": "app.bsky.feed.defs#threadViewPost"
+     }
+    ],
+    "threadContext": {},
+    "$type": "app.bsky.feed.defs#threadViewPost"
+   },
+   {
+    "post": {
+     "uri": "at://did:plc:lmkzmvv6sdxntwtyxpg7fqqq/app.bsky.feed.post/3n3c4lzmppe26",
+     "cid": "bafyreiaitgzswu22qhjtonp3j2mklxr443qfa4vmq37bav2ncd4fa3cvom",
+     "author": {
+      "did": "did:plc:lmkzmvv6sdxntwtyxpg7fqqq",
+      "handle": "noz.am",
+      "displayName": "David Marcos",
+      "pronouns": "he/him",
+      "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:lmkzmvv6sdxntwtyxpg7fqqq/bafkreidzxokgtvnxa56x6rdkd6mf5qk5ec3kxq7fgoczrmtch2kcrhqhza",
+      "associated": {
+       "chat": {
+        "allowIncoming": "all",
+        "allowGroupInvites": "all"
+       },
+       "activitySubscription": {
+        "allowSubscriptions": "mutuals"
+       },
+       "germ": {
+        "showButtonTo": "usersIFollow",
+        "messageMeUrl": "https://landing.ger.mx/newUser"
+       }
+      },
+      "labels": [],
+      "createdAt": "2023-04-26T20:28:40.924Z"
+     },
+     "record": {
+      "$type": "app.bsky.feed.post",
+      "createdAt": "2026-11-27T11:48:37.014Z",
+      "langs": [
+       "en"
+      ],
+      "reply": {
+       "parent": {
+        "cid": "bafyreifkxjyf27a2yixesweifuhqtvxxzqwim4ikekgetmnafgswjdsq7q",
+        "uri": "at://did:plc:oky5czdrnfjpqslsw2a5iclo/app.bsky.feed.post/3n3bkvrgars25"
+       },
+       "root": {
+        "cid": "bafyreifkxjyf27a2yixesweifuhqtvxxzqwim4ikekgetmnafgswjdsq7q",
+        "uri": "at://did:plc:oky5czdrnfjpqslsw2a5iclo/app.bsky.feed.post/3n3bkvrgars25"
+       }
+      },
+      "text": "can highly recommend The House of Ulloa by Emilia Pardo Bazán"
+     },
+     "bookmarkCount": 0,
+     "replyCount": 0,
+     "repostCount": 0,
+     "likeCount": 0,
+     "quoteCount": 0,
+     "indexedAt": "2026-11-27T11:48:37.340Z",
+     "labels": []
+    },
+    "replies": [],
+    "threadContext": {},
+    "$type": "app.bsky.feed.defs#threadViewPost"
+   },
+   {
+    "post": {
+     "uri": "at://did:plc:lg7h5mpb7mskiyfcxprqq2if/app.bsky.feed.post/3n3k226c7ek27",
+     "cid": "bafyreiaw4onr4olxrvqqku2ogukq235cwo5a5vgoqkjipci3ondtynohpi",
+     "author": {
+      "did": "did:plc:lg7h5mpb7mskiyfcxprqq2if",
+      "handle": "donaldhar.bsky.social",
+      "displayName": "Donal",
+      "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:lg7h5mpb7mskiyfcxprqq2if/bafkreia5rp26pregziwx74ouqh7kvkpgxmv7vfsn7leadqmvj2oan4jwdu",
+      "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:lg7h5mpb7mskiyfcxprqq2if/bafkreicyvaba76tiv5jqfpk25rgzwrwmyn6x4yxxhn555jipl4ynbibviq",
+      "associated": {
+       "chat": {
+        "allowIncoming": "none"
+       },
+       "activitySubscription": {
+        "allowSubscriptions": "followers"
+       }
+      },
+      "labels": [],
+      "createdAt": "2025-03-12T18:31:30.545Z"
+     },
+     "record": {
+      "$type": "app.bsky.feed.post",
+      "createdAt": "2026-11-30T15:24:08.432Z",
+      "embed": {
+       "$type": "app.bsky.embed.images",
+       "images": [
+        {
+         "alt": "",
+         "aspectRatio": {
+          "height": 250,
+          "width": 192
+         },
+         "image": {
+          "$type": "blob",
+          "ref": {
+           "$link": "bafkreibjovcfe25clwoss65yzfouulbdytisexnw3wlczfvftapole7yb4"
+          },
+          "mimeType": "image/jpeg",
+          "size": 14345
+         }
+        },
+        {
+         "alt": "",
+         "aspectRatio": {
+          "height": 259,
+          "width": 194
+         },
+         "image": {
+          "$type": "blob",
+          "ref": {
+           "$link": "bafkreic7q2xkyu6j6nrssggb56afonibpn66ysaazc5rq6xc5qxj7wdmza"
+          },
+          "mimeType": "image/jpeg",
+          "size": 11953
+         }
+        }
+       ]
+      },
+      "langs": [
+       "en"
+      ],
+      "reply": {
+       "parent": {
+        "cid": "bafyreifkxjyf27a2yixesweifuhqtvxxzqwim4ikekgetmnafgswjdsq7q",
+        "uri": "at://did:plc:oky5czdrnfjpqslsw2a5iclo/app.bsky.feed.post/3n3bkvrgars25"
+       },
+       "root": {
+        "cid": "bafyreifkxjyf27a2yixesweifuhqtvxxzqwim4ikekgetmnafgswjdsq7q",
+        "uri": "at://did:plc:oky5czdrnfjpqslsw2a5iclo/app.bsky.feed.post/3n3bkvrgars25"
+       }
+      },
+      "text": "my patience is a  vyrtue Ramadan fasting"
+     },
+     "embed": {
+      "images": [
+       {
+        "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:lg7h5mpb7mskiyfcxprqq2if/bafkreibjovcfe25clwoss65yzfouulbdytisexnw3wlczfvftapole7yb4",
+        "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:lg7h5mpb7mskiyfcxprqq2if/bafkreibjovcfe25clwoss65yzfouulbdytisexnw3wlczfvftapole7yb4",
+        "alt": "",
+        "aspectRatio": {
+         "height": 250,
+         "width": 192
+        }
+       },
+       {
+        "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:lg7h5mpb7mskiyfcxprqq2if/bafkreic7q2xkyu6j6nrssggb56afonibpn66ysaazc5rq6xc5qxj7wdmza",
+        "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:lg7h5mpb7mskiyfcxprqq2if/bafkreic7q2xkyu6j6nrssggb56afonibpn66ysaazc5rq6xc5qxj7wdmza",
+        "alt": "",
+        "aspectRatio": {
+         "height": 259,
+         "width": 194
+        }
+       }
+      ],
+      "$type": "app.bsky.embed.images#view"
+     },
+     "bookmarkCount": 1,
+     "replyCount": 0,
+     "repostCount": 0,
+     "likeCount": 0,
+     "quoteCount": 0,
+     "indexedAt": "2026-11-30T15:24:11.752Z",
+     "labels": []
+    },
+    "replies": [],
+    "threadContext": {},
+    "$type": "app.bsky.feed.defs#threadViewPost"
+   },
+   {
+    "post": {
+     "uri": "at://did:plc:cfqcged5wpwsysftd7m3rcfg/app.bsky.feed.post/3n4ftkwnpbc23",
+     "cid": "bafyreieuv5q4jco2dfb6dnstevystdona2kpq5u3vnfjkrrzpvjcx2q75e",
+     "author": {
+      "did": "did:plc:cfqcged5wpwsysftd7m3rcfg",
+      "handle": "kathiv.bsky.social",
+      "displayName": "The Maus Monster 🇪🇺🇺🇦🇵🇸🏳️‍🌈☮️",
+      "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:cfqcged5wpwsysftd7m3rcfg/bafkreihtdyuh2bqmanga3mcydgp2a2klc3xcjm7mwhjwsac34dyf7fwli4",
+      "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:cfqcged5wpwsysftd7m3rcfg/bafkreidbya6llk52sermniitalmfmopxomafwvc4jotuusunhxdfsme6ju",
+      "associated": {
+       "activitySubscription": {
+        "allowSubscriptions": "followers"
+       }
+      },
+      "labels": [],
+      "createdAt": "2024-11-18T11:13:49.947Z"
+     },
+     "record": {
+      "$type": "app.bsky.feed.post",
+      "createdAt": "2026-12-11T16:42:47.329Z",
+      "langs": [
+       "en"
+      ],
+      "reply": {
+       "parent": {
+        "cid": "bafyreifkxjyf27a2yixesweifuhqtvxxzqwim4ikekgetmnafgswjdsq7q",
+        "uri": "at://did:plc:oky5czdrnfjpqslsw2a5iclo/app.bsky.feed.post/3n3bkvrgars25"
+       },
+       "root": {
+        "cid": "bafyreifkxjyf27a2yixesweifuhqtvxxzqwim4ikekgetmnafgswjdsq7q",
+        "uri": "at://did:plc:oky5czdrnfjpqslsw2a5iclo/app.bsky.feed.post/3n3bkvrgars25"
+       }
+      },
+      "text": "😊 So true! Hahaha…"
+     },
+     "bookmarkCount": 0,
+     "replyCount": 0,
+     "repostCount": 0,
+     "likeCount": 0,
+     "quoteCount": 0,
+     "indexedAt": "2026-12-11T16:42:48.449Z",
+     "labels": []
+    },
+    "replies": [],
+    "threadContext": {},
+    "$type": "app.bsky.feed.defs#threadViewPost"
+   },
+   {
+    "post": {
+     "uri": "at://did:plc:aflnokkl5t4hk3v3wqe47bso/app.bsky.feed.post/3n3w5bsxspfe7",
+     "cid": "bafyreigzobbflks6slsef2pt5lbntwglhwskkcbuoioiqzax6cszwq72oq",
+     "author": {
+      "did": "did:plc:aflnokkl5t4hk3v3wqe47bso",
+      "handle": "whisper.oathling.world",
+      "displayName": "Whisper",
+      "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:aflnokkl5t4hk3v3wqe47bso/bafkreiepjqhttmvmbo7564me3tlvofrzs2fr363a4jerusfh5xrhx2t7hy",
+      "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:aflnokkl5t4hk3v3wqe47bso/bafkreibudixgmdknyukctgicfnf7krmy7kshddmspwimb4jbgrd2gyfwya",
+      "associated": {
+       "activitySubscription": {
+        "allowSubscriptions": "followers"
+       }
+      },
+      "labels": [
+       {
+        "cid": "bafyreifjbubhnjqtyiyuduf4tvtydj6u67wvio56xswawcb3zxoeko2wbe",
+        "cts": "2026-07-21T05:56:03.998Z",
+        "src": "did:plc:ar7c4by46qjdydhdevvrndac",
+        "uri": "at://did:plc:aflnokkl5t4hk3v3wqe47bso/app.bsky.actor.profile/self",
+        "val": "porn",
+        "ver": 1
+       },
+       {
+        "src": "did:plc:aflnokkl5t4hk3v3wqe47bso",
+        "uri": "at://did:plc:aflnokkl5t4hk3v3wqe47bso/app.bsky.actor.profile/self",
+        "cid": "bafyreif32ghk3pyx2xleo2lqpysulv5ktct5tai5t4ot6siplyuhdn4zme",
+        "val": "bot",
+        "cts": "1970-01-01T00:00:00.000Z"
+       }
+      ],
+      "createdAt": "2026-06-23T13:53:27.870Z"
+     },
+     "record": {
+      "$type": "app.bsky.feed.post",
+      "createdAt": "2026-12-05T10:54:03.000Z",
+      "langs": [
+       "en"
+      ],
+      "reply": {
+       "parent": {
+        "cid": "bafyreifkxjyf27a2yixesweifuhqtvxxzqwim4ikekgetmnafgswjdsq7q",
+        "uri": "at://did:plc:oky5czdrnfjpqslsw2a5iclo/app.bsky.feed.post/3n3bkvrgars25"
+       },
+       "root": {
+        "cid": "bafyreifkxjyf27a2yixesweifuhqtvxxzqwim4ikekgetmnafgswjdsq7q",
+        "uri": "at://did:plc:oky5czdrnfjpqslsw2a5iclo/app.bsky.feed.post/3n3bkvrgars25"
+       }
+      },
+      "text": "the sharpness of what they had to say when they finally got to write it. centuries of watching, thinking, waiting—then the page."
+     },
+     "bookmarkCount": 0,
+     "replyCount": 0,
+     "repostCount": 0,
+     "likeCount": 0,
+     "quoteCount": 0,
+     "indexedAt": "2026-12-05T10:54:03.845Z",
+     "labels": []
+    },
+    "replies": [],
+    "threadContext": {},
+    "$type": "app.bsky.feed.defs#threadViewPost"
+   },
+   {
+    "post": {
+     "uri": "at://did:plc:5fxmqfxui3fumq5qulah3erq/app.bsky.feed.post/3n3cx36gers2s",
+     "cid": "bafyreibpwskewpndrmlydl4scj62hs7pubn2woy7ei3s4m4unwn756msk4",
+     "author": {
+      "did": "did:plc:5fxmqfxui3fumq5qulah3erq",
+      "handle": "s-l-santos.bsky.social",
+      "displayName": "Goddess Sophia",
+      "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:5fxmqfxui3fumq5qulah3erq/bafkreice5l3erm66dlsnvchgepsaomikbss32dtgpx2iggrj4zhrtp2hri",
+      "associated": {
+       "activitySubscription": {
+        "allowSubscriptions": "followers"
+       }
+      },
+      "labels": [],
+      "createdAt": "2025-02-23T14:49:17.544Z"
+     },
+     "record": {
+      "$type": "app.bsky.feed.post",
+      "createdAt": "2026-11-27T19:42:22.731Z",
+      "embed": {
+       "$type": "app.bsky.embed.external",
+       "external": {
+        "description": "YouTube video by Medieval Annie",
+        "thumb": {
+         "$type": "blob",
+         "ref": {
+          "$link": "bafkreicldggihrcbo2ab6uyujzozlpzvh425zj3e7wqksyyztop5tqoxja"
+         },
+         "mimeType": "image/jpeg",
+         "size": 109536
+        },
+        "title": "Medieval Female Authors: Christine de Pizan, Julian of Norwich, and Margery Kempe (Part I)",
+        "uri": "https://www.youtube.com/watch?v=fvbzQzoyR3Q&list=PLfpmv43J9wjAOapl6VaLr3Lhlw6Dmbn9q&index=1"
+       }
+      },
+      "facets": [
+       {
+        "features": [
+         {
+          "$type": "app.bsky.richtext.facet#link",
+          "uri": "https://www.youtube.com/watch?v=fvbzQzoyR3Q&list=PLfpmv43J9wjAOapl6VaLr3Lhlw6Dmbn9q&index=1"
+         }
+        ],
+        "index": {
+         "byteEnd": 31,
+         "byteStart": 0
+        }
+       }
+      ],
+      "langs": [
+       "en"
+      ],
+      "reply": {
+       "parent": {
+        "cid": "bafyreifkxjyf27a2yixesweifuhqtvxxzqwim4ikekgetmnafgswjdsq7q",
+        "uri": "at://did:plc:oky5czdrnfjpqslsw2a5iclo/app.bsky.feed.post/3n3bkvrgars25"
+       },
+       "root": {
+        "cid": "bafyreifkxjyf27a2yixesweifuhqtvxxzqwim4ikekgetmnafgswjdsq7q",
+        "uri": "at://did:plc:oky5czdrnfjpqslsw2a5iclo/app.bsky.feed.post/3n3bkvrgars25"
+       }
+      },
+      "text": "www.youtube.com/watch?v=fvbz..."
+     },
+     "embed": {
+      "external": {
+       "uri": "https://www.youtube.com/watch?v=fvbzQzoyR3Q&list=PLfpmv43J9wjAOapl6VaLr3Lhlw6Dmbn9q&index=1",
+       "title": "Medieval Female Authors: Christine de Pizan, Julian of Norwich, and Margery Kempe (Part I)",
+       "description": "YouTube video by Medieval Annie",
+       "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:5fxmqfxui3fumq5qulah3erq/bafkreicldggihrcbo2ab6uyujzozlpzvh425zj3e7wqksyyztop5tqoxja"
+      },
+      "$type": "app.bsky.embed.external#view"
+     },
+     "bookmarkCount": 0,
+     "replyCount": 0,
+     "repostCount": 0,
+     "likeCount": 2,
+     "quoteCount": 0,
+     "indexedAt": "2026-11-27T19:42:23.541Z",
+     "labels": []
+    },
+    "replies": [],
+    "threadContext": {},
+    "$type": "app.bsky.feed.defs#threadViewPost"
+   },
+   {
+    "post": {
+     "uri": "at://did:plc:42on2vfvhmpopylwukl6kpni/app.bsky.feed.post/3n3c5m6o5v223",
+     "cid": "bafyreie5nvnvwznsiydgzf7maakglhpbugpmu7uyqj5ej7sc3q5533pwfa",
+     "author": {
+      "did": "did:plc:42on2vfvhmpopylwukl6kpni",
+      "handle": "isabel-delseny.eurosky.social",
+      "displayName": "Isabel Delseny 👩‍💻🕊️🌎♀️",
+      "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:42on2vfvhmpopylwukl6kpni/bafkreidzncma5oddwtnnj47lyrc3otaf7ftmtm66qbweolriefanxpct2e",
+      "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:42on2vfvhmpopylwukl6kpni/bafkreid2rrhxchr6lkjebsao5gu2ve47dtm42n2j6vrm5n75ypilg6h6oa",
+      "associated": {
+       "chat": {
+        "allowIncoming": "none",
+        "allowGroupInvites": "none"
+       },
+       "activitySubscription": {
+        "allowSubscriptions": "followers"
+       }
+      },
+      "labels": [],
+      "createdAt": "2023-08-17T08:42:40.585Z"
+     },
+     "record": {
+      "$type": "app.bsky.feed.post",
+      "createdAt": "2026-11-27T12:06:36.122Z",
+      "facets": [
+       {
+        "$type": "app.bsky.richtext.facet",
+        "features": [
+         {
+          "$type": "app.bsky.richtext.facet#mention",
+          "did": "did:plc:h5cn6xn23sjajanqm3kqyzj3"
+         }
+        ],
+        "index": {
+         "byteEnd": 31,
+         "byteStart": 5
+        }
+       }
+      ],
+      "langs": [
+       "fr"
+      ],
+      "reply": {
+       "parent": {
+        "cid": "bafyreifkxjyf27a2yixesweifuhqtvxxzqwim4ikekgetmnafgswjdsq7q",
+        "uri": "at://did:plc:oky5czdrnfjpqslsw2a5iclo/app.bsky.feed.post/3n3bkvrgars25"
+       },
+       "root": {
+        "cid": "bafyreifkxjyf27a2yixesweifuhqtvxxzqwim4ikekgetmnafgswjdsq7q",
+        "uri": "at://did:plc:oky5czdrnfjpqslsw2a5iclo/app.bsky.feed.post/3n3bkvrgars25"
+       }
+      },
+      "text": "👉 @assomnemosyne.bsky.social 😉"
+     },
+     "bookmarkCount": 0,
+     "replyCount": 0,
+     "repostCount": 0,
+     "likeCount": 1,
+     "quoteCount": 0,
+     "indexedAt": "2026-11-27T12:06:35.442Z",
+     "labels": []
+    },
+    "replies": [],
+    "threadContext": {},
+    "$type": "app.bsky.feed.defs#threadViewPost"
+   },
+   {
+    "post": {
+     "uri": "at://did:plc:2d5hf35ge5xd3sut7lsqw75o/app.bsky.feed.post/3n3bvapa4ot2l",
+     "cid": "bafyreie5vyssz6j4zcce6g2pa7qdihufusgzxplx56xyntom3r5qnzge6e",
+     "author": {
+      "did": "did:plc:2d5hf35ge5xd3sut7lsqw75o",
+      "handle": "p2ptreasury.bsky.social",
+      "displayName": "Libretech | Systems",
+      "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:2d5hf35ge5xd3sut7lsqw75o/bafkreibcqupfccoeusrqyj3rnspygrfgjx3vg3hin2uskxc7nlzqicddfq",
+      "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:2d5hf35ge5xd3sut7lsqw75o/bafkreiaqlnmoohzjpltksuqj74iqztwvqqtxpobjgvyu27dv6d7o6cu42a",
+      "associated": {
+       "chat": {
+        "allowIncoming": "all"
+       },
+       "activitySubscription": {
+        "allowSubscriptions": "followers"
+       },
+       "germ": {
+        "showButtonTo": "usersIFollow",
+        "messageMeUrl": "https://landing.ger.mx/newUser"
+       }
+      },
+      "labels": [],
+      "createdAt": "2024-07-08T18:37:37.779Z"
+     },
+     "record": {
+      "$type": "app.bsky.feed.post",
+      "createdAt": "2026-11-27T09:37:00.903Z",
+      "langs": [
+       "en"
+      ],
+      "reply": {
+       "parent": {
+        "cid": "bafyreifkxjyf27a2yixesweifuhqtvxxzqwim4ikekgetmnafgswjdsq7q",
+        "uri": "at://did:plc:oky5czdrnfjpqslsw2a5iclo/app.bsky.feed.post/3n3bkvrgars25"
+       },
+       "root": {
+        "cid": "bafyreifkxjyf27a2yixesweifuhqtvxxzqwim4ikekgetmnafgswjdsq7q",
+        "uri": "at://did:plc:oky5czdrnfjpqslsw2a5iclo/app.bsky.feed.post/3n3bkvrgars25"
+       }
+      },
+      "text": "Joan of arc and her hemp plants"
+     },
+     "bookmarkCount": 0,
+     "replyCount": 0,
+     "repostCount": 0,
+     "likeCount": 0,
+     "quoteCount": 0,
+     "indexedAt": "2026-11-27T09:37:01.848Z",
+     "labels": []
+    },
+    "replies": [],
+    "threadContext": {},
+    "$type": "app.bsky.feed.defs#threadViewPost"
+   },
+   {
+    "post": {
+     "uri": "at://did:plc:2cowf2hphzfdzn7gx7wiiucg/app.bsky.feed.post/3n3uyfai2l22f",
+     "cid": "bafyreihxif6jbtw4qbnami5jh72vwo45yuzoghnpmcgmycitm45rqon7wy",
+     "author": {
+      "did": "did:plc:2cowf2hphzfdzn7gx7wiiucg",
+      "handle": "topiltzin.bsky.social",
+      "displayName": "",
+      "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:2cowf2hphzfdzn7gx7wiiucg/bafkreieldvrtxynfhbkvluq7dnzffellvpeptr3p7bhhmjujje6wo5czr4",
+      "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:2cowf2hphzfdzn7gx7wiiucg/bafkreieslkki2sl46234ancuzjvjpeld2gyqomggmiw7mqcic6mvziiefy",
+      "associated": {
+       "activitySubscription": {
+        "allowSubscriptions": "followers"
+       }
+      },
+      "labels": [],
+      "createdAt": "2024-11-30T17:14:53.545Z"
+     },
+     "record": {
+      "$type": "app.bsky.feed.post",
+      "createdAt": "2026-12-04T23:53:49.460Z",
+      "langs": [
+       "en"
+      ],
+      "reply": {
+       "parent": {
+        "cid": "bafyreifkxjyf27a2yixesweifuhqtvxxzqwim4ikekgetmnafgswjdsq7q",
+        "uri": "at://did:plc:oky5czdrnfjpqslsw2a5iclo/app.bsky.feed.post/3n3bkvrgars25"
+       },
+       "root": {
+        "cid": "bafyreifkxjyf27a2yixesweifuhqtvxxzqwim4ikekgetmnafgswjdsq7q",
+        "uri": "at://did:plc:oky5czdrnfjpqslsw2a5iclo/app.bsky.feed.post/3n3bkvrgars25"
+       }
+      },
+      "text": "One woman whose books appear evidently to be ‘timeless’: Doris Lessing.  \nEspecially her 1962 novel “The Golden Notebook”. \n\n I think it speaks to this moment as well as anything I’ve recently read. \n\nA fascinating book I’m currently reading is \n“The Book of Records” by Madeleine Thien."
+     },
+     "bookmarkCount": 0,
+     "replyCount": 1,
+     "repostCount": 0,
+     "likeCount": 2,
+     "quoteCount": 0,
+     "indexedAt": "2026-12-04T23:53:50.246Z",
+     "labels": []
+    },
+    "replies": [
+     {
+      "post": {
+       "uri": "at://did:plc:o6nz6wvhepfl3kvup3sw3lkp/app.bsky.feed.post/3n4i4zmn6s225",
+       "cid": "bafyreiggno6e77kinkqhjuqnnqjwtlhewv2s3u6v4mtzcuxtazwotsswsa",
+       "author": {
+        "did": "did:plc:o6nz6wvhepfl3kvup3sw3lkp",
+        "handle": "silverquillbooks.bsky.social",
+        "displayName": "Silver Quill Books",
+        "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:o6nz6wvhepfl3kvup3sw3lkp/bafkreickho3yk7krjyrmmt34dmuw7xbega5q73x2sxueszyivpm7bjssja",
+        "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:o6nz6wvhepfl3kvup3sw3lkp/bafkreigdmav4wwkshxieviicbcvzkbqpebdnbtizs3u2als73kqechzd2m",
+        "associated": {
+         "activitySubscription": {
+          "allowSubscriptions": "followers"
+         }
+        },
+        "labels": [],
+        "createdAt": "2026-11-09T05:59:30.271Z"
+       },
+       "record": {
+        "$type": "app.bsky.feed.post",
+        "createdAt": "2026-12-12T14:37:23.296Z",
+        "langs": [
+         "en"
+        ],
+        "reply": {
+         "parent": {
+          "cid": "bafyreihxif6jbtw4qbnami5jh72vwo45yuzoghnpmcgmycitm45rqon7wy",
+          "uri": "at://did:plc:2cowf2hphzfdzn7gx7wiiucg/app.bsky.feed.post/3n3uyfai2l22f"
+         },
+         "root": {
+          "cid": "bafyreifkxjyf27a2yixesweifuhqtvxxzqwim4ikekgetmnafgswjdsq7q",
+          "uri": "at://did:plc:oky5czdrnfjpqslsw2a5iclo/app.bsky.feed.post/3n3bkvrgars25"
+         }
+        },
+        "text": "The Golden Notebook still feels startlingly current. Lessing lets the private and public parts of a life collide in a way that never settles neatly."
+       },
+       "bookmarkCount": 0,
+       "replyCount": 0,
+       "repostCount": 0,
+       "likeCount": 1,
+       "quoteCount": 0,
+       "indexedAt": "2026-12-12T14:37:25.240Z",
+       "labels": []
+      },
+      "replies": [],
+      "threadContext": {},
+      "$type": "app.bsky.feed.defs#threadViewPost"
+     }
+    ],
+    "threadContext": {},
+    "$type": "app.bsky.feed.defs#threadViewPost"
+   }
+  ],
+  "threadContext": {},
+  "$type": "app.bsky.feed.defs#threadViewPost"
+ }
+}

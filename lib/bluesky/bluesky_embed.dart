@@ -1,8 +1,10 @@
 import 'package:dart_twitter_api/twitter_api.dart';
+import 'package:quax/bluesky/bluesky_ids.dart';
 import 'package:quax/bluesky/bluesky_parser.dart';
 import 'package:quax/client/client.dart';
 
-/// Adds to [tweet] what comes with the text of a Bluesky post: photos, a video, a link or a quoted post.
+/// Adds to [tweet] what comes with the text of a Bluesky post: photos, a video, a link, a quoted post
+/// or something else of Bluesky, like a feed.
 void addBlueskyEmbed(TweetWithCard tweet, Json embed) {
   switch (embed[r'$type']) {
     case 'app.bsky.embed.images#view':
@@ -76,22 +78,30 @@ Variant? _originalVideo(String playlist, String? cid) {
 Json? _linkCard(Json external) {
   final uri = external['uri'] as String?;
   if (uri == null) return null;
-  final title = external['title'] as String? ?? '';
-  final thumb = external['thumb'] as String?;
+  return _card(
+    'summary_large_image',
+    uri,
+    title: external['title'] as String?,
+    description: external['description'] as String?,
+    site: Uri.tryParse(uri)?.host,
+    // Bluesky does not send the size of the picture: this is the ratio sites make theirs for
+    picture: {'url': external['thumb'], 'width': 1200, 'height': 630},
+  );
+}
+
+/// A card named [name] by X, which leaves the picture out when it has no url.
+Json _card(String name, String url, {String? title, String? description, String? site, required Json picture}) {
   Json text(String? value) => {'string_value': value};
   return {
-    'name': 'summary_large_image',
-    'url': uri,
+    'name': name,
+    'url': url,
     'binding_values': {
-      'title': text(title.isEmpty ? uri : title),
-      'description': text(external['description'] as String?),
-      'vanity_url': text(Uri.tryParse(uri)?.host),
-      if (thumb != null)
+      'title': text(title == null || title.isEmpty ? url : title),
+      'description': text(description),
+      'vanity_url': text(site),
+      if (picture['url'] != null)
         for (final size in const ['', '_small', '_large', '_x_large'])
-          'thumbnail_image$size': {
-            // Bluesky does not send the size of the picture: this is the ratio sites make theirs for
-            'image_value': {'url': thumb, 'width': 1200, 'height': 630},
-          },
+          'thumbnail_image$size': {'image_value': picture},
     },
   };
 }
@@ -107,5 +117,29 @@ void _setQuote(TweetWithCard tweet, Json record) {
         'app.bsky.embed.record#viewBlocked' ||
         'app.bsky.embed.record#viewDetached':
       tweet.isQuoteStatus = true;
+    case 'app.bsky.feed.defs#generatorView':
+      _setSharedCard(tweet, record, 'feed', title: record['displayName'], picture: record['avatar']);
+    case 'app.bsky.graph.defs#listView':
+      _setSharedCard(tweet, record, 'lists', title: record['name'], picture: record['avatar']);
+    case 'app.bsky.graph.defs#starterPackViewBasic':
+      _setSharedCard(tweet, record, 'starter-pack', title: record['record']?['name']);
+    case 'app.bsky.labeler.defs#labelerView':
+      final creator = record['creator'] as Json? ?? const {};
+      _setSharedCard(tweet, record, 'labeler', title: creator['displayName'], picture: creator['avatar']);
   }
+}
+
+/// Shows the feed, the list, the starter pack or the moderation service a post shares as a link to its page.
+void _setSharedCard(TweetWithCard tweet, Json record, String kind, {dynamic title, dynamic picture}) {
+  final url = blueskySharedUrl(record['uri'] as String? ?? '', kind);
+  if (url == null) return;
+  final handle = record['creator']?['handle'] as String?;
+  // A post with a link of its own keeps the card of that link
+  tweet.card ??= _card(
+    'summary',
+    url,
+    title: title as String?,
+    site: handle == null ? null : '@$handle',
+    picture: {'url': picture, 'width': 1, 'height': 1},
+  );
 }

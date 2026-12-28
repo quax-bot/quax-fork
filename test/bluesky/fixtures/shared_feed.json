@@ -1,0 +1,405 @@
+{
+ "thread": {
+  "post": {
+   "uri": "at://did:plc:4nsduwlpivpuur4mqkbfvm6a/app.bsky.feed.post/3lxhstdvxrk2w",
+   "cid": "bafyreicjfuz5nu4i6ox2p5lvpkfidoctgrqxyhfjxbfat2dgq6dcizlw4e",
+   "author": {
+    "did": "did:plc:4nsduwlpivpuur4mqkbfvm6a",
+    "handle": "edavis.dev",
+    "displayName": "Eric",
+    "pronouns": "he/him",
+    "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:4nsduwlpivpuur4mqkbfvm6a/bafkreibtkn4vlx4yuab6gmmd5caq7sjwj2oahpl7hkrqx3v5yykpwqh3w4",
+    "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:4nsduwlpivpuur4mqkbfvm6a/bafkreicpv2yrogfliw7wgtzaqleete5bpsmrdumjcdjkekpwbbnlyxo7mu",
+    "associated": {
+     "chat": {
+      "allowIncoming": "all"
+     },
+     "activitySubscription": {
+      "allowSubscriptions": "followers"
+     },
+     "germ": {
+      "showButtonTo": "usersIFollow",
+      "messageMeUrl": "https://landing.ger.mx/newUser"
+     }
+    },
+    "labels": [],
+    "createdAt": "2023-09-28T16:44:44.820Z"
+   },
+   "record": {
+    "$type": "app.bsky.feed.post",
+    "createdAt": "2025-08-28T15:02:45.174Z",
+    "embed": {
+     "$type": "app.bsky.embed.record",
+     "record": {
+      "cid": "bafyreigsetw3cy2ryav7lwuzv7kwhh5ay7apnruva2ybsorsee7efzn4aa",
+      "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.generator/thevids"
+     }
+    },
+    "facets": [
+     {
+      "features": [
+       {
+        "$type": "app.bsky.richtext.facet#link",
+        "uri": "https://bsky.app/profile/did:plc:z72i7hdynmk6r22z27h6tvur/feed/thevids"
+       }
+      ],
+      "index": {
+       "byteEnd": 131,
+       "byteStart": 107
+      }
+     }
+    ],
+    "langs": [
+     "en"
+    ],
+    "reply": {
+     "parent": {
+      "cid": "bafyreifbkt2snh7tyjk7xwpmgrba2cimmal356ftjqpgwaewxh23pbpnqa",
+      "uri": "at://did:plc:3guzzweuqraryl3rdkimjamk/app.bsky.feed.post/3lxhhzwaonk2l"
+     },
+     "root": {
+      "cid": "bafyreifzhgcjkvqoqh474e3icfntk77nwo4p7ldf6onsaleunl3wcsubuq",
+      "uri": "at://did:plc:3guzzweuqraryl3rdkimjamk/app.bsky.feed.post/3lxggmus3as2u"
+     }
+    },
+    "text": "try without the underscore, \"contentMode\"\n\nand yeah gives a different full screen layout\n\nlooks like this: bsky.app/profile/did:..."
+   },
+   "embed": {
+    "record": {
+     "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.generator/thevids",
+     "cid": "bafyreic5evaed43fj6c4gctm5fxpjuiy53kqs72jecngotk4z4dektnfwq",
+     "did": "did:web:recs.bsky.app",
+     "creator": {
+      "did": "did:plc:z72i7hdynmk6r22z27h6tvur",
+      "handle": "bsky.app",
+      "displayName": "Bluesky",
+      "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:z72i7hdynmk6r22z27h6tvur/bafkreihwihm6kpd6zuwhhlro75p5qks5qtrcu55jp3gddbfjsieiv7wuka",
+      "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:z72i7hdynmk6r22z27h6tvur/bafkreichzyovokfzmymz36p5jibbjrhsur6n7hjnzxrpbt5jaydp2szvna",
+      "associated": {
+       "chat": {
+        "allowIncoming": "none"
+       },
+       "activitySubscription": {
+        "allowSubscriptions": "followers"
+       }
+      },
+      "labels": [],
+      "createdAt": "2023-04-12T04:53:57.057Z",
+      "verification": {
+       "verifications": [],
+       "verifiedStatus": "none",
+       "trustedVerifierStatus": "valid"
+      },
+      "status": {
+       "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.actor.status/self",
+       "cid": "bafyreihkojqw7p22odgjcbzjh5sh4vrntow24sd4nvntpqnddrd5pqma44",
+       "record": {
+        "$type": "app.bsky.actor.status",
+        "createdAt": "2026-10-20T16:00:37.680Z",
+        "durationMinutes": 60,
+        "embed": {
+         "$type": "app.bsky.embed.external",
+         "external": {
+          "$type": "app.bsky.embed.external#external",
+          "description": "Elon Take The Wheel Livestream: Alex Gibney, Director of \"MUSK\"",
+          "thumb": {
+           "$type": "blob",
+           "ref": {
+            "$link": "bafkreifbiu2m3dnnhmzq4dk6u4227p3xuq3zzqhhzvibhuojnz6unengny"
+           },
+           "mimeType": "image/jpeg",
+           "size": 195438
+          },
+          "title": "e.w. niedermeyer is live on Streamplace",
+          "uri": "https://stream.place/niedermeyer.online"
+         }
+        },
+        "status": "app.bsky.actor.status#live"
+       },
+       "status": "app.bsky.actor.status#live",
+       "embed": {
+        "external": {
+         "uri": "https://stream.place/niedermeyer.online",
+         "title": "e.w. niedermeyer is live on Streamplace",
+         "description": "Elon Take The Wheel Livestream: Alex Gibney, Director of \"MUSK\"",
+         "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:z72i7hdynmk6r22z27h6tvur/bafkreifbiu2m3dnnhmzq4dk6u4227p3xuq3zzqhhzvibhuojnz6unengny"
+        },
+        "$type": "app.bsky.embed.external#view"
+       },
+       "labels": [],
+       "expiresAt": "2026-10-20T17:00:37.680Z",
+       "isActive": false
+      },
+      "description": "official Bluesky account (check username👆)\n\nBugs, feature requests, feedback: support@bsky.app",
+      "indexedAt": "2026-12-10T19:41:59.347Z"
+     },
+     "displayName": "Video",
+     "description": "Trending videos in the Bluesky network",
+     "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:z72i7hdynmk6r22z27h6tvur/bafkreicrnrylrdlwja5rsku7763xw6o2bjopkhvl3rubpaf4t54lkss2ja",
+     "likeCount": 7242,
+     "acceptsInteractions": true,
+     "labels": [],
+     "contentMode": "app.bsky.feed.defs#contentModeVideo",
+     "indexedAt": "2026-12-01T22:17:13.453Z",
+     "$type": "app.bsky.feed.defs#generatorView"
+    },
+    "$type": "app.bsky.embed.record#view"
+   },
+   "bookmarkCount": 0,
+   "replyCount": 1,
+   "repostCount": 0,
+   "likeCount": 5,
+   "quoteCount": 0,
+   "indexedAt": "2025-08-28T15:02:46.406Z",
+   "labels": []
+  },
+  "parent": {
+   "post": {
+    "uri": "at://did:plc:3guzzweuqraryl3rdkimjamk/app.bsky.feed.post/3lxhhzwaonk2l",
+    "cid": "bafyreifbkt2snh7tyjk7xwpmgrba2cimmal356ftjqpgwaewxh23pbpnqa",
+    "author": {
+     "did": "did:plc:3guzzweuqraryl3rdkimjamk",
+     "handle": "spacecowboy17.bsky.social",
+     "displayName": "spacecowboy",
+     "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:3guzzweuqraryl3rdkimjamk/bafkreihe3rruxnl42vj3xbbur3n4sxvcwtsvn7ozikpqfz7foa3rthcjge",
+     "associated": {
+      "chat": {
+       "allowIncoming": "all"
+      },
+      "activitySubscription": {
+       "allowSubscriptions": "followers"
+      }
+     },
+     "labels": [],
+     "createdAt": "2024-02-07T01:44:20.316Z",
+     "verification": {
+      "verifications": [
+       {
+        "issuer": "did:plc:z72i7hdynmk6r22z27h6tvur",
+        "issuerDisplayName": "Bluesky",
+        "issuerHandle": "bsky.app",
+        "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.graph.verification/3mqqzjgi7rq2h",
+        "isValid": true,
+        "createdAt": "2026-07-16T10:26:16.600Z"
+       }
+      ],
+      "verifiedStatus": "valid",
+      "trustedVerifierStatus": "none"
+     }
+    },
+    "record": {
+     "$type": "app.bsky.feed.post",
+     "createdAt": "2025-08-28T11:49:34.567Z",
+     "langs": [
+      "en"
+     ],
+     "reply": {
+      "parent": {
+       "cid": "bafyreibli6fgvtslaq4ioygvfacq3kgd4xuxjkui3zkosly7t7rpx3jmgu",
+       "uri": "at://did:plc:4nsduwlpivpuur4mqkbfvm6a/app.bsky.feed.post/3lxgs2fzwqk2g"
+      },
+      "root": {
+       "cid": "bafyreifzhgcjkvqoqh474e3icfntk77nwo4p7ldf6onsaleunl3wcsubuq",
+       "uri": "at://did:plc:3guzzweuqraryl3rdkimjamk/app.bsky.feed.post/3lxggmus3as2u"
+      }
+     },
+     "text": "Thanks! I added that now. Though I don't notice any difference when I open the feed (web & Android).\n\nHow can I tell if it had effect? Is it supposed to look more like TikTok with the videos taking full screen? Or is it more subtle?"
+    },
+    "bookmarkCount": 0,
+    "replyCount": 2,
+    "repostCount": 0,
+    "likeCount": 5,
+    "quoteCount": 0,
+    "indexedAt": "2025-08-28T11:49:35.902Z",
+    "labels": []
+   },
+   "parent": {
+    "post": {
+     "uri": "at://did:plc:4nsduwlpivpuur4mqkbfvm6a/app.bsky.feed.post/3lxgs2fzwqk2g",
+     "cid": "bafyreibli6fgvtslaq4ioygvfacq3kgd4xuxjkui3zkosly7t7rpx3jmgu",
+     "author": {
+      "did": "did:plc:4nsduwlpivpuur4mqkbfvm6a",
+      "handle": "edavis.dev",
+      "displayName": "Eric",
+      "pronouns": "he/him",
+      "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:4nsduwlpivpuur4mqkbfvm6a/bafkreibtkn4vlx4yuab6gmmd5caq7sjwj2oahpl7hkrqx3v5yykpwqh3w4",
+      "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:4nsduwlpivpuur4mqkbfvm6a/bafkreicpv2yrogfliw7wgtzaqleete5bpsmrdumjcdjkekpwbbnlyxo7mu",
+      "associated": {
+       "chat": {
+        "allowIncoming": "all"
+       },
+       "activitySubscription": {
+        "allowSubscriptions": "followers"
+       },
+       "germ": {
+        "showButtonTo": "usersIFollow",
+        "messageMeUrl": "https://landing.ger.mx/newUser"
+       }
+      },
+      "labels": [],
+      "createdAt": "2023-09-28T16:44:44.820Z"
+     },
+     "record": {
+      "$type": "app.bsky.feed.post",
+      "createdAt": "2025-08-28T05:16:08.802Z",
+      "langs": [
+       "en"
+      ],
+      "reply": {
+       "parent": {
+        "cid": "bafyreifzhgcjkvqoqh474e3icfntk77nwo4p7ldf6onsaleunl3wcsubuq",
+        "uri": "at://did:plc:3guzzweuqraryl3rdkimjamk/app.bsky.feed.post/3lxggmus3as2u"
+       },
+       "root": {
+        "cid": "bafyreifzhgcjkvqoqh474e3icfntk77nwo4p7ldf6onsaleunl3wcsubuq",
+        "uri": "at://did:plc:3guzzweuqraryl3rdkimjamk/app.bsky.feed.post/3lxggmus3as2u"
+       }
+      },
+      "text": "if you add `contentMode: \"app.bsky.feed.defs#contentModeVideo\"` to your feed generator record, it'll get rendered as a video stream"
+     },
+     "bookmarkCount": 0,
+     "replyCount": 1,
+     "repostCount": 0,
+     "likeCount": 6,
+     "quoteCount": 0,
+     "indexedAt": "2025-08-28T05:16:10.704Z",
+     "labels": []
+    },
+    "parent": {
+     "post": {
+      "uri": "at://did:plc:3guzzweuqraryl3rdkimjamk/app.bsky.feed.post/3lxggmus3as2u",
+      "cid": "bafyreifzhgcjkvqoqh474e3icfntk77nwo4p7ldf6onsaleunl3wcsubuq",
+      "author": {
+       "did": "did:plc:3guzzweuqraryl3rdkimjamk",
+       "handle": "spacecowboy17.bsky.social",
+       "displayName": "spacecowboy",
+       "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:3guzzweuqraryl3rdkimjamk/bafkreihe3rruxnl42vj3xbbur3n4sxvcwtsvn7ozikpqfz7foa3rthcjge",
+       "associated": {
+        "chat": {
+         "allowIncoming": "all"
+        },
+        "activitySubscription": {
+         "allowSubscriptions": "followers"
+        }
+       },
+       "labels": [],
+       "createdAt": "2024-02-07T01:44:20.316Z",
+       "verification": {
+        "verifications": [
+         {
+          "issuer": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "issuerDisplayName": "Bluesky",
+          "issuerHandle": "bsky.app",
+          "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.graph.verification/3mqqzjgi7rq2h",
+          "isValid": true,
+          "createdAt": "2026-07-16T10:26:16.600Z"
+         }
+        ],
+        "verifiedStatus": "valid",
+        "trustedVerifierStatus": "none"
+       }
+      },
+      "record": {
+       "$type": "app.bsky.feed.post",
+       "createdAt": "2025-08-28T01:51:43.352Z",
+       "embed": {
+        "$type": "app.bsky.embed.record",
+        "record": {
+         "cid": "bafyreig5bflyr4fg6n2nv7pchpb5sa7fvkw2pgnv7qmm3ghm5qpd4kl444",
+         "uri": "at://did:plc:3guzzweuqraryl3rdkimjamk/app.bsky.feed.generator/videos-for-you"
+        }
+       },
+       "facets": [
+        {
+         "$type": "app.bsky.richtext.facet",
+         "features": [
+          {
+           "$type": "app.bsky.richtext.facet#mention",
+           "did": "did:plc:4adlzwqtkv4dirxjwq4c3tlm"
+          }
+         ],
+         "index": {
+          "byteEnd": 262,
+          "byteStart": 246
+         }
+        }
+       ],
+       "langs": [
+        "en"
+       ],
+       "text": "Created a \"For You\" feed that only shows video posts.\n\nThe algorithm and the codebase is exactly the same as the regular For You. It simply filters out posts without videos when reading the Jetstream firehose.\n\nCould be useful for something like @skylight.social"
+      },
+      "embed": {
+       "record": {
+        "uri": "at://did:plc:3guzzweuqraryl3rdkimjamk/app.bsky.feed.generator/videos-for-you",
+        "cid": "bafyreibxogesadnowbtzw2igxkj53o2aervm6rhhbnnsmymrxuj76ut4se",
+        "did": "did:web:foryou.club",
+        "creator": {
+         "did": "did:plc:3guzzweuqraryl3rdkimjamk",
+         "handle": "spacecowboy17.bsky.social",
+         "displayName": "spacecowboy",
+         "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:3guzzweuqraryl3rdkimjamk/bafkreihe3rruxnl42vj3xbbur3n4sxvcwtsvn7ozikpqfz7foa3rthcjge",
+         "associated": {
+          "chat": {
+           "allowIncoming": "all"
+          },
+          "activitySubscription": {
+           "allowSubscriptions": "followers"
+          }
+         },
+         "labels": [],
+         "createdAt": "2024-02-07T01:44:20.316Z",
+         "verification": {
+          "verifications": [
+           {
+            "issuer": "did:plc:z72i7hdynmk6r22z27h6tvur",
+            "issuerDisplayName": "Bluesky",
+            "issuerHandle": "bsky.app",
+            "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.graph.verification/3mqqzjgi7rq2h",
+            "isValid": true,
+            "createdAt": "2026-07-16T10:26:16.600Z"
+           }
+          ],
+          "verifiedStatus": "valid",
+          "trustedVerifierStatus": "none"
+         },
+         "description": "Interests in ML and social aspects of tech.\n\nBuilding For You feed: https://foryou.club\nhttps://bsky.app/profile/spacecowboy17.bsky.social/feed/for-you\n\nHobby project: linklonk.com",
+         "indexedAt": "2026-05-07T00:07:16.865Z"
+        },
+        "displayName": "▶️Videos For You",
+        "description": "A personalized algorithmic video feed based on your likes.\n\nIt finds people who liked the same posts with videos as you, and shows you what else they've liked recently.\n",
+        "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:3guzzweuqraryl3rdkimjamk/bafkreiff5zhxmc7fbx3a5snadgq2zrd6eoisoq4ewroh7wnjp6sd5eejsq",
+        "likeCount": 1275,
+        "acceptsInteractions": true,
+        "labels": [],
+        "contentMode": "app.bsky.feed.defs#contentModeVideo",
+        "indexedAt": "2026-05-03T19:46:26.165Z",
+        "$type": "app.bsky.feed.defs#generatorView"
+       },
+       "$type": "app.bsky.embed.record#view"
+      },
+      "bookmarkCount": 1,
+      "replyCount": 8,
+      "repostCount": 18,
+      "likeCount": 90,
+      "quoteCount": 9,
+      "indexedAt": "2025-08-28T01:51:44.704Z",
+      "labels": []
+     },
+     "threadContext": {},
+     "$type": "app.bsky.feed.defs#threadViewPost"
+    },
+    "threadContext": {
+     "rootAuthorLike": "at://did:plc:3guzzweuqraryl3rdkimjamk/app.bsky.feed.like/3lxhi7uzj6k2t"
+    },
+    "$type": "app.bsky.feed.defs#threadViewPost"
+   },
+   "threadContext": {},
+   "$type": "app.bsky.feed.defs#threadViewPost"
+  },
+  "threadContext": {
+   "rootAuthorLike": "at://did:plc:3guzzweuqraryl3rdkimjamk/app.bsky.feed.like/3lxinn7nqsl27"
+  },
+  "$type": "app.bsky.feed.defs#threadViewPost"
+ }
+}

@@ -59,3 +59,11 @@ UserEntities blueskyDescriptionEntities(String description) {
       .toList();
   return UserEntities()..description = (UserEntityUrl()..urls = links);
 }
+
+/// The first link of a profile, as X only has one. Older profiles hold it as `website`.
+Url? blueskyProfileLink(Json user) {
+  final url = jsonObjects(user['links']).firstOrNull?['url'] as String? ?? user['website'] as String?;
+  if (url == null || url.isEmpty) return null;
+  final shown = url.replaceFirst(RegExp(r'^https?://'), '').replaceFirst(RegExp(r'/$'), '');
+  return _link(shown, url, const []);
+}

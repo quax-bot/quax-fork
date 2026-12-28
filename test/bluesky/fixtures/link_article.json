@@ -1,0 +1,344 @@
+{
+ "thread": {
+  "post": {
+   "uri": "at://did:plc:ewvi7nxzyoun6zhxrhs64oiz/app.bsky.feed.post/3n5ehukpixc2r",
+   "cid": "bafyreihhektgftmgkpodok7dbp7uedw7udaq5bbke5m7koir7c5tm67zby",
+   "author": {
+    "did": "did:plc:ewvi7nxzyoun6zhxrhs64oiz",
+    "handle": "atproto.com",
+    "displayName": "AT Protocol Developers",
+    "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:ewvi7nxzyoun6zhxrhs64oiz/bafkreiaihtwfr2d6mjfb6drzaze2gubqtst4ymiwxowqfxpsqxpnz2t33u",
+    "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:ewvi7nxzyoun6zhxrhs64oiz/bafkreidhox3lr7tld2oj2uy7swefvhsgcmeufurclzllwloceyhwjg6rg4",
+    "associated": {
+     "chat": {
+      "allowIncoming": "none"
+     },
+     "activitySubscription": {
+      "allowSubscriptions": "followers"
+     }
+    },
+    "labels": [],
+    "createdAt": "2023-04-26T06:19:25.508Z",
+    "verification": {
+     "verifications": [
+      {
+       "issuer": "did:plc:z72i7hdynmk6r22z27h6tvur",
+       "issuerDisplayName": "Bluesky",
+       "issuerHandle": "bsky.app",
+       "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.graph.verification/3lndpv6ijlo2l",
+       "isValid": true,
+       "createdAt": "2025-04-21T10:47:29.941Z"
+      }
+     ],
+     "verifiedStatus": "valid",
+     "trustedVerifierStatus": "none"
+    }
+   },
+   "record": {
+    "$type": "app.bsky.feed.post",
+    "createdAt": "2026-12-23T21:05:57.337Z",
+    "embed": {
+     "$type": "app.bsky.embed.external",
+     "external": {
+      "associatedRefs": [
+       {
+        "$type": "com.atproto.repo.strongRef",
+        "cid": "bafyreic4ix2qhj3nej74njw2uy63iwrdh5seyzdckdy3xnio6dd5ez7ca4",
+        "uri": "at://did:plc:ewvi7nxzyoun6zhxrhs64oiz/site.standard.document/3n5eg5o6wx627"
+       },
+       {
+        "$type": "com.atproto.repo.strongRef",
+        "cid": "bafyreifovmxsz426z7hcg2zwspz2evlzazkey4rbwiyrf5vn63gidt4i7e",
+        "uri": "at://did:plc:ewvi7nxzyoun6zhxrhs64oiz/site.standard.publication/3memeaezix223"
+       }
+      ],
+      "description": "The AT Protocol grew enormously in 2026, including the addition of atproto spaces for managing permissioned data. In 2027, the focus will return to making the protocol stable to develop with.",
+      "thumb": {
+       "$type": "blob",
+       "ref": {
+        "$link": "bafkreid6g2klvo4wfmpmktd5dflgwphxrmmmdcmhqzrb6m5rqyxxmbmasy"
+       },
+       "mimeType": "image/jpeg",
+       "size": 300205
+      },
+      "title": "AT Protocol Roadmapping (Spring 2027) - AT Protocol",
+      "uri": "https://atproto.com/blog/atproto-roadmap-2027"
+     }
+    },
+    "facets": [
+     {
+      "features": [
+       {
+        "$type": "app.bsky.richtext.facet#link",
+        "uri": "https://atproto.com/blog/atproto-roadmap-2027"
+       }
+      ],
+      "index": {
+       "byteEnd": 170,
+       "byteStart": 143
+      }
+     }
+    ],
+    "langs": [
+     "en"
+    ],
+    "text": "One last blog post for the year, with a look at everything we’ve built together and where we’re focused in the new year. See you in 2027!\n\natproto.com/blog/atproto..."
+   },
+   "embed": {
+    "external": {
+     "uri": "https://atproto.com/blog/atproto-roadmap-2027",
+     "title": "AT Protocol Roadmapping (Spring 2027)",
+     "description": "The AT Protocol grew enormously in 2026, including the addition of atproto spaces for managing permissioned data. In 2027, the focus will return to making the protocol stable to develop with.",
+     "createdAt": "2026-12-23T05:00:00.000Z",
+     "updatedAt": "2026-12-23T20:41:17.611Z",
+     "source": {
+      "uri": "https://atproto.com/blog",
+      "title": "AT Protocol",
+      "description": "Documentation, guides, and updates for the AT Protocol - the decentralized foundation for social networking.",
+      "theme": {
+       "backgroundRGB": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "$type": "app.bsky.embed.external#colorRGB"
+       },
+       "foregroundRGB": {
+        "r": 24,
+        "g": 24,
+        "b": 27,
+        "$type": "app.bsky.embed.external#colorRGB"
+       },
+       "accentRGB": {
+        "r": 234,
+        "g": 179,
+        "b": 8,
+        "$type": "app.bsky.embed.external#colorRGB"
+       },
+       "accentForegroundRGB": {
+        "r": 24,
+        "g": 24,
+        "b": 27,
+        "$type": "app.bsky.embed.external#colorRGB"
+       }
+      },
+      "$type": "app.bsky.embed.external#viewExternalSource"
+     },
+     "associatedProfiles": [
+      {
+       "did": "did:plc:ewvi7nxzyoun6zhxrhs64oiz",
+       "handle": "atproto.com",
+       "displayName": "AT Protocol Developers",
+       "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:ewvi7nxzyoun6zhxrhs64oiz/bafkreiaihtwfr2d6mjfb6drzaze2gubqtst4ymiwxowqfxpsqxpnz2t33u",
+       "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:ewvi7nxzyoun6zhxrhs64oiz/bafkreidhox3lr7tld2oj2uy7swefvhsgcmeufurclzllwloceyhwjg6rg4",
+       "associated": {
+        "chat": {
+         "allowIncoming": "none"
+        },
+        "activitySubscription": {
+         "allowSubscriptions": "followers"
+        }
+       },
+       "labels": [],
+       "createdAt": "2023-04-26T06:19:25.508Z",
+       "verification": {
+        "verifications": [
+         {
+          "issuer": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "issuerDisplayName": "Bluesky",
+          "issuerHandle": "bsky.app",
+          "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.graph.verification/3lndpv6ijlo2l",
+          "isValid": true,
+          "createdAt": "2025-04-21T10:47:29.941Z"
+         }
+        ],
+        "verifiedStatus": "valid",
+        "trustedVerifierStatus": "none"
+       }
+      }
+     ],
+     "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:ewvi7nxzyoun6zhxrhs64oiz/bafkreid6g2klvo4wfmpmktd5dflgwphxrmmmdcmhqzrb6m5rqyxxmbmasy",
+     "associatedRefs": [
+      {
+       "$type": "com.atproto.repo.strongRef",
+       "cid": "bafyreic4ix2qhj3nej74njw2uy63iwrdh5seyzdckdy3xnio6dd5ez7ca4",
+       "uri": "at://did:plc:ewvi7nxzyoun6zhxrhs64oiz/site.standard.document/3n5eg5o6wx627"
+      },
+      {
+       "$type": "com.atproto.repo.strongRef",
+       "cid": "bafyreifovmxsz426z7hcg2zwspz2evlzazkey4rbwiyrf5vn63gidt4i7e",
+       "uri": "at://did:plc:ewvi7nxzyoun6zhxrhs64oiz/site.standard.publication/3memeaezix223"
+      }
+     ]
+    },
+    "data": {
+     "associatedRefs": [
+      {
+       "uri": "at://did:plc:ewvi7nxzyoun6zhxrhs64oiz/site.standard.document/3n5eg5o6wx627",
+       "cid": "bafyreic4ix2qhj3nej74njw2uy63iwrdh5seyzdckdy3xnio6dd5ez7ca4",
+       "$type": "com.atproto.repo.strongRef"
+      },
+      {
+       "uri": "at://did:plc:ewvi7nxzyoun6zhxrhs64oiz/site.standard.publication/3memeaezix223",
+       "cid": "bafyreifovmxsz426z7hcg2zwspz2evlzazkey4rbwiyrf5vn63gidt4i7e",
+       "$type": "com.atproto.repo.strongRef"
+      }
+     ],
+     "associatedProfiles": [
+      {
+       "did": "did:plc:ewvi7nxzyoun6zhxrhs64oiz",
+       "handle": "atproto.com",
+       "displayName": "AT Protocol Developers",
+       "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:ewvi7nxzyoun6zhxrhs64oiz/bafkreiaihtwfr2d6mjfb6drzaze2gubqtst4ymiwxowqfxpsqxpnz2t33u",
+       "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:ewvi7nxzyoun6zhxrhs64oiz/bafkreidhox3lr7tld2oj2uy7swefvhsgcmeufurclzllwloceyhwjg6rg4",
+       "associated": {
+        "chat": {
+         "allowIncoming": "none"
+        },
+        "activitySubscription": {
+         "allowSubscriptions": "followers"
+        }
+       },
+       "labels": [],
+       "createdAt": "2023-04-26T06:19:25.508Z",
+       "verification": {
+        "verifications": [
+         {
+          "issuer": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "issuerDisplayName": "Bluesky",
+          "issuerHandle": "bsky.app",
+          "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.graph.verification/3lndpv6ijlo2l",
+          "isValid": true,
+          "createdAt": "2025-04-21T10:47:29.941Z"
+         }
+        ],
+        "verifiedStatus": "valid",
+        "trustedVerifierStatus": "none"
+       }
+      }
+     ],
+     "labels": [],
+     "uri": "https://atproto.com/blog/atproto-roadmap-2027",
+     "title": "AT Protocol Roadmapping (Spring 2027)",
+     "description": "The AT Protocol grew enormously in 2026, including the addition of atproto spaces for managing permissioned data. In 2027, the focus will return to making the protocol stable to develop with.",
+     "createdAt": "2026-12-23T05:00:00.000Z",
+     "updatedAt": "2026-12-23T20:41:17.611Z",
+     "publisher": {
+      "associatedRefs": [
+       {
+        "uri": "at://did:plc:ewvi7nxzyoun6zhxrhs64oiz/site.standard.publication/3memeaezix223",
+        "cid": "bafyreifovmxsz426z7hcg2zwspz2evlzazkey4rbwiyrf5vn63gidt4i7e",
+        "$type": "com.atproto.repo.strongRef"
+       }
+      ],
+      "associatedProfiles": [
+       {
+        "did": "did:plc:ewvi7nxzyoun6zhxrhs64oiz",
+        "handle": "atproto.com",
+        "displayName": "AT Protocol Developers",
+        "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:ewvi7nxzyoun6zhxrhs64oiz/bafkreiaihtwfr2d6mjfb6drzaze2gubqtst4ymiwxowqfxpsqxpnz2t33u",
+        "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:ewvi7nxzyoun6zhxrhs64oiz/bafkreidhox3lr7tld2oj2uy7swefvhsgcmeufurclzllwloceyhwjg6rg4",
+        "associated": {
+         "chat": {
+          "allowIncoming": "none"
+         },
+         "activitySubscription": {
+          "allowSubscriptions": "followers"
+         }
+        },
+        "labels": [],
+        "createdAt": "2023-04-26T06:19:25.508Z",
+        "verification": {
+         "verifications": [
+          {
+           "issuer": "did:plc:z72i7hdynmk6r22z27h6tvur",
+           "issuerDisplayName": "Bluesky",
+           "issuerHandle": "bsky.app",
+           "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.graph.verification/3lndpv6ijlo2l",
+           "isValid": true,
+           "createdAt": "2025-04-21T10:47:29.941Z"
+          }
+         ],
+         "verifiedStatus": "valid",
+         "trustedVerifierStatus": "none"
+        }
+       }
+      ],
+      "labels": [],
+      "uri": "https://atproto.com/blog",
+      "title": "AT Protocol",
+      "description": "Documentation, guides, and updates for the AT Protocol - the decentralized foundation for social networking.",
+      "theme": {
+       "background": "#ffffff",
+       "foreground": "#18181b",
+       "accent": "#eab308",
+       "accentForeground": "#18181b",
+       "$type": "app.bsky.embed.external#viewArticlePublicationTheme"
+      },
+      "subscriptionCount": 115,
+      "subscribers": [
+       {
+        "did": "did:plc:h3i4kbz5sd6jcah654aeun62",
+        "handle": "yeechie.nl",
+        "displayName": "Yee Chie",
+        "pronouns": "he/him",
+        "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:h3i4kbz5sd6jcah654aeun62/bafkreiguqlowa3xukbsl24arqrxz2lzpmiojgx6yotz7xhf3wq2zlw37cq",
+        "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:h3i4kbz5sd6jcah654aeun62/bafkreigdyl65f4js5ktlh4jupczcawp37udjiid7xlzdsxtuievemnma4q",
+        "associated": {
+         "chat": {
+          "allowIncoming": "all"
+         },
+         "activitySubscription": {
+          "allowSubscriptions": "followers"
+         }
+        },
+        "labels": [],
+        "createdAt": "2024-02-11T21:13:17.746Z"
+       },
+       {
+        "did": "did:plc:vyevcqubq7oie3mjtzjoes7k",
+        "handle": "tubularbells.eurosky.social",
+        "displayName": "David",
+        "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:vyevcqubq7oie3mjtzjoes7k/bafkreihegjeg2ns3zdtryxx3sv7qvezsgbhx32zhqkfjuyb572x6o5iuby",
+        "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:vyevcqubq7oie3mjtzjoes7k/bafkreifwwxjzwiwz2x63qlycahaqsjlcgdnxqkygkxaun2iljrjx4rveya",
+        "associated": {
+         "activitySubscription": {
+          "allowSubscriptions": "followers"
+         }
+        },
+        "labels": [],
+        "createdAt": "2026-12-28T10:00:29.940Z"
+       },
+       {
+        "did": "did:plc:zpbm7vv4vd4teph34pf3xqyn",
+        "handle": "aericbaker.bsky.social",
+        "displayName": "Æric Baker",
+        "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:zpbm7vv4vd4teph34pf3xqyn/bafkreictxlg4oi5sscmfale4hgjc36lbnujea275hy7mohvwxaujhgwqu4",
+        "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:zpbm7vv4vd4teph34pf3xqyn/bafkreievm5h2r7z3ozk5q5g2gsidujk4vwnsztczoziw6k5jlimhj55jqu",
+        "associated": {
+         "activitySubscription": {
+          "allowSubscriptions": "followers"
+         }
+        },
+        "labels": [],
+        "createdAt": "2026-06-26T23:55:19.058Z"
+       }
+      ],
+      "$type": "app.bsky.embed.external#viewArticlePublication"
+     },
+     "likeCount": 5,
+     "$type": "app.bsky.embed.external#viewArticle"
+    },
+    "$type": "app.bsky.embed.external#view"
+   },
+   "bookmarkCount": 30,
+   "replyCount": 7,
+   "repostCount": 42,
+   "likeCount": 160,
+   "quoteCount": 8,
+   "indexedAt": "2026-12-23T21:05:58.541Z",
+   "labels": []
+  },
+  "threadContext": {},
+  "$type": "app.bsky.feed.defs#threadViewPost"
+ }
+}

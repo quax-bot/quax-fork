@@ -124,6 +124,8 @@ With the "Keep the feed position" option, a feed opens on the tweet stored in `s
 
 Bluesky accounts and posts share the models and the tables of X. Their ids tell them apart: `did:…` for an account and `at://…` for a post (`bluesky_ids.dart`), so every request that takes an id picks between `Bluesky` and `Twitter`. The Bluesky accounts of a feed make one `BlueskyFeedChunk`. As it uses no account, `BackgroundRefreshModel` loads it when the feed opens late and on a pull, and never in the loop that spares the X accounts.
 
+`tool/record/bluesky_links.json` lists the kinds of content a post can hold, one recorded example each, from the schema Bluesky publishes (`app.bsky.embed.*`, `app.bsky.feed.defs`). To support a new one, add its scenario, record it with `fvm dart run tool/record/bluesky.dart --only <name>`, then test it in `test/bluesky/bluesky_content_test.dart`. What QuaX has no page for (a feed, a list, a starter pack, a moderation service) shows as a link card.
+
 ### Loading skeletons
 
 What loads from X shows a skeleton (`ui/skeleton.dart`): the real widget with made-up content, except for posts, which are too slow to build: `tweet/tweet_skeleton.dart` copies their layout, so change both together. Videos, buttons, full-screen photos and real progress keep their indicator.

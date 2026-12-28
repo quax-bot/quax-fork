@@ -1,0 +1,375 @@
+{
+ "thread": {
+  "post": {
+   "uri": "at://did:plc:ayztmjuezmwh3dgo3ladv7ly/app.bsky.feed.post/3n57pvj4e2k2d",
+   "cid": "bafyreiae6qkvjuppr3ey5zyayvbez2lhlj7wss6setqjviapkhlnch3gre",
+   "author": {
+    "did": "did:plc:ayztmjuezmwh3dgo3ladv7ly",
+    "handle": "onwardandupward.bsky.social",
+    "displayName": "Evan",
+    "pronouns": "he/him",
+    "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:ayztmjuezmwh3dgo3ladv7ly/bafkreif3vj3i5v4situhuohj7pnvt5dh4fzmeu2jreihjjwhkvgwhts5rm",
+    "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:ayztmjuezmwh3dgo3ladv7ly/bafkreibqibtjjfzvlbghvazwwyrxjhqmxkevezkkc6jdnziyehuguqwwsy",
+    "associated": {
+     "chat": {
+      "allowIncoming": "all"
+     },
+     "activitySubscription": {
+      "allowSubscriptions": "followers"
+     }
+    },
+    "labels": [],
+    "createdAt": "2023-04-27T03:42:54.583Z"
+   },
+   "record": {
+    "$type": "app.bsky.feed.post",
+    "createdAt": "2026-12-21T23:46:20.456Z",
+    "embed": {
+     "$type": "app.bsky.embed.recordWithMedia",
+     "media": {
+      "$type": "app.bsky.embed.gallery",
+      "items": [
+       {
+        "$type": "app.bsky.embed.gallery#image",
+        "alt": "",
+        "aspectRatio": {
+         "height": 2667,
+         "width": 4000
+        },
+        "image": {
+         "$type": "blob",
+         "ref": {
+          "$link": "bafkreig3xqein7iiucwoldjjrzfn4ehhawaibuugyhkvzwpc6doqwia5bi"
+         },
+         "mimeType": "image/jpeg",
+         "size": 1923115
+        }
+       },
+       {
+        "$type": "app.bsky.embed.gallery#image",
+        "alt": "",
+        "aspectRatio": {
+         "height": 4000,
+         "width": 2803
+        },
+        "image": {
+         "$type": "blob",
+         "ref": {
+          "$link": "bafkreih4fbtenv2v2652ntrza7rxufpybcyaaq3g3utlxl7ti6zzutruai"
+         },
+         "mimeType": "image/jpeg",
+         "size": 1954721
+        }
+       },
+       {
+        "$type": "app.bsky.embed.gallery#image",
+        "alt": "",
+        "aspectRatio": {
+         "height": 2667,
+         "width": 4000
+        },
+        "image": {
+         "$type": "blob",
+         "ref": {
+          "$link": "bafkreihrw3ppc6ascdnasoz66nvylfq6skz2u737dr2v55s5mtchdpyile"
+         },
+         "mimeType": "image/jpeg",
+         "size": 1965657
+        }
+       },
+       {
+        "$type": "app.bsky.embed.gallery#image",
+        "alt": "",
+        "aspectRatio": {
+         "height": 1229,
+         "width": 4000
+        },
+        "image": {
+         "$type": "blob",
+         "ref": {
+          "$link": "bafkreidfawavomwqkzqb5oyxaycflyvu3bvgrs4availt65shganpghm5i"
+         },
+         "mimeType": "image/jpeg",
+         "size": 1741894
+        }
+       },
+       {
+        "$type": "app.bsky.embed.gallery#image",
+        "alt": "",
+        "aspectRatio": {
+         "height": 2080,
+         "width": 4000
+        },
+        "image": {
+         "$type": "blob",
+         "ref": {
+          "$link": "bafkreic2fdqk7ezzvgtqhpz5f6muxajpchbti2xqnmzmt3ejio3qguw7ry"
+         },
+         "mimeType": "image/jpeg",
+         "size": 1901965
+        }
+       },
+       {
+        "$type": "app.bsky.embed.gallery#image",
+        "alt": "",
+        "aspectRatio": {
+         "height": 4000,
+         "width": 2406
+        },
+        "image": {
+         "$type": "blob",
+         "ref": {
+          "$link": "bafkreih7vpg5bmtwuzvxamluakkgb4m3m222sowka22nip2kdxkl5z6yne"
+         },
+         "mimeType": "image/jpeg",
+         "size": 1718898
+        }
+       },
+       {
+        "$type": "app.bsky.embed.gallery#image",
+        "alt": "",
+        "aspectRatio": {
+         "height": 2338,
+         "width": 4000
+        },
+        "image": {
+         "$type": "blob",
+         "ref": {
+          "$link": "bafkreifs2dbhjpq55mwzbf4ikadtzutuyls7a7xpywlva5baqotnp46duu"
+         },
+         "mimeType": "image/jpeg",
+         "size": 1860032
+        }
+       }
+      ]
+     },
+     "record": {
+      "$type": "app.bsky.embed.record",
+      "record": {
+       "cid": "bafyreiesf5cony4p555pgbmeq2rsiopp6tm2e3oa3obdmn2gxsoqbxuj7q",
+       "uri": "at://did:plc:ayztmjuezmwh3dgo3ladv7ly/app.bsky.feed.post/3n52riwhtkk25"
+      }
+     }
+    },
+    "facets": [
+     {
+      "features": [
+       {
+        "$type": "app.bsky.richtext.facet#tag",
+        "tag": "ParkChat"
+       }
+      ],
+      "index": {
+       "byteEnd": 47,
+       "byteStart": 38
+      }
+     },
+     {
+      "features": [
+       {
+        "$type": "app.bsky.richtext.facet#tag",
+        "tag": "FindYourPark"
+       }
+      ],
+      "index": {
+       "byteEnd": 61,
+       "byteStart": 48
+      }
+     }
+    ],
+    "langs": [
+     "en"
+    ],
+    "text": "This. I was taking a picture of this. #ParkChat #FindYourPark"
+   },
+   "embed": {
+    "media": {
+     "items": [
+      {
+       "thumbnail": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:ayztmjuezmwh3dgo3ladv7ly/bafkreig3xqein7iiucwoldjjrzfn4ehhawaibuugyhkvzwpc6doqwia5bi",
+       "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:ayztmjuezmwh3dgo3ladv7ly/bafkreig3xqein7iiucwoldjjrzfn4ehhawaibuugyhkvzwpc6doqwia5bi",
+       "alt": "",
+       "aspectRatio": {
+        "height": 2667,
+        "width": 4000
+       },
+       "$type": "app.bsky.embed.gallery#viewImage"
+      },
+      {
+       "thumbnail": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:ayztmjuezmwh3dgo3ladv7ly/bafkreih4fbtenv2v2652ntrza7rxufpybcyaaq3g3utlxl7ti6zzutruai",
+       "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:ayztmjuezmwh3dgo3ladv7ly/bafkreih4fbtenv2v2652ntrza7rxufpybcyaaq3g3utlxl7ti6zzutruai",
+       "alt": "",
+       "aspectRatio": {
+        "height": 4000,
+        "width": 2803
+       },
+       "$type": "app.bsky.embed.gallery#viewImage"
+      },
+      {
+       "thumbnail": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:ayztmjuezmwh3dgo3ladv7ly/bafkreihrw3ppc6ascdnasoz66nvylfq6skz2u737dr2v55s5mtchdpyile",
+       "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:ayztmjuezmwh3dgo3ladv7ly/bafkreihrw3ppc6ascdnasoz66nvylfq6skz2u737dr2v55s5mtchdpyile",
+       "alt": "",
+       "aspectRatio": {
+        "height": 2667,
+        "width": 4000
+       },
+       "$type": "app.bsky.embed.gallery#viewImage"
+      },
+      {
+       "thumbnail": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:ayztmjuezmwh3dgo3ladv7ly/bafkreidfawavomwqkzqb5oyxaycflyvu3bvgrs4availt65shganpghm5i",
+       "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:ayztmjuezmwh3dgo3ladv7ly/bafkreidfawavomwqkzqb5oyxaycflyvu3bvgrs4availt65shganpghm5i",
+       "alt": "",
+       "aspectRatio": {
+        "height": 1229,
+        "width": 4000
+       },
+       "$type": "app.bsky.embed.gallery#viewImage"
+      },
+      {
+       "thumbnail": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:ayztmjuezmwh3dgo3ladv7ly/bafkreic2fdqk7ezzvgtqhpz5f6muxajpchbti2xqnmzmt3ejio3qguw7ry",
+       "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:ayztmjuezmwh3dgo3ladv7ly/bafkreic2fdqk7ezzvgtqhpz5f6muxajpchbti2xqnmzmt3ejio3qguw7ry",
+       "alt": "",
+       "aspectRatio": {
+        "height": 2080,
+        "width": 4000
+       },
+       "$type": "app.bsky.embed.gallery#viewImage"
+      },
+      {
+       "thumbnail": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:ayztmjuezmwh3dgo3ladv7ly/bafkreih7vpg5bmtwuzvxamluakkgb4m3m222sowka22nip2kdxkl5z6yne",
+       "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:ayztmjuezmwh3dgo3ladv7ly/bafkreih7vpg5bmtwuzvxamluakkgb4m3m222sowka22nip2kdxkl5z6yne",
+       "alt": "",
+       "aspectRatio": {
+        "height": 4000,
+        "width": 2406
+       },
+       "$type": "app.bsky.embed.gallery#viewImage"
+      },
+      {
+       "thumbnail": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:ayztmjuezmwh3dgo3ladv7ly/bafkreifs2dbhjpq55mwzbf4ikadtzutuyls7a7xpywlva5baqotnp46duu",
+       "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:ayztmjuezmwh3dgo3ladv7ly/bafkreifs2dbhjpq55mwzbf4ikadtzutuyls7a7xpywlva5baqotnp46duu",
+       "alt": "",
+       "aspectRatio": {
+        "height": 2338,
+        "width": 4000
+       },
+       "$type": "app.bsky.embed.gallery#viewImage"
+      }
+     ],
+     "$type": "app.bsky.embed.gallery#view"
+    },
+    "record": {
+     "record": {
+      "uri": "at://did:plc:ayztmjuezmwh3dgo3ladv7ly/app.bsky.feed.post/3n52riwhtkk25",
+      "cid": "bafyreiesf5cony4p555pgbmeq2rsiopp6tm2e3oa3obdmn2gxsoqbxuj7q",
+      "author": {
+       "did": "did:plc:ayztmjuezmwh3dgo3ladv7ly",
+       "handle": "onwardandupward.bsky.social",
+       "displayName": "Evan",
+       "pronouns": "he/him",
+       "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:ayztmjuezmwh3dgo3ladv7ly/bafkreif3vj3i5v4situhuohj7pnvt5dh4fzmeu2jreihjjwhkvgwhts5rm",
+       "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:ayztmjuezmwh3dgo3ladv7ly/bafkreibqibtjjfzvlbghvazwwyrxjhqmxkevezkkc6jdnziyehuguqwwsy",
+       "associated": {
+        "chat": {
+         "allowIncoming": "all"
+        },
+        "activitySubscription": {
+         "allowSubscriptions": "followers"
+        }
+       },
+       "labels": [],
+       "createdAt": "2023-04-27T03:42:54.583Z"
+      },
+      "value": {
+       "$type": "app.bsky.feed.post",
+       "createdAt": "2026-12-20T00:31:47.044Z",
+       "embed": {
+        "$type": "app.bsky.embed.images",
+        "images": [
+         {
+          "alt": "",
+          "aspectRatio": {
+           "height": 4000,
+           "width": 3000
+          },
+          "image": {
+           "$type": "blob",
+           "ref": {
+            "$link": "bafkreiborfvll3czmrr2gdvdocdnhblhicxisltyx7wock6lhp6hmhy3di"
+           },
+           "mimeType": "image/jpeg",
+           "size": 1937162
+          }
+         }
+        ]
+       },
+       "facets": [
+        {
+         "features": [
+          {
+           "$type": "app.bsky.richtext.facet#tag",
+           "tag": "FindYourPark"
+          }
+         ],
+         "index": {
+          "byteEnd": 70,
+          "byteStart": 57
+         }
+        },
+        {
+         "features": [
+          {
+           "$type": "app.bsky.richtext.facet#tag",
+           "tag": "ParkChat"
+          }
+         ],
+         "index": {
+          "byteEnd": 80,
+          "byteStart": 71
+         }
+        }
+       ],
+       "langs": [
+        "en"
+       ],
+       "text": "The lady next to me: what are you taking a picture of? \n\n#FindYourPark #ParkChat"
+      },
+      "labels": [],
+      "likeCount": 23,
+      "replyCount": 0,
+      "repostCount": 1,
+      "quoteCount": 2,
+      "indexedAt": "2026-12-20T00:31:49.552Z",
+      "embeds": [
+       {
+        "images": [
+         {
+          "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:ayztmjuezmwh3dgo3ladv7ly/bafkreiborfvll3czmrr2gdvdocdnhblhicxisltyx7wock6lhp6hmhy3di",
+          "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:ayztmjuezmwh3dgo3ladv7ly/bafkreiborfvll3czmrr2gdvdocdnhblhicxisltyx7wock6lhp6hmhy3di",
+          "alt": "",
+          "aspectRatio": {
+           "height": 4000,
+           "width": 3000
+          }
+         }
+        ],
+        "$type": "app.bsky.embed.images#view"
+       }
+      ],
+      "$type": "app.bsky.embed.record#viewRecord"
+     }
+    },
+    "$type": "app.bsky.embed.recordWithMedia#view"
+   },
+   "bookmarkCount": 0,
+   "replyCount": 5,
+   "repostCount": 1,
+   "likeCount": 23,
+   "quoteCount": 0,
+   "indexedAt": "2026-12-21T23:46:23.051Z",
+   "labels": []
+  },
+  "threadContext": {},
+  "$type": "app.bsky.feed.defs#threadViewPost"
+ }
+}

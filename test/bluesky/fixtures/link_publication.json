@@ -1,0 +1,227 @@
+{
+ "thread": {
+  "post": {
+   "uri": "at://did:plc:vmt7o7y6titkqzzxav247zrn/app.bsky.feed.post/3mxhrasbkys2a",
+   "cid": "bafyreiehzqext5kst55xepz4svz2hhhirzqjdftgk6uosh2zfpfbpjq7jy",
+   "author": {
+    "did": "did:plc:vmt7o7y6titkqzzxav247zrn",
+    "handle": "alex.bsky.team",
+    "displayName": "Alex",
+    "pronouns": "he/him",
+    "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:vmt7o7y6titkqzzxav247zrn/bafkreiaho53ylxsdwhsgc7zyh7t6l3q37xwkrdpzbbzx5zrlywztgspn4a",
+    "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:vmt7o7y6titkqzzxav247zrn/bafkreigvwsqd5vpvo7qg3prrbeudyg2jcnoburwsca3ahmelzehiumxzrm",
+    "associated": {
+     "chat": {
+      "allowIncoming": "all"
+     },
+     "activitySubscription": {
+      "allowSubscriptions": "followers"
+     },
+     "germ": {
+      "showButtonTo": "usersIFollow",
+      "messageMeUrl": "https://landing.ger.mx/newUser"
+     }
+    },
+    "labels": [],
+    "createdAt": "2023-05-15T15:20:45.790Z",
+    "verification": {
+     "verifications": [
+      {
+       "issuer": "did:plc:z72i7hdynmk6r22z27h6tvur",
+       "issuerDisplayName": "Bluesky",
+       "issuerHandle": "bsky.app",
+       "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.graph.verification/3m6x5xorbfa2c",
+       "isValid": true,
+       "createdAt": "2025-12-01T19:28:19.103Z"
+      }
+     ],
+     "verifiedStatus": "valid",
+     "trustedVerifierStatus": "none"
+    }
+   },
+   "record": {
+    "$type": "app.bsky.feed.post",
+    "createdAt": "2026-10-09T20:00:41.048Z",
+    "embed": {
+     "$type": "app.bsky.embed.external",
+     "external": {
+      "associatedRefs": [
+       {
+        "$type": "com.atproto.repo.strongRef",
+        "cid": "bafyreia65orm4awzr2lsv4veqzx4fogxi4jqmxrypnfddwoqmxwi2hmmaq",
+        "uri": "at://did:plc:y3qt4medd2x3xpoa5rdwq3eb/site.standard.publication/self"
+       }
+      ],
+      "description": "Continuity must be maintained. Apply for field assignment.",
+      "thumb": {
+       "$type": "blob",
+       "ref": {
+        "$link": "bafkreiav7kigmj6nw4uattkwnas4owd7gsysyebcipovab6eormhqy5vx4"
+       },
+       "mimeType": "image/jpeg",
+       "size": 282071
+      },
+      "title": "THE TOLERANCE GROUP",
+      "uri": "https://tolerance.group"
+     }
+    },
+    "facets": [
+     {
+      "features": [
+       {
+        "$type": "app.bsky.richtext.facet#link",
+        "uri": "https://tolerance.group"
+       }
+      ],
+      "index": {
+       "byteEnd": 200,
+       "byteStart": 185
+      }
+     }
+    ],
+    "langs": [
+     "en"
+    ],
+    "text": "if any budding paranormal investigators follow me… or if anybody wants to get in the Halloween spirit *and* use atproto at the same time(!), highly recommend Entering The Terminal on tolerance.group 👀 👻"
+   },
+   "embed": {
+    "external": {
+     "uri": "https://tolerance.group",
+     "title": "The Tolerance Group — Field Reports",
+     "description": "Reports, inquiries and briefs filed by the operatives of The Tolerance Group.",
+     "source": {
+      "uri": "https://tolerance.group",
+      "icon": "https://cdn.bsky.app/img/avatar/plain/did:plc:y3qt4medd2x3xpoa5rdwq3eb/bafkreifnplraj4f5lfxwqiahlsmrhmk2miuqx6blk57e66zgur5c5wariq",
+      "title": "The Tolerance Group — Field Reports",
+      "description": "Reports, inquiries and briefs filed by the operatives of The Tolerance Group.",
+      "theme": {
+       "backgroundRGB": {
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "$type": "app.bsky.embed.external#colorRGB"
+       },
+       "foregroundRGB": {
+        "r": 204,
+        "g": 204,
+        "b": 204,
+        "$type": "app.bsky.embed.external#colorRGB"
+       },
+       "accentRGB": {
+        "r": 255,
+        "g": 45,
+        "b": 123,
+        "$type": "app.bsky.embed.external#colorRGB"
+       },
+       "accentForegroundRGB": {
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "$type": "app.bsky.embed.external#colorRGB"
+       }
+      },
+      "$type": "app.bsky.embed.external#viewExternalSource"
+     },
+     "associatedProfiles": [
+      {
+       "did": "did:plc:y3qt4medd2x3xpoa5rdwq3eb",
+       "handle": "tolerance.group",
+       "displayName": "The Tolerance Group",
+       "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:y3qt4medd2x3xpoa5rdwq3eb/bafkreiemucxt2txvboi7mh2clj4apkag4gpzwez643cb26pziwnci3j7qe",
+       "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:y3qt4medd2x3xpoa5rdwq3eb/bafkreides24tnogp4rtf6iwl34f47762alowe4qn42prpqvnda5pgpbpmu",
+       "associated": {
+        "activitySubscription": {
+         "allowSubscriptions": "followers"
+        }
+       },
+       "labels": [],
+       "createdAt": "2026-04-12T06:28:59.249Z"
+      }
+     ],
+     "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:vmt7o7y6titkqzzxav247zrn/bafkreiav7kigmj6nw4uattkwnas4owd7gsysyebcipovab6eormhqy5vx4",
+     "associatedRefs": [
+      {
+       "$type": "com.atproto.repo.strongRef",
+       "cid": "bafyreia65orm4awzr2lsv4veqzx4fogxi4jqmxrypnfddwoqmxwi2hmmaq",
+       "uri": "at://did:plc:y3qt4medd2x3xpoa5rdwq3eb/site.standard.publication/self"
+      }
+     ]
+    },
+    "data": {
+     "associatedRefs": [
+      {
+       "uri": "at://did:plc:y3qt4medd2x3xpoa5rdwq3eb/site.standard.publication/self",
+       "cid": "bafyreia65orm4awzr2lsv4veqzx4fogxi4jqmxrypnfddwoqmxwi2hmmaq",
+       "$type": "com.atproto.repo.strongRef"
+      }
+     ],
+     "associatedProfiles": [
+      {
+       "did": "did:plc:y3qt4medd2x3xpoa5rdwq3eb",
+       "handle": "tolerance.group",
+       "displayName": "The Tolerance Group",
+       "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:y3qt4medd2x3xpoa5rdwq3eb/bafkreiemucxt2txvboi7mh2clj4apkag4gpzwez643cb26pziwnci3j7qe",
+       "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:y3qt4medd2x3xpoa5rdwq3eb/bafkreides24tnogp4rtf6iwl34f47762alowe4qn42prpqvnda5pgpbpmu",
+       "associated": {
+        "activitySubscription": {
+         "allowSubscriptions": "followers"
+        }
+       },
+       "labels": [],
+       "createdAt": "2026-04-12T06:28:59.249Z"
+      }
+     ],
+     "labels": [],
+     "uri": "https://tolerance.group/",
+     "title": "The Tolerance Group — Field Reports",
+     "description": "Reports, inquiries and briefs filed by the operatives of The Tolerance Group.",
+     "logo": "https://cdn.bsky.app/img/avatar/plain/did:plc:y3qt4medd2x3xpoa5rdwq3eb/bafkreifnplraj4f5lfxwqiahlsmrhmk2miuqx6blk57e66zgur5c5wariq",
+     "theme": {
+      "background": "#000000",
+      "foreground": "#cccccc",
+      "accent": "#ff2d7b",
+      "accentForeground": "#000000",
+      "$type": "app.bsky.embed.external#viewArticlePublicationTheme"
+     },
+     "subscriptionCount": 1,
+     "subscribers": [
+      {
+       "did": "did:plc:ah4qt2skh2vxhbmymo4z24gy",
+       "handle": "joe.germuska.com",
+       "displayName": "Joe Germuska",
+       "pronouns": "he/him",
+       "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:ah4qt2skh2vxhbmymo4z24gy/bafkreie4ge6yjeg3h4rkiy3p5eammxcmlnh24saakmtffsh3ki7awpycke",
+       "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:ah4qt2skh2vxhbmymo4z24gy/bafkreidgxhopc72kz755kqpstiqmtdmrue5v53a3jcft6mrif7en3rntra",
+       "associated": {
+        "chat": {
+         "allowIncoming": "all",
+         "allowGroupInvites": "all"
+        },
+        "activitySubscription": {
+         "allowSubscriptions": "followers"
+        },
+        "germ": {
+         "showButtonTo": "usersIFollow",
+         "messageMeUrl": "https://landing.ger.mx/newUser"
+        }
+       },
+       "labels": [],
+       "createdAt": "2023-04-25T16:33:04.025Z"
+      }
+     ],
+     "$type": "app.bsky.embed.external#viewArticlePublication"
+    },
+    "$type": "app.bsky.embed.external#view"
+   },
+   "bookmarkCount": 5,
+   "replyCount": 0,
+   "repostCount": 1,
+   "likeCount": 12,
+   "quoteCount": 1,
+   "indexedAt": "2026-10-09T20:00:45.562Z",
+   "labels": []
+  },
+  "threadContext": {},
+  "$type": "app.bsky.feed.defs#threadViewPost"
+ }
+}

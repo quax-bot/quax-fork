@@ -1,3 +1,4 @@
+import 'package:dart_twitter_api/twitter_api.dart';
 import 'package:quax/bluesky/bluesky_embed.dart';
 import 'package:quax/bluesky/bluesky_text.dart';
 import 'package:quax/client/client.dart';
@@ -15,12 +16,14 @@ UserWithExtra parseBlueskyUser(Json user) {
   final name = user['displayName'] as String?;
   final verification = user['verification'];
   final description = user['description'] as String?;
+  final link = blueskyProfileLink(user);
   return UserWithExtra.fromArguments(
     idStr: user['did'] as String?,
     screenName: handle,
     name: name == null || name.isEmpty ? handle : name,
     description: description,
-    entities: blueskyDescriptionEntities(description ?? ''),
+    url: link?.url,
+    entities: blueskyDescriptionEntities(description ?? '')..url = (UserEntityUrl()..urls = [?link]),
     verified: verification?['verifiedStatus'] == 'valid' || verification?['trustedVerifierStatus'] == 'valid',
     followersCount: user['followersCount'] as int?,
     friendsCount: user['followsCount'] as int?,
@@ -34,7 +37,7 @@ UserWithExtra parseBlueskyUser(Json user) {
 
 bool hasSensitiveLabel(dynamic labels) => jsonObjects(
   labels,
-).any((label) => const {'porn', 'sexual', 'nudity', 'graphic-media'}.contains(label['val']));
+).any((label) => const {'porn', 'sexual', 'sexual-figurative', 'nudity', 'graphic-media'}.contains(label['val']));
 
 /// Reads a post as the API shows it, a `postView`, or as another one quotes it, a `viewRecord`.
 TweetWithCard parseBlueskyPost(Json post) {
@@ -144,15 +147,21 @@ TweetStatus mergeBlueskyFeeds(List<Json> feeds, {required bool includeReposts}) 
   );
 }
 
-/// Reads a post with the ones it answers above it, and its replies below.
+/// Reads a post with the ones it answers above it, and its replies below: what its author went on to say, then the most
+/// liked ones.
 TweetStatus parseBlueskyThread(Json body) {
   final thread = body['thread'] as Json? ?? const {};
-  final replies = _shownReplies(thread).sorted(
+  final byLikes = _shownReplies(thread).sorted(
     (a, b) => (b['post']?['likeCount'] as int? ?? 0).compareTo(a['post']?['likeCount'] as int? ?? 0),
   );
+  final author = _authorOf(thread);
+  final replies = [
+    ...byLikes.where((reply) => _authorOf(reply) == author),
+    ...byLikes.where((reply) => _authorOf(reply) != author),
+  ];
   return TweetStatus(
     chains: [
-      ..._ancestorsOf(thread).map(_threadPost).map(_chainOf),
+      ..._ancestorsOf(thread).map(_ancestorPost).map(_chainOf),
       if (thread['post'] is Json) _chainOf(_threadPost(thread)),
       ...replies.map((reply) => _replyChain(reply, thread)),
     ],
@@ -165,20 +174,31 @@ Iterable<Json> _shownReplies(Json node) => jsonObjects(node['replies']).where((r
 
 List<Json> _ancestorsOf(Json node) {
   final parent = node['parent'];
-  return parent is Json && parent['post'] is Json ? [..._ancestorsOf(parent), parent] : const [];
+  return parent is Json ? [..._ancestorsOf(parent), parent] : const [];
 }
+
+dynamic _authorOf(Json node) => node['post']?['author']?['did'];
+
+/// A post above the opened one, or a notice when it was deleted or its author blocked the one who answers.
+TweetWithCard _ancestorPost(Json node) => node['post'] is Json
+    ? _threadPost(node)
+    : (TweetWithCard()
+        ..idStr = node['uri'] as String?
+        ..isTombstone = true);
 
 TweetWithCard _threadPost(Json node, [Json? parent]) {
   final tweet = parseBlueskyPost(node['post'] as Json);
-  _setRepliedPost(tweet, (parent ?? node['parent'])?['post'] as Json?);
+  final replied = (parent ?? node['parent']) as Json?;
+  // A deleted post still has its uri, so that the post stays a reply
+  _setRepliedPost(tweet, replied?['post'] as Json? ?? replied);
   return tweet;
 }
 
 /// A reply, followed by what its author went on to answer to it.
 TweetChain _replyChain(Json reply, Json parent) {
-  final author = reply['post']?['author']?['did'];
+  final author = _authorOf(reply);
   Iterable<TweetWithCard> follow(Json node) sync* {
-    final next = _shownReplies(node).where((child) => child['post']?['author']?['did'] == author).firstOrNull;
+    final next = _shownReplies(node).where((child) => _authorOf(child) == author).firstOrNull;
     if (next == null) return;
     yield _threadPost(next, node);
     yield* follow(next);
