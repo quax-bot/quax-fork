@@ -121,6 +121,16 @@ TweetStatus parseBlueskyFeed(Json body) => TweetStatus(
   cursorTop: null,
 );
 
+TweetStatus parseBlueskySearch(Json body) =>
+    TweetStatus(chains: jsonObjects(body['posts']).map(_parseFoundPost).toList(), cursorBottom: null, cursorTop: null);
+
+TweetChain _parseFoundPost(Json post) {
+  final tweet = parseBlueskyPost(post);
+  // A search only tells the id of the post a reply answers
+  _setRepliedPost(tweet, post['record']?['reply']?['parent'] as Json?);
+  return _chainOf(tweet);
+}
+
 /// Merges a page of the feed of several accounts into one page, from the newest post to the oldest.
 ///
 /// The cursor of a feed is the date of its last item. Some accounts post more than others, so their pages do not go

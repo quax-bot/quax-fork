@@ -126,6 +126,8 @@ Bluesky accounts and posts share the models and the tables of X. Their ids tell 
 
 `tool/record/bluesky_links.json` lists the kinds of content a post can hold, one recorded example each, from the schema Bluesky publishes (`app.bsky.embed.*`, `app.bsky.feed.defs`). To support a new one, add its scenario, record it with `fvm dart run tool/record/bluesky.dart --only <name>`, then test it in `test/bluesky/bluesky_content_test.dart`. What QuaX has no page for (a feed, a list, a starter pack, a moderation service) shows as a link card.
 
+A search runs on one network at a time, `SearchNetwork` (`search/search_network.dart`), picked in the bar of the search page and of the results; the settings hold the one it starts with. The filters, the saved searches, the lists and the communities are those of X, so they hide on Bluesky. Bluesky answers the searches of posts without an account on `api.bsky.app` only, and their first page only: never ask for the next one. Its trends are feeds (`BlueskyFeedScreen`), not words to search.
+
 ### Loading skeletons
 
 What loads from X shows a skeleton (`ui/skeleton.dart`): the real widget with made-up content, except for posts, which are too slow to build: `tweet/tweet_skeleton.dart` copies their layout, so change both together. Videos, buttons, full-screen photos and real progress keep their indicator.

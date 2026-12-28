@@ -1,0 +1,1917 @@
+{
+ "posts": [
+  {
+   "uri": "at://did:plc:nfto3lv2rcs5s7h7digotzlu/app.bsky.feed.post/3n5qivjn26h52",
+   "cid": "bafyreid7wtn6jrbu2qq7r7gxkhpbyzkoceoztzwzyc4kcbpeg24zdtdk2y",
+   "author": {
+    "did": "did:plc:nfto3lv2rcs5s7h7digotzlu",
+    "handle": "pub.dev.web.brid.gy",
+    "displayName": "The official repository for Dart and Flutter packages. [Unoffic…",
+    "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:nfto3lv2rcs5s7h7digotzlu/bafkreigxwscbp7h4vagiojeeysx3bqdmchjhxlojj25tudtpmi73iellba",
+    "associated": {
+     "chat": {
+      "allowIncoming": "none"
+     },
+     "activitySubscription": {
+      "allowSubscriptions": "followers"
+     }
+    },
+    "labels": [
+     {
+      "src": "did:plc:nfto3lv2rcs5s7h7digotzlu",
+      "uri": "at://did:plc:nfto3lv2rcs5s7h7digotzlu/app.bsky.actor.profile/self",
+      "cid": "bafyreigdmmzzcxtqqijw2otyrlaruogtxasey2sgnjxprxgtyypg3pkys4",
+      "val": "bridged-from-bridgy-fed-web",
+      "cts": "1970-01-01T00:00:00.000Z"
+     }
+    ],
+    "createdAt": "2024-08-20T21:01:41.088Z"
+   },
+   "record": {
+    "$type": "app.bsky.feed.post",
+    "bridgyOriginalText": "Zero-dependency Flutter package to detect widget focus, route visibility, viewport visibility, and app lifecycle changes with frame-accurate precision. Changelog excerpt: ### Bug Fixes - Fixed `setState() or markNeedsBuild() called when widget tree was locked`when using `notifyOnDispose: true`with `FocusOnItController`listeners such as `ValueListenableBuilder`, while safely skipping controllers that are disposed or reassigned before the frame ends. - Isolated exceptions thrown inside user callbacks so an error in one `FocusOnIt`widget no longer blocks sibling `FocusOnIt`widgets from receiving focus, lifecycle, or viewport updates. - Fixed a one-frame `visibleFra[...]",
+    "bridgyOriginalUrl": "https://pub.dev/packages/focus_on_it",
+    "community.lexicon.meta.links": {
+     "$type": "community.lexicon.meta.links",
+     "links": [
+      {
+       "href": "https://pub.dev/packages/focus_on_it",
+       "mediaType": "text/html",
+       "rel": "canonical"
+      }
+     ]
+    },
+    "createdAt": "2026-12-28T15:56:20.323Z",
+    "embed": {
+     "$type": "app.bsky.embed.external",
+     "external": {
+      "$type": "app.bsky.embed.external#external",
+      "description": "Zero-dependency Flutter package to detect widget focus, route visibility, viewport visibility, and app lifecycle changes with frame-accurate precision. Changelog excerpt: ### Bug Fixes - Fixed `setState() or markNeedsBuild() called when widget tree was locked`when using `notifyOnDispose: true`with `FocusOnItController`listeners such as `ValueListenableBuilder`, while safely skipping controllers that are disposed or reassigned before the frame ends. - Isolated exceptions thrown inside user callbacks so an error in one `FocusOnIt`widget no longer blocks sibling `FocusOnIt`widgets from receiving focus, lifecycle, or viewport updates. - Fixed a one-frame `visibleFra[...]",
+      "title": "v3.0.0-dev.3 of focus_on_it",
+      "uri": "https://pub.dev/packages/focus_on_it"
+     }
+    },
+    "text": ""
+   },
+   "embed": {
+    "external": {
+     "uri": "https://pub.dev/packages/focus_on_it",
+     "title": "v3.0.0-dev.3 of focus_on_it",
+     "description": "Zero-dependency Flutter package to detect widget focus, route visibility, viewport visibility, and app lifecycle changes with frame-accurate precision. Changelog excerpt: ### Bug Fixes - Fixed `setState() or markNeedsBuild() called when widget tree was locked`when using `notifyOnDispose: true`with `FocusOnItController`listeners such as `ValueListenableBuilder`, while safely skipping controllers that are disposed or reassigned before the frame ends. - Isolated exceptions thrown inside user callbacks so an error in one `FocusOnIt`widget no longer blocks sibling `FocusOnIt`widgets from receiving focus, lifecycle, or viewport updates. - Fixed a one-frame `visibleFra[...]"
+    },
+    "$type": "app.bsky.embed.external#view"
+   },
+   "bookmarkCount": 0,
+   "replyCount": 0,
+   "repostCount": 0,
+   "likeCount": 0,
+   "quoteCount": 0,
+   "indexedAt": "2026-12-28T15:56:22.659Z",
+   "labels": []
+  },
+  {
+   "uri": "at://did:plc:nfto3lv2rcs5s7h7digotzlu/app.bsky.feed.post/3n5puqqxm66b2",
+   "cid": "bafyreiekkaudzhlyiwztf4eb23ipd4d22hsj3acazkwmvgqrz6o3fluf7e",
+   "author": {
+    "did": "did:plc:nfto3lv2rcs5s7h7digotzlu",
+    "handle": "pub.dev.web.brid.gy",
+    "displayName": "The official repository for Dart and Flutter packages. [Unoffic…",
+    "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:nfto3lv2rcs5s7h7digotzlu/bafkreigxwscbp7h4vagiojeeysx3bqdmchjhxlojj25tudtpmi73iellba",
+    "associated": {
+     "chat": {
+      "allowIncoming": "none"
+     },
+     "activitySubscription": {
+      "allowSubscriptions": "followers"
+     }
+    },
+    "labels": [
+     {
+      "src": "did:plc:nfto3lv2rcs5s7h7digotzlu",
+      "uri": "at://did:plc:nfto3lv2rcs5s7h7digotzlu/app.bsky.actor.profile/self",
+      "cid": "bafyreigdmmzzcxtqqijw2otyrlaruogtxasey2sgnjxprxgtyypg3pkys4",
+      "val": "bridged-from-bridgy-fed-web",
+      "cts": "1970-01-01T00:00:00.000Z"
+     }
+    ],
+    "createdAt": "2024-08-20T21:01:41.088Z"
+   },
+   "record": {
+    "$type": "app.bsky.feed.post",
+    "bridgyOriginalText": "Plays Kineto runtime documents (.kvk) in Flutter: animations, state machines and touch, rendered by the Kineto Rust engine on iOS, Android and the web. Changelog excerpt: Flutter web now shows only the animation and reacts to touch. In 0.1.0-dev.1 it drew a status panel around it and ignored the pointer. Changes that can break your code: - `KvkPlayer`is gone: use `KinetoPlayer.loadBytes`. - `KinetoPlayer.load(File)`is gone: use `KinetoPlayer.loadBytesAsync(await file.readAsBytes())`. - `KinetoPlayer.loadBytes`no longer takes `bindings`, and `nativeHandleAddress`, `kinetoRuntimeViewType`and `parseKinetoRecords`are no longer public. - `KinetoPlayer`is one abstrac[...]",
+    "bridgyOriginalUrl": "https://pub.dev/packages/kineto_runtime",
+    "community.lexicon.meta.links": {
+     "$type": "community.lexicon.meta.links",
+     "links": [
+      {
+       "href": "https://pub.dev/packages/kineto_runtime",
+       "mediaType": "text/html",
+       "rel": "canonical"
+      }
+     ]
+    },
+    "createdAt": "2026-12-28T09:55:45.414Z",
+    "embed": {
+     "$type": "app.bsky.embed.external",
+     "external": {
+      "$type": "app.bsky.embed.external#external",
+      "description": "Plays Kineto runtime documents (.kvk) in Flutter: animations, state machines and touch, rendered by the Kineto Rust engine on iOS, Android and the web. Changelog excerpt: Flutter web now shows only the animation and reacts to touch. In 0.1.0-dev.1 it drew a status panel around it and ignored the pointer. Changes that can break your code: - `KvkPlayer`is gone: use `KinetoPlayer.loadBytes`. - `KinetoPlayer.load(File)`is gone: use `KinetoPlayer.loadBytesAsync(await file.readAsBytes())`. - `KinetoPlayer.loadBytes`no longer takes `bindings`, and `nativeHandleAddress`, `kinetoRuntimeViewType`and `parseKinetoRecords`are no longer public. - `KinetoPlayer`is one abstrac[...]",
+      "title": "v0.1.0-dev.2 of kineto_runtime",
+      "uri": "https://pub.dev/packages/kineto_runtime"
+     }
+    },
+    "text": ""
+   },
+   "embed": {
+    "external": {
+     "uri": "https://pub.dev/packages/kineto_runtime",
+     "title": "v0.1.0-dev.2 of kineto_runtime",
+     "description": "Plays Kineto runtime documents (.kvk) in Flutter: animations, state machines and touch, rendered by the Kineto Rust engine on iOS, Android and the web. Changelog excerpt: Flutter web now shows only the animation and reacts to touch. In 0.1.0-dev.1 it drew a status panel around it and ignored the pointer. Changes that can break your code: - `KvkPlayer`is gone: use `KinetoPlayer.loadBytes`. - `KinetoPlayer.load(File)`is gone: use `KinetoPlayer.loadBytesAsync(await file.readAsBytes())`. - `KinetoPlayer.loadBytes`no longer takes `bindings`, and `nativeHandleAddress`, `kinetoRuntimeViewType`and `parseKinetoRecords`are no longer public. - `KinetoPlayer`is one abstrac[...]"
+    },
+    "$type": "app.bsky.embed.external#view"
+   },
+   "bookmarkCount": 0,
+   "replyCount": 0,
+   "repostCount": 0,
+   "likeCount": 0,
+   "quoteCount": 0,
+   "indexedAt": "2026-12-28T09:55:48.848Z",
+   "labels": []
+  },
+  {
+   "uri": "at://did:plc:nfto3lv2rcs5s7h7digotzlu/app.bsky.feed.post/3n5mjhpfs5eg2",
+   "cid": "bafyreiaopnapp3kj7tcgvrppgyjwmdvpxwds6x5i2ktsicq7h6e3jvql3e",
+   "author": {
+    "did": "did:plc:nfto3lv2rcs5s7h7digotzlu",
+    "handle": "pub.dev.web.brid.gy",
+    "displayName": "The official repository for Dart and Flutter packages. [Unoffic…",
+    "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:nfto3lv2rcs5s7h7digotzlu/bafkreigxwscbp7h4vagiojeeysx3bqdmchjhxlojj25tudtpmi73iellba",
+    "associated": {
+     "chat": {
+      "allowIncoming": "none"
+     },
+     "activitySubscription": {
+      "allowSubscriptions": "followers"
+     }
+    },
+    "labels": [
+     {
+      "src": "did:plc:nfto3lv2rcs5s7h7digotzlu",
+      "uri": "at://did:plc:nfto3lv2rcs5s7h7digotzlu/app.bsky.actor.profile/self",
+      "cid": "bafyreigdmmzzcxtqqijw2otyrlaruogtxasey2sgnjxprxgtyypg3pkys4",
+      "val": "bridged-from-bridgy-fed-web",
+      "cts": "1970-01-01T00:00:00.000Z"
+     }
+    ],
+    "createdAt": "2024-08-20T21:01:41.088Z"
+   },
+   "record": {
+    "$type": "app.bsky.feed.post",
+    "bridgyOriginalText": "Enterprise MVI + Command Pattern architecture for Flutter with declarative concurrency, strict decoupling, one-shot side effects, and zero code-gen. Changelog excerpt: Major architectural release introducing strictly typed intent hierarchies, a dedicated `commander_test`dev package, middleware pipelines, runtime introspection, and AI-native developer assets. See [doc/migration_v1_to_v2.md](doc/migration_v1_to_v2.md)for step-by-step upgrade instructions. ### Breaking Changes - **Strictly Typed Intent Hierarchies**: - `Commander`now requires an intent type parameter: `Commander<I extends CommandIntent, S, E>`. - Mixins and views updated accordingly: `Saved[...]",
+    "bridgyOriginalUrl": "https://pub.dev/packages/flutter_commander",
+    "community.lexicon.meta.links": {
+     "$type": "community.lexicon.meta.links",
+     "links": [
+      {
+       "href": "https://pub.dev/packages/flutter_commander",
+       "mediaType": "text/html",
+       "rel": "canonical"
+      }
+     ]
+    },
+    "createdAt": "2026-12-27T01:55:51.404Z",
+    "embed": {
+     "$type": "app.bsky.embed.external",
+     "external": {
+      "$type": "app.bsky.embed.external#external",
+      "description": "Enterprise MVI + Command Pattern architecture for Flutter with declarative concurrency, strict decoupling, one-shot side effects, and zero code-gen. Changelog excerpt: Major architectural release introducing strictly typed intent hierarchies, a dedicated `commander_test`dev package, middleware pipelines, runtime introspection, and AI-native developer assets. See [doc/migration_v1_to_v2.md](doc/migration_v1_to_v2.md)for step-by-step upgrade instructions. ### Breaking Changes - **Strictly Typed Intent Hierarchies**: - `Commander`now requires an intent type parameter: `Commander _`. - Mixins and views updated accordingly: `Saved[...]_",
+      "thumb": {
+       "$type": "blob",
+       "ref": {
+        "$link": "bafkreig7saeenw6c3prrms24e2bpcmq7mskq26az4ajg73ufx33cf4gf2a"
+       },
+       "mimeType": "image/png",
+       "size": 32236
+      },
+      "title": "v2.0.0 of flutter_commander",
+      "uri": "https://pub.dev/packages/flutter_commander"
+     }
+    },
+    "text": ""
+   },
+   "embed": {
+    "external": {
+     "uri": "https://pub.dev/packages/flutter_commander",
+     "title": "v2.0.0 of flutter_commander",
+     "description": "Enterprise MVI + Command Pattern architecture for Flutter with declarative concurrency, strict decoupling, one-shot side effects, and zero code-gen. Changelog excerpt: Major architectural release introducing strictly typed intent hierarchies, a dedicated `commander_test`dev package, middleware pipelines, runtime introspection, and AI-native developer assets. See [doc/migration_v1_to_v2.md](doc/migration_v1_to_v2.md)for step-by-step upgrade instructions. ### Breaking Changes - **Strictly Typed Intent Hierarchies**: - `Commander`now requires an intent type parameter: `Commander _`. - Mixins and views updated accordingly: `Saved[...]_",
+     "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:nfto3lv2rcs5s7h7digotzlu/bafkreig7saeenw6c3prrms24e2bpcmq7mskq26az4ajg73ufx33cf4gf2a"
+    },
+    "$type": "app.bsky.embed.external#view"
+   },
+   "bookmarkCount": 0,
+   "replyCount": 0,
+   "repostCount": 0,
+   "likeCount": 0,
+   "quoteCount": 0,
+   "indexedAt": "2026-12-27T01:55:53.541Z",
+   "labels": []
+  },
+  {
+   "uri": "at://did:plc:2u7mffiyw7d2lapebxhgkfkx/app.bsky.feed.post/3n5g6k57fsk26",
+   "cid": "bafyreibtr5lhnqe66s2rggwg4v34nua2yjdaqfhrg6xcnju4y4jrja2ocq",
+   "author": {
+    "did": "did:plc:2u7mffiyw7d2lapebxhgkfkx",
+    "handle": "kerberjg.bsky.social",
+    "displayName": "jamie kerber ❄️🩵✨",
+    "pronouns": "she/her",
+    "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:2u7mffiyw7d2lapebxhgkfkx/bafkreichvhraxsru6kiat3e3l43nsq2kafe6zb7ebm52izccqzm2dvxrg4",
+    "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:2u7mffiyw7d2lapebxhgkfkx/bafkreigdwz7fen23j73lpybtr5wp5btknwbebnj7da6dzpj7xfgulnpb5y",
+    "associated": {
+     "chat": {
+      "allowIncoming": "all"
+     },
+     "activitySubscription": {
+      "allowSubscriptions": "followers"
+     }
+    },
+    "labels": [],
+    "createdAt": "2024-10-17T23:42:24.906Z"
+   },
+   "record": {
+    "$type": "app.bsky.feed.post",
+    "createdAt": "2026-12-24T13:24:23.433Z",
+    "facets": [
+     {
+      "features": [
+       {
+        "$type": "app.bsky.richtext.facet#link",
+        "uri": "https://Jaspr.site"
+       }
+      ],
+      "index": {
+       "byteEnd": 191,
+       "byteStart": 181
+      }
+     }
+    ],
+    "langs": [
+     "en"
+    ],
+    "reply": {
+     "parent": {
+      "cid": "bafyreifv4shfot26aum47x6qrqqplrbibuss7iwehkvxipag7n3gnuqrf4",
+      "uri": "at://did:plc:dvz7njpbiv26qfatitu4n3lz/app.bsky.feed.post/3n5g5zigmbs2y"
+     },
+     "root": {
+      "cid": "bafyreic35a3eyrymlkfachuk67e74nedq5h5b4kuooeglf3phgylqsrbne",
+      "uri": "at://did:plc:dvz7njpbiv26qfatitu4n3lz/app.bsky.feed.post/3n5dhn2fwvs2l"
+     }
+    },
+    "text": "Ohh I was asking about what you use for desktop dev! I mostly do apps rather than dev, usually in Flutter 🩵\nHaven’t touched web in a while but next time I do I’d like to try Jaspr.site (uses Dart, same as Flutter but it’s native web)"
+   },
+   "bookmarkCount": 0,
+   "replyCount": 1,
+   "repostCount": 0,
+   "likeCount": 0,
+   "quoteCount": 0,
+   "indexedAt": "2026-12-24T13:24:24.041Z",
+   "labels": []
+  },
+  {
+   "uri": "at://did:plc:nfto3lv2rcs5s7h7digotzlu/app.bsky.feed.post/3n5f6p54iauf2",
+   "cid": "bafyreiau36vofunkvcqmpkrxmcxbcxrgvvsro5nkci5jinsmsggkis4cn4",
+   "author": {
+    "did": "did:plc:nfto3lv2rcs5s7h7digotzlu",
+    "handle": "pub.dev.web.brid.gy",
+    "displayName": "The official repository for Dart and Flutter packages. [Unoffic…",
+    "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:nfto3lv2rcs5s7h7digotzlu/bafkreigxwscbp7h4vagiojeeysx3bqdmchjhxlojj25tudtpmi73iellba",
+    "associated": {
+     "chat": {
+      "allowIncoming": "none"
+     },
+     "activitySubscription": {
+      "allowSubscriptions": "followers"
+     }
+    },
+    "labels": [
+     {
+      "src": "did:plc:nfto3lv2rcs5s7h7digotzlu",
+      "uri": "at://did:plc:nfto3lv2rcs5s7h7digotzlu/app.bsky.actor.profile/self",
+      "cid": "bafyreigdmmzzcxtqqijw2otyrlaruogtxasey2sgnjxprxgtyypg3pkys4",
+      "val": "bridged-from-bridgy-fed-web",
+      "cts": "1970-01-01T00:00:00.000Z"
+     }
+    ],
+    "createdAt": "2024-08-20T21:01:41.088Z"
+   },
+   "record": {
+    "$type": "app.bsky.feed.post",
+    "bridgyOriginalText": "Command line for Dartlane: write Flutter release workflows as lanes in Dart, then run, preview and check them with one command, locally or on CI. Changelog excerpt: - **FIX**: declare supported platforms in pubspec. ([53a65aae](https://github.com/AbhijithKonnayil/dartlane/commit/53a65aaed18614b59dde0e025bd69c2c9d0e9594)) - **DOCS**: update package descriptions for clarity and detail. ([1dd73104](https://github.com/AbhijithKonnayil/dartlane/commit/1dd73104de2a196ffce1fc2b52a93b914b07d3d4)) - **DOCS**: add example README for Dartlane setup and usage. ([afa8fcea](https://github.com/AbhijithKonnayil/dartlane/commit/afa8fceaa0b90b063cd238a8ccc6736747f79546)) - *[...]",
+    "bridgyOriginalUrl": "https://pub.dev/packages/dartlane",
+    "community.lexicon.meta.links": {
+     "$type": "community.lexicon.meta.links",
+     "links": [
+      {
+       "href": "https://pub.dev/packages/dartlane",
+       "mediaType": "text/html",
+       "rel": "canonical"
+      }
+     ]
+    },
+    "createdAt": "2026-12-24T03:54:31.335Z",
+    "embed": {
+     "$type": "app.bsky.embed.external",
+     "external": {
+      "$type": "app.bsky.embed.external#external",
+      "description": "Command line for Dartlane: write Flutter release workflows as lanes in Dart, then run, preview and check them with one command, locally or on CI. Changelog excerpt: - **FIX**: declare supported platforms in pubspec. ([53a65aae](https://github.com/AbhijithKonnayil/dartlane/commit/53a65aaed18614b59dde0e025bd69c2c9d0e9594)) - **DOCS**: update package descriptions for clarity and detail. ([1dd73104](https://github.com/AbhijithKonnayil/dartlane/commit/1dd73104de2a196ffce1fc2b52a93b914b07d3d4)) - **DOCS**: add example README for Dartlane setup and usage. ([afa8fcea](https://github.com/AbhijithKonnayil/dartlane/commit/afa8fceaa0b90b063cd238a8ccc6736747f79546)) - *[...]",
+      "thumb": {
+       "$type": "blob",
+       "ref": {
+        "$link": "bafkreig7saeenw6c3prrms24e2bpcmq7mskq26az4ajg73ufx33cf4gf2a"
+       },
+       "mimeType": "image/png",
+       "size": 32236
+      },
+      "title": "v0.1.0-dev.3 of dartlane",
+      "uri": "https://pub.dev/packages/dartlane"
+     }
+    },
+    "text": ""
+   },
+   "embed": {
+    "external": {
+     "uri": "https://pub.dev/packages/dartlane",
+     "title": "v0.1.0-dev.3 of dartlane",
+     "description": "Command line for Dartlane: write Flutter release workflows as lanes in Dart, then run, preview and check them with one command, locally or on CI. Changelog excerpt: - **FIX**: declare supported platforms in pubspec. ([53a65aae](https://github.com/AbhijithKonnayil/dartlane/commit/53a65aaed18614b59dde0e025bd69c2c9d0e9594)) - **DOCS**: update package descriptions for clarity and detail. ([1dd73104](https://github.com/AbhijithKonnayil/dartlane/commit/1dd73104de2a196ffce1fc2b52a93b914b07d3d4)) - **DOCS**: add example README for Dartlane setup and usage. ([afa8fcea](https://github.com/AbhijithKonnayil/dartlane/commit/afa8fceaa0b90b063cd238a8ccc6736747f79546)) - *[...]",
+     "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:nfto3lv2rcs5s7h7digotzlu/bafkreig7saeenw6c3prrms24e2bpcmq7mskq26az4ajg73ufx33cf4gf2a"
+    },
+    "$type": "app.bsky.embed.external#view"
+   },
+   "bookmarkCount": 0,
+   "replyCount": 0,
+   "repostCount": 0,
+   "likeCount": 0,
+   "quoteCount": 0,
+   "indexedAt": "2026-12-24T03:54:36.751Z",
+   "labels": []
+  },
+  {
+   "uri": "at://did:plc:nfto3lv2rcs5s7h7digotzlu/app.bsky.feed.post/3n5dpqu7xt522",
+   "cid": "bafyreiexbtmr57mycidq6eh65fw3ckzgehcg7yzqxkmh2tl5dzki2ihi74",
+   "author": {
+    "did": "did:plc:nfto3lv2rcs5s7h7digotzlu",
+    "handle": "pub.dev.web.brid.gy",
+    "displayName": "The official repository for Dart and Flutter packages. [Unoffic…",
+    "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:nfto3lv2rcs5s7h7digotzlu/bafkreigxwscbp7h4vagiojeeysx3bqdmchjhxlojj25tudtpmi73iellba",
+    "associated": {
+     "chat": {
+      "allowIncoming": "none"
+     },
+     "activitySubscription": {
+      "allowSubscriptions": "followers"
+     }
+    },
+    "labels": [
+     {
+      "src": "did:plc:nfto3lv2rcs5s7h7digotzlu",
+      "uri": "at://did:plc:nfto3lv2rcs5s7h7digotzlu/app.bsky.actor.profile/self",
+      "cid": "bafyreigdmmzzcxtqqijw2otyrlaruogtxasey2sgnjxprxgtyypg3pkys4",
+      "val": "bridged-from-bridgy-fed-web",
+      "cts": "1970-01-01T00:00:00.000Z"
+     }
+    ],
+    "createdAt": "2024-08-20T21:01:41.088Z"
+   },
+   "record": {
+    "$type": "app.bsky.feed.post",
+    "bridgyOriginalText": "Sinch Push notifications for Flutter: identity, permission, foreground and background messages, taps and delivery reports on iOS and Android. Changelog excerpt: - First development preview for Android and iOS: initialization, identity, notification permission, foreground and background messages, notification taps and delivery reports through the native Sinch Push SDKs. - Known limitation: delivery reports from the iOS Notification Service Extension are not available yet.",
+    "bridgyOriginalUrl": "https://pub.dev/packages/sinch_push",
+    "community.lexicon.meta.links": {
+     "$type": "community.lexicon.meta.links",
+     "links": [
+      {
+       "href": "https://pub.dev/packages/sinch_push",
+       "mediaType": "text/html",
+       "rel": "canonical"
+      }
+     ]
+    },
+    "createdAt": "2026-12-23T13:54:23.278Z",
+    "embed": {
+     "$type": "app.bsky.embed.external",
+     "external": {
+      "$type": "app.bsky.embed.external#external",
+      "description": "Sinch Push notifications for Flutter: identity, permission, foreground and background messages, taps and delivery reports on iOS and Android. Changelog excerpt: - First development preview for Android and iOS: initialization, identity, notification permission, foreground and background messages, notification taps and delivery reports through the native Sinch Push SDKs. - Known limitation: delivery reports from the iOS Notification Service Extension are not available yet.",
+      "thumb": {
+       "$type": "blob",
+       "ref": {
+        "$link": "bafkreig7saeenw6c3prrms24e2bpcmq7mskq26az4ajg73ufx33cf4gf2a"
+       },
+       "mimeType": "image/png",
+       "size": 32236
+      },
+      "title": "v0.1.0-dev.1 of sinch_push",
+      "uri": "https://pub.dev/packages/sinch_push"
+     }
+    },
+    "text": ""
+   },
+   "embed": {
+    "external": {
+     "uri": "https://pub.dev/packages/sinch_push",
+     "title": "v0.1.0-dev.1 of sinch_push",
+     "description": "Sinch Push notifications for Flutter: identity, permission, foreground and background messages, taps and delivery reports on iOS and Android. Changelog excerpt: - First development preview for Android and iOS: initialization, identity, notification permission, foreground and background messages, notification taps and delivery reports through the native Sinch Push SDKs. - Known limitation: delivery reports from the iOS Notification Service Extension are not available yet.",
+     "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:nfto3lv2rcs5s7h7digotzlu/bafkreig7saeenw6c3prrms24e2bpcmq7mskq26az4ajg73ufx33cf4gf2a"
+    },
+    "$type": "app.bsky.embed.external#view"
+   },
+   "bookmarkCount": 0,
+   "replyCount": 0,
+   "repostCount": 0,
+   "likeCount": 0,
+   "quoteCount": 0,
+   "indexedAt": "2026-12-23T13:54:29.941Z",
+   "labels": []
+  },
+  {
+   "uri": "at://did:plc:nfto3lv2rcs5s7h7digotzlu/app.bsky.feed.post/3n5coasyfigh2",
+   "cid": "bafyreicweihgrn2ps4w6ybznc4wdfqtqxialz57lzp3dzdfjmw3gefy5ra",
+   "author": {
+    "did": "did:plc:nfto3lv2rcs5s7h7digotzlu",
+    "handle": "pub.dev.web.brid.gy",
+    "displayName": "The official repository for Dart and Flutter packages. [Unoffic…",
+    "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:nfto3lv2rcs5s7h7digotzlu/bafkreigxwscbp7h4vagiojeeysx3bqdmchjhxlojj25tudtpmi73iellba",
+    "associated": {
+     "chat": {
+      "allowIncoming": "none"
+     },
+     "activitySubscription": {
+      "allowSubscriptions": "followers"
+     }
+    },
+    "labels": [
+     {
+      "src": "did:plc:nfto3lv2rcs5s7h7digotzlu",
+      "uri": "at://did:plc:nfto3lv2rcs5s7h7digotzlu/app.bsky.actor.profile/self",
+      "cid": "bafyreigdmmzzcxtqqijw2otyrlaruogtxasey2sgnjxprxgtyypg3pkys4",
+      "val": "bridged-from-bridgy-fed-web",
+      "cts": "1970-01-01T00:00:00.000Z"
+     }
+    ],
+    "createdAt": "2024-08-20T21:01:41.088Z"
+   },
+   "record": {
+    "$type": "app.bsky.feed.post",
+    "bridgyOriginalText": "ESLint-style rules for Flutter apps built with vsa_kit. Checks Vertical Slice boundaries and code conventions from the CLI, CI and IDE. Changelog excerpt: - The README is now in English, with the Vietnamese version in `README.vi.md`. No code changes.",
+    "bridgyOriginalUrl": "https://pub.dev/packages/vsa_lint",
+    "community.lexicon.meta.links": {
+     "$type": "community.lexicon.meta.links",
+     "links": [
+      {
+       "href": "https://pub.dev/packages/vsa_lint",
+       "mediaType": "text/html",
+       "rel": "canonical"
+      }
+     ]
+    },
+    "createdAt": "2026-12-23T03:54:51.540Z",
+    "embed": {
+     "$type": "app.bsky.embed.external",
+     "external": {
+      "$type": "app.bsky.embed.external#external",
+      "description": "ESLint-style rules for Flutter apps built with vsa_kit. Checks Vertical Slice boundaries and code conventions from the CLI, CI and IDE. Changelog excerpt: - The README is now in English, with the Vietnamese version in `README.vi.md`. No code changes.",
+      "thumb": {
+       "$type": "blob",
+       "ref": {
+        "$link": "bafkreig7saeenw6c3prrms24e2bpcmq7mskq26az4ajg73ufx33cf4gf2a"
+       },
+       "mimeType": "image/png",
+       "size": 32236
+      },
+      "title": "v0.1.0-dev.2 of vsa_lint",
+      "uri": "https://pub.dev/packages/vsa_lint"
+     }
+    },
+    "text": ""
+   },
+   "embed": {
+    "external": {
+     "uri": "https://pub.dev/packages/vsa_lint",
+     "title": "v0.1.0-dev.2 of vsa_lint",
+     "description": "ESLint-style rules for Flutter apps built with vsa_kit. Checks Vertical Slice boundaries and code conventions from the CLI, CI and IDE. Changelog excerpt: - The README is now in English, with the Vietnamese version in `README.vi.md`. No code changes.",
+     "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:nfto3lv2rcs5s7h7digotzlu/bafkreig7saeenw6c3prrms24e2bpcmq7mskq26az4ajg73ufx33cf4gf2a"
+    },
+    "$type": "app.bsky.embed.external#view"
+   },
+   "bookmarkCount": 0,
+   "replyCount": 0,
+   "repostCount": 0,
+   "likeCount": 0,
+   "quoteCount": 0,
+   "indexedAt": "2026-12-23T03:54:55.043Z",
+   "labels": []
+  },
+  {
+   "uri": "at://did:plc:nfto3lv2rcs5s7h7digotzlu/app.bsky.feed.post/3n5coaqegucr2",
+   "cid": "bafyreihpngjudod6cbekgkouk53mghjqx6dq7v3ngrdn7ixvmqvssv7que",
+   "author": {
+    "did": "did:plc:nfto3lv2rcs5s7h7digotzlu",
+    "handle": "pub.dev.web.brid.gy",
+    "displayName": "The official repository for Dart and Flutter packages. [Unoffic…",
+    "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:nfto3lv2rcs5s7h7digotzlu/bafkreigxwscbp7h4vagiojeeysx3bqdmchjhxlojj25tudtpmi73iellba",
+    "associated": {
+     "chat": {
+      "allowIncoming": "none"
+     },
+     "activitySubscription": {
+      "allowSubscriptions": "followers"
+     }
+    },
+    "labels": [
+     {
+      "src": "did:plc:nfto3lv2rcs5s7h7digotzlu",
+      "uri": "at://did:plc:nfto3lv2rcs5s7h7digotzlu/app.bsky.actor.profile/self",
+      "cid": "bafyreigdmmzzcxtqqijw2otyrlaruogtxasey2sgnjxprxgtyypg3pkys4",
+      "val": "bridged-from-bridgy-fed-web",
+      "cts": "1970-01-01T00:00:00.000Z"
+     }
+    ],
+    "createdAt": "2024-08-20T21:01:41.088Z"
+   },
+   "record": {
+    "$type": "app.bsky.feed.post",
+    "bridgyOriginalText": "Local storage for Flutter apps: key-value settings, secure storage for sensitive data and a persistent auth token store. Changelog excerpt: - The README is now in English, with the Vietnamese version in `README.vi.md`. No code changes.",
+    "bridgyOriginalUrl": "https://pub.dev/packages/vsa_storage",
+    "community.lexicon.meta.links": {
+     "$type": "community.lexicon.meta.links",
+     "links": [
+      {
+       "href": "https://pub.dev/packages/vsa_storage",
+       "mediaType": "text/html",
+       "rel": "canonical"
+      }
+     ]
+    },
+    "createdAt": "2026-12-23T03:54:48.830Z",
+    "embed": {
+     "$type": "app.bsky.embed.external",
+     "external": {
+      "$type": "app.bsky.embed.external#external",
+      "description": "Local storage for Flutter apps: key-value settings, secure storage for sensitive data and a persistent auth token store. Changelog excerpt: - The README is now in English, with the Vietnamese version in `README.vi.md`. No code changes.",
+      "thumb": {
+       "$type": "blob",
+       "ref": {
+        "$link": "bafkreig7saeenw6c3prrms24e2bpcmq7mskq26az4ajg73ufx33cf4gf2a"
+       },
+       "mimeType": "image/png",
+       "size": 32236
+      },
+      "title": "v0.1.0-dev.2 of vsa_storage",
+      "uri": "https://pub.dev/packages/vsa_storage"
+     }
+    },
+    "text": ""
+   },
+   "embed": {
+    "external": {
+     "uri": "https://pub.dev/packages/vsa_storage",
+     "title": "v0.1.0-dev.2 of vsa_storage",
+     "description": "Local storage for Flutter apps: key-value settings, secure storage for sensitive data and a persistent auth token store. Changelog excerpt: - The README is now in English, with the Vietnamese version in `README.vi.md`. No code changes.",
+     "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:nfto3lv2rcs5s7h7digotzlu/bafkreig7saeenw6c3prrms24e2bpcmq7mskq26az4ajg73ufx33cf4gf2a"
+    },
+    "$type": "app.bsky.embed.external#view"
+   },
+   "bookmarkCount": 0,
+   "replyCount": 0,
+   "repostCount": 0,
+   "likeCount": 0,
+   "quoteCount": 0,
+   "indexedAt": "2026-12-23T03:54:54.763Z",
+   "labels": []
+  },
+  {
+   "uri": "at://did:plc:nfto3lv2rcs5s7h7digotzlu/app.bsky.feed.post/3n5coamkvrao2",
+   "cid": "bafyreihvj3z7vzpztlb3qralh76ze3lnxq2kehclnfy2t3goyz7szwjrdu",
+   "author": {
+    "did": "did:plc:nfto3lv2rcs5s7h7digotzlu",
+    "handle": "pub.dev.web.brid.gy",
+    "displayName": "The official repository for Dart and Flutter packages. [Unoffic…",
+    "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:nfto3lv2rcs5s7h7digotzlu/bafkreigxwscbp7h4vagiojeeysx3bqdmchjhxlojj25tudtpmi73iellba",
+    "associated": {
+     "chat": {
+      "allowIncoming": "none"
+     },
+     "activitySubscription": {
+      "allowSubscriptions": "followers"
+     }
+    },
+    "labels": [
+     {
+      "src": "did:plc:nfto3lv2rcs5s7h7digotzlu",
+      "uri": "at://did:plc:nfto3lv2rcs5s7h7digotzlu/app.bsky.actor.profile/self",
+      "cid": "bafyreigdmmzzcxtqqijw2otyrlaruogtxasey2sgnjxprxgtyypg3pkys4",
+      "val": "bridged-from-bridgy-fed-web",
+      "cts": "1970-01-01T00:00:00.000Z"
+     }
+    ],
+    "createdAt": "2024-08-20T21:01:41.088Z"
+   },
+   "record": {
+    "$type": "app.bsky.feed.post",
+    "bridgyOriginalText": "Vendor-neutral crash reporting for Flutter apps. Send uncaught errors to several reporters with breadcrumbs for HTTP requests. Changelog excerpt: - The README is now in English, with the Vietnamese version in `README.vi.md`. No code changes.",
+    "bridgyOriginalUrl": "https://pub.dev/packages/vsa_crash",
+    "community.lexicon.meta.links": {
+     "$type": "community.lexicon.meta.links",
+     "links": [
+      {
+       "href": "https://pub.dev/packages/vsa_crash",
+       "mediaType": "text/html",
+       "rel": "canonical"
+      }
+     ]
+    },
+    "createdAt": "2026-12-23T03:54:44.872Z",
+    "embed": {
+     "$type": "app.bsky.embed.external",
+     "external": {
+      "$type": "app.bsky.embed.external#external",
+      "description": "Vendor-neutral crash reporting for Flutter apps. Send uncaught errors to several reporters with breadcrumbs for HTTP requests. Changelog excerpt: - The README is now in English, with the Vietnamese version in `README.vi.md`. No code changes.",
+      "thumb": {
+       "$type": "blob",
+       "ref": {
+        "$link": "bafkreig7saeenw6c3prrms24e2bpcmq7mskq26az4ajg73ufx33cf4gf2a"
+       },
+       "mimeType": "image/png",
+       "size": 32236
+      },
+      "title": "v0.1.0-dev.2 of vsa_crash",
+      "uri": "https://pub.dev/packages/vsa_crash"
+     }
+    },
+    "text": ""
+   },
+   "embed": {
+    "external": {
+     "uri": "https://pub.dev/packages/vsa_crash",
+     "title": "v0.1.0-dev.2 of vsa_crash",
+     "description": "Vendor-neutral crash reporting for Flutter apps. Send uncaught errors to several reporters with breadcrumbs for HTTP requests. Changelog excerpt: - The README is now in English, with the Vietnamese version in `README.vi.md`. No code changes.",
+     "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:nfto3lv2rcs5s7h7digotzlu/bafkreig7saeenw6c3prrms24e2bpcmq7mskq26az4ajg73ufx33cf4gf2a"
+    },
+    "$type": "app.bsky.embed.external#view"
+   },
+   "bookmarkCount": 0,
+   "replyCount": 0,
+   "repostCount": 0,
+   "likeCount": 0,
+   "quoteCount": 0,
+   "indexedAt": "2026-12-23T03:54:50.046Z",
+   "labels": []
+  },
+  {
+   "uri": "at://did:plc:nfto3lv2rcs5s7h7digotzlu/app.bsky.feed.post/3n5coaczakjr2",
+   "cid": "bafyreif2dot7x3ljqvqwtts2kclg4kny74fwo754h5gn3emlbggt4kdsaq",
+   "author": {
+    "did": "did:plc:nfto3lv2rcs5s7h7digotzlu",
+    "handle": "pub.dev.web.brid.gy",
+    "displayName": "The official repository for Dart and Flutter packages. [Unoffic…",
+    "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:nfto3lv2rcs5s7h7digotzlu/bafkreigxwscbp7h4vagiojeeysx3bqdmchjhxlojj25tudtpmi73iellba",
+    "associated": {
+     "chat": {
+      "allowIncoming": "none"
+     },
+     "activitySubscription": {
+      "allowSubscriptions": "followers"
+     }
+    },
+    "labels": [
+     {
+      "src": "did:plc:nfto3lv2rcs5s7h7digotzlu",
+      "uri": "at://did:plc:nfto3lv2rcs5s7h7digotzlu/app.bsky.actor.profile/self",
+      "cid": "bafyreigdmmzzcxtqqijw2otyrlaruogtxasey2sgnjxprxgtyypg3pkys4",
+      "val": "bridged-from-bridgy-fed-web",
+      "cts": "1970-01-01T00:00:00.000Z"
+     }
+    ],
+    "createdAt": "2024-08-20T21:01:41.088Z"
+   },
+   "record": {
+    "$type": "app.bsky.feed.post",
+    "bridgyOriginalText": "Network status for Flutter apps: an online/offline stream, an offline banner and a Dio interceptor that fails fast without a connection. Changelog excerpt: - The README is now in English, with the Vietnamese version in `README.vi.md`. No code changes.",
+    "bridgyOriginalUrl": "https://pub.dev/packages/vsa_connectivity",
+    "community.lexicon.meta.links": {
+     "$type": "community.lexicon.meta.links",
+     "links": [
+      {
+       "href": "https://pub.dev/packages/vsa_connectivity",
+       "mediaType": "text/html",
+       "rel": "canonical"
+      }
+     ]
+    },
+    "createdAt": "2026-12-23T03:54:34.857Z",
+    "embed": {
+     "$type": "app.bsky.embed.external",
+     "external": {
+      "$type": "app.bsky.embed.external#external",
+      "description": "Network status for Flutter apps: an online/offline stream, an offline banner and a Dio interceptor that fails fast without a connection. Changelog excerpt: - The README is now in English, with the Vietnamese version in `README.vi.md`. No code changes.",
+      "thumb": {
+       "$type": "blob",
+       "ref": {
+        "$link": "bafkreig7saeenw6c3prrms24e2bpcmq7mskq26az4ajg73ufx33cf4gf2a"
+       },
+       "mimeType": "image/png",
+       "size": 32236
+      },
+      "title": "v0.1.0-dev.2 of vsa_connectivity",
+      "uri": "https://pub.dev/packages/vsa_connectivity"
+     }
+    },
+    "text": ""
+   },
+   "embed": {
+    "external": {
+     "uri": "https://pub.dev/packages/vsa_connectivity",
+     "title": "v0.1.0-dev.2 of vsa_connectivity",
+     "description": "Network status for Flutter apps: an online/offline stream, an offline banner and a Dio interceptor that fails fast without a connection. Changelog excerpt: - The README is now in English, with the Vietnamese version in `README.vi.md`. No code changes.",
+     "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:nfto3lv2rcs5s7h7digotzlu/bafkreig7saeenw6c3prrms24e2bpcmq7mskq26az4ajg73ufx33cf4gf2a"
+    },
+    "$type": "app.bsky.embed.external#view"
+   },
+   "bookmarkCount": 0,
+   "replyCount": 0,
+   "repostCount": 0,
+   "likeCount": 0,
+   "quoteCount": 0,
+   "indexedAt": "2026-12-23T03:54:38.847Z",
+   "labels": []
+  },
+  {
+   "uri": "at://did:plc:nfto3lv2rcs5s7h7digotzlu/app.bsky.feed.post/3n5coa67izyv2",
+   "cid": "bafyreic7fi6helzm4tj6x3g3fi5a65vlj4hhuuoehk2xnuwzq4gkzgiahq",
+   "author": {
+    "did": "did:plc:nfto3lv2rcs5s7h7digotzlu",
+    "handle": "pub.dev.web.brid.gy",
+    "displayName": "The official repository for Dart and Flutter packages. [Unoffic…",
+    "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:nfto3lv2rcs5s7h7digotzlu/bafkreigxwscbp7h4vagiojeeysx3bqdmchjhxlojj25tudtpmi73iellba",
+    "associated": {
+     "chat": {
+      "allowIncoming": "none"
+     },
+     "activitySubscription": {
+      "allowSubscriptions": "followers"
+     }
+    },
+    "labels": [
+     {
+      "src": "did:plc:nfto3lv2rcs5s7h7digotzlu",
+      "uri": "at://did:plc:nfto3lv2rcs5s7h7digotzlu/app.bsky.actor.profile/self",
+      "cid": "bafyreigdmmzzcxtqqijw2otyrlaruogtxasey2sgnjxprxgtyypg3pkys4",
+      "val": "bridged-from-bridgy-fed-web",
+      "cts": "1970-01-01T00:00:00.000Z"
+     }
+    ],
+    "createdAt": "2024-08-20T21:01:41.088Z"
+   },
+   "record": {
+    "$type": "app.bsky.feed.post",
+    "bridgyOriginalText": "Offline JSON cache and sync queue for Flutter apps. Keep writes made without a connection and send them when it returns. Changelog excerpt: - The README is now in English, with the Vietnamese version in `README.vi.md`. No code changes.",
+    "bridgyOriginalUrl": "https://pub.dev/packages/vsa_offline",
+    "community.lexicon.meta.links": {
+     "$type": "community.lexicon.meta.links",
+     "links": [
+      {
+       "href": "https://pub.dev/packages/vsa_offline",
+       "mediaType": "text/html",
+       "rel": "canonical"
+      }
+     ]
+    },
+    "createdAt": "2026-12-23T03:54:29.686Z",
+    "embed": {
+     "$type": "app.bsky.embed.external",
+     "external": {
+      "$type": "app.bsky.embed.external#external",
+      "description": "Offline JSON cache and sync queue for Flutter apps. Keep writes made without a connection and send them when it returns. Changelog excerpt: - The README is now in English, with the Vietnamese version in `README.vi.md`. No code changes.",
+      "thumb": {
+       "$type": "blob",
+       "ref": {
+        "$link": "bafkreig7saeenw6c3prrms24e2bpcmq7mskq26az4ajg73ufx33cf4gf2a"
+       },
+       "mimeType": "image/png",
+       "size": 32236
+      },
+      "title": "v0.1.0-dev.2 of vsa_offline",
+      "uri": "https://pub.dev/packages/vsa_offline"
+     }
+    },
+    "text": ""
+   },
+   "embed": {
+    "external": {
+     "uri": "https://pub.dev/packages/vsa_offline",
+     "title": "v0.1.0-dev.2 of vsa_offline",
+     "description": "Offline JSON cache and sync queue for Flutter apps. Keep writes made without a connection and send them when it returns. Changelog excerpt: - The README is now in English, with the Vietnamese version in `README.vi.md`. No code changes.",
+     "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:nfto3lv2rcs5s7h7digotzlu/bafkreig7saeenw6c3prrms24e2bpcmq7mskq26az4ajg73ufx33cf4gf2a"
+    },
+    "$type": "app.bsky.embed.external#view"
+   },
+   "bookmarkCount": 0,
+   "replyCount": 0,
+   "repostCount": 0,
+   "likeCount": 0,
+   "quoteCount": 0,
+   "indexedAt": "2026-12-23T03:54:38.644Z",
+   "labels": []
+  },
+  {
+   "uri": "at://did:plc:nfto3lv2rcs5s7h7digotzlu/app.bsky.feed.post/3n5co7zrbgmv2",
+   "cid": "bafyreigyl6n4xfsgidr5sdvsjwg5dfusrbf76c2ssrrp4w4yogoxrud5sy",
+   "author": {
+    "did": "did:plc:nfto3lv2rcs5s7h7digotzlu",
+    "handle": "pub.dev.web.brid.gy",
+    "displayName": "The official repository for Dart and Flutter packages. [Unoffic…",
+    "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:nfto3lv2rcs5s7h7digotzlu/bafkreigxwscbp7h4vagiojeeysx3bqdmchjhxlojj25tudtpmi73iellba",
+    "associated": {
+     "chat": {
+      "allowIncoming": "none"
+     },
+     "activitySubscription": {
+      "allowSubscriptions": "followers"
+     }
+    },
+    "labels": [
+     {
+      "src": "did:plc:nfto3lv2rcs5s7h7digotzlu",
+      "uri": "at://did:plc:nfto3lv2rcs5s7h7digotzlu/app.bsky.actor.profile/self",
+      "cid": "bafyreigdmmzzcxtqqijw2otyrlaruogtxasey2sgnjxprxgtyypg3pkys4",
+      "val": "bridged-from-bridgy-fed-web",
+      "cts": "1970-01-01T00:00:00.000Z"
+     }
+    ],
+    "createdAt": "2024-08-20T21:01:41.088Z"
+   },
+   "record": {
+    "$type": "app.bsky.feed.post",
+    "bridgyOriginalText": "Vendor-neutral analytics for Flutter apps. Send events to several providers, log screens and turn domain events into analytics events. Changelog excerpt: - The README is now in English, with the Vietnamese version in `README.vi.md`. No code changes.",
+    "bridgyOriginalUrl": "https://pub.dev/packages/vsa_analytics",
+    "community.lexicon.meta.links": {
+     "$type": "community.lexicon.meta.links",
+     "links": [
+      {
+       "href": "https://pub.dev/packages/vsa_analytics",
+       "mediaType": "text/html",
+       "rel": "canonical"
+      }
+     ]
+    },
+    "createdAt": "2026-12-23T03:54:25.178Z",
+    "embed": {
+     "$type": "app.bsky.embed.external",
+     "external": {
+      "$type": "app.bsky.embed.external#external",
+      "description": "Vendor-neutral analytics for Flutter apps. Send events to several providers, log screens and turn domain events into analytics events. Changelog excerpt: - The README is now in English, with the Vietnamese version in `README.vi.md`. No code changes.",
+      "thumb": {
+       "$type": "blob",
+       "ref": {
+        "$link": "bafkreig7saeenw6c3prrms24e2bpcmq7mskq26az4ajg73ufx33cf4gf2a"
+       },
+       "mimeType": "image/png",
+       "size": 32236
+      },
+      "title": "v0.1.0-dev.3 of vsa_analytics",
+      "uri": "https://pub.dev/packages/vsa_analytics"
+     }
+    },
+    "text": ""
+   },
+   "embed": {
+    "external": {
+     "uri": "https://pub.dev/packages/vsa_analytics",
+     "title": "v0.1.0-dev.3 of vsa_analytics",
+     "description": "Vendor-neutral analytics for Flutter apps. Send events to several providers, log screens and turn domain events into analytics events. Changelog excerpt: - The README is now in English, with the Vietnamese version in `README.vi.md`. No code changes.",
+     "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:nfto3lv2rcs5s7h7digotzlu/bafkreig7saeenw6c3prrms24e2bpcmq7mskq26az4ajg73ufx33cf4gf2a"
+    },
+    "$type": "app.bsky.embed.external#view"
+   },
+   "bookmarkCount": 0,
+   "replyCount": 0,
+   "repostCount": 0,
+   "likeCount": 0,
+   "quoteCount": 0,
+   "indexedAt": "2026-12-23T03:54:30.548Z",
+   "labels": []
+  },
+  {
+   "uri": "at://did:plc:nfto3lv2rcs5s7h7digotzlu/app.bsky.feed.post/3n5co7v2rdyr2",
+   "cid": "bafyreiesg3jog7rfzkfe4j4hc5lpnelftp53vmqxbyj6ewptermjv7plum",
+   "author": {
+    "did": "did:plc:nfto3lv2rcs5s7h7digotzlu",
+    "handle": "pub.dev.web.brid.gy",
+    "displayName": "The official repository for Dart and Flutter packages. [Unoffic…",
+    "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:nfto3lv2rcs5s7h7digotzlu/bafkreigxwscbp7h4vagiojeeysx3bqdmchjhxlojj25tudtpmi73iellba",
+    "associated": {
+     "chat": {
+      "allowIncoming": "none"
+     },
+     "activitySubscription": {
+      "allowSubscriptions": "followers"
+     }
+    },
+    "labels": [
+     {
+      "src": "did:plc:nfto3lv2rcs5s7h7digotzlu",
+      "uri": "at://did:plc:nfto3lv2rcs5s7h7digotzlu/app.bsky.actor.profile/self",
+      "cid": "bafyreigdmmzzcxtqqijw2otyrlaruogtxasey2sgnjxprxgtyypg3pkys4",
+      "val": "bridged-from-bridgy-fed-web",
+      "cts": "1970-01-01T00:00:00.000Z"
+     }
+    ],
+    "createdAt": "2024-08-20T21:01:41.088Z"
+   },
+   "record": {
+    "$type": "app.bsky.feed.post",
+    "bridgyOriginalText": "Runtime permissions for Flutter apps. One class per permission, a shared request queue and coded errors, built on permission_handler. Changelog excerpt: - The README is now in English, with the Vietnamese version in `README.vi.md`. No code changes.",
+    "bridgyOriginalUrl": "https://pub.dev/packages/vsa_permission",
+    "community.lexicon.meta.links": {
+     "$type": "community.lexicon.meta.links",
+     "links": [
+      {
+       "href": "https://pub.dev/packages/vsa_permission",
+       "mediaType": "text/html",
+       "rel": "canonical"
+      }
+     ]
+    },
+    "createdAt": "2026-12-23T03:54:20.217Z",
+    "embed": {
+     "$type": "app.bsky.embed.external",
+     "external": {
+      "$type": "app.bsky.embed.external#external",
+      "description": "Runtime permissions for Flutter apps. One class per permission, a shared request queue and coded errors, built on permission_handler. Changelog excerpt: - The README is now in English, with the Vietnamese version in `README.vi.md`. No code changes.",
+      "thumb": {
+       "$type": "blob",
+       "ref": {
+        "$link": "bafkreig7saeenw6c3prrms24e2bpcmq7mskq26az4ajg73ufx33cf4gf2a"
+       },
+       "mimeType": "image/png",
+       "size": 32236
+      },
+      "title": "v0.1.0-dev.2 of vsa_permission",
+      "uri": "https://pub.dev/packages/vsa_permission"
+     }
+    },
+    "text": ""
+   },
+   "embed": {
+    "external": {
+     "uri": "https://pub.dev/packages/vsa_permission",
+     "title": "v0.1.0-dev.2 of vsa_permission",
+     "description": "Runtime permissions for Flutter apps. One class per permission, a shared request queue and coded errors, built on permission_handler. Changelog excerpt: - The README is now in English, with the Vietnamese version in `README.vi.md`. No code changes.",
+     "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:nfto3lv2rcs5s7h7digotzlu/bafkreig7saeenw6c3prrms24e2bpcmq7mskq26az4ajg73ufx33cf4gf2a"
+    },
+    "$type": "app.bsky.embed.external#view"
+   },
+   "bookmarkCount": 0,
+   "replyCount": 0,
+   "repostCount": 0,
+   "likeCount": 0,
+   "quoteCount": 0,
+   "indexedAt": "2026-12-23T03:54:21.741Z",
+   "labels": []
+  },
+  {
+   "uri": "at://did:plc:nfto3lv2rcs5s7h7digotzlu/app.bsky.feed.post/3n5co7q7773o2",
+   "cid": "bafyreibqizklxzm57b76a3lgw742lnvhmvip2lmmzuof56s4lmj5ovqfba",
+   "author": {
+    "did": "did:plc:nfto3lv2rcs5s7h7digotzlu",
+    "handle": "pub.dev.web.brid.gy",
+    "displayName": "The official repository for Dart and Flutter packages. [Unoffic…",
+    "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:nfto3lv2rcs5s7h7digotzlu/bafkreigxwscbp7h4vagiojeeysx3bqdmchjhxlojj25tudtpmi73iellba",
+    "associated": {
+     "chat": {
+      "allowIncoming": "none"
+     },
+     "activitySubscription": {
+      "allowSubscriptions": "followers"
+     }
+    },
+    "labels": [
+     {
+      "src": "did:plc:nfto3lv2rcs5s7h7digotzlu",
+      "uri": "at://did:plc:nfto3lv2rcs5s7h7digotzlu/app.bsky.actor.profile/self",
+      "cid": "bafyreigdmmzzcxtqqijw2otyrlaruogtxasey2sgnjxprxgtyypg3pkys4",
+      "val": "bridged-from-bridgy-fed-web",
+      "cts": "1970-01-01T00:00:00.000Z"
+     }
+    ],
+    "createdAt": "2024-08-20T21:01:41.088Z"
+   },
+   "record": {
+    "$type": "app.bsky.feed.post",
+    "bridgyOriginalText": "Feature flags for Flutter apps with local defaults, pluggable remote sources, live updates and developer overrides. Changelog excerpt: - The README is now in English, with the Vietnamese version in `README.vi.md`. No code changes.",
+    "bridgyOriginalUrl": "https://pub.dev/packages/vsa_feature_flags",
+    "community.lexicon.meta.links": {
+     "$type": "community.lexicon.meta.links",
+     "links": [
+      {
+       "href": "https://pub.dev/packages/vsa_feature_flags",
+       "mediaType": "text/html",
+       "rel": "canonical"
+      }
+     ]
+    },
+    "createdAt": "2026-12-23T03:54:15.152Z",
+    "embed": {
+     "$type": "app.bsky.embed.external",
+     "external": {
+      "$type": "app.bsky.embed.external#external",
+      "description": "Feature flags for Flutter apps with local defaults, pluggable remote sources, live updates and developer overrides. Changelog excerpt: - The README is now in English, with the Vietnamese version in `README.vi.md`. No code changes.",
+      "thumb": {
+       "$type": "blob",
+       "ref": {
+        "$link": "bafkreig7saeenw6c3prrms24e2bpcmq7mskq26az4ajg73ufx33cf4gf2a"
+       },
+       "mimeType": "image/png",
+       "size": 32236
+      },
+      "title": "v0.1.0-dev.3 of vsa_feature_flags",
+      "uri": "https://pub.dev/packages/vsa_feature_flags"
+     }
+    },
+    "text": ""
+   },
+   "embed": {
+    "external": {
+     "uri": "https://pub.dev/packages/vsa_feature_flags",
+     "title": "v0.1.0-dev.3 of vsa_feature_flags",
+     "description": "Feature flags for Flutter apps with local defaults, pluggable remote sources, live updates and developer overrides. Changelog excerpt: - The README is now in English, with the Vietnamese version in `README.vi.md`. No code changes.",
+     "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:nfto3lv2rcs5s7h7digotzlu/bafkreig7saeenw6c3prrms24e2bpcmq7mskq26az4ajg73ufx33cf4gf2a"
+    },
+    "$type": "app.bsky.embed.external#view"
+   },
+   "bookmarkCount": 0,
+   "replyCount": 0,
+   "repostCount": 0,
+   "likeCount": 0,
+   "quoteCount": 0,
+   "indexedAt": "2026-12-23T03:54:21.541Z",
+   "labels": []
+  },
+  {
+   "uri": "at://did:plc:bkjt7jyirbvk6kiu5mzic4ud/app.bsky.feed.post/3n5bkulzs4c2u",
+   "cid": "bafyreiednh2mecmzqwzih65vzqd46kbcb3gzki3rgzapie655yw2jlig5e",
+   "author": {
+    "did": "did:plc:bkjt7jyirbvk6kiu5mzic4ud",
+    "handle": "silentic.bsky.social",
+    "displayName": "มิกผี",
+    "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:bkjt7jyirbvk6kiu5mzic4ud/bafkreiderpar6otcuf4huxdfj74dvrvhmavcnybnlanw64yl5qewyhwfhm",
+    "associated": {
+     "activitySubscription": {
+      "allowSubscriptions": "followers"
+     }
+    },
+    "labels": [],
+    "createdAt": "2024-02-07T14:06:23.353Z"
+   },
+   "record": {
+    "$type": "app.bsky.feed.post",
+    "createdAt": "2026-12-22T17:21:40.733Z",
+    "langs": [
+     "en"
+    ],
+    "text": "อยากเขียนโค้ด...\nได้แตะโปรเจกต์ Flutter หลังจากไม่ได้ทำพวกแอปมือถือมานาน ดีใจมาก ดี๊ด๊า แต่ในยุค AI dev เขาไม่เผื่อเวลาให้เราได้เล่น 😭"
+   },
+   "bookmarkCount": 0,
+   "replyCount": 0,
+   "repostCount": 0,
+   "likeCount": 2,
+   "quoteCount": 0,
+   "indexedAt": "2026-12-22T17:21:36.555Z",
+   "labels": []
+  },
+  {
+   "uri": "at://did:plc:nfto3lv2rcs5s7h7digotzlu/app.bsky.feed.post/3n56bep5rnov2",
+   "cid": "bafyreibimwadugj2tcy7vxjqqm3kkw6ywc3amb2xhee3as3uv6moyjfnqq",
+   "author": {
+    "did": "did:plc:nfto3lv2rcs5s7h7digotzlu",
+    "handle": "pub.dev.web.brid.gy",
+    "displayName": "The official repository for Dart and Flutter packages. [Unoffic…",
+    "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:nfto3lv2rcs5s7h7digotzlu/bafkreigxwscbp7h4vagiojeeysx3bqdmchjhxlojj25tudtpmi73iellba",
+    "associated": {
+     "chat": {
+      "allowIncoming": "none"
+     },
+     "activitySubscription": {
+      "allowSubscriptions": "followers"
+     }
+    },
+    "labels": [
+     {
+      "src": "did:plc:nfto3lv2rcs5s7h7digotzlu",
+      "uri": "at://did:plc:nfto3lv2rcs5s7h7digotzlu/app.bsky.actor.profile/self",
+      "cid": "bafyreigdmmzzcxtqqijw2otyrlaruogtxasey2sgnjxprxgtyypg3pkys4",
+      "val": "bridged-from-bridgy-fed-web",
+      "cts": "1970-01-01T00:00:00.000Z"
+     }
+    ],
+    "createdAt": "2024-08-20T21:01:41.088Z"
+   },
+   "record": {
+    "$type": "app.bsky.feed.post",
+    "bridgyOriginalText": "Flutter runtime and application contracts for Ark Kiwi projects. Changelog excerpt: [Русская версия](https://gitlab.com/arktelos/public/tools/ark-kiwi/-/blob/main/packages/ark_kiwi/doc/ru/CHANGELOG.md) Use `FeatureSessionScope`and `RetainedFeature`to keep selected state between visits while disposing each screen’s controllers on exit. Set a capacity and idle timeout. Call `FeatureSession.close()`at logout to revoke access and await cleanup before starting a new session.",
+    "bridgyOriginalUrl": "https://pub.dev/packages/ark_kiwi",
+    "community.lexicon.meta.links": {
+     "$type": "community.lexicon.meta.links",
+     "links": [
+      {
+       "href": "https://pub.dev/packages/ark_kiwi",
+       "mediaType": "text/html",
+       "rel": "canonical"
+      }
+     ]
+    },
+    "createdAt": "2026-12-21T09:53:44.237Z",
+    "embed": {
+     "$type": "app.bsky.embed.external",
+     "external": {
+      "$type": "app.bsky.embed.external#external",
+      "description": "Flutter runtime and application contracts for Ark Kiwi projects. Changelog excerpt: [Русская версия](https://gitlab.com/arktelos/public/tools/ark-kiwi/-/blob/main/packages/ark_kiwi/doc/ru/CHANGELOG.md) Use `FeatureSessionScope`and `RetainedFeature`to keep selected state between visits while disposing each screen’s controllers on exit. Set a capacity and idle timeout. Call `FeatureSession.close()`at logout to revoke access and await cleanup before starting a new session.",
+      "thumb": {
+       "$type": "blob",
+       "ref": {
+        "$link": "bafkreig7saeenw6c3prrms24e2bpcmq7mskq26az4ajg73ufx33cf4gf2a"
+       },
+       "mimeType": "image/png",
+       "size": 32236
+      },
+      "title": "v0.1.0-dev.6 of ark_kiwi",
+      "uri": "https://pub.dev/packages/ark_kiwi"
+     }
+    },
+    "text": ""
+   },
+   "embed": {
+    "external": {
+     "uri": "https://pub.dev/packages/ark_kiwi",
+     "title": "v0.1.0-dev.6 of ark_kiwi",
+     "description": "Flutter runtime and application contracts for Ark Kiwi projects. Changelog excerpt: [Русская версия](https://gitlab.com/arktelos/public/tools/ark-kiwi/-/blob/main/packages/ark_kiwi/doc/ru/CHANGELOG.md) Use `FeatureSessionScope`and `RetainedFeature`to keep selected state between visits while disposing each screen’s controllers on exit. Set a capacity and idle timeout. Call `FeatureSession.close()`at logout to revoke access and await cleanup before starting a new session.",
+     "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:nfto3lv2rcs5s7h7digotzlu/bafkreig7saeenw6c3prrms24e2bpcmq7mskq26az4ajg73ufx33cf4gf2a"
+    },
+    "$type": "app.bsky.embed.external#view"
+   },
+   "bookmarkCount": 0,
+   "replyCount": 0,
+   "repostCount": 0,
+   "likeCount": 0,
+   "quoteCount": 0,
+   "indexedAt": "2026-12-21T09:53:53.042Z",
+   "labels": []
+  },
+  {
+   "uri": "at://did:plc:nfto3lv2rcs5s7h7digotzlu/app.bsky.feed.post/3n54z4uzcxk72",
+   "cid": "bafyreia7qr7qcgzqmegmxlhqnt466q3aodihxcwgo6sjyq6qxofhfng6em",
+   "author": {
+    "did": "did:plc:nfto3lv2rcs5s7h7digotzlu",
+    "handle": "pub.dev.web.brid.gy",
+    "displayName": "The official repository for Dart and Flutter packages. [Unoffic…",
+    "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:nfto3lv2rcs5s7h7digotzlu/bafkreigxwscbp7h4vagiojeeysx3bqdmchjhxlojj25tudtpmi73iellba",
+    "associated": {
+     "chat": {
+      "allowIncoming": "none"
+     },
+     "activitySubscription": {
+      "allowSubscriptions": "followers"
+     }
+    },
+    "labels": [
+     {
+      "src": "did:plc:nfto3lv2rcs5s7h7digotzlu",
+      "uri": "at://did:plc:nfto3lv2rcs5s7h7digotzlu/app.bsky.actor.profile/self",
+      "cid": "bafyreigdmmzzcxtqqijw2otyrlaruogtxasey2sgnjxprxgtyypg3pkys4",
+      "val": "bridged-from-bridgy-fed-web",
+      "cts": "1970-01-01T00:00:00.000Z"
+     }
+    ],
+    "createdAt": "2024-08-20T21:01:41.088Z"
+   },
+   "record": {
+    "$type": "app.bsky.feed.post",
+    "bridgyOriginalText": "Headless multi-viewport and text-scale layout verification for Flutter widget tests with fail-fast RenderFlex culprit diagnostics for AI dev loops. Changelog excerpt: - Silenced Flutter 3.47+ `deprecated_member_use`analyzer info on `package:flutter/material.dart`while keeping zero-dependency compatibility with Flutter `>=3.24.0`. - Matched `ExpansionTile`, `ListTile`, `MaterialApp`, and `Scaffold`by runtime type name as well so apps migrated to `package:material_ui`work seamlessly.",
+    "bridgyOriginalUrl": "https://pub.dev/packages/overflow_test",
+    "community.lexicon.meta.links": {
+     "$type": "community.lexicon.meta.links",
+     "links": [
+      {
+       "href": "https://pub.dev/packages/overflow_test",
+       "mediaType": "text/html",
+       "rel": "canonical"
+      }
+     ]
+    },
+    "createdAt": "2026-12-20T21:53:32.274Z",
+    "embed": {
+     "$type": "app.bsky.embed.external",
+     "external": {
+      "$type": "app.bsky.embed.external#external",
+      "description": "Headless multi-viewport and text-scale layout verification for Flutter widget tests with fail-fast RenderFlex culprit diagnostics for AI dev loops. Changelog excerpt: - Silenced Flutter 3.47+ `deprecated_member_use`analyzer info on `package:flutter/material.dart`while keeping zero-dependency compatibility with Flutter `>=3.24.0`. - Matched `ExpansionTile`, `ListTile`, `MaterialApp`, and `Scaffold`by runtime type name as well so apps migrated to `package:material_ui`work seamlessly.",
+      "thumb": {
+       "$type": "blob",
+       "ref": {
+        "$link": "bafkreig7saeenw6c3prrms24e2bpcmq7mskq26az4ajg73ufx33cf4gf2a"
+       },
+       "mimeType": "image/png",
+       "size": 32236
+      },
+      "title": "v0.1.2 of overflow_test",
+      "uri": "https://pub.dev/packages/overflow_test"
+     }
+    },
+    "text": ""
+   },
+   "embed": {
+    "external": {
+     "uri": "https://pub.dev/packages/overflow_test",
+     "title": "v0.1.2 of overflow_test",
+     "description": "Headless multi-viewport and text-scale layout verification for Flutter widget tests with fail-fast RenderFlex culprit diagnostics for AI dev loops. Changelog excerpt: - Silenced Flutter 3.47+ `deprecated_member_use`analyzer info on `package:flutter/material.dart`while keeping zero-dependency compatibility with Flutter `>=3.24.0`. - Matched `ExpansionTile`, `ListTile`, `MaterialApp`, and `Scaffold`by runtime type name as well so apps migrated to `package:material_ui`work seamlessly.",
+     "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:nfto3lv2rcs5s7h7digotzlu/bafkreig7saeenw6c3prrms24e2bpcmq7mskq26az4ajg73ufx33cf4gf2a"
+    },
+    "$type": "app.bsky.embed.external#view"
+   },
+   "bookmarkCount": 0,
+   "replyCount": 0,
+   "repostCount": 0,
+   "likeCount": 0,
+   "quoteCount": 0,
+   "indexedAt": "2026-12-20T21:53:38.943Z",
+   "labels": []
+  },
+  {
+   "uri": "at://did:plc:nfto3lv2rcs5s7h7digotzlu/app.bsky.feed.post/3n54z4qmrra62",
+   "cid": "bafyreidl5tvfdjau2yrchvh5malywmfbgot76gv45gmqj3wyr5k2fbl57u",
+   "author": {
+    "did": "did:plc:nfto3lv2rcs5s7h7digotzlu",
+    "handle": "pub.dev.web.brid.gy",
+    "displayName": "The official repository for Dart and Flutter packages. [Unoffic…",
+    "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:nfto3lv2rcs5s7h7digotzlu/bafkreigxwscbp7h4vagiojeeysx3bqdmchjhxlojj25tudtpmi73iellba",
+    "associated": {
+     "chat": {
+      "allowIncoming": "none"
+     },
+     "activitySubscription": {
+      "allowSubscriptions": "followers"
+     }
+    },
+    "labels": [
+     {
+      "src": "did:plc:nfto3lv2rcs5s7h7digotzlu",
+      "uri": "at://did:plc:nfto3lv2rcs5s7h7digotzlu/app.bsky.actor.profile/self",
+      "cid": "bafyreigdmmzzcxtqqijw2otyrlaruogtxasey2sgnjxprxgtyypg3pkys4",
+      "val": "bridged-from-bridgy-fed-web",
+      "cts": "1970-01-01T00:00:00.000Z"
+     }
+    ],
+    "createdAt": "2024-08-20T21:01:41.088Z"
+   },
+   "record": {
+    "$type": "app.bsky.feed.post",
+    "bridgyOriginalText": "Transport-neutral causal journal replication for Dart and Flutter apps. Changelog excerpt: - **Breaking:** `JournalStore`uses asynchronous, serialized transactions with rollback; stores and replicas are bound to one `JournalScope`(application, session). - Quarantine authorized unknown event types outside the frontier. - Add deterministic replay ordering (`replayOrder`, `ReplayOrder.changedFrom`). - Add verified snapshot installation (`installJournalSnapshot`, `SnapshotJournalStore`, `SnapshotRequired`). - Add store conformance suites in `testing.dart`.",
+    "bridgyOriginalUrl": "https://pub.dev/packages/tvlp_connect_sync",
+    "community.lexicon.meta.links": {
+     "$type": "community.lexicon.meta.links",
+     "links": [
+      {
+       "href": "https://pub.dev/packages/tvlp_connect_sync",
+       "mediaType": "text/html",
+       "rel": "canonical"
+      }
+     ]
+    },
+    "createdAt": "2026-12-20T21:53:27.641Z",
+    "embed": {
+     "$type": "app.bsky.embed.external",
+     "external": {
+      "$type": "app.bsky.embed.external#external",
+      "description": "Transport-neutral causal journal replication for Dart and Flutter apps. Changelog excerpt: - **Breaking:** `JournalStore`uses asynchronous, serialized transactions with rollback; stores and replicas are bound to one `JournalScope`(application, session). - Quarantine authorized unknown event types outside the frontier. - Add deterministic replay ordering (`replayOrder`, `ReplayOrder.changedFrom`). - Add verified snapshot installation (`installJournalSnapshot`, `SnapshotJournalStore`, `SnapshotRequired`). - Add store conformance suites in `testing.dart`.",
+      "thumb": {
+       "$type": "blob",
+       "ref": {
+        "$link": "bafkreig7saeenw6c3prrms24e2bpcmq7mskq26az4ajg73ufx33cf4gf2a"
+       },
+       "mimeType": "image/png",
+       "size": 32236
+      },
+      "title": "v0.1.0-dev.2 of tvlp_connect_sync",
+      "uri": "https://pub.dev/packages/tvlp_connect_sync"
+     }
+    },
+    "text": ""
+   },
+   "embed": {
+    "external": {
+     "uri": "https://pub.dev/packages/tvlp_connect_sync",
+     "title": "v0.1.0-dev.2 of tvlp_connect_sync",
+     "description": "Transport-neutral causal journal replication for Dart and Flutter apps. Changelog excerpt: - **Breaking:** `JournalStore`uses asynchronous, serialized transactions with rollback; stores and replicas are bound to one `JournalScope`(application, session). - Quarantine authorized unknown event types outside the frontier. - Add deterministic replay ordering (`replayOrder`, `ReplayOrder.changedFrom`). - Add verified snapshot installation (`installJournalSnapshot`, `SnapshotJournalStore`, `SnapshotRequired`). - Add store conformance suites in `testing.dart`.",
+     "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:nfto3lv2rcs5s7h7digotzlu/bafkreig7saeenw6c3prrms24e2bpcmq7mskq26az4ajg73ufx33cf4gf2a"
+    },
+    "$type": "app.bsky.embed.external#view"
+   },
+   "bookmarkCount": 0,
+   "replyCount": 0,
+   "repostCount": 0,
+   "likeCount": 0,
+   "quoteCount": 0,
+   "indexedAt": "2026-12-20T21:53:32.143Z",
+   "labels": []
+  },
+  {
+   "uri": "at://did:plc:nfto3lv2rcs5s7h7digotzlu/app.bsky.feed.post/3n54ezgm4xvf2",
+   "cid": "bafyreigg5mz7zoggvdrak4yqhrywgevznipzb56dztwce6chvvdmddgzz4",
+   "author": {
+    "did": "did:plc:nfto3lv2rcs5s7h7digotzlu",
+    "handle": "pub.dev.web.brid.gy",
+    "displayName": "The official repository for Dart and Flutter packages. [Unoffic…",
+    "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:nfto3lv2rcs5s7h7digotzlu/bafkreigxwscbp7h4vagiojeeysx3bqdmchjhxlojj25tudtpmi73iellba",
+    "associated": {
+     "chat": {
+      "allowIncoming": "none"
+     },
+     "activitySubscription": {
+      "allowSubscriptions": "followers"
+     }
+    },
+    "labels": [
+     {
+      "src": "did:plc:nfto3lv2rcs5s7h7digotzlu",
+      "uri": "at://did:plc:nfto3lv2rcs5s7h7digotzlu/app.bsky.actor.profile/self",
+      "cid": "bafyreigdmmzzcxtqqijw2otyrlaruogtxasey2sgnjxprxgtyypg3pkys4",
+      "val": "bridged-from-bridgy-fed-web",
+      "cts": "1970-01-01T00:00:00.000Z"
+     }
+    ],
+    "createdAt": "2024-08-20T21:01:41.088Z"
+   },
+   "record": {
+    "$type": "app.bsky.feed.post",
+    "bridgyOriginalText": "Flutter plugin for device analytics and custom events with TargetsSDK Lite on iOS and TargetsSDK on Android. Changelog excerpt: - Update Android Debug to `1.5.3-debug-a8db8ef5`from `dev`(SDK-1750). Deduplicate the parameter catalog keys and remove five undocumented fields from `sdk_parameters_v1`— `appInstallationSsaid_android`, `googleServicesDeviceId_android`, `rdpConnection_android`, `rdpConnectionDuration_android`and `screenColorDepth_android`. - Keep iOS Lite and Core at 1.0.5 (187) from `master`revision `d712fb08`. Android Release and Profile continue to use Maven `1.5.3`. - The Dart API is unchanged.",
+    "bridgyOriginalUrl": "https://pub.dev/packages/targets_sdk_flutter",
+    "community.lexicon.meta.links": {
+     "$type": "community.lexicon.meta.links",
+     "links": [
+      {
+       "href": "https://pub.dev/packages/targets_sdk_flutter",
+       "mediaType": "text/html",
+       "rel": "canonical"
+      }
+     ]
+    },
+    "createdAt": "2026-12-20T15:53:41.188Z",
+    "embed": {
+     "$type": "app.bsky.embed.external",
+     "external": {
+      "$type": "app.bsky.embed.external#external",
+      "description": "Flutter plugin for device analytics and custom events with TargetsSDK Lite on iOS and TargetsSDK on Android. Changelog excerpt: - Update Android Debug to `1.5.3-debug-a8db8ef5`from `dev`(SDK-1750). Deduplicate the parameter catalog keys and remove five undocumented fields from `sdk_parameters_v1`— `appInstallationSsaid_android`, `googleServicesDeviceId_android`, `rdpConnection_android`, `rdpConnectionDuration_android`and `screenColorDepth_android`. - Keep iOS Lite and Core at 1.0.5 (187) from `master`revision `d712fb08`. Android Release and Profile continue to use Maven `1.5.3`. - The Dart API is unchanged.",
+      "thumb": {
+       "$type": "blob",
+       "ref": {
+        "$link": "bafkreig7saeenw6c3prrms24e2bpcmq7mskq26az4ajg73ufx33cf4gf2a"
+       },
+       "mimeType": "image/png",
+       "size": 32236
+      },
+      "title": "v0.1.1-debug of targets_sdk_flutter",
+      "uri": "https://pub.dev/packages/targets_sdk_flutter"
+     }
+    },
+    "text": ""
+   },
+   "embed": {
+    "external": {
+     "uri": "https://pub.dev/packages/targets_sdk_flutter",
+     "title": "v0.1.1-debug of targets_sdk_flutter",
+     "description": "Flutter plugin for device analytics and custom events with TargetsSDK Lite on iOS and TargetsSDK on Android. Changelog excerpt: - Update Android Debug to `1.5.3-debug-a8db8ef5`from `dev`(SDK-1750). Deduplicate the parameter catalog keys and remove five undocumented fields from `sdk_parameters_v1`— `appInstallationSsaid_android`, `googleServicesDeviceId_android`, `rdpConnection_android`, `rdpConnectionDuration_android`and `screenColorDepth_android`. - Keep iOS Lite and Core at 1.0.5 (187) from `master`revision `d712fb08`. Android Release and Profile continue to use Maven `1.5.3`. - The Dart API is unchanged.",
+     "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:nfto3lv2rcs5s7h7digotzlu/bafkreig7saeenw6c3prrms24e2bpcmq7mskq26az4ajg73ufx33cf4gf2a"
+    },
+    "$type": "app.bsky.embed.external#view"
+   },
+   "bookmarkCount": 0,
+   "replyCount": 0,
+   "repostCount": 0,
+   "likeCount": 0,
+   "quoteCount": 0,
+   "indexedAt": "2026-12-20T15:55:32.943Z",
+   "labels": []
+  },
+  {
+   "uri": "at://did:plc:6qtgzehqhgr3jpla3itdqdh7/app.bsky.feed.post/3n53xyabpt727",
+   "cid": "bafyreiefomqpwxz2e55ishm7kymm4kxu6wrd2wea63yc7aolnre4uixhqq",
+   "author": {
+    "did": "did:plc:6qtgzehqhgr3jpla3itdqdh7",
+    "handle": "thefallers.bsky.social",
+    "displayName": "",
+    "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:6qtgzehqhgr3jpla3itdqdh7/bafkreigym3hpxc566uetmwgacpdtp2lga37o4lml7uitbcxmwse4yh2nuu",
+    "associated": {
+     "activitySubscription": {
+      "allowSubscriptions": "followers"
+     }
+    },
+    "labels": [],
+    "createdAt": "2026-12-15T11:15:39.247Z"
+   },
+   "record": {
+    "$type": "app.bsky.feed.post",
+    "createdAt": "2026-12-20T12:00:22.777Z",
+    "embed": {
+     "$type": "app.bsky.embed.images",
+     "images": [
+      {
+       "alt": "PolyNono puzzle hook card: Nonograms meet interlocking blocks",
+       "aspectRatio": {
+        "height": 1350,
+        "width": 1080
+       },
+       "image": {
+        "$type": "blob",
+        "ref": {
+         "$link": "bafkreignyz6nmyyhes36unueuwgmmc2ug5yfzw3wlyedvmljl3aegswthy"
+        },
+        "mimeType": "image/png",
+        "size": 117885
+       }
+      },
+      {
+       "alt": "Play PolyNono free in browser and on Google Play",
+       "aspectRatio": {
+        "height": 1350,
+        "width": 1080
+       },
+       "image": {
+        "$type": "blob",
+        "ref": {
+         "$link": "bafkreibhcxx6j3eqd3hg2ejgvvxjzjavrrtv753ykeeyvmd4r2oaoilzkq"
+        },
+        "mimeType": "image/png",
+        "size": 151337
+       }
+      }
+     ]
+    },
+    "facets": [
+     {
+      "features": [
+       {
+        "$type": "app.bsky.richtext.facet#link",
+        "uri": "https://thefallersgames.com/polynono-play/?utm_source=bluesky&utm_medium=social&utm_campaign=wave4_solodev"
+       }
+      ],
+      "index": {
+       "byteEnd": 211,
+       "byteStart": 105
+      }
+     },
+     {
+      "features": [
+       {
+        "$type": "app.bsky.richtext.facet#tag",
+        "tag": "flutterdev"
+       }
+      ],
+      "index": {
+       "byteEnd": 224,
+       "byteStart": 213
+      }
+     },
+     {
+      "features": [
+       {
+        "$type": "app.bsky.richtext.facet#tag",
+        "tag": "indiedev"
+       }
+      ],
+      "index": {
+       "byteEnd": 234,
+       "byteStart": 225
+      }
+     }
+    ],
+    "text": "Built PolyNono as a solo dev in Flutter for Web & Android, with a pure Dart solver checking every tray.\n\nhttps://thefallersgames.com/polynono-play/?utm_source=bluesky&utm_medium=social&utm_campaign=wave4_solodev\n\n#flutterdev #indiedev"
+   },
+   "embed": {
+    "images": [
+     {
+      "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:6qtgzehqhgr3jpla3itdqdh7/bafkreignyz6nmyyhes36unueuwgmmc2ug5yfzw3wlyedvmljl3aegswthy",
+      "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:6qtgzehqhgr3jpla3itdqdh7/bafkreignyz6nmyyhes36unueuwgmmc2ug5yfzw3wlyedvmljl3aegswthy",
+      "alt": "PolyNono puzzle hook card: Nonograms meet interlocking blocks",
+      "aspectRatio": {
+       "height": 1350,
+       "width": 1080
+      }
+     },
+     {
+      "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:6qtgzehqhgr3jpla3itdqdh7/bafkreibhcxx6j3eqd3hg2ejgvvxjzjavrrtv753ykeeyvmd4r2oaoilzkq",
+      "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:6qtgzehqhgr3jpla3itdqdh7/bafkreibhcxx6j3eqd3hg2ejgvvxjzjavrrtv753ykeeyvmd4r2oaoilzkq",
+      "alt": "Play PolyNono free in browser and on Google Play",
+      "aspectRatio": {
+       "height": 1350,
+       "width": 1080
+      }
+     }
+    ],
+    "$type": "app.bsky.embed.images#view"
+   },
+   "bookmarkCount": 0,
+   "replyCount": 1,
+   "repostCount": 2,
+   "likeCount": 7,
+   "quoteCount": 0,
+   "indexedAt": "2026-12-20T12:00:23.345Z",
+   "labels": []
+  },
+  {
+   "uri": "at://did:plc:nfto3lv2rcs5s7h7digotzlu/app.bsky.feed.post/3n52w25xz7yd2",
+   "cid": "bafyreibkcgwsidywitwi5wz53k2m5vzxvn5ycs36gkeuvpznnikjecia2q",
+   "author": {
+    "did": "did:plc:nfto3lv2rcs5s7h7digotzlu",
+    "handle": "pub.dev.web.brid.gy",
+    "displayName": "The official repository for Dart and Flutter packages. [Unoffic…",
+    "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:nfto3lv2rcs5s7h7digotzlu/bafkreigxwscbp7h4vagiojeeysx3bqdmchjhxlojj25tudtpmi73iellba",
+    "associated": {
+     "chat": {
+      "allowIncoming": "none"
+     },
+     "activitySubscription": {
+      "allowSubscriptions": "followers"
+     }
+    },
+    "labels": [
+     {
+      "src": "did:plc:nfto3lv2rcs5s7h7digotzlu",
+      "uri": "at://did:plc:nfto3lv2rcs5s7h7digotzlu/app.bsky.actor.profile/self",
+      "cid": "bafyreigdmmzzcxtqqijw2otyrlaruogtxasey2sgnjxprxgtyypg3pkys4",
+      "val": "bridged-from-bridgy-fed-web",
+      "cts": "1970-01-01T00:00:00.000Z"
+     }
+    ],
+    "createdAt": "2024-08-20T21:01:41.088Z"
+   },
+   "record": {
+    "$type": "app.bsky.feed.post",
+    "bridgyOriginalText": "Flutter updates via Google Play, the App Store, Sparkle, signed desktop installers and web reloads, with verified resource overlays. Changelog excerpt: - Use `verify-remote`to authenticate staged HTTPS assets and check byte ranges before promoting a static feed. - Rotate the signing key of an existing static publication with an explicit `--previous-public-key`. Client trust still requires a host update. - Point shared platform types to their canonical API documentation.",
+    "bridgyOriginalUrl": "https://pub.dev/packages/flutter_update_kit",
+    "community.lexicon.meta.links": {
+     "$type": "community.lexicon.meta.links",
+     "links": [
+      {
+       "href": "https://pub.dev/packages/flutter_update_kit",
+       "mediaType": "text/html",
+       "rel": "canonical"
+      }
+     ]
+    },
+    "createdAt": "2026-12-20T01:53:00.296Z",
+    "embed": {
+     "$type": "app.bsky.embed.external",
+     "external": {
+      "$type": "app.bsky.embed.external#external",
+      "description": "Flutter updates via Google Play, the App Store, Sparkle, signed desktop installers and web reloads, with verified resource overlays. Changelog excerpt: - Use `verify-remote`to authenticate staged HTTPS assets and check byte ranges before promoting a static feed. - Rotate the signing key of an existing static publication with an explicit `--previous-public-key`. Client trust still requires a host update. - Point shared platform types to their canonical API documentation.",
+      "thumb": {
+       "$type": "blob",
+       "ref": {
+        "$link": "bafkreig7saeenw6c3prrms24e2bpcmq7mskq26az4ajg73ufx33cf4gf2a"
+       },
+       "mimeType": "image/png",
+       "size": 32236
+      },
+      "title": "v0.3.0-dev.3 of flutter_update_kit",
+      "uri": "https://pub.dev/packages/flutter_update_kit"
+     }
+    },
+    "text": ""
+   },
+   "embed": {
+    "external": {
+     "uri": "https://pub.dev/packages/flutter_update_kit",
+     "title": "v0.3.0-dev.3 of flutter_update_kit",
+     "description": "Flutter updates via Google Play, the App Store, Sparkle, signed desktop installers and web reloads, with verified resource overlays. Changelog excerpt: - Use `verify-remote`to authenticate staged HTTPS assets and check byte ranges before promoting a static feed. - Rotate the signing key of an existing static publication with an explicit `--previous-public-key`. Client trust still requires a host update. - Point shared platform types to their canonical API documentation.",
+     "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:nfto3lv2rcs5s7h7digotzlu/bafkreig7saeenw6c3prrms24e2bpcmq7mskq26az4ajg73ufx33cf4gf2a"
+    },
+    "$type": "app.bsky.embed.external#view"
+   },
+   "bookmarkCount": 0,
+   "replyCount": 0,
+   "repostCount": 0,
+   "likeCount": 0,
+   "quoteCount": 0,
+   "indexedAt": "2026-12-20T01:54:49.651Z",
+   "labels": []
+  },
+  {
+   "uri": "at://did:plc:nfto3lv2rcs5s7h7digotzlu/app.bsky.feed.post/3n52pdyrju2w2",
+   "cid": "bafyreifxnsentotihom24tddikap73xsvuz3eh4idmt5ho2o4jpltgpchu",
+   "author": {
+    "did": "did:plc:nfto3lv2rcs5s7h7digotzlu",
+    "handle": "pub.dev.web.brid.gy",
+    "displayName": "The official repository for Dart and Flutter packages. [Unoffic…",
+    "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:nfto3lv2rcs5s7h7digotzlu/bafkreigxwscbp7h4vagiojeeysx3bqdmchjhxlojj25tudtpmi73iellba",
+    "associated": {
+     "chat": {
+      "allowIncoming": "none"
+     },
+     "activitySubscription": {
+      "allowSubscriptions": "followers"
+     }
+    },
+    "labels": [
+     {
+      "src": "did:plc:nfto3lv2rcs5s7h7digotzlu",
+      "uri": "at://did:plc:nfto3lv2rcs5s7h7digotzlu/app.bsky.actor.profile/self",
+      "cid": "bafyreigdmmzzcxtqqijw2otyrlaruogtxasey2sgnjxprxgtyypg3pkys4",
+      "val": "bridged-from-bridgy-fed-web",
+      "cts": "1970-01-01T00:00:00.000Z"
+     }
+    ],
+    "createdAt": "2024-08-20T21:01:41.088Z"
+   },
+   "record": {
+    "$type": "app.bsky.feed.post",
+    "bridgyOriginalText": "Enterprise-grade Flutter WebView plugin built on Zuraffa and Zorphy with Clean Architecture boundaries. Changelog excerpt: - Carries the full-parity work of #96 (macOS/iOS/Android parity for `zuraffa_browser`and `zik_zak`), so consumers locked on that fix can move off `zikzak_inappwebview`. - Hardening since 8.0.0-dev.51: native `LocalhostServer`hosts hardened (#154), method/headers/body forwarded through the content host (#152), base href escaped, URL credentials redacted, DOM host and Android archive cleanup hardened (#156), strict analyzer modes with safe channel reply decoding and guarded Swift casts (#157). - m[...]",
+    "bridgyOriginalUrl": "https://pub.dev/packages/zuraffa_webview",
+    "community.lexicon.meta.links": {
+     "$type": "community.lexicon.meta.links",
+     "links": [
+      {
+       "href": "https://pub.dev/packages/zuraffa_webview",
+       "mediaType": "text/html",
+       "rel": "canonical"
+      }
+     ]
+    },
+    "createdAt": "2026-12-19T23:53:14.185Z",
+    "embed": {
+     "$type": "app.bsky.embed.external",
+     "external": {
+      "$type": "app.bsky.embed.external#external",
+      "description": "Enterprise-grade Flutter WebView plugin built on Zuraffa and Zorphy with Clean Architecture boundaries. Changelog excerpt: - Carries the full-parity work of #96 (macOS/iOS/Android parity for `zuraffa_browser`and `zik_zak`), so consumers locked on that fix can move off `zikzak_inappwebview`. - Hardening since 8.0.0-dev.51: native `LocalhostServer`hosts hardened (#154), method/headers/body forwarded through the content host (#152), base href escaped, URL credentials redacted, DOM host and Android archive cleanup hardened (#156), strict analyzer modes with safe channel reply decoding and guarded Swift casts (#157). - m[...]",
+      "thumb": {
+       "$type": "blob",
+       "ref": {
+        "$link": "bafkreig7saeenw6c3prrms24e2bpcmq7mskq26az4ajg73ufx33cf4gf2a"
+       },
+       "mimeType": "image/png",
+       "size": 32236
+      },
+      "title": "v8.0.0-dev.52 of zuraffa_webview",
+      "uri": "https://pub.dev/packages/zuraffa_webview"
+     }
+    },
+    "text": ""
+   },
+   "embed": {
+    "external": {
+     "uri": "https://pub.dev/packages/zuraffa_webview",
+     "title": "v8.0.0-dev.52 of zuraffa_webview",
+     "description": "Enterprise-grade Flutter WebView plugin built on Zuraffa and Zorphy with Clean Architecture boundaries. Changelog excerpt: - Carries the full-parity work of #96 (macOS/iOS/Android parity for `zuraffa_browser`and `zik_zak`), so consumers locked on that fix can move off `zikzak_inappwebview`. - Hardening since 8.0.0-dev.51: native `LocalhostServer`hosts hardened (#154), method/headers/body forwarded through the content host (#152), base href escaped, URL credentials redacted, DOM host and Android archive cleanup hardened (#156), strict analyzer modes with safe channel reply decoding and guarded Swift casts (#157). - m[...]",
+     "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:nfto3lv2rcs5s7h7digotzlu/bafkreig7saeenw6c3prrms24e2bpcmq7mskq26az4ajg73ufx33cf4gf2a"
+    },
+    "$type": "app.bsky.embed.external#view"
+   },
+   "bookmarkCount": 0,
+   "replyCount": 0,
+   "repostCount": 0,
+   "likeCount": 0,
+   "quoteCount": 0,
+   "indexedAt": "2026-12-19T23:53:15.250Z",
+   "labels": []
+  },
+  {
+   "uri": "at://did:plc:nfto3lv2rcs5s7h7digotzlu/app.bsky.feed.post/3n4vv3e3emdw2",
+   "cid": "bafyreidqvhh2vaguvp3pffi2ttnadzetkkd7gs22n7mdgrt42wy4p62dsm",
+   "author": {
+    "did": "did:plc:nfto3lv2rcs5s7h7digotzlu",
+    "handle": "pub.dev.web.brid.gy",
+    "displayName": "The official repository for Dart and Flutter packages. [Unoffic…",
+    "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:nfto3lv2rcs5s7h7digotzlu/bafkreigxwscbp7h4vagiojeeysx3bqdmchjhxlojj25tudtpmi73iellba",
+    "associated": {
+     "chat": {
+      "allowIncoming": "none"
+     },
+     "activitySubscription": {
+      "allowSubscriptions": "followers"
+     }
+    },
+    "labels": [
+     {
+      "src": "did:plc:nfto3lv2rcs5s7h7digotzlu",
+      "uri": "at://did:plc:nfto3lv2rcs5s7h7digotzlu/app.bsky.actor.profile/self",
+      "cid": "bafyreigdmmzzcxtqqijw2otyrlaruogtxasey2sgnjxprxgtyypg3pkys4",
+      "val": "bridged-from-bridgy-fed-web",
+      "cts": "1970-01-01T00:00:00.000Z"
+     }
+    ],
+    "createdAt": "2024-08-20T21:01:41.088Z"
+   },
+   "record": {
+    "$type": "app.bsky.feed.post",
+    "bridgyOriginalText": "A lightweight, zero-dependency in-app floating DevTools overlay for Flutter with network, console, storage explorer, and custom dev actions. Changelog excerpt: - Initial release of `floating_devtools`: - Draggable snap-to-edge floating bubble with unread error badge. - Network Inspector with search, status filters, JSON tree viewer, and cURL export. - Console & Error Inspector with `FlutterError.onError`capture and stack trace viewer. - Storage Explorer via `DevStorageAdapter`and built-in `InMemoryStorageAdapter`. - Tools tab with live device/screen info, custom `DevAction`buttons, and `DevCustomTab`support. - Automatic case-insensitive red[...]",
+    "bridgyOriginalUrl": "https://pub.dev/packages/floating_devtools",
+    "community.lexicon.meta.links": {
+     "$type": "community.lexicon.meta.links",
+     "links": [
+      {
+       "href": "https://pub.dev/packages/floating_devtools",
+       "mediaType": "text/html",
+       "rel": "canonical"
+      }
+     ]
+    },
+    "createdAt": "2026-12-18T01:52:27.762Z",
+    "embed": {
+     "$type": "app.bsky.embed.external",
+     "external": {
+      "$type": "app.bsky.embed.external#external",
+      "description": "A lightweight, zero-dependency in-app floating DevTools overlay for Flutter with network, console, storage explorer, and custom dev actions. Changelog excerpt: - Initial release of `floating_devtools`: - Draggable snap-to-edge floating bubble with unread error badge. - Network Inspector with search, status filters, JSON tree viewer, and cURL export. - Console & Error Inspector with `FlutterError.onError`capture and stack trace viewer. - Storage Explorer via `DevStorageAdapter`and built-in `InMemoryStorageAdapter`. - Tools tab with live device/screen info, custom `DevAction`buttons, and `DevCustomTab`support. - Automatic case-insensitive red[...]",
+      "thumb": {
+       "$type": "blob",
+       "ref": {
+        "$link": "bafkreig7saeenw6c3prrms24e2bpcmq7mskq26az4ajg73ufx33cf4gf2a"
+       },
+       "mimeType": "image/png",
+       "size": 32236
+      },
+      "title": "v0.0.1 of floating_devtools",
+      "uri": "https://pub.dev/packages/floating_devtools"
+     }
+    },
+    "text": ""
+   },
+   "embed": {
+    "external": {
+     "uri": "https://pub.dev/packages/floating_devtools",
+     "title": "v0.0.1 of floating_devtools",
+     "description": "A lightweight, zero-dependency in-app floating DevTools overlay for Flutter with network, console, storage explorer, and custom dev actions. Changelog excerpt: - Initial release of `floating_devtools`: - Draggable snap-to-edge floating bubble with unread error badge. - Network Inspector with search, status filters, JSON tree viewer, and cURL export. - Console & Error Inspector with `FlutterError.onError`capture and stack trace viewer. - Storage Explorer via `DevStorageAdapter`and built-in `InMemoryStorageAdapter`. - Tools tab with live device/screen info, custom `DevAction`buttons, and `DevCustomTab`support. - Automatic case-insensitive red[...]",
+     "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:nfto3lv2rcs5s7h7digotzlu/bafkreig7saeenw6c3prrms24e2bpcmq7mskq26az4ajg73ufx33cf4gf2a"
+    },
+    "$type": "app.bsky.embed.external#view"
+   },
+   "bookmarkCount": 0,
+   "replyCount": 0,
+   "repostCount": 0,
+   "likeCount": 0,
+   "quoteCount": 0,
+   "indexedAt": "2026-12-18T01:52:36.443Z",
+   "labels": []
+  },
+  {
+   "uri": "at://did:plc:ve4kpxzuhhntegjtibxbhyku/app.bsky.feed.post/3n4rzhyk24y2q",
+   "cid": "bafyreidkk7psvhvmgsiyoteid56mm6okevq3dadqfb7bdkg4qvzhghq2zu",
+   "author": {
+    "did": "did:plc:ve4kpxzuhhntegjtibxbhyku",
+    "handle": "magazineprogrammez.bsky.social",
+    "displayName": "Magazine Programmez!",
+    "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:ve4kpxzuhhntegjtibxbhyku/bafkreiajdrmlg3zp22sfrhi3tovrrtt2vnx7cgwjcytxge43iaa72tpsge",
+    "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:ve4kpxzuhhntegjtibxbhyku/bafkreicotpbzbxqzruefqzq4qv5uscxaamhr5tkns5tnmfymuazyzctxuu",
+    "associated": {
+     "activitySubscription": {
+      "allowSubscriptions": "followers"
+     }
+    },
+    "labels": [],
+    "createdAt": "2025-05-05T07:56:58.778Z"
+   },
+   "record": {
+    "$type": "app.bsky.feed.post",
+    "createdAt": "2026-12-16T13:00:27.000Z",
+    "embed": {
+     "$type": "app.bsky.embed.external",
+     "external": {
+      "description": "En juin dernier, LG annonçait Flutter pour webOS TV. L'idée est très simple : développer des apps Flutter capables de s'exécuter sur du matériel tournant sous WebOS, typiquement un téléviseur connecté. Le SDK est disponible et mis à jour avec…",
+      "thumb": {
+       "$type": "blob",
+       "ref": {
+        "$link": "bafkreifomgxhuaychxdt6pmgyxeq276vsdebbfnuvummj6vmnrj5ldrw6e"
+       },
+       "mimeType": "image/webp",
+       "size": 19018
+      },
+      "title": "Flutter + webOS = apps sur les téléviseurs connectés",
+      "uri": "https://www.programmez.com/actualites/flutter-webos-apps-sur-les-televiseurs-connectes-82746"
+     }
+    },
+    "facets": [
+     {
+      "features": [
+       {
+        "$type": "app.bsky.richtext.facet#link",
+        "uri": "https://www.programmez.com/actualites/flutter-webos-apps-sur-les-televiseurs-connectes-82746"
+       }
+      ],
+      "index": {
+       "byteEnd": 310,
+       "byteStart": 218
+      }
+     }
+    ],
+    "langs": [
+     "fr"
+    ],
+    "text": "Flutter + webOS = apps sur les téléviseurs connectés\n\nEn juin dernier, LG annonçait Flutter pour webOS TV. L'idée est très simple : développer des apps Flutter capables de s'exécuter sur du…\n#programmez #dev\nhttps://www.programmez.com/actualites/flutter-webos-apps-sur-les-televiseurs-connectes-82746"
+   },
+   "embed": {
+    "external": {
+     "uri": "https://www.programmez.com/actualites/flutter-webos-apps-sur-les-televiseurs-connectes-82746",
+     "title": "Flutter + webOS = apps sur les téléviseurs connectés",
+     "description": "En juin dernier, LG annonçait Flutter pour webOS TV. L'idée est très simple : développer des apps Flutter capables de s'exécuter sur du matériel tournant sous WebOS, typiquement un téléviseur connecté. Le SDK est disponible et mis à jour avec…",
+     "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:ve4kpxzuhhntegjtibxbhyku/bafkreifomgxhuaychxdt6pmgyxeq276vsdebbfnuvummj6vmnrj5ldrw6e"
+    },
+    "$type": "app.bsky.embed.external#view"
+   },
+   "bookmarkCount": 0,
+   "replyCount": 0,
+   "repostCount": 0,
+   "likeCount": 0,
+   "quoteCount": 0,
+   "indexedAt": "2026-12-16T13:00:28.156Z",
+   "labels": []
+  },
+  {
+   "uri": "at://did:plc:nfto3lv2rcs5s7h7digotzlu/app.bsky.feed.post/3n4rvnazp5it2",
+   "cid": "bafyreighvypqwyiciwgb3xllls3f6de6nepe4n4spa7bhqrysm3k4ljtiq",
+   "author": {
+    "did": "did:plc:nfto3lv2rcs5s7h7digotzlu",
+    "handle": "pub.dev.web.brid.gy",
+    "displayName": "The official repository for Dart and Flutter packages. [Unoffic…",
+    "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:nfto3lv2rcs5s7h7digotzlu/bafkreigxwscbp7h4vagiojeeysx3bqdmchjhxlojj25tudtpmi73iellba",
+    "associated": {
+     "chat": {
+      "allowIncoming": "none"
+     },
+     "activitySubscription": {
+      "allowSubscriptions": "followers"
+     }
+    },
+    "labels": [
+     {
+      "src": "did:plc:nfto3lv2rcs5s7h7digotzlu",
+      "uri": "at://did:plc:nfto3lv2rcs5s7h7digotzlu/app.bsky.actor.profile/self",
+      "cid": "bafyreigdmmzzcxtqqijw2otyrlaruogtxasey2sgnjxprxgtyypg3pkys4",
+      "val": "bridged-from-bridgy-fed-web",
+      "cts": "1970-01-01T00:00:00.000Z"
+     }
+    ],
+    "createdAt": "2024-08-20T21:01:41.088Z"
+   },
+   "record": {
+    "$type": "app.bsky.feed.post",
+    "bridgyOriginalText": "Shared foundation types for Dart: stable ids, JSON values and schemas, versioned envelopes, revisions, result codes, and tree and value patches. Changelog excerpt: - Require Dart 3.14, the SDK in Flutter 3.50, the floor for the whole stack.",
+    "bridgyOriginalUrl": "https://pub.dev/packages/kiso",
+    "community.lexicon.meta.links": {
+     "$type": "community.lexicon.meta.links",
+     "links": [
+      {
+       "href": "https://pub.dev/packages/kiso",
+       "mediaType": "text/html",
+       "rel": "canonical"
+      }
+     ]
+    },
+    "createdAt": "2026-12-16T11:51:49.619Z",
+    "embed": {
+     "$type": "app.bsky.embed.external",
+     "external": {
+      "$type": "app.bsky.embed.external#external",
+      "description": "Shared foundation types for Dart: stable ids, JSON values and schemas, versioned envelopes, revisions, result codes, and tree and value patches. Changelog excerpt: - Require Dart 3.14, the SDK in Flutter 3.50, the floor for the whole stack.",
+      "thumb": {
+       "$type": "blob",
+       "ref": {
+        "$link": "bafkreig7saeenw6c3prrms24e2bpcmq7mskq26az4ajg73ufx33cf4gf2a"
+       },
+       "mimeType": "image/png",
+       "size": 32236
+      },
+      "title": "v0.1.0-dev.2 of kiso",
+      "uri": "https://pub.dev/packages/kiso"
+     }
+    },
+    "text": ""
+   },
+   "embed": {
+    "external": {
+     "uri": "https://pub.dev/packages/kiso",
+     "title": "v0.1.0-dev.2 of kiso",
+     "description": "Shared foundation types for Dart: stable ids, JSON values and schemas, versioned envelopes, revisions, result codes, and tree and value patches. Changelog excerpt: - Require Dart 3.14, the SDK in Flutter 3.50, the floor for the whole stack.",
+     "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:nfto3lv2rcs5s7h7digotzlu/bafkreig7saeenw6c3prrms24e2bpcmq7mskq26az4ajg73ufx33cf4gf2a"
+    },
+    "$type": "app.bsky.embed.external#view"
+   },
+   "bookmarkCount": 0,
+   "replyCount": 0,
+   "repostCount": 0,
+   "likeCount": 0,
+   "quoteCount": 0,
+   "indexedAt": "2026-12-16T11:51:55.643Z",
+   "labels": []
+  }
+ ],
+ "cursor": "eyJzIjpbMTc5NzQyMTkwOTAwMCwiZGlkOnBsYzpuZnRvM2x2MnJjczVzN2g3ZGlnb3R6bHUiLCIzbjRydm5henA1aXQyIl19",
+ "hitsTotal": 61,
+ "detectedQueryLanguages": []
+}

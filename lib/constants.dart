@@ -97,6 +97,7 @@ const optionSavedFolderHintShown = 'saved.folder_hint_shown';
 const optionLikedFirstToastShown = 'saved.liked_first_toast_shown';
 
 const optionUserTrendsLocations = 'trends.locations';
+const optionSearchNetwork = 'search.network';
 
 const optionNonConfirmationBiasMode = 'other.improve_non_confirmation_bias';
 

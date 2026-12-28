@@ -16,7 +16,7 @@ typedef Json = Map<String, dynamic>;
 Future<bool> _record(Json scenario) async {
   final name = scenario['name'] as String;
   final parameters = (scenario['parameters'] as Json).cast<String, String>();
-  final response = await http.get(Uri.https('public.api.bsky.app', '/xrpc/${scenario['method']}', parameters));
+  final response = await http.get(Uri.https(scenario['host'] as String? ?? 'public.api.bsky.app', '/xrpc/${scenario['method']}', parameters));
   if (response.statusCode != 200) {
     print('FAILED $name: ${response.statusCode} ${response.body}');
     return false;

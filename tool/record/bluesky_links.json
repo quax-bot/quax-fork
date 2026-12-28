@@ -214,6 +214,25 @@
       "parameters": {
         "actor": "tangled.org"
       }
+    },
+    {
+      "name": "search_posts",
+      "description": "The posts found by a search, which another host answers, with replies among them",
+      "host": "api.bsky.app",
+      "method": "app.bsky.feed.searchPostsV2",
+      "parameters": {
+        "query": "flutter dev",
+        "sort": "recent",
+        "limit": "25"
+      }
+    },
+    {
+      "name": "trends",
+      "description": "The trends, each with a feed of its posts",
+      "method": "app.bsky.unspecced.getTrends",
+      "parameters": {
+        "limit": "5"
+      }
     }
   ]
 }

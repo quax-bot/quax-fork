@@ -15,21 +15,25 @@ class SentQuery extends Store<String> {
   SentQuery(super.initialState);
 }
 
+/// Searches the posts of a network. The product is the name X gives to the tab.
+typedef PostSearch = Future<TweetStatus> Function(String query, {required String product, String? cursor});
+
 /// Holds the paging controller and loader for one tab of the tweet search
 /// (Top / Latest). The query string is mutable — [updateQuery] swaps it in and
 /// refreshes the controller so the next page request hits the new query.
 class SearchTweetsPagination {
+  final PostSearch search;
   final TweetFeedController feed = TweetFeedController();
   final String product;
   String _query;
 
-  SearchTweetsPagination({required this.product, String initialQuery = ''}) : _query = initialQuery;
+  SearchTweetsPagination({required this.product, this.search = searchPostsOfX, String initialQuery = ''}) : _query = initialQuery;
 
   Future<TweetPageResult> loadPage(String? cursor) async {
     if (_query.isEmpty) {
       return (chains: <TweetChain>[], nextCursor: null);
     }
-    final result = await _searchTyped(_query, product: product, cursor: cursor);
+    final result = await search(_query, product: product, cursor: cursor);
     final error = result.error;
     if (error != null) {
       feed.partialError.value = PagingError(_typedSearchError(error), StackTrace.current);
@@ -81,16 +85,13 @@ class SearchPagination<T> {
 }
 
 class SearchMediaPagination extends SearchPagination<MediaGridItem> {
-  SearchMediaPagination({super.initialQuery}) : super(_loadMedia);
-
-  static Future<CursorPage<String, MediaGridItem>> _loadMedia(String query, String? cursor) async {
-    final result = await _searchTyped(query, product: 'Media', cursor: cursor);
-    return mediaPageFromStatus(result, cursor);
-  }
+  SearchMediaPagination({PostSearch search = searchPostsOfX, super.initialQuery})
+      : super((query, cursor) async =>
+            mediaPageFromStatus(await search(query, product: 'Media', cursor: cursor), cursor));
 }
 
 /// Searches [query] as the user typed it: when X refuses to run it, the query is at fault, not QuaX.
-Future<TweetStatus> _searchTyped(String query, {required String product, String? cursor}) async {
+Future<TweetStatus> searchPostsOfX(String query, {required String product, String? cursor}) async {
   try {
     return await Twitter.searchTweets(query, product: product, cursor: cursor);
   } on XApiError catch (error, stackTrace) {

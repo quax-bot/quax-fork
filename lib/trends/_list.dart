@@ -4,14 +4,11 @@ import 'package:flutter_triple/flutter_triple.dart';
 import 'package:quax/constants.dart';
 import 'package:quax/generated/l10n.dart';
 import 'package:quax/search/search.dart';
+import 'package:quax/trends/trend_tile.dart';
 import 'package:quax/trends/trends_model.dart';
 import 'package:quax/ui/errors.dart';
-import 'package:intl/intl.dart';
-import 'package:quax/ui/locale_fallback.dart';
-import 'package:quax/ui/skeleton.dart';
 import 'package:quax/ui/skeleton_builder.dart';
 import 'package:provider/provider.dart';
-import 'package:skeletonizer/skeletonizer.dart';
 
 class TrendsList extends StatefulWidget {
   final ScrollController scrollController;
@@ -23,8 +20,6 @@ class TrendsList extends StatefulWidget {
 }
 
 class _TrendsListState extends State<TrendsList> {
-  static const _nameStyle = TextStyle(fontSize: 15);
-
   @override
   Widget build(BuildContext context) {
     var model = context.read<TrendsModel>();
@@ -43,9 +38,7 @@ class _TrendsListState extends State<TrendsList> {
           );
         },
       ),
-      onLoading: (_) => SkeletonPage(
-        ListTile(dense: true, leading: const Text('00'), title: Text(BoneMock.title, style: _nameStyle), subtitle: Text(BoneMock.time)),
-      ),
+      onLoading: (_) => const TrendsSkeleton(),
       onState: (context, state) {
         if (state.isEmpty) {
           // TODO: Empty state
@@ -59,8 +52,6 @@ class _TrendsListState extends State<TrendsList> {
           );
         }
 
-        var numberFormat = NumberFormat.compact(locale: formattingLocale());
-
         return RefreshIndicator(
             onRefresh: () async {
               model.loadTrends();
@@ -71,18 +62,10 @@ class _TrendsListState extends State<TrendsList> {
               itemBuilder: (context, index) {
                 var trend = trends[index];
 
-                return ListTile(
-                    dense: true,
-                    leading: Text('${++index}'),
-                    title: Text(trend.name!, style: _nameStyle),
-                    subtitle: trend.tweetVolume == null
-                        ? null
-                        : Text(
-                            L10n.of(context).tweets_number(
-                              trend.tweetVolume!,
-                              numberFormat.format(trend.tweetVolume),
-                            ),
-                          ),
+                return TrendTile(
+                    rank: index + 1,
+                    name: trend.name!,
+                    postCount: trend.tweetVolume,
                     onTap: () => Navigator.pushNamed(context, routeSearch,
                         arguments: SearchArguments(SearchTab.top,
                             focusInputOnOpen: false, query: Uri.decodeQueryComponent(trend.query!))));

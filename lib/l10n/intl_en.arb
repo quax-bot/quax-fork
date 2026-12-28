@@ -241,6 +241,10 @@
   "@default_profile_tab": {},
   "default_profile_tab_description": "Which tab is shown when a profile opens",
   "@default_profile_tab_description": {},
+  "default_search_network": "Default search network",
+  "@default_search_network": {},
+  "default_search_network_description": "Which network is searched first",
+  "@default_search_network_description": {},
   "default_tab": "Default tab",
   "@default_tab": {},
   "delete": "Delete",
@@ -1002,6 +1006,10 @@
   "@search_filters_until": {},
   "search_filters_words": "Words",
   "@search_filters_words": {},
+  "search_network": "Network to search",
+  "@search_network": {
+    "description": "Social network, X or Bluesky, that a search is sent to"
+  },
   "search_on_x": "Search “{query}” on X",
   "@search_on_x": {},
   "search_rejected_message": "𝕏 doesn't accept some combinations of words and filters. Try again with another search.",
@@ -1337,6 +1345,10 @@
   "whole_selection_in_group": "The whole selection is in it",
   "@whole_selection_in_group": {
     "description": "Under a group in the sheet: every selected subscription is already a member"
+  },
+  "x": "𝕏",
+  "@x": {
+    "description": "Name of the social network, not translated"
   },
   "x_list": "List",
   "@x_list": {

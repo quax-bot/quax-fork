@@ -41,6 +41,7 @@ import 'package:quax/saved/saved_folders_screen.dart';
 import 'package:quax/saved/saved_tweet_folder_model.dart';
 import 'package:quax/saved/saved_tweet_model.dart';
 import 'package:quax/search/search.dart';
+import 'package:quax/search/search_network.dart';
 import 'package:quax/search/search_model.dart';
 import 'package:quax/settings/_home.dart';
 import 'package:quax/settings/media_quality_migration.dart';
@@ -240,6 +241,7 @@ Future<void> main() async {
     optionHomePages: defaultHomePages.map((e) => e.id).toList(),
     optionLocale: optionLocaleDefault,
     optionHomeInitialTab: 'feed',
+    optionSearchNetwork: SearchNetwork.x.name,
     optionHomeDefaultFeedTab: feedTabs[0].id.name,
     optionImageQuality: 'medium',
     optionMediaVideoQuality: 'medium',

@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:quax/ui/home_app_bar.dart';
+import 'package:flutter_triple/flutter_triple.dart';
+import 'package:pref/pref.dart';
 import 'package:quax/constants.dart';
 import 'package:quax/generated/l10n.dart';
 import 'package:quax/search/search.dart';
@@ -7,10 +8,12 @@ import 'package:quax/search/search_filter_labels.dart';
 import 'package:quax/search/search_filters.dart';
 import 'package:quax/search/search_filters_button.dart';
 import 'package:quax/search/search_filters_screen.dart';
+import 'package:quax/search/search_network.dart';
 import 'package:quax/search/search_query.dart';
 import 'package:quax/trends/_list.dart';
 import 'package:quax/trends/_settings.dart';
 import 'package:quax/trends/_tabs.dart';
+import 'package:quax/trends/bluesky_trends_list.dart';
 import 'package:quax/ui/search_field.dart';
 import 'package:quax/ui/page_tab_bar.dart';
 import 'package:quax/ui/pills.dart';
@@ -29,12 +32,26 @@ class _TrendsScreenState extends State<TrendsScreen> with AutomaticKeepAliveClie
   @override
   bool get wantKeepAlive => true;
   final TextEditingController _queryController = TextEditingController();
+  late final SearchNetworkModel _network = SearchNetworkModel(PrefService.of(context, listen: false));
+
+  @override
+  void dispose() {
+    _network.destroy();
+    _queryController.dispose();
+    super.dispose();
+  }
 
   void _openResults(String query, [SearchFilters filters = SearchFilters.none]) {
     Navigator.pushNamed(
       context,
       routeSearch,
-      arguments: SearchArguments(SearchTab.top, focusInputOnOpen: false, query: query, filters: filters),
+      arguments: SearchArguments(
+        SearchTab.top,
+        network: _network.state,
+        focusInputOnOpen: false,
+        query: query,
+        filters: filters,
+      ),
     );
   }
 
@@ -49,43 +66,53 @@ class _TrendsScreenState extends State<TrendsScreen> with AutomaticKeepAliveClie
 
   void _addLocation() => showModalBottomSheet(context: context, builder: (context) => const TrendsSettings());
 
-  Widget _searchBar() => SearchField(
+  Widget _searchBar(SearchNetwork network) => SearchField(
     controller: _queryController,
     focusNode: widget.focusNode,
     onSubmitted: _openResults,
-    trailing: SearchFiltersButton(count: 0, onPressed: _openFilters),
+    // The filters are those of X
+    trailing: network == SearchNetwork.x ? SearchFiltersButton(count: 0, onPressed: _openFilters) : null,
+  );
+
+  /// The places X has trends for.
+  PreferredSizeWidget _places() => PreferredSize(
+    preferredSize: const Size.fromHeight(PageTabBar.height),
+    // Carries the line of the tabs on under the button
+    child: DecoratedBox(
+      decoration: BoxDecoration(
+        border: Border(bottom: BorderSide(color: Theme.of(context).colorScheme.surfaceContainerHigh)),
+      ),
+      child: Row(
+        children: [
+          const Expanded(child: TrendsTabBar()),
+          DiscButton(icon: Icons.add, label: L10n.of(context).add_location, onPressed: _addLocation),
+          const SizedBox(width: 8),
+        ],
+      ),
+    ),
+  );
+
+  Widget _page(SearchNetwork network) => Scaffold(
+    appBar: AppBar(
+      automaticallyImplyLeading: false,
+      titleSpacing: 12,
+      title: _searchBar(network),
+      actions: [SearchNetworkButton(network: network, onPicked: _network.pick)],
+      bottom: network == SearchNetwork.x ? _places() : null,
+    ),
+    body: switch (network) {
+      SearchNetwork.x => TrendsList(scrollController: widget.scrollController),
+      SearchNetwork.bluesky => BlueskyTrendsList(scrollController: widget.scrollController),
+    },
   );
 
   @override
   Widget build(BuildContext context) {
     super.build(context);
 
-    return Scaffold(
-      appBar: AppBar(
-        automaticallyImplyLeading: false,
-        titleSpacing: 12,
-        title: _searchBar(),
-        actions: const [SettingsButton()],
-        bottom: PreferredSize(
-          preferredSize: const Size.fromHeight(PageTabBar.height),
-          // Carries the line of the tabs on under the button
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              border: Border(bottom: BorderSide(color: Theme.of(context).colorScheme.surfaceContainerHigh)),
-            ),
-            child: Row(
-              children: [
-                const Expanded(child: TrendsTabBar()),
-                DiscButton(icon: Icons.add, label: L10n.of(context).add_location, onPressed: _addLocation),
-                const SizedBox(width: 8),
-              ],
-            ),
-          ),
-        ),
-      ),
-      body: TrendsList(
-        scrollController: widget.scrollController,
-      ),
+    return ScopedBuilder<SearchNetworkModel, SearchNetwork>(
+      store: _network,
+      onState: (_, network) => _page(network),
     );
   }
 }

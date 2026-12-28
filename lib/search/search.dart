@@ -1,9 +1,11 @@
 import 'dart:async';
+import 'dart:math';
 
 import 'package:extended_nested_scroll_view/extended_nested_scroll_view.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_triple/flutter_triple.dart';
 import 'package:quax/bluesky/bluesky_client.dart';
+import 'package:quax/client/client.dart';
 import 'package:quax/community/community.dart';
 import 'package:quax/community/community_tile.dart';
 import 'package:quax/database/entities.dart';
@@ -17,6 +19,7 @@ import 'package:quax/search/search_filters_button.dart';
 import 'package:quax/search/search_filters_screen.dart';
 import 'package:quax/search/search_media_grid.dart';
 import 'package:quax/search/search_model.dart';
+import 'package:quax/search/search_network.dart';
 import 'package:quax/search/search_query.dart';
 import 'package:quax/tweet/paginated_tweet_list.dart';
 import 'package:quax/tweet/tweet_context_scope.dart';
@@ -40,48 +43,89 @@ enum SearchTab {
   // X only searches lists by their name and description
   lists(filterable: false),
   // X only searches communities by their name and description
-  communities(filterable: false),
-  // The accounts of Bluesky, found without an X account
-  bluesky(filterable: false);
+  communities(filterable: false);
 
   const SearchTab({required this.filterable});
 
   /// Whether the filters of the search apply to the results of this tab.
   final bool filterable;
+
+  static List<SearchTab> of(SearchNetwork network) => switch (network) {
+        SearchNetwork.x => values,
+        SearchNetwork.bluesky => const [top, latest, media, people],
+      };
 }
 
 class SearchArguments {
+  final SearchNetwork network;
   final SearchTab initialTab;
   final String? query;
   final SearchFilters filters;
   final bool focusInputOnOpen;
 
-  SearchArguments(this.initialTab, {this.query, this.filters = SearchFilters.none, this.focusInputOnOpen = false});
+  SearchArguments(this.initialTab,
+      {this.network = SearchNetwork.x,
+      this.query,
+      this.filters = SearchFilters.none,
+      this.focusInputOnOpen = false});
 }
 
-class ResultsScreen extends StatelessWidget {
+/// The search shown, opened again on another network when the user picks it.
+class SearchArgumentsModel extends Store<SearchArguments> {
+  SearchArgumentsModel(super.initialState);
+
+  void open(SearchArguments arguments) => update(arguments);
+}
+
+class ResultsScreen extends StatefulWidget {
   const ResultsScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final arguments = ModalRoute.of(context)!.settings.arguments as SearchArguments;
+  State<ResultsScreen> createState() => _SearchedNetworkState();
+}
 
-    return _ResultsScreen(
-        initialTab: arguments.initialTab,
-        query: arguments.query,
-        filters: arguments.filters,
-        focusInputOnOpen: arguments.focusInputOnOpen);
+class _SearchedNetworkState extends State<ResultsScreen> {
+  late final _search = SearchArgumentsModel(ModalRoute.of(context)!.settings.arguments as SearchArguments);
+
+  @override
+  void dispose() {
+    _search.destroy();
+    super.dispose();
   }
+
+  @override
+  Widget build(BuildContext context) => ScopedBuilder<SearchArgumentsModel, SearchArguments>(
+        store: _search,
+        onState: (_, arguments) => _ResultsScreen(
+          key: ValueKey(arguments.network),
+          network: arguments.network,
+          initialTab: arguments.initialTab,
+          query: arguments.query,
+          filters: arguments.filters,
+          focusInputOnOpen: arguments.focusInputOnOpen,
+          onNetworkPicked: _search.open,
+        ),
+      );
 }
 
 class _ResultsScreen extends StatefulWidget {
+  final SearchNetwork network;
   final SearchTab initialTab;
   final String? query;
   final SearchFilters filters;
   final bool focusInputOnOpen;
 
+  /// Called with the same search, on the network picked.
+  final ValueChanged<SearchArguments> onNetworkPicked;
+
   const _ResultsScreen(
-      {required this.initialTab, this.query, this.filters = SearchFilters.none, this.focusInputOnOpen = false});
+      {super.key,
+      required this.network,
+      required this.initialTab,
+      this.query,
+      this.filters = SearchFilters.none,
+      this.focusInputOnOpen = false,
+      required this.onNetworkPicked});
 
   @override
   State<_ResultsScreen> createState() => _ResultsScreenState();
@@ -92,6 +136,7 @@ class _ResultsScreenState extends State<_ResultsScreen> with SingleTickerProvide
   final FocusNode _focusNode = FocusNode();
   final String _appLanguage = appSearchLanguage();
 
+  late final List<SearchTab> _tabs = SearchTab.of(widget.network);
   late final TabController _tabController;
   late final SearchTweetsPagination _topTweets;
   late final SearchTweetsPagination _latestTweets;
@@ -99,7 +144,6 @@ class _ResultsScreenState extends State<_ResultsScreen> with SingleTickerProvide
   late final SearchCommunitiesPagination _communities;
   late final SearchListsPagination _lists;
   late final SearchUsersModel _searchUsersModel;
-  late final SearchUsersModel _blueskyModel;
   late final SearchFiltersModel _filters;
   late final SentQuery _sentQuery;
 
@@ -109,19 +153,21 @@ class _ResultsScreenState extends State<_ResultsScreen> with SingleTickerProvide
   void initState() {
     super.initState();
 
-    _tabController = TabController(length: SearchTab.values.length, vsync: this, initialIndex: widget.initialTab.index);
+    _tabController = TabController(length: _tabs.length, vsync: this, initialIndex: max(0, _tabs.indexOf(widget.initialTab)));
 
-    final parsed = SearchQuery.parse(widget.query ?? '', _appLanguage);
+    final parsed = _parse(widget.query ?? '');
     final opened = SearchQuery(parsed.text, widget.filters.merge(parsed.filters));
-    final initialQuery = opened.compose(_appLanguage);
+    final initialQuery = _isOnX ? opened.compose(_appLanguage) : opened.text;
     _filters = SearchFiltersModel(opened.filters);
-    _topTweets = SearchTweetsPagination(product: 'Top', initialQuery: initialQuery);
-    _latestTweets = SearchTweetsPagination(product: 'Latest', initialQuery: initialQuery);
-    _mediaResults = SearchMediaPagination(initialQuery: initialQuery);
+    final (searchPosts, searchUsers) = _isOnX
+        ? (searchPostsOfX, Twitter.searchUsers)
+        : (Bluesky.searchPosts, Bluesky.searchUsers);
+    _topTweets = SearchTweetsPagination(product: 'Top', search: searchPosts, initialQuery: initialQuery);
+    _latestTweets = SearchTweetsPagination(product: 'Latest', search: searchPosts, initialQuery: initialQuery);
+    _mediaResults = SearchMediaPagination(search: searchPosts, initialQuery: initialQuery);
     _communities = SearchCommunitiesPagination(initialQuery: opened.text);
     _lists = SearchListsPagination(initialQuery: opened.text);
-    _searchUsersModel = SearchUsersModel();
-    _blueskyModel = SearchUsersModel(Bluesky.searchUsers);
+    _searchUsersModel = SearchUsersModel(searchUsers);
 
     _queryController.text = opened.text;
     _sentQuery = SentQuery(initialQuery);
@@ -144,15 +190,21 @@ class _ResultsScreenState extends State<_ResultsScreen> with SingleTickerProvide
     _mediaResults.dispose();
     _communities.dispose();
     _lists.dispose();
-    _blueskyModel.destroy();
+    _searchUsersModel.destroy();
     _filters.destroy();
     _sentQuery.destroy();
     super.dispose();
   }
 
-  /// What is sent to X: the bar text, with the operators typed in it, and the filters.
+  bool get _isOnX => widget.network == SearchNetwork.x;
+
+  /// Reads the filters of X typed in [text]. The other networks get the text as typed.
+  SearchQuery _parse(String text) => _isOnX ? SearchQuery.parse(text, _appLanguage) : SearchQuery(text.trim());
+
+  /// What is sent to the network: the bar text, with the operators typed in it, and the filters.
   String _effectiveQuery() {
-    final typed = SearchQuery.parse(_queryController.text, _appLanguage);
+    if (!_isOnX) return _queryController.text.trim();
+    final typed = _parse(_queryController.text);
     return SearchQuery(typed.text, _filters.state.merge(typed.filters)).compose(_appLanguage);
   }
 
@@ -171,25 +223,22 @@ class _ResultsScreenState extends State<_ResultsScreen> with SingleTickerProvide
     _topTweets.updateQuery(query);
     _latestTweets.updateQuery(query);
     _mediaResults.updateQuery(query);
-    final words = SearchQuery.parse(_queryController.text, _appLanguage).text;
+    final words = _parse(_queryController.text).text;
     _communities.updateQuery(words);
     _lists.updateQuery(words);
     _loadPeopleIfShown();
   }
 
-  /// Loads the accounts of X or of Bluesky if their tab is the one shown.
+  /// Loads the accounts found if their tab is the one shown.
   void _loadPeopleIfShown() {
-    final model = switch (SearchTab.values[_tabController.index]) {
-      SearchTab.people => _searchUsersModel,
-      SearchTab.bluesky => _blueskyModel,
-      _ => null,
-    };
-    model?.load(SearchQuery.parse(_queryController.text, _appLanguage).text);
+    if (_tabs[_tabController.index] == SearchTab.people) {
+      _searchUsersModel.load(_parse(_queryController.text).text);
+    }
   }
 
   /// Moves the operators typed in the bar to the filters, so only the words stay in the bar.
   void _moveTypedFilters() {
-    final typed = SearchQuery.parse(_queryController.text, _appLanguage);
+    final typed = _parse(_queryController.text);
     if (typed.filters.active.isNotEmpty) {
       _filters.set(_filters.state.merge(typed.filters));
       _queryController.text = typed.text;
@@ -204,6 +253,18 @@ class _ResultsScreenState extends State<_ResultsScreen> with SingleTickerProvide
       _filters.set(edited);
       _dispatchQuery();
     }
+  }
+
+  /// Shows the same words on [network]. The filters are kept for when the user comes back to X.
+  void _openOn(SearchNetwork network) {
+    if (network == widget.network) return;
+    final typed = _parse(_queryController.text);
+    widget.onNetworkPicked(SearchArguments(
+      _tabs[_tabController.index],
+      network: network,
+      query: typed.text,
+      filters: _filters.state.merge(typed.filters),
+    ));
   }
 
   void _removeFilter(ActiveFilter filter) {
@@ -232,7 +293,7 @@ class _ResultsScreenState extends State<_ResultsScreen> with SingleTickerProvide
   /// Shows [child] only on the tabs whose results the filters apply to.
   Widget _whenFilterable(Widget child) => ListenableBuilder(
         listenable: _tabController,
-        builder: (context, _) => SearchTab.values[_tabController.index].filterable ? child : const SizedBox.shrink(),
+        builder: (context, _) => _isOnX && _tabs[_tabController.index].filterable ? child : const SizedBox.shrink(),
       );
 
   Widget _filterChips() {
@@ -253,7 +314,6 @@ class _ResultsScreenState extends State<_ResultsScreen> with SingleTickerProvide
       SearchTab.people => l10n.search_tab_people,
       SearchTab.lists => l10n.search_tab_lists,
       SearchTab.communities => l10n.search_tab_communities,
-      SearchTab.bluesky => l10n.bluesky,
     };
   }
 
@@ -283,7 +343,6 @@ class _ResultsScreenState extends State<_ResultsScreen> with SingleTickerProvide
           skeleton: const BannerTileSkeleton(),
           errorPrefix: (l10n) => l10n.unable_to_load_the_search_results,
         ),
-        SearchTab.bluesky => _UserSearchResultList(store: _blueskyModel, onRetry: _blueskyModel.reload),
       };
 
   @override
@@ -304,8 +363,9 @@ class _ResultsScreenState extends State<_ResultsScreen> with SingleTickerProvide
         ),
         actions: [
           _whenFilterable(Padding(padding: const EdgeInsetsDirectional.only(end: 8), child: _followButton())),
+          SearchNetworkButton(network: widget.network, onPicked: _openOn),
         ],
-        bottom: FullWidthTabBar(controller: _tabController, names: SearchTab.values.map(_tabName).toList()),
+        bottom: FullWidthTabBar(controller: _tabController, names: _tabs.map(_tabName).toList()),
       ),
       body: TweetContextScope(
         // The chips scroll away with the results, so hiding them does not resize the list under the finger
@@ -322,7 +382,7 @@ class _ResultsScreenState extends State<_ResultsScreen> with SingleTickerProvide
               // Closes the tabs kept, or each of them would send the new search to X
               key: ValueKey(query),
               controller: _tabController,
-              children: [for (final tab in SearchTab.values) KeptAlive(child: _results(tab))],
+              children: [for (final tab in _tabs) KeptAlive(child: _results(tab))],
             ),
           ),
         ),
