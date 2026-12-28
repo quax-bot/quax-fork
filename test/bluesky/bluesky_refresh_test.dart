@@ -14,14 +14,14 @@ import '../helpers/regulated_fetch.dart';
 import '../subscriptions/fixtures.dart';
 import 'bluesky_fixtures.dart';
 
-final _bluesky = BlueskyFeedChunk([account('bob')], includeReplies: true, includeReposts: true);
+final _bluesky = BlueskyFeedChunk([account('bob')], includeReplies: true);
 final _fromX = SharedSearchFeedChunk([account('alice')], includeReplies: true, includeRetweets: true);
 
 typedef _Opened = ({BackgroundRefreshModel model, ScriptedX x, RecordingFeedCache cache, List<Uri> sent});
 
 /// Opens a feed made of [chunks], where Bluesky answers unless it is [down].
 _Opened _open(FakeAsync async, List<FeedChunk> chunks, {List<Account>? accounts, bool down = false}) {
-  final sent = answerAsBluesky(down ? {} : {'app.bsky.feed.getAuthorFeed': blueskyFixture('feed')}, failure: 500);
+  final sent = answerAsBluesky(down ? {} : {'app.bsky.feed.searchPostsV2': blueskyFixture('search_posts')}, failure: 500);
   final x = ScriptedX(accounts: accounts, answer: (_, _) => xResponse(500), random: Random(2));
   final cache = RecordingFeedCache();
   final model = BackgroundRefreshModel(
@@ -80,7 +80,7 @@ void main() {
     final failure = feed.model.state.chunkErrors[_bluesky.hash];
     expect(failure, isNotNull, reason: 'The error card of the feed reads it there');
 
-    final retried = answerAsBluesky({'app.bsky.feed.getAuthorFeed': blueskyFixture('feed')});
+    final retried = answerAsBluesky({'app.bsky.feed.searchPostsV2': blueskyFixture('search_posts')});
     feed.model.retry(failure!);
     async.elapse(const Duration(seconds: 1));
 

@@ -22,18 +22,15 @@ Future<TweetStatus> _askChunkPage(FeedChunk chunk, String? cursor, Future<http.R
       SearchFeedChunk(:final query) => Twitter.searchTweets(query, cursor: cursor, send: send),
       CommunityFeedChunk(:final community) =>
         Twitter.getCommunityTweets(community.id, cursor: cursor, ranking: CommunityRanking.latest, send: send),
-      BlueskyFeedChunk(:final accounts, :final includeReplies, :final includeReposts) => Bluesky.getMergedPosts(
-          accounts.map((account) => account.id).toList(),
-          includeReplies: includeReplies,
-          includeReposts: includeReposts,
-          cursor: cursor),
+      BlueskyFeedChunk(:final accounts, :final includeReplies) =>
+        Bluesky.searchLatestPosts(accounts.map((account) => account.id).toList(), includeReplies: includeReplies),
     };
 
 /// The endpoint the pages of [chunk] are asked for on. X counts its quota.
 String endpointOf(FeedChunk chunk) => switch (chunk) {
       SearchFeedChunk() => searchTimelinePath,
       CommunityFeedChunk() => communityTweetsPath,
-      BlueskyFeedChunk() => blueskyFeedPath,
+      BlueskyFeedChunk() => blueskySearchMethod,
     };
 
 /// Whether [page] holds posts of accounts the chunk does not search.

@@ -61,14 +61,13 @@ class ListFeedChunk extends SearchFeedChunk {
 class BlueskyFeedChunk extends FeedChunk {
   final List<UserSubscription> accounts;
   final bool includeReplies;
-  final bool includeReposts;
 
-  BlueskyFeedChunk(this.accounts, {required this.includeReplies, required this.includeReposts});
+  BlueskyFeedChunk(this.accounts, {required this.includeReplies});
 
   Iterable<String> get _ids => accounts.map((account) => account.id);
 
   @override
-  String get hash => _sha1('bluesky:$includeReplies:$includeReposts:${_ids.join(',')}');
+  String get hash => _sha1('bluesky:$includeReplies:${_ids.join(',')}');
 }
 
 bool _isOnBluesky(Subscription subscription) => subscription is UserSubscription && isBlueskyActor(subscription.id);
@@ -93,7 +92,7 @@ List<FeedChunk> feedChunksOf(SubscriptionGroupGet group) {
     ),
     ...subscriptions.map((subscription) => _ownChunk(subscription, group)).nonNulls,
     if (onBluesky.isNotEmpty)
-      BlueskyFeedChunk(onBluesky, includeReplies: group.includeReplies, includeReposts: group.includeRetweets),
+      BlueskyFeedChunk(onBluesky, includeReplies: group.includeReplies),
   ];
 }
 

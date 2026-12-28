@@ -122,47 +122,42 @@ TweetStatus parseBlueskyFeed(Json body) => TweetStatus(
 );
 
 TweetStatus parseBlueskySearch(Json body) => TweetStatus(
-  chains: jsonObjects(searchAsBlueskyFeed(body)['feed']).map(_parseFeedItem).nonNulls.toList(),
+  chains: jsonObjects(body['posts']).map(_parseFoundPost).toList(),
   cursorBottom: null,
   cursorTop: null,
 );
 
-/// The posts a search found, in the shape of a feed. Its cursor is the date of the last one, as in the feed of an
-/// account.
-Json searchAsBlueskyFeed(Json body) {
-  final posts = jsonObjects(body['posts']);
-  return {
-    // A search only tells the id of the post a reply answers
-    'feed': posts.map((post) => <String, dynamic>{'post': post, 'reply': post['record']?['reply']}).toList(),
-    'cursor': posts.lastOrNull?['indexedAt'],
-  };
+TweetChain _parseFoundPost(Json post) {
+  final tweet = parseBlueskyPost(post);
+  // A search only tells the id of the post a reply answers
+  _setRepliedPost(tweet, post['record']?['reply']?['parent'] as Json?);
+  return _chainOf(tweet);
 }
 
-/// Merges a page of the feed of several accounts into one page, from the newest post to the oldest.
+/// Merges the latest posts found by several searches into one page, from the newest post to the oldest.
 ///
-/// The cursor of a feed is the date of its last item. Some accounts post more than others, so their pages do not go
-/// back as far: the merged page stops where the shortest one does, and that date is the cursor of all the accounts.
-TweetStatus mergeBlueskyFeeds(List<Json> feeds, {required bool includeReposts}) {
-  final cursor = feeds
-      .map((feed) => feed['cursor'] as String?)
-      .nonNulls
-      .where((cursor) => DateTime.tryParse(cursor) != null)
-      .fold<String?>(null, (latest, cursor) {
-        return latest == null || DateTime.parse(cursor).isAfter(DateTime.parse(latest)) ? cursor : latest;
-      });
-  final end = cursor == null ? null : DateTime.parse(cursor);
-  final items = feeds
-      .expand((feed) => jsonObjects(feed['feed']))
-      .where((item) => includeReposts || !_isRepost(item))
-      .map((item) => (item: item, shownAt: _shownAt(item)))
-      .where((e) => e.shownAt != null && (end == null || !e.shownAt!.isBefore(end)))
-      .sorted((a, b) => b.shownAt!.compareTo(a.shownAt!));
-  return TweetStatus(
-    chains: items.map((e) => _parseFeedItem(e.item)).nonNulls.toList(),
-    cursorBottom: cursor,
-    cursorTop: null,
-  );
+/// Some searches do not go back as far as the others: the page stops where the shortest one does, so that no post is
+/// missing from it.
+TweetStatus mergeBlueskySearches(List<Json> searches) {
+  final end = searches.map(_endOf).nonNulls.fold<DateTime?>(null, (latest, end) {
+    return latest == null || end.isAfter(latest) ? end : latest;
+  });
+  final posts = searches
+      .expand((search) => jsonObjects(search['posts']))
+      .where((post) => end == null || !(_indexedAt(post)?.isBefore(end) ?? true))
+      .map(_parseFoundPost)
+      .sorted((a, b) => _dateOf(b).compareTo(_dateOf(a)));
+  return TweetStatus(chains: posts.toList(), cursorBottom: null, cursorTop: null);
 }
+
+/// The date a search goes back to. Null when it found everything.
+DateTime? _endOf(Json search) => search['cursor'] == null
+    ? null
+    : jsonObjects(search['posts']).map(_indexedAt).nonNulls.lastOrNull;
+
+DateTime? _indexedAt(Json post) => DateTime.tryParse(post['indexedAt'] as String? ?? '');
+
+DateTime _dateOf(TweetChain chain) => chain.tweets.first.createdAt ?? DateTime(0);
 
 /// Reads a post with the ones it answers above it, and its replies below: what its author went on to say, then the most
 /// liked ones.

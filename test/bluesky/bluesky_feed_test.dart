@@ -19,13 +19,13 @@ UserSubscription _onBluesky(String name) => UserSubscription(
   inFeed: true,
 );
 
-SubscriptionGroupGet _group(List<Subscription> subscriptions, {bool includeRetweets = true}) => SubscriptionGroupGet(
+SubscriptionGroupGet _group(List<Subscription> subscriptions) => SubscriptionGroupGet(
   id: 'group',
   name: 'group',
   icon: defaultGroupIcon,
   subscriptions: subscriptions,
   includeReplies: true,
-  includeRetweets: includeRetweets,
+  includeRetweets: true,
 );
 
 void main() {
@@ -38,61 +38,35 @@ void main() {
     expect((chunks.last as BlueskyFeedChunk).accounts, hasLength(2), reason: 'Both Bluesky accounts load together');
   });
 
-  test('Should go on from the cursor of Bluesky', () async {
-    final sent = answerAsBluesky({'app.bsky.feed.getAuthorFeed': blueskyFixture('feed')});
-    final chunk = feedChunksOf(_group([_onBluesky('bob')])).single;
-
-    final page = await fetchChunkPage(chunk, null);
-    await fetchChunkPage(chunk, page.cursorBottom);
-
-    expect(page.chains, isNotEmpty, reason: 'The posts should show in the feed');
-    expect(sent.last.queryParameters['cursor'], page.cursorBottom, reason: 'The next page starts where this one ends');
-  });
-
-  test('Should search the first page of all the accounts at once', () async {
-    final sent = answerAsBluesky({
-      'app.bsky.feed.searchPostsV2': blueskyFixture('search_posts'),
-      'app.bsky.feed.getAuthorFeed': blueskyFixture('feed'),
-    });
-    final chunk = feedChunksOf(_group([_onBluesky('bob'), _onBluesky('carol')], includeRetweets: false)).single;
+  test('Should load the posts of all the accounts in one search', () async {
+    final sent = answerAsBluesky({'app.bsky.feed.searchPostsV2': blueskyFixture('search_posts')});
+    final chunk = feedChunksOf(_group([_onBluesky('bob'), _onBluesky('carol')])).single;
 
     final page = await fetchChunkPage(chunk, null);
 
     expect(sent.single.queryParametersAll['authors'], hasLength(2), reason: 'One request should be enough');
     expect(page.chains, isNotEmpty, reason: 'The posts found should show in the feed');
-    expect(page.cursorBottom, (blueskyFixture('search_posts')['posts'] as List).last['indexedAt'],
-        reason: 'The next page starts where this one ends');
-    sent.clear();
-    await fetchChunkPage(chunk, page.cursorBottom);
-    expect(sent.map((uri) => uri.pathSegments.last).toSet(), {'app.bsky.feed.getAuthorFeed'},
-        reason: 'The next pages of a search need an account');
+    expect(page.cursorBottom, isNull, reason: 'Bluesky refuses the next page without an account');
   });
 
-  test('Should split the accounts that do not fit in one search', () async {
+  test('Should leave the replies out when the feed does', () async {
     final sent = answerAsBluesky({'app.bsky.feed.searchPostsV2': blueskyFixture('search_posts')});
-    final accounts = List.generate(450, (i) => 'did:plc:${'$i'.padLeft(24, 'a')}');
 
-    await Bluesky.getMergedPosts(accounts, includeReplies: true, includeReposts: false);
+    await Bluesky.searchLatestPosts(['did:plc:bob'], includeReplies: false);
 
-    expect(sent, hasLength(3), reason: 'A search takes up to 200 accounts');
-    expect(sent.map((uri) => uri.toString().length), everyElement(lessThan(10000)),
-        reason: 'Bluesky refuses longer addresses');
+    expect(sent.single.queryParameters, containsPair('excludeReplies', 'true'),
+        reason: 'The filter of the group applies to Bluesky too');
   });
 
-  test('Should read the accounts one by one when the feed has reposts', () async {
-    final sent = answerAsBluesky({'app.bsky.feed.getAuthorFeed': blueskyFixture('feed')});
+  test('Should split the accounts of a large feed', () async {
+    final sent = answerAsBluesky({'app.bsky.feed.searchPostsV2': blueskyFixture('search_posts')});
+    final accounts = List.generate(60, (i) => 'did:plc:$i');
 
-    await Bluesky.getMergedPosts(['did:plc:bob', 'did:plc:carol'], includeReplies: true, includeReposts: true);
+    await Bluesky.searchLatestPosts(accounts, includeReplies: true);
 
-    expect(sent, hasLength(2), reason: 'A search would leave the reposts out');
-  });
-
-  test('Should not let a deleted account block the others', () async {
-    answerAsBluesky({});
-
-    final page = await Bluesky.getMergedPosts(['did:plc:gone'], includeReplies: true, includeReposts: true);
-
-    expect(page.chains, isEmpty, reason: 'A deleted account has no posts, which is no error');
+    expect(sent.expand((uri) => uri.queryParametersAll['authors']!), unorderedEquals(accounts),
+        reason: 'Each account should be searched once');
+    expect(sent, hasLength(3), reason: 'Fewer accounts by search go back further');
   });
 
   test('Should open the links of bsky.app', () async {

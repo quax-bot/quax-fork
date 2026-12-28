@@ -7,19 +7,11 @@ import 'package:quax/profile/media_grid/media_grid_items/media_grid_item.dart';
 
 import 'bluesky_fixtures.dart';
 
-Json _item(String name, String shownAt, {bool repost = false}) => {
-  'post': {
-    'uri': 'at://did:plc:$name/app.bsky.feed.post/$shownAt',
-    'author': {'did': 'did:plc:$name', 'handle': '$name.bsky.social'},
-    'record': {'text': name, 'createdAt': shownAt},
-    'indexedAt': shownAt,
-  },
-  if (repost)
-    'reason': {
-      r'$type': 'app.bsky.feed.defs#reasonRepost',
-      'by': {'did': 'did:plc:$name', 'handle': '$name.bsky.social'},
-      'indexedAt': shownAt,
-    },
+Json _post(String name, String postedAt) => {
+  'uri': 'at://did:plc:$name/app.bsky.feed.post/$postedAt',
+  'author': {'did': 'did:plc:$name', 'handle': '$name.bsky.social'},
+  'record': {'text': name, 'createdAt': postedAt},
+  'indexedAt': postedAt,
 };
 
 List<String?> _texts(TweetStatus page) => page.chains.map((chain) => chain.tweets.single.text).toList();
@@ -121,40 +113,25 @@ void main() {
         reason: 'A reply says who it answers');
   });
 
-  group('Merging accounts', () {
+  group('Merging searches', () {
     final busy = {
-      'feed': [_item('busy', '2026-01-10T12:00:00.000Z'), _item('busy', '2026-01-10T10:00:00.000Z')],
-      'cursor': '2026-01-10T10:00:00.000Z',
+      'posts': [_post('busy', '2026-01-10T12:00:00.000Z'), _post('busy', '2026-01-10T10:00:00.000Z')],
+      'cursor': 'more',
     };
     final quiet = {
-      'feed': [
-        _item('quiet', '2026-01-10T11:00:00.000Z', repost: true),
-        _item('quiet', '2025-06-01T00:00:00.000Z'),
-      ],
-      'cursor': '2025-06-01T00:00:00.000Z',
+      'posts': [_post('quiet', '2026-01-10T11:00:00.000Z'), _post('quiet', '2025-06-01T00:00:00.000Z')],
     };
 
-    test('Should stop where the shortest page does', () {
-      final page = mergeBlueskyFeeds([busy, quiet], includeReposts: true);
+    test('Should stop where the shortest search does', () {
+      final page = mergeBlueskySearches([busy, quiet]);
 
       expect(_texts(page), ['busy', 'quiet', 'busy'],
-          reason: 'The old post waits until the newer ones of the busy account are loaded');
-      expect(page.cursorBottom, '2026-01-10T10:00:00.000Z', reason: 'The next page goes on from there');
+          reason: 'Posts of the busy accounts are missing before that, so the feed would have a gap');
+      expect(page.cursorBottom, isNull, reason: 'The next pages need an account');
     });
 
-    test('Should leave the reposts out when the feed does', () {
-      final page = mergeBlueskyFeeds([busy, quiet], includeReposts: false);
-
-      expect(_texts(page), ['busy', 'busy'], reason: 'The filter of the group applies to Bluesky too');
-    });
-
-    test('Should show everything on the last page', () {
-      final page = mergeBlueskyFeeds([
-        {'feed': quiet['feed']},
-      ], includeReposts: true);
-
-      expect(page.chains, hasLength(2), reason: 'Nothing is left to load, so nothing has to wait');
-      expect(page.cursorBottom, isNull, reason: 'The feed ends');
+    test('Should show everything the searches found when none stops early', () {
+      expect(_texts(mergeBlueskySearches([quiet])), hasLength(2), reason: 'No post is missing');
     });
   });
 
