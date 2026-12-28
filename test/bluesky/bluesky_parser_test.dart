@@ -113,6 +113,12 @@ void main() {
     expect(chains[opened].tweets.single.inReplyToScreenName, chains[opened - 1].tweets.single.user?.screenName,
         reason: 'The opened post says who it answers');
     expect(chains.length, greaterThan(opened + 1), reason: 'The replies come below it');
+
+    final replies = chains.skip(opened + 1).map((chain) => chain.tweets.first);
+    expect(replies.map((reply) => reply.inReplyToStatusIdStr), everyElement(chains[opened].id),
+        reason: 'A reply says which post it answers, or it is drawn as large as the start of a conversation');
+    expect(replies.map((reply) => reply.inReplyToScreenName), everyElement(chains[opened].tweets.single.user?.screenName),
+        reason: 'A reply says who it answers');
   });
 
   group('Merging accounts', () {

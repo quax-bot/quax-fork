@@ -154,7 +154,7 @@ TweetStatus parseBlueskyThread(Json body) {
     chains: [
       ..._ancestorsOf(thread).map(_threadPost).map(_chainOf),
       if (thread['post'] is Json) _chainOf(_threadPost(thread)),
-      ...replies.map((reply) => _replyChain(reply)),
+      ...replies.map((reply) => _replyChain(reply, thread)),
     ],
     cursorBottom: null,
     cursorTop: null,
@@ -175,7 +175,7 @@ TweetWithCard _threadPost(Json node, [Json? parent]) {
 }
 
 /// A reply, followed by what its author went on to answer to it.
-TweetChain _replyChain(Json reply) {
+TweetChain _replyChain(Json reply, Json parent) {
   final author = reply['post']?['author']?['did'];
   Iterable<TweetWithCard> follow(Json node) sync* {
     final next = _shownReplies(node).where((child) => child['post']?['author']?['did'] == author).firstOrNull;
@@ -184,6 +184,6 @@ TweetChain _replyChain(Json reply) {
     yield* follow(next);
   }
 
-  final first = _threadPost(reply);
+  final first = _threadPost(reply, parent);
   return TweetChain(id: first.idStr ?? '', tweets: [first, ...follow(reply)], isPinned: false);
 }
