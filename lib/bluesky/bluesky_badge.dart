@@ -5,11 +5,13 @@ const blueskyIcon = Icons.cloud;
 
 /// Marks a handle as one of Bluesky.
 class BlueskyBadge extends StatelessWidget {
-  const BlueskyBadge({super.key});
+  final EdgeInsetsGeometry padding;
+
+  const BlueskyBadge({super.key, this.padding = const EdgeInsetsDirectional.only(start: 4)});
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(left: 4),
+    padding: padding,
     child: Icon(blueskyIcon, size: 14, color: const Color(0xFF1185FE), semanticLabel: L10n.of(context).bluesky),
   );
 }

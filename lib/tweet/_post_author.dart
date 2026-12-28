@@ -49,11 +49,14 @@ class AuthorLine extends StatelessWidget {
       ],
     ];
     final handle = TextSpan(
-      text: hidden ? '' : '@${tweet.user!.screenName!}',
       style: muted,
       children: [
-        if (!hidden && isBlueskyPost(tweet.idStr))
-          const WidgetSpan(alignment: PlaceholderAlignment.middle, child: BlueskyBadge()),
+        // Before the handle, which is cut when the line is too short
+        if (!hidden && isBlueskyPost(tweet.idStr)) ...const [
+          WidgetSpan(alignment: PlaceholderAlignment.middle, child: BlueskyBadge(padding: EdgeInsets.zero)),
+          WidgetSpan(child: SizedBox(width: 4)),
+        ],
+        TextSpan(text: hidden ? '' : '@${tweet.user!.screenName!}'),
       ],
     );
     if (!handleBelow) {
