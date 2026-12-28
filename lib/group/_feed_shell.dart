@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:pref/pref.dart';
 import 'package:provider/provider.dart';
@@ -5,11 +7,11 @@ import 'package:quax/ui/home_app_bar.dart';
 import 'package:quax/constants.dart';
 import 'package:quax/generated/l10n.dart';
 import 'package:quax/group/_settings.dart';
+import 'package:quax/group/feed_chunks_changed.dart';
 import 'package:quax/group/feed_refresh_controller.dart';
 import 'package:quax/group/feed_scroll_controller.dart';
 import 'package:quax/group/group_model.dart';
 import 'package:quax/group/shown_feed_model.dart';
-import 'package:quax/subscriptions/users_model.dart';
 import 'package:quax/ui/pills.dart';
 import 'package:quax/ui/system_bar_fade.dart';
 
@@ -37,13 +39,7 @@ class _GroupFeedShellState extends State<GroupFeedShell> with AutomaticKeepAlive
   late final GroupModel _groupModel;
   final FeedRefreshController _feedRefreshController = FeedRefreshController();
   final ShownFeedHolder _shownFeed = ShownFeedHolder();
-  // Cached refs captured in didChangeDependencies — accessing the InheritedWidget
-  // tree via context.read in dispose() triggers a framework warning, since
-  // ancestors may already be unmounted by then.
-  SubscriptionsModel? _subscriptionsModel;
-  GroupsModel? _groupsModel;
-
-  late final String _callbackKey = 'GroupFeedShell-${widget.groupId}-${identityHashCode(this)}';
+  late final StreamSubscription<void> _chunkChanges;
 
   @override
   bool get wantKeepAlive => true;
@@ -52,33 +48,13 @@ class _GroupFeedShellState extends State<GroupFeedShell> with AutomaticKeepAlive
   void initState() {
     super.initState();
     _groupModel = GroupModel(widget.groupId)..loadGroup();
-  }
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    final newSubs = context.read<SubscriptionsModel>();
-    final newGroups = context.read<GroupsModel>();
-    if (!identical(newSubs, _subscriptionsModel) || !identical(newGroups, _groupsModel)) {
-      _subscriptionsModel?.removeReloadListener(_callbackKey);
-      _groupsModel?.removeReloadListener(_callbackKey);
-      _subscriptionsModel = newSubs;
-      _groupsModel = newGroups;
-      _subscriptionsModel!.addReloadListener(_callbackKey, _onReload);
-      _groupsModel!.addReloadListener(_callbackKey, _onReload);
-    }
-  }
-
-  // Triggered when subscriptions or group memberships change: the feed follows its new chunks without losing its list
-  void _onReload() {
-    if (!mounted) return;
-    _groupModel.loadGroup();
+    // The feed follows its new chunks without losing its list
+    _chunkChanges = FeedChunksChanged.changes.listen((_) => _groupModel.loadGroup());
   }
 
   @override
   void dispose() {
-    _subscriptionsModel?.removeReloadListener(_callbackKey);
-    _groupsModel?.removeReloadListener(_callbackKey);
+    _chunkChanges.cancel();
     _shownFeed.dispose();
     super.dispose();
   }

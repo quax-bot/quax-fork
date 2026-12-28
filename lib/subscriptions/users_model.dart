@@ -1,5 +1,3 @@
-import 'dart:ui';
-
 import 'package:flutter_triple/flutter_triple.dart';
 import 'package:quax/database/entities.dart';
 import 'package:quax/database/repository.dart';
@@ -19,17 +17,8 @@ class SubscriptionsModel extends Store<List<Subscription>> {
 
   final BasePrefService prefs;
   final GroupsModel groupModel;
-  final Map<String, VoidCallback> _onSubscriptionsReloaded = {};
 
   SubscriptionsModel(this.prefs, this.groupModel) : super([]);
-
-  void addReloadListener(String key, VoidCallback callback) {
-    _onSubscriptionsReloaded[key] = callback;
-  }
-
-  void removeReloadListener(String key) {
-    _onSubscriptionsReloaded.remove(key);
-  }
 
   late final SubscriptionOrderStore order = SubscriptionOrderStore(prefs);
 
@@ -45,9 +34,6 @@ class SubscriptionsModel extends Store<List<Subscription>> {
       return order.state.apply(subscriptions);
     });
     FeedChunksChanged.emit();
-    for (final callback in _onSubscriptionsReloaded.values) {
-      callback();
-    }
   }
 
   Future<void> _showAndStoreOrder(SubscriptionOrder newOrder) async {
@@ -114,9 +100,8 @@ class SubscriptionsModel extends Store<List<Subscription>> {
     await _reloadAfterMembershipChanges();
   }
 
-  /// The feeds reload once, with the subscriptions.
   Future<void> _reloadAfterMembershipChanges() async {
-    await groupModel.reloadGroups(notifyFeeds: false);
+    await groupModel.reloadGroups();
     await reloadSubscriptions();
   }
 
@@ -147,7 +132,7 @@ class SubscriptionsModel extends Store<List<Subscription>> {
     }
     await batch.commit(noResult: true);
 
-    // Not reloadSubscriptions(): its listeners would drop the feeds kept in memory
+    // Not reloadSubscriptions(): the feeds are made of the same accounts
     update(state.map((subscription) => refreshed[subscription.id] ?? subscription).toList());
   }
 }

@@ -1415,6 +1415,23 @@ void main() {
       });
     });
 
+    test('Should have the feed read again when the page pulls chunks the refresh does not know', () {
+      fakeAsync((async) {
+        final loop = _startLoop(async, feeds: {followingFeedId: [_a]});
+        var told = 0;
+        final changes = FeedChunksChanged.changes.listen((_) => told++);
+        loop.model.refreshFeed({_a.hash});
+        async.flushMicrotasks();
+        expect(told, 0, reason: 'A pull of chunks the refresh knows has nothing to read again');
+
+        loop.model.refreshFeed({_b.hash});
+        async.flushMicrotasks();
+        changes.cancel();
+
+        expect(told, 1, reason: 'The page would otherwise stay empty at each pull, until the app restarts');
+      });
+    });
+
     test('Should retry with another chunk when the one that failed left the feeds', () {
       fakeAsync((async) {
         var failing = true;

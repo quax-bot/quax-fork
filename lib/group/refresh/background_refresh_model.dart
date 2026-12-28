@@ -189,6 +189,8 @@ class BackgroundRefreshModel extends Store<BackgroundRefreshState> {
   Future<bool> refreshFeed(Set<String> hashes) async {
     // The feed was just edited, or the app just started
     if (!hashes.every(_chunksByHash.containsKey)) await _latestReload();
+    // The page and the refresh do not agree on the chunks of the feed: both read them again
+    if (!hashes.every(_chunksByHash.containsKey)) FeedChunksChanged.emit();
     final chunks = _chunks.where((chunk) => hashes.contains(chunk.hash));
     final onItsWay = chunks.firstWhereOrNull((chunk) => _searches.containsKey(chunk.hash));
     final hash = (onItsWay ?? chunksByPriority(chunks, _times, _now()).firstOrNull)?.hash;

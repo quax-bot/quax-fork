@@ -79,8 +79,10 @@ Future<SubscriptionGroupGet> _readMainFeed(DatabaseExecutor database, Map<String
 
 class GroupModel extends Store<SubscriptionGroupGet> {
   final String id;
+  final Future<SubscriptionGroupGet> Function(String id) _read;
+  int _reads = 0;
 
-  GroupModel(this.id)
+  GroupModel(this.id, {this._read = _readFromDatabase})
       : super(SubscriptionGroupGet(
             id: '',
             name: '',
@@ -89,13 +91,19 @@ class GroupModel extends Store<SubscriptionGroupGet> {
             includeRetweets: false,
             includeReplies: false));
 
+  static Future<SubscriptionGroupGet> _readFromDatabase(String id) async =>
+      readSubscriptionGroup(await Repository.readOnly(), id);
+
   /// Reads the group, showing the loading only before it was first read, so that its feed stays on screen.
   Future<void> loadGroup() async {
     if (state.id.isEmpty) {
-      return execute(() async => readSubscriptionGroup(await Repository.readOnly(), id));
+      return execute(() => _read(id));
     }
+    final read = ++_reads;
     try {
-      update(await readSubscriptionGroup(await Repository.readOnly(), id));
+      final group = await _read(id);
+      // A read started later already holds the newer subscriptions
+      if (read == _reads) update(group);
     } catch (error) {
       setError(error);
     }
@@ -157,17 +165,7 @@ class GroupDraft {
 class GroupsModel extends Store<List<SubscriptionGroup>> {
   static final log = Logger('GroupModel');
 
-  final Map<String, VoidCallback> _onGroupsReloaded = {};
-
   GroupsModel() : super([]);
-
-  void addReloadListener(String key, VoidCallback callback) {
-    _onGroupsReloaded[key] = callback;
-  }
-
-  void removeReloadListener(String key) {
-    _onGroupsReloaded.remove(key);
-  }
 
   Future<void> deleteGroup(String id) async {
     log.info('Deleting the group $id');
@@ -183,8 +181,7 @@ class GroupsModel extends Store<List<SubscriptionGroup>> {
     FeedChunksChanged.emit();
   }
 
-  /// Without [notifyFeeds], the feeds are left for a reload of the subscriptions to refresh.
-  Future reloadGroups({bool notifyFeeds = true}) async {
+  Future reloadGroups() async {
     log.info('Listing subscriptions groups');
 
     await execute(() async {
@@ -196,11 +193,6 @@ class GroupsModel extends Store<List<SubscriptionGroup>> {
       return (await database.rawQuery(query)).map((e) => SubscriptionGroup.fromMap(e)).toList(growable: false);
     });
     FeedChunksChanged.emit();
-    if (notifyFeeds) {
-      for (final callback in _onGroupsReloaded.values) {
-        callback();
-      }
-    }
   }
 
   Future<List<SubscriptionGroupMember>> listGroupMembers() async {
