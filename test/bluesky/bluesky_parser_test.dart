@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quax/bluesky/bluesky_parser.dart';
 import 'package:quax/client/client.dart';
+import 'package:quax/profile/media_grid/media_grid_items/media_grid_item.dart';
 
 import 'bluesky_fixtures.dart';
 
@@ -85,6 +86,13 @@ void main() {
       expect(shownIn(read.tweets.single), shownIn(chain.tweets.single),
           reason: 'Cached and saved posts should show like fresh ones');
     }
+  });
+
+  test('Should show the media of an account that fit in a single page', () {
+    final page = mediaPageFromStatus(TweetStatus(chains: feed.chains, cursorBottom: null, cursorTop: null), null);
+
+    expect(page.items, isNotEmpty, reason: 'A first page without a cursor is also the last one, not an empty one');
+    expect(page.nextCursor, isNull, reason: 'There is nothing more to load');
   });
 
   test('Should read a profile', () {

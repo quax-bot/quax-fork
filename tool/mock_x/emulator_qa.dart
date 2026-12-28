@@ -77,8 +77,9 @@ Future<String> _packageName(String apk) async {
   return (await _run('${buildTools.last}/aapt2', ['dump', 'packagename', apk])).trim();
 }
 
-/// Installs the app afresh, past its onboarding, makes x.com and bsky.app links open it rather than the browser, keeps the
-/// system dialogs an overloaded emulator shows about slow apps from covering it, and turns on the dark theme.
+/// Installs the app afresh, past its onboarding, makes x.com and bsky.app links open it rather than the browser,
+/// keeps the system dialogs an overloaded emulator shows about slow apps from covering it, and turns on the dark
+/// theme.
 Future<void> _prepareDevice(String apk, String package, int port) async {
   await _run('adb', ['wait-for-device']);
   await _run('adb', ['shell', 'settings', 'put', 'global', 'hide_error_dialogs', '1']);
