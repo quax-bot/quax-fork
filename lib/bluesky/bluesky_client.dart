@@ -1,9 +1,7 @@
-import 'dart:convert';
-
-import 'package:http/http.dart' as http;
+import 'package:quax/bluesky/bluesky_account.dart';
+import 'package:quax/bluesky/bluesky_http.dart';
 import 'package:quax/bluesky/bluesky_parser.dart';
 import 'package:quax/bluesky/bluesky_trend.dart';
-import 'package:quax/catcher/exceptions.dart';
 import 'package:quax/client/client.dart';
 import 'package:quax/profile/profile_model.dart';
 import 'package:quax/user.dart';
@@ -11,34 +9,17 @@ import 'package:quax/utils/iterables.dart';
 
 const blueskySearchMethod = 'app.bsky.feed.searchPostsV2';
 
-/// Reads the public API of Bluesky, which needs no account.
+/// How many accounts share a search. Bluesky refuses more than about 250 of them.
+const maxBlueskyAuthors = 200;
+
+/// Reads the public API of Bluesky, which needs no account but for the next pages of a search.
 class Bluesky {
   // public.api.bsky.app refuses the searches of posts, and is sometimes down when this one answers
   static const _host = 'api.bsky.app';
-  static const _timeout = Duration(seconds: 30);
   static const _pageSize = 30;
 
-  static http.Client client = http.Client();
-
-  static Future<Map<String, dynamic>> _get(String method, Map<String, Object?> parameters) async {
-    final query = {
-      for (final MapEntry(:key, :value) in parameters.entries) key: ?value,
-    };
-    final response = await client.get(Uri.https(_host, '/xrpc/$method', query)).timeout(_timeout);
-    if (response.statusCode != 200) {
-      throw _errorOf(response);
-    }
-    return jsonDecode(utf8.decode(response.bodyBytes)) as Map<String, dynamic>;
-  }
-
-  static Object _errorOf(http.Response response) {
-    if (response.statusCode == 429) {
-      final reset = int.tryParse(response.headers['ratelimit-reset'] ?? '');
-      return RateLimitedException(reset == null ? null : DateTime.fromMillisecondsSinceEpoch(reset * 1000));
-    }
-    final isMissing = response.statusCode == 404 || response.body.contains('"NotFound"');
-    return isMissing ? NotFoundException() : HttpException(response);
-  }
+  static Future<Json> _get(String method, Map<String, Object?> parameters) async =>
+      BlueskyHttp.read(await BlueskyHttp.get(Uri.https(_host, '/xrpc/$method', setParameters(parameters))));
 
   static Future<Profile> getProfile(String actor) async =>
       Profile(parseBlueskyUser(await _get('app.bsky.actor.getProfile', {'actor': actor})), const []);
@@ -49,19 +30,29 @@ class Bluesky {
   static Future<List<UserWithExtra>> searchUsers(String query) async =>
       parseBlueskyUsers((await _get('app.bsky.actor.searchActors', {'q': query, 'limit': '50'}))['actors']);
 
-  /// The posts found for [query] in a tab of the search. [product] is the one X uses for the same tab.
-  ///
-  /// Bluesky keeps the next pages for the people logged in, so the only page is as long as it can be.
-  static Future<TweetStatus> searchPosts(String query, {required String product, String? cursor}) async {
-    final body = await _get(blueskySearchMethod, {
-      'query': query,
-      'sort': product == 'Latest' ? 'recent' : 'top',
-      'allTime': product == 'Latest' ? 'true' : null,
-      'hasMedia': product == 'Media' ? 'true' : null,
-      'limit': '100',
-    });
-    return parseBlueskySearch(body);
+  /// A page of a search of posts. Bluesky only gives the first one without an account.
+  static Future<Json> _search(Map<String, Object?> parameters, {String? cursor}) async {
+    final asked = {...parameters, 'limit': '100', 'cursor': cursor};
+    if (blueskyAccount.isConnected) {
+      try {
+        return await blueskyAccount.get(blueskySearchMethod, setParameters(asked));
+      } on BlueskySessionExpired {
+        // The first page needs no account
+      }
+    }
+    return cursor == null ? {...await _get(blueskySearchMethod, asked)} : const {};
   }
+
+  /// The posts found for [query] in a tab of the search. [product] is the one X uses for the same tab.
+  static Future<TweetStatus> searchPosts(String query, {required String product, String? cursor}) async =>
+      _pageOf(await _search({
+        'query': query,
+        'sort': product == 'Latest' ? 'recent' : 'top',
+        'allTime': product == 'Latest' ? 'true' : null,
+        'hasMedia': product == 'Media' ? 'true' : null,
+      }, cursor: cursor));
+
+  static TweetStatus _pageOf(Json body) => parseBlueskySearch(body, hasNextPage: blueskyAccount.isConnected);
 
   static Future<List<BlueskyTrend>> getTrends() async =>
       parseBlueskyTrends(await _get('app.bsky.unspecced.getTrends', {'limit': '25'}));
@@ -111,26 +102,30 @@ class Bluesky {
   static Future<TweetStatus> getThread(String id) async =>
       parseBlueskyThread(await _get('app.bsky.feed.getPostThread', {'uri': id, 'depth': '6', 'parentHeight': '50'}));
 
-  /// How many accounts share a search. Without an account, Bluesky only gives the first page of a search, 100 posts, so
-  /// more accounts mean fewer requests, and posts that go back less far. It refuses more than about 250 of them.
-  static const _authorsPerSearch = 25;
+  /// Without an account, a search has a single page of 100 posts: the fewer accounts share it, the further it goes back.
+  static const _authorsPerSinglePage = 25;
 
   /// The latest posts of [authors], from the newest to the oldest, without their reposts, which searches leave out.
   static Future<TweetStatus> searchLatestPosts(List<String> authors, {required bool includeReplies}) async =>
       mergeBlueskySearches(
         await Future.wait(
-          authors.slices(_authorsPerSearch).map((some) => _searchAuthors(some, includeReplies: includeReplies)),
+          authors.slices(_authorsPerSinglePage).map((some) => _searchAuthors(some, includeReplies: includeReplies)),
         ),
       );
 
-  static Future<Map<String, dynamic>> _searchAuthors(List<String> authors, {required bool includeReplies}) =>
-      _get(blueskySearchMethod, {
-        'query': '*',
-        'sort': 'recent',
-        'authors': authors,
-        // Or else the search leaves out the posts older than a month
-        'allTime': 'true',
-        'excludeReplies': includeReplies ? null : 'true',
-        'limit': '100',
-      });
+  /// A page of the latest posts of [authors], [maxBlueskyAuthors] at most.
+  static Future<TweetStatus> searchLatestPage(
+    List<String> authors, {
+    required bool includeReplies,
+    String? cursor,
+  }) async => _pageOf(await _searchAuthors(authors, includeReplies: includeReplies, cursor: cursor));
+
+  static Future<Json> _searchAuthors(List<String> authors, {required bool includeReplies, String? cursor}) => _search({
+    'query': '*',
+    'sort': 'recent',
+    'authors': authors,
+    // Or else the search leaves out the posts older than a month
+    'allTime': 'true',
+    'excludeReplies': includeReplies ? null : 'true',
+  }, cursor: cursor);
 }

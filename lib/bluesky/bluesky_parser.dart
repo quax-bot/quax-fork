@@ -121,9 +121,9 @@ TweetStatus parseBlueskyFeed(Json body) => TweetStatus(
   cursorTop: null,
 );
 
-TweetStatus parseBlueskySearch(Json body) => TweetStatus(
+TweetStatus parseBlueskySearch(Json body, {required bool hasNextPage}) => TweetStatus(
   chains: jsonObjects(body['posts']).map(_parseFoundPost).toList(),
-  cursorBottom: null,
+  cursorBottom: hasNextPage ? body['cursor'] as String? : null,
   cursorTop: null,
 );
 

@@ -1,4 +1,7 @@
+import 'package:flutter_triple/flutter_triple.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:quax/bluesky/bluesky_account.dart';
+import 'package:quax/bluesky/bluesky_session.dart';
 import 'package:quax/database/entities.dart';
 import 'package:quax/group/_feed.dart';
 import 'package:quax/group/_feed_shell.dart';
@@ -81,7 +84,10 @@ class SubscriptionGroupScreenContent extends StatelessWidget {
         if (group.id.isEmpty) {
           return const TweetsSkeletonPage();
         }
-        return SubscriptionGroupFeed(group: group, chunks: feedChunksOf(group));
+        return ScopedBuilder<BlueskyAccountModel, BlueskySession>(
+          store: blueskyAccount,
+          onState: (_, _) => SubscriptionGroupFeed(group: group, chunks: feedChunksOf(group)),
+        );
       },
     );
   }

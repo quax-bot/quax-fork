@@ -3,7 +3,7 @@ import 'dart:io';
 
 import 'package:http/http.dart';
 import 'package:http/testing.dart';
-import 'package:quax/bluesky/bluesky_client.dart';
+import 'package:quax/bluesky/bluesky_http.dart';
 
 /// An answer of the public API of Bluesky, recorded as `test/bluesky/fixtures/<name>.json`.
 Map<String, dynamic> blueskyFixture(String name) =>
@@ -13,7 +13,7 @@ Map<String, dynamic> blueskyFixture(String name) =>
 /// the requests sent.
 List<Uri> answerAsBluesky(Map<String, Map<String, dynamic>> answers, {int failure = 400}) {
   final sent = <Uri>[];
-  Bluesky.client = MockClient((request) async {
+  BlueskyHttp.client = MockClient((request) async {
     sent.add(request.url);
     final answer = answers[request.url.pathSegments.last];
     return answer == null

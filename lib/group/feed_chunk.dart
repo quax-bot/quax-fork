@@ -1,4 +1,6 @@
 import 'package:crypto/crypto.dart';
+import 'package:quax/bluesky/bluesky_account.dart';
+import 'package:quax/bluesky/bluesky_client.dart';
 import 'package:quax/bluesky/bluesky_ids.dart';
 import 'package:quax/database/entities.dart';
 import 'package:quax/group/search_query.dart';
@@ -57,17 +59,28 @@ class ListFeedChunk extends SearchFeedChunk {
   String get query => buildListSearchQuery(list.id, includeReplies: includeReplies, includeRetweets: includeRetweets);
 }
 
-/// The latest posts of the Bluesky accounts, which its public API sends without an account.
+/// The latest posts of Bluesky accounts. They have pages once the user logged in to Bluesky, and a single one otherwise.
 class BlueskyFeedChunk extends FeedChunk {
   final List<UserSubscription> accounts;
   final bool includeReplies;
+  final bool hasPages;
 
-  BlueskyFeedChunk(this.accounts, {required this.includeReplies});
+  BlueskyFeedChunk(this.accounts, {required this.includeReplies, this.hasPages = false});
 
-  Iterable<String> get _ids => accounts.map((account) => account.id);
+  List<String> get ids => accounts.map((account) => account.id).toList();
 
   @override
-  String get hash => _sha1('bluesky:$includeReplies:${_ids.join(',')}');
+  String get hash => _sha1('bluesky:$includeReplies:$hasPages:${ids.join(',')}');
+}
+
+/// Without an account, one chunk holds them all: it can tell how far back the posts of all of them go.
+List<BlueskyFeedChunk> _blueskyChunksOf(List<UserSubscription> accounts, {required bool includeReplies}) {
+  final hasPages = blueskyAccount.isConnected;
+  if (accounts.isEmpty) return const [];
+  return accounts
+      .slices(hasPages ? maxBlueskyAuthors : accounts.length)
+      .map((some) => BlueskyFeedChunk(some, includeReplies: includeReplies, hasPages: hasPages))
+      .toList();
 }
 
 bool _isOnBluesky(Subscription subscription) => subscription is UserSubscription && isBlueskyActor(subscription.id);
@@ -91,8 +104,7 @@ List<FeedChunk> feedChunksOf(SubscriptionGroupGet group) {
           SharedSearchFeedChunk(chunk, includeReplies: group.includeReplies, includeRetweets: group.includeRetweets),
     ),
     ...subscriptions.map((subscription) => _ownChunk(subscription, group)).nonNulls,
-    if (onBluesky.isNotEmpty)
-      BlueskyFeedChunk(onBluesky, includeReplies: group.includeReplies),
+    ..._blueskyChunksOf(onBluesky, includeReplies: group.includeReplies),
   ];
 }
 

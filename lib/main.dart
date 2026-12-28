@@ -11,6 +11,7 @@ import 'package:pub_semver/pub_semver.dart';
 import 'package:quax/client/accounts.dart';
 import 'package:quax/client/regulated_fetch.dart';
 
+import 'package:quax/bluesky/bluesky_account.dart';
 import 'package:quax/constants.dart';
 import 'package:quax/database/repository.dart';
 import 'package:quax/generated/l10n.dart';
@@ -309,6 +310,8 @@ Future<void> main() async {
     await subscriptionsModel.reloadSubscriptions();
     final savedPosts = loadSavedPosts();
     final feedCache = FeedCache(Repository.writable);
+    await blueskyAccount.load();
+    blueskyAccount.observer(onState: (_) => FeedChunksChanged.emit());
     FeedChunksChanged.changes.listen((_) => feedCache.purgeOrphans());
     unawaited(feedCache.purgeOrphans());
     final defaultTab = feedTabFromId(prefService.get<String>(optionHomeDefaultFeedTab));

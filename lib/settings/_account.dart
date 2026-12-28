@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_triple/flutter_triple.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:quax/bluesky/bluesky_account_row.dart';
 import 'package:quax/client/appeal_webview.dart';
 import 'package:quax/constants.dart';
 import 'package:quax/database/entities.dart';
@@ -116,9 +117,14 @@ class _SettingsAccountFragment extends State<SettingsAccountFragment> {
     ],
   );
 
-  Widget _addRow(L10n l10n) => IconActionRow(
-    icon: Icons.add,
-    title: l10n.add_account,
-    onTap: () => _openThenReload(() => widget.logIn(context)),
+  Widget _addRow(L10n l10n) => Column(
+    children: [
+      IconActionRow(
+        icon: Icons.add,
+        title: l10n.add_account,
+        onTap: () => _openThenReload(() => widget.logIn(context)),
+      ),
+      const BlueskyAccountRow(),
+    ],
   );
 }

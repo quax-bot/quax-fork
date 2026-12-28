@@ -22,8 +22,10 @@ Future<TweetStatus> _askChunkPage(FeedChunk chunk, String? cursor, Future<http.R
       SearchFeedChunk(:final query) => Twitter.searchTweets(query, cursor: cursor, send: send),
       CommunityFeedChunk(:final community) =>
         Twitter.getCommunityTweets(community.id, cursor: cursor, ranking: CommunityRanking.latest, send: send),
-      BlueskyFeedChunk(:final accounts, :final includeReplies) =>
-        Bluesky.searchLatestPosts(accounts.map((account) => account.id).toList(), includeReplies: includeReplies),
+      BlueskyFeedChunk(:final ids, :final includeReplies, hasPages: true) =>
+        Bluesky.searchLatestPage(ids, includeReplies: includeReplies, cursor: cursor),
+      BlueskyFeedChunk(:final ids, :final includeReplies) =>
+        Bluesky.searchLatestPosts(ids, includeReplies: includeReplies),
     };
 
 /// The endpoint the pages of [chunk] are asked for on. X counts its quota.

@@ -107,6 +107,30 @@
   "@bluesky": {
     "description": "Name of the social network, not translated"
   },
+  "bluesky_app_password": "App password",
+  "@bluesky_app_password": {},
+  "bluesky_app_password_create": "Create an app password",
+  "@bluesky_app_password_create": {},
+  "bluesky_app_password_details": "Use an app password rather than your main one. You can revoke it at any time on Bluesky.",
+  "@bluesky_app_password_details": {},
+  "bluesky_app_password_invalid": "An app password looks like xxxx-xxxx-xxxx-xxxx",
+  "@bluesky_app_password_invalid": {},
+  "bluesky_handle_missing": "Enter your username",
+  "@bluesky_handle_missing": {},
+  "bluesky_login": "Log in to Bluesky",
+  "@bluesky_login": {},
+  "bluesky_login_description": "To load more than the first page of feeds and searches",
+  "@bluesky_login_description": {},
+  "bluesky_login_failed": "Unable to log in to Bluesky. Try again in a moment.",
+  "@bluesky_login_failed": {},
+  "bluesky_login_wrong": "Wrong username or app password",
+  "@bluesky_login_wrong": {},
+  "bluesky_remove_account_description": "QuaX will no longer use {account}. The Bluesky account is not deleted, and your subscriptions in QuaX are not affected.",
+  "@bluesky_remove_account_description": {
+    "placeholders": {
+      "account": {}
+    }
+  },
   "cancel": "Cancel",
   "@cancel": {},
   "catastrophic_failure": "Catastrophic failure",
