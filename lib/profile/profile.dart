@@ -2,6 +2,8 @@ import 'package:extended_image/extended_image.dart';
 import 'package:extended_nested_scroll_view/extended_nested_scroll_view.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_triple/flutter_triple.dart';
+import 'package:quax/bluesky/bluesky_badge.dart';
+import 'package:quax/bluesky/bluesky_ids.dart';
 import 'package:quax/constants.dart';
 import 'package:quax/database/entities.dart';
 import 'package:quax/generated/l10n.dart';
@@ -69,9 +71,14 @@ class ProfileScreen extends StatelessWidget {
     return Provider(
         create: (context) {
           final subscriptions = context.read<SubscriptionsModel>();
-          return ProfileModel()
-            ..observer(onState: (profile) => subscriptions.refreshSubscriptions([profile.user]))
-            ..loadProfileByScreenName(args.screenName!);
+          final id = args.id;
+          final model = ProfileModel()
+            ..observer(onState: (profile) => subscriptions.refreshSubscriptions([profile.user]));
+          // A Bluesky account can change its handle, but keeps its id
+          id != null && isBlueskyActor(id)
+              ? model.loadProfileById(id)
+              : model.loadProfileByScreenName(args.screenName!);
+          return model;
         },
         child: _ProfileScreen(id: args.id, screenName: args.screenName, tabIndex: args.tabIndex));
   }
@@ -295,11 +302,13 @@ class _ProfileScreenBodyState extends State<ProfileScreenBody> with TickerProvid
     var metadataTextStyle = const TextStyle(fontSize: 12.5);
     var prefs = PrefService.of(context, listen: false);
 
-    var shareBaseUrl = shareBaseUrlOf(prefs);
+    final isBluesky = isBlueskyActor(user.idStr);
+    final profileUrl =
+        isBluesky ? blueskyProfileUrl(user.screenName!) : '${shareBaseUrlOf(prefs)}/${user.screenName}';
 
     List<RichTextPart> descParts = [];
     if (user.description != null && user.description!.isNotEmpty) {
-      descParts = buildRichText(context, user.description!, user.entities!.description!);
+      descParts = buildRichText(context, user.description!, user.entities!.description!, bluesky: isBluesky);
     }
 
     return Scaffold(
@@ -381,12 +390,18 @@ class _ProfileScreenBodyState extends State<ProfileScreenBody> with TickerProvid
                                       ),
                                       Container(
                                         margin: const EdgeInsets.only(bottom: 8),
-                                        child: Text('@${(user.screenName!)}',
-                                            style: TextStyle(
-                                                fontSize: 14,
-                                                color: theme.brightness == Brightness.dark
-                                                    ? Colors.white70
-                                                    : Colors.black54)),
+                                        child: Row(children: [
+                                          Flexible(
+                                            child: Text('@${(user.screenName!)}',
+                                                overflow: TextOverflow.ellipsis,
+                                                style: TextStyle(
+                                                    fontSize: 14,
+                                                    color: theme.brightness == Brightness.dark
+                                                        ? Colors.white70
+                                                        : Colors.black54)),
+                                          ),
+                                          if (isBluesky) const BlueskyBadge(),
+                                        ]),
                                       ),
                                       if (user.description != null && user.description!.isNotEmpty)
                                         Container(
@@ -589,7 +604,7 @@ class _ProfileScreenBodyState extends State<ProfileScreenBody> with TickerProvid
                               subscription: UserSubscription.fromUser(user),
                               color: theme.colorScheme.primary,
                             ),
-                            IconButton(
+                            if (!isBluesky) IconButton(
                               icon: Icon(Icons.search, semanticLabel: L10n.of(context).search),
                               color: theme.colorScheme.primary,
                               onPressed: () => Navigator.pushNamed(context, routeSearch,
@@ -603,7 +618,7 @@ class _ProfileScreenBodyState extends State<ProfileScreenBody> with TickerProvid
                                 semanticLabel: L10n.of(context).share,
                               ),
                               onPressed: () =>
-                                  SharePlus.instance.share(ShareParams(text: "$shareBaseUrl/${user.screenName}")),
+                                  SharePlus.instance.share(ShareParams(text: profileUrl)),
                             ),
                           ]),
                         ),

@@ -1,0 +1,41 @@
+{
+ "did": "did:plc:eclio37ymobqex2ncko63h4r",
+ "handle": "nytimes.com",
+ "displayName": "The New York Times",
+ "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:eclio37ymobqex2ncko63h4r/bafkreidvvqj5jymmpaeklwkpq6gi532el447mjy2yultuukypzqm5ohfju",
+ "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:eclio37ymobqex2ncko63h4r/bafkreidlzzmt7sy2n6imz5mg7siygb3cy4e526nvbjucczeu5cutqro5ni",
+ "associated": {
+  "lists": 2,
+  "feedgens": 0,
+  "starterPacks": 1,
+  "labeler": false,
+  "chat": {
+   "allowIncoming": "none",
+   "allowGroupInvites": "none"
+  },
+  "activitySubscription": {
+   "allowSubscriptions": "followers"
+  }
+ },
+ "labels": [],
+ "createdAt": "2023-06-05T18:50:31.498Z",
+ "verification": {
+  "verifications": [
+   {
+    "issuer": "did:plc:z72i7hdynmk6r22z27h6tvur",
+    "issuerDisplayName": "Bluesky",
+    "issuerHandle": "bsky.app",
+    "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.graph.verification/3lndptszmee2u",
+    "isValid": true,
+    "createdAt": "2025-04-21T10:46:44.369Z"
+   }
+  ],
+  "verifiedStatus": "valid",
+  "trustedVerifierStatus": "valid"
+ },
+ "description": "We seek the truth and help people understand the world. Not a subscriber? Your first month is now free in our app. https://nytimes.onelink.me/Xpht/zbx4nci9",
+ "indexedAt": "2026-11-10T14:17:51.177Z",
+ "followersCount": 1367639,
+ "followsCount": 124,
+ "postsCount": 46717
+}

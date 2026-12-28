@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_triple/flutter_triple.dart';
+import 'package:quax/bluesky/bluesky_badge.dart';
 import 'package:quax/community/community.dart';
 import 'package:quax/community/community_tile.dart';
 import 'package:quax/constants.dart';
@@ -36,7 +37,9 @@ enum SearchTab {
   // X only searches lists by their name and description
   lists(filterable: false),
   // X only searches communities by their name and description
-  communities(filterable: false);
+  communities(filterable: false),
+  // The accounts of Bluesky, found without an X account
+  bluesky(filterable: false);
 
   const SearchTab({required this.filterable});
 
@@ -93,6 +96,7 @@ class _ResultsScreenState extends State<_ResultsScreen> with SingleTickerProvide
   late final SearchCommunitiesPagination _communities;
   late final SearchListsPagination _lists;
   late final SearchUsersModel _searchUsersModel;
+  late final SearchBlueskyModel _blueskyModel;
   late final SearchFiltersModel _filters;
 
   Timer? _debounce;
@@ -114,10 +118,13 @@ class _ResultsScreenState extends State<_ResultsScreen> with SingleTickerProvide
     _communities = SearchCommunitiesPagination(initialQuery: opened.text);
     _lists = SearchListsPagination(initialQuery: opened.text);
     _searchUsersModel = SearchUsersModel();
+    _blueskyModel = SearchBlueskyModel();
 
     _queryController.text = opened.text;
     _lastDispatchedQuery = initialQuery;
     _queryController.addListener(_onQueryChanged);
+    _tabController.addListener(_searchBluesky);
+    _searchBluesky();
 
     // TODO: Focussing makes the selection go to the start?!
 
@@ -140,6 +147,7 @@ class _ResultsScreenState extends State<_ResultsScreen> with SingleTickerProvide
     _mediaResults.dispose();
     _communities.dispose();
     _lists.dispose();
+    _blueskyModel.destroy();
     _filters.destroy();
     super.dispose();
   }
@@ -169,6 +177,13 @@ class _ResultsScreenState extends State<_ResultsScreen> with SingleTickerProvide
     _communities.updateQuery(words);
     _lists.updateQuery(words);
     _searchUsersModel.searchUsers(words, context);
+    _searchBluesky();
+  }
+
+  void _searchBluesky() {
+    // Bluesky only learns what is searched for once its tab is open
+    if (SearchTab.values[_tabController.index] != SearchTab.bluesky) return;
+    _blueskyModel.searchUsers(SearchQuery.parse(_queryController.text, _appLanguage).text);
   }
 
   /// Moves the operators typed in the bar to the filters, so only the words stay in the bar.
@@ -237,6 +252,7 @@ class _ResultsScreenState extends State<_ResultsScreen> with SingleTickerProvide
       SearchTab.people => (Icons.person_search, l10n.search_tab_people),
       SearchTab.lists => (Icons.list_alt, l10n.search_tab_lists),
       SearchTab.communities => (Icons.groups, l10n.search_tab_communities),
+      SearchTab.bluesky => (blueskyIcon, l10n.bluesky),
     };
     return Tab(icon: Icon(icon, semanticLabel: label));
   }
@@ -265,6 +281,7 @@ class _ResultsScreenState extends State<_ResultsScreen> with SingleTickerProvide
           itemBuilder: (context, community) => CommunityTile(community: community),
           errorPrefix: (l10n) => l10n.unable_to_load_the_search_results,
         ),
+        SearchTab.bluesky => _UserSearchResultList(store: _blueskyModel, onRetry: _blueskyModel.retry),
       };
 
   @override
@@ -322,14 +339,14 @@ class _ResultsScreenState extends State<_ResultsScreen> with SingleTickerProvide
 }
 
 class _UserSearchResultList extends StatelessWidget {
-  final SearchUsersModel store;
+  final Store<List<UserWithExtra>> store;
   final VoidCallback onRetry;
 
   const _UserSearchResultList({required this.store, required this.onRetry});
 
   @override
   Widget build(BuildContext context) {
-    return ScopedBuilder<SearchUsersModel, List<UserWithExtra>>.transition(
+    return ScopedBuilder<Store<List<UserWithExtra>>, List<UserWithExtra>>.transition(
       store: store,
       onLoading: (_) => const Center(child: CircularProgressIndicator()),
       onError: (_, error) => FullPageErrorWidget(

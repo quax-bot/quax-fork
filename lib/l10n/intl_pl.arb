@@ -73,6 +73,8 @@
   "@backup_password_wrong": {},
   "bad_guest_token": "Twitter unieważnił nasz token dostępu. Spróbuj ponownie otworzyć Quackera!",
   "@bad_guest_token": {},
+  "bluesky": "Bluesky",
+  "@bluesky": {},
   "cancel": "Anuluj",
   "@cancel": {},
   "catastrophic_failure": "Katastrofalna awaria",

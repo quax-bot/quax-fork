@@ -73,6 +73,8 @@
   "@backup_password_wrong": {},
   "bad_guest_token": "X ahnulavaŭ naš token dostupu. Kali łaska, paprabujcie pierazapuscić QuaX!",
   "@bad_guest_token": {},
+  "bluesky": "Bluesky",
+  "@bluesky": {},
   "cancel": "Skasavać",
   "@cancel": {},
   "catastrophic_failure": "Katastrafičnaja pamyłka",

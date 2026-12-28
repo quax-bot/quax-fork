@@ -1,4 +1,6 @@
 import 'package:flutter_triple/flutter_triple.dart';
+import 'package:quax/bluesky/bluesky_client.dart';
+import 'package:quax/bluesky/bluesky_ids.dart';
 import 'package:quax/client/client.dart';
 import 'package:quax/user.dart';
 
@@ -16,10 +18,12 @@ class ProfileModel extends Store<Profile> {
   ProfileModel() : super(Profile(UserWithExtra(), []));
 
   Future<void> loadProfileById(String id) async {
-    await execute(() async => await Twitter.getProfileById(id));
+    await execute(() => isBlueskyActor(id) ? Bluesky.getProfile(id) : Twitter.getProfileById(id));
   }
 
   Future<void> loadProfileByScreenName(String screenName) async {
-    await execute(() async => await Twitter.getProfileByScreenName(screenName));
+    await execute(
+      () => isBlueskyActor(screenName) ? Bluesky.getProfile(screenName) : Twitter.getProfileByScreenName(screenName),
+    );
   }
 }

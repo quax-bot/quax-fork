@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:quax/client/client.dart';
 import 'package:quax/tweet/_video.dart';
 import 'package:quax/tweet/_video_controls.dart';
+import 'package:quax/utils/image_urls.dart';
 import 'package:quax/utils/paging.dart';
 
 part 'gif_grid_item.dart';

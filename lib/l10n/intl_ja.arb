@@ -73,6 +73,8 @@
   "@backup_password_wrong": {},
   "bad_guest_token": "X has invalidated our access token. Please try re-opening QuaX!",
   "@bad_guest_token": {},
+  "bluesky": "Bluesky",
+  "@bluesky": {},
   "cancel": "キャンセル",
   "@cancel": {},
   "catastrophic_failure": "致命的なエラー",

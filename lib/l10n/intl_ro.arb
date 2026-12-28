@@ -73,6 +73,8 @@
   "@backup_password_wrong": {},
   "bad_guest_token": "X a invalidat tokenul nostru de acces. Vă rugăm să încercați să redeschideți QuaX!",
   "@bad_guest_token": {},
+  "bluesky": "Bluesky",
+  "@bluesky": {},
   "cancel": "Anulare",
   "@cancel": {},
   "catastrophic_failure": "Eșec catastrofal",

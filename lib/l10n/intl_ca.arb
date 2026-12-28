@@ -73,6 +73,8 @@
   "@backup_password_wrong": {},
   "bad_guest_token": "El Twitter ha invalidat el testimoni d'accés. Si us plau, proveu de tornar a obrir QuaX!",
   "@bad_guest_token": {},
+  "bluesky": "Bluesky",
+  "@bluesky": {},
   "cancel": "Cancelar",
   "@cancel": {},
   "catastrophic_failure": "Error catastròfic",

@@ -73,6 +73,8 @@
   "@backup_password_wrong": {},
   "bad_guest_token": "X đã xóa quyền truy cập theo token, vui lòng đóng ứng dụng và mở lại",
   "@bad_guest_token": {},
+  "bluesky": "Bluesky",
+  "@bluesky": {},
   "cancel": "Hủy",
   "@cancel": {},
   "catastrophic_failure": "Lỗi nghiêm trọng",

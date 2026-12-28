@@ -73,6 +73,8 @@
   "@backup_password_wrong": {},
   "bad_guest_token": "Ugyldig gjestetoken",
   "@bad_guest_token": {},
+  "bluesky": "Bluesky",
+  "@bluesky": {},
   "cancel": "Avbryt",
   "@cancel": {},
   "catastrophic_failure": "Katastrofal feil",

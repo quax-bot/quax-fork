@@ -73,6 +73,8 @@
   "@backup_password_wrong": {},
   "bad_guest_token": "X가 액세스 토큰을 무효화했습니다. QuaX를 다시 열어 보세요!",
   "@bad_guest_token": {},
+  "bluesky": "Bluesky",
+  "@bluesky": {},
   "cancel": "취소",
   "@cancel": {},
   "catastrophic_failure": "치명적인 오류",

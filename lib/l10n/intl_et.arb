@@ -73,6 +73,8 @@
   "@backup_password_wrong": {},
   "bad_guest_token": "Twitter on meie juurdepääsutunnuse kehtetuks tunnistanud. Palun proovi uuesti avada QuaX!",
   "@bad_guest_token": {},
+  "bluesky": "Bluesky",
+  "@bluesky": {},
   "cancel": "Katkesta",
   "@cancel": {},
   "catastrophic_failure": "Kõik läks ikka väga viltu",

@@ -73,6 +73,8 @@
   "@backup_password_wrong": {},
   "bad_guest_token": "Twitter malvalidigis la ĵetonon de atingo. Bonvolu provi remalfermi QuaX-on!",
   "@bad_guest_token": {},
+  "bluesky": "Bluesky",
+  "@bluesky": {},
   "cancel": "Rezigni",
   "@cancel": {},
   "catastrophic_failure": "Malsukceso katastrofa",

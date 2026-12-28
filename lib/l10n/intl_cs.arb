@@ -73,6 +73,8 @@
   "@backup_password_wrong": {},
   "bad_guest_token": "Twitter zneplatnil náš přístupový token. Zkuste prosím znovu otevřít QuaX!",
   "@bad_guest_token": {},
+  "bluesky": "Bluesky",
+  "@bluesky": {},
   "cancel": "Zrušit",
   "@cancel": {},
   "catastrophic_failure": "Katastrofické selhání",

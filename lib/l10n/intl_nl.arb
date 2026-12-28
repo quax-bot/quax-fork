@@ -73,6 +73,8 @@
   "@backup_password_wrong": {},
   "bad_guest_token": "Twitter heeft onze toegangssleutel ongeldig gemaakt. Probeer QuaX opnieuw te starten!",
   "@bad_guest_token": {},
+  "bluesky": "Bluesky",
+  "@bluesky": {},
   "cancel": "Annuleren",
   "@cancel": {},
   "catastrophic_failure": "Katastrofale fout",

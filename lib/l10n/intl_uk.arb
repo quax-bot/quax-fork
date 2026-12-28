@@ -73,6 +73,8 @@
   "@backup_password_wrong": {},
   "bad_guest_token": "X анулював наш токен доступу. Будь ласка, спробуйте перезапустити QuaX!",
   "@bad_guest_token": {},
+  "bluesky": "Bluesky",
+  "@bluesky": {},
   "cancel": "Скасувати",
   "@cancel": {},
   "catastrophic_failure": "Катастрофічна помилка",

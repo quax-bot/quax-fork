@@ -73,6 +73,8 @@
   "@backup_password_wrong": {},
   "bad_guest_token": "Twitter telah membatalkan token akses kami. Coba buka ulang QuaX!",
   "@bad_guest_token": {},
+  "bluesky": "Bluesky",
+  "@bluesky": {},
   "cancel": "Batal",
   "@cancel": {},
   "catastrophic_failure": "Kegagalan serius",

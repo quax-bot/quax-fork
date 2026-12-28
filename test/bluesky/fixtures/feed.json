@@ -1,0 +1,1299 @@
+{
+ "feed": [
+  {
+   "post": {
+    "uri": "at://did:plc:eclio37ymobqex2ncko63h4r/app.bsky.feed.post/3n5pwvlp6xr2t",
+    "cid": "bafyreifs326xtpe2twlonu6wu2yscw3ah54ndmcxdoijhlvw5fakajt3wq",
+    "author": {
+     "did": "did:plc:eclio37ymobqex2ncko63h4r",
+     "handle": "nytimes.com",
+     "displayName": "The New York Times",
+     "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:eclio37ymobqex2ncko63h4r/bafkreidvvqj5jymmpaeklwkpq6gi532el447mjy2yultuukypzqm5ohfju",
+     "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:eclio37ymobqex2ncko63h4r/bafkreidlzzmt7sy2n6imz5mg7siygb3cy4e526nvbjucczeu5cutqro5ni",
+     "associated": {
+      "chat": {
+       "allowIncoming": "none",
+       "allowGroupInvites": "none"
+      },
+      "activitySubscription": {
+       "allowSubscriptions": "followers"
+      }
+     },
+     "labels": [],
+     "createdAt": "2023-06-05T18:50:31.498Z",
+     "verification": {
+      "verifications": [
+       {
+        "issuer": "did:plc:z72i7hdynmk6r22z27h6tvur",
+        "issuerDisplayName": "Bluesky",
+        "issuerHandle": "bsky.app",
+        "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.graph.verification/3lndptszmee2u",
+        "isValid": true,
+        "createdAt": "2025-04-21T10:46:44.369Z"
+       }
+      ],
+      "verifiedStatus": "valid",
+      "trustedVerifierStatus": "valid"
+     }
+    },
+    "record": {
+     "$type": "app.bsky.feed.post",
+     "createdAt": "2026-12-28T10:34:14.982054Z",
+     "embed": {
+      "$type": "app.bsky.embed.external",
+      "external": {
+       "description": "“We had to take it out,” President Trump told The New York Times. He said the strike did not involve ground troops, but he would not say what the longer-term goals of the operation were.",
+       "thumb": {
+        "$type": "blob",
+        "ref": {
+         "$link": "bafkreid2wvtfkpusdq4g67jcwvx5txcivesdeuspk5jestmkkxurgxptyu"
+        },
+        "mimeType": "image/jpeg",
+        "size": 57083
+       },
+       "title": "Trump Says U.S. Strike on Cuba Targeted ‘Large Accumulation’ of Weapons",
+       "uri": "https://nyti.ms/4fXz2pB"
+      }
+     },
+     "text": "In a brief telephone interview early Monday morning, President Trump said that the military strike he ordered on Cuba was in response to “a large accumulation” of weapons and that the U.S. had been compelled to act. “We had to take it out,” Trump said."
+    },
+    "embed": {
+     "external": {
+      "uri": "https://nyti.ms/4fXz2pB",
+      "title": "Trump Says U.S. Strike on Cuba Targeted ‘Large Accumulation’ of Weapons",
+      "description": "“We had to take it out,” President Trump told The New York Times. He said the strike did not involve ground troops, but he would not say what the longer-term goals of the operation were.",
+      "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:eclio37ymobqex2ncko63h4r/bafkreid2wvtfkpusdq4g67jcwvx5txcivesdeuspk5jestmkkxurgxptyu"
+     },
+     "$type": "app.bsky.embed.external#view"
+    },
+    "bookmarkCount": 3,
+    "replyCount": 46,
+    "repostCount": 3,
+    "likeCount": 16,
+    "quoteCount": 12,
+    "indexedAt": "2026-12-28T10:34:15.546Z",
+    "labels": []
+   }
+  },
+  {
+   "post": {
+    "uri": "at://did:plc:eclio37ymobqex2ncko63h4r/app.bsky.feed.post/3n5omubsjz22e",
+    "cid": "bafyreidhbsbqs3aruxsc3lkeluzbwqwnzjvujcsckdnd3fdqbxpcxgc52e",
+    "author": {
+     "did": "did:plc:eclio37ymobqex2ncko63h4r",
+     "handle": "nytimes.com",
+     "displayName": "The New York Times",
+     "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:eclio37ymobqex2ncko63h4r/bafkreidvvqj5jymmpaeklwkpq6gi532el447mjy2yultuukypzqm5ohfju",
+     "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:eclio37ymobqex2ncko63h4r/bafkreidlzzmt7sy2n6imz5mg7siygb3cy4e526nvbjucczeu5cutqro5ni",
+     "associated": {
+      "chat": {
+       "allowIncoming": "none",
+       "allowGroupInvites": "none"
+      },
+      "activitySubscription": {
+       "allowSubscriptions": "followers"
+      }
+     },
+     "labels": [],
+     "createdAt": "2023-06-05T18:50:31.498Z",
+     "verification": {
+      "verifications": [
+       {
+        "issuer": "did:plc:z72i7hdynmk6r22z27h6tvur",
+        "issuerDisplayName": "Bluesky",
+        "issuerHandle": "bsky.app",
+        "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.graph.verification/3lndptszmee2u",
+        "isValid": true,
+        "createdAt": "2025-04-21T10:46:44.369Z"
+       }
+      ],
+      "verifiedStatus": "valid",
+      "trustedVerifierStatus": "valid"
+     }
+    },
+    "record": {
+     "$type": "app.bsky.feed.post",
+     "createdAt": "2026-12-27T22:01:54.073Z",
+     "embed": {
+      "$type": "app.bsky.embed.images",
+      "images": [
+       {
+        "alt": "A tennis player grimacing while swinging a pink racket. A headline reads: \"These Late Bloomers Went From Loving Tennis to Playing It\" Photo by Angelina Katsanis for The New York Times",
+        "aspectRatio": {
+         "height": 1350,
+         "width": 1080
+        },
+        "image": {
+         "$type": "blob",
+         "ref": {
+          "$link": "bafkreih7gqsdizgzlngytna3uvhfkegtftyh75saaqfb2s44zvfxlftxna"
+         },
+         "mimeType": "image/jpeg",
+         "size": 1721861
+        }
+       }
+      ]
+     },
+     "facets": [
+      {
+       "features": [
+        {
+         "$type": "app.bsky.richtext.facet#link",
+         "uri": "https://nyti.ms/4k3X3h9"
+        }
+       ],
+       "index": {
+        "byteEnd": 274,
+        "byteStart": 259
+       }
+      }
+     ],
+     "langs": [
+      "en"
+     ],
+     "text": "Some tennis players in New York City aged 55 and above are taking to the court in a program expanding access to a sport that once seemed out of reach. “We just want to be able to be athletic, and as we grow older we want to be outside and enjoy the sun.” nyti.ms/4k3X3h9"
+    },
+    "embed": {
+     "images": [
+      {
+       "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:eclio37ymobqex2ncko63h4r/bafkreih7gqsdizgzlngytna3uvhfkegtftyh75saaqfb2s44zvfxlftxna",
+       "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:eclio37ymobqex2ncko63h4r/bafkreih7gqsdizgzlngytna3uvhfkegtftyh75saaqfb2s44zvfxlftxna",
+       "alt": "A tennis player grimacing while swinging a pink racket. A headline reads: \"These Late Bloomers Went From Loving Tennis to Playing It\" Photo by Angelina Katsanis for The New York Times",
+       "aspectRatio": {
+        "height": 1350,
+        "width": 1080
+       }
+      }
+     ],
+     "$type": "app.bsky.embed.images#view"
+    },
+    "bookmarkCount": 4,
+    "replyCount": 5,
+    "repostCount": 8,
+    "likeCount": 58,
+    "quoteCount": 1,
+    "indexedAt": "2026-12-27T22:01:55.951Z",
+    "labels": []
+   }
+  },
+  {
+   "post": {
+    "uri": "at://did:plc:eclio37ymobqex2ncko63h4r/app.bsky.feed.post/3n5odber3zi2p",
+    "cid": "bafyreicq4wxpuennhrqoormmbrok2xplnesyhdpe3wcqqz7gkb6bcl6qn4",
+    "author": {
+     "did": "did:plc:eclio37ymobqex2ncko63h4r",
+     "handle": "nytimes.com",
+     "displayName": "The New York Times",
+     "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:eclio37ymobqex2ncko63h4r/bafkreidvvqj5jymmpaeklwkpq6gi532el447mjy2yultuukypzqm5ohfju",
+     "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:eclio37ymobqex2ncko63h4r/bafkreidlzzmt7sy2n6imz5mg7siygb3cy4e526nvbjucczeu5cutqro5ni",
+     "associated": {
+      "chat": {
+       "allowIncoming": "none",
+       "allowGroupInvites": "none"
+      },
+      "activitySubscription": {
+       "allowSubscriptions": "followers"
+      }
+     },
+     "labels": [],
+     "createdAt": "2023-06-05T18:50:31.498Z",
+     "verification": {
+      "verifications": [
+       {
+        "issuer": "did:plc:z72i7hdynmk6r22z27h6tvur",
+        "issuerDisplayName": "Bluesky",
+        "issuerHandle": "bsky.app",
+        "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.graph.verification/3lndptszmee2u",
+        "isValid": true,
+        "createdAt": "2025-04-21T10:46:44.369Z"
+       }
+      ],
+      "verifiedStatus": "valid",
+      "trustedVerifierStatus": "valid"
+     }
+    },
+    "record": {
+     "$type": "app.bsky.feed.post",
+     "createdAt": "2026-12-27T19:10:15.716360Z",
+     "embed": {
+      "$type": "app.bsky.embed.video",
+      "alt": "",
+      "video": {
+       "$type": "blob",
+       "ref": {
+        "$link": "bafkreigduivoimdx5qntwrgo74jms6bjm572gxmglqgtl6rnrcg5mtijdy"
+       },
+       "mimeType": "video/mp4",
+       "size": 3094002
+      }
+     },
+     "facets": [
+      {
+       "features": [
+        {
+         "$type": "app.bsky.richtext.facet#link",
+         "uri": "https://nyti.ms/4BQD9fv"
+        }
+       ],
+       "index": {
+        "byteEnd": 166,
+        "byteStart": 151
+       }
+      }
+     ],
+     "text": "Pickleball clubs have closed and consolidated across the U.S. The shakeout comes after a frenzied expansion that left some places flooded with courts. nyti.ms/4BQD9fv"
+    },
+    "embed": {
+     "cid": "bafkreigduivoimdx5qntwrgo74jms6bjm572gxmglqgtl6rnrcg5mtijdy",
+     "playlist": "https://video.bsky.app/watch/did%3Aplc%3Aeclio37ymobqex2ncko63h4r/bafkreigduivoimdx5qntwrgo74jms6bjm572gxmglqgtl6rnrcg5mtijdy/playlist.m3u8",
+     "thumbnail": "https://video.bsky.app/watch/did%3Aplc%3Aeclio37ymobqex2ncko63h4r/bafkreigduivoimdx5qntwrgo74jms6bjm572gxmglqgtl6rnrcg5mtijdy/thumbnail.jpg",
+     "alt": "",
+     "$type": "app.bsky.embed.video#view"
+    },
+    "bookmarkCount": 7,
+    "replyCount": 16,
+    "repostCount": 6,
+    "likeCount": 50,
+    "quoteCount": 9,
+    "indexedAt": "2026-12-27T19:10:16.546Z",
+    "labels": []
+   }
+  },
+  {
+   "post": {
+    "uri": "at://did:plc:seo6yyjjmodps4imawf5xqpp/app.bsky.feed.post/3n5loehn7ys2u",
+    "cid": "bafyreie2un3y7rvtg26smrbiavk6w6mimnjxmilb5lixbsxrcorrw5tizy",
+    "author": {
+     "did": "did:plc:seo6yyjjmodps4imawf5xqpp",
+     "handle": "ewong.bsky.social",
+     "displayName": "Edward Wong",
+     "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:seo6yyjjmodps4imawf5xqpp/bafkreihhizhxcddegqkqjxgnyh7um6qga36hh34ikohfolbd3ab46rmigu",
+     "associated": {
+      "activitySubscription": {
+       "allowSubscriptions": "followers"
+      }
+     },
+     "labels": [],
+     "createdAt": "2024-02-28T12:21:18.545Z",
+     "verification": {
+      "verifications": [
+       {
+        "issuer": "did:plc:z72i7hdynmk6r22z27h6tvur",
+        "issuerDisplayName": "Bluesky",
+        "issuerHandle": "bsky.app",
+        "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.graph.verification/3mzxuqjmjkg2n",
+        "isValid": true,
+        "createdAt": "2026-11-10T16:36:08.966Z"
+       }
+      ],
+      "verifiedStatus": "valid",
+      "trustedVerifierStatus": "none"
+     }
+    },
+    "record": {
+     "$type": "app.bsky.feed.post",
+     "createdAt": "2026-12-26T17:50:51.608Z",
+     "embed": {
+      "$type": "app.bsky.embed.external",
+      "external": {
+       "description": "Secretary of State Marco Rubio promotes the conservative idea that Western nations can act only if they take pride in their histories of conquest and expansion.",
+       "thumb": {
+        "$type": "blob",
+        "ref": {
+         "$link": "bafkreiatwu73evxcbtm3miwk3iaynldtlkvklemkqmljjjs4nuz2it27ai"
+        },
+        "mimeType": "image/jpeg",
+        "size": 331890
+       },
+       "title": "To Grow an Empire, Rubio and Trump Embrace History as the Triumph of the Strong (Gift Article)",
+       "uri": "https://www.nytimes.com/2026/12/26/us/politics/rubio-trump-history-empire.html?unlocked_article_code=1.a1E.g_kf.8mjZNqbwAxVV"
+      }
+     },
+     "facets": [
+      {
+       "features": [
+        {
+         "$type": "app.bsky.richtext.facet#link",
+         "uri": "https://www.nytimes.com/2026/12/26/us/politics/rubio-trump-history-empire.html?unlocked_article_code=1.a1E.g_kf.8mjZNqbwAxVV"
+        }
+       ],
+       "index": {
+        "byteEnd": 301,
+        "byteStart": 270
+       }
+      }
+     ],
+     "langs": [
+      "en"
+     ],
+     "text": "NEW: To justify Trump's actions, Rubio says that Western histories of empire and conquest should be celebrated — the triumph of the will to power. Is Cuba next? Nietzsche is core to Rubio's speeches. And there's Bronze Age Pervert and Fukuyama. Gift link to my story: www.nytimes.com/2026/12/26/u..."
+    },
+    "embed": {
+     "external": {
+      "uri": "https://www.nytimes.com/2026/12/26/us/politics/rubio-trump-history-empire.html?unlocked_article_code=1.a1E.g_kf.8mjZNqbwAxVV",
+      "title": "To Grow an Empire, Rubio and Trump Embrace History as the Triumph of the Strong (Gift Article)",
+      "description": "Secretary of State Marco Rubio promotes the conservative idea that Western nations can act only if they take pride in their histories of conquest and expansion.",
+      "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:seo6yyjjmodps4imawf5xqpp/bafkreiatwu73evxcbtm3miwk3iaynldtlkvklemkqmljjjs4nuz2it27ai"
+     },
+     "$type": "app.bsky.embed.external#view"
+    },
+    "bookmarkCount": 18,
+    "replyCount": 39,
+    "repostCount": 65,
+    "likeCount": 110,
+    "quoteCount": 29,
+    "indexedAt": "2026-12-26T17:50:52.748Z",
+    "labels": []
+   },
+   "reason": {
+    "by": {
+     "did": "did:plc:eclio37ymobqex2ncko63h4r",
+     "handle": "nytimes.com",
+     "displayName": "The New York Times",
+     "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:eclio37ymobqex2ncko63h4r/bafkreidvvqj5jymmpaeklwkpq6gi532el447mjy2yultuukypzqm5ohfju",
+     "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:eclio37ymobqex2ncko63h4r/bafkreidlzzmt7sy2n6imz5mg7siygb3cy4e526nvbjucczeu5cutqro5ni",
+     "associated": {
+      "chat": {
+       "allowIncoming": "none",
+       "allowGroupInvites": "none"
+      },
+      "activitySubscription": {
+       "allowSubscriptions": "followers"
+      }
+     },
+     "labels": [],
+     "createdAt": "2023-06-05T18:50:31.498Z",
+     "verification": {
+      "verifications": [
+       {
+        "issuer": "did:plc:z72i7hdynmk6r22z27h6tvur",
+        "issuerDisplayName": "Bluesky",
+        "issuerHandle": "bsky.app",
+        "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.graph.verification/3lndptszmee2u",
+        "isValid": true,
+        "createdAt": "2025-04-21T10:46:44.369Z"
+       }
+      ],
+      "verifiedStatus": "valid",
+      "trustedVerifierStatus": "valid"
+     }
+    },
+    "uri": "at://did:plc:eclio37ymobqex2ncko63h4r/app.bsky.feed.repost/3n5lpe3wwlx2s",
+    "cid": "bafyreigvukqvp6ksruq2colnqq5basrll24aybzmzbjxqfhx3mw5vj4rqi",
+    "indexedAt": "2026-12-26T18:08:33.241Z",
+    "$type": "app.bsky.feed.defs#reasonRepost"
+   }
+  },
+  {
+   "post": {
+    "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3n4xmoj7k2c26",
+    "cid": "bafyreicatyri7qgjjw4phkwlojznfzrh2zlpxalocgacjytjqn3fctdsse",
+    "author": {
+     "did": "did:plc:z72i7hdynmk6r22z27h6tvur",
+     "handle": "bsky.app",
+     "displayName": "Bluesky",
+     "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:z72i7hdynmk6r22z27h6tvur/bafkreihwihm6kpd6zuwhhlro75p5qks5qtrcu55jp3gddbfjsieiv7wuka",
+     "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:z72i7hdynmk6r22z27h6tvur/bafkreichzyovokfzmymz36p5jibbjrhsur6n7hjnzxrpbt5jaydp2szvna",
+     "associated": {
+      "chat": {
+       "allowIncoming": "none"
+      },
+      "activitySubscription": {
+       "allowSubscriptions": "followers"
+      }
+     },
+     "labels": [],
+     "createdAt": "2023-04-12T04:53:57.057Z",
+     "verification": {
+      "verifications": [],
+      "verifiedStatus": "none",
+      "trustedVerifierStatus": "valid"
+     },
+     "status": {
+      "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.actor.status/self",
+      "cid": "bafyreihkojqw7p22odgjcbzjh5sh4vrntow24sd4nvntpqnddrd5pqma44",
+      "record": {
+       "$type": "app.bsky.actor.status",
+       "createdAt": "2026-10-20T16:00:37.680Z",
+       "durationMinutes": 60,
+       "embed": {
+        "$type": "app.bsky.embed.external",
+        "external": {
+         "$type": "app.bsky.embed.external#external",
+         "description": "Elon Take The Wheel Livestream: Alex Gibney, Director of \"MUSK\"",
+         "thumb": {
+          "$type": "blob",
+          "ref": {
+           "$link": "bafkreifbiu2m3dnnhmzq4dk6u4227p3xuq3zzqhhzvibhuojnz6unengny"
+          },
+          "mimeType": "image/jpeg",
+          "size": 195438
+         },
+         "title": "e.w. niedermeyer is live on Streamplace",
+         "uri": "https://stream.place/niedermeyer.online"
+        }
+       },
+       "status": "app.bsky.actor.status#live"
+      },
+      "status": "app.bsky.actor.status#live",
+      "embed": {
+       "external": {
+        "uri": "https://stream.place/niedermeyer.online",
+        "title": "e.w. niedermeyer is live on Streamplace",
+        "description": "Elon Take The Wheel Livestream: Alex Gibney, Director of \"MUSK\"",
+        "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:z72i7hdynmk6r22z27h6tvur/bafkreifbiu2m3dnnhmzq4dk6u4227p3xuq3zzqhhzvibhuojnz6unengny"
+       },
+       "$type": "app.bsky.embed.external#view"
+      },
+      "labels": [],
+      "expiresAt": "2026-10-20T17:00:37.680Z",
+      "isActive": false
+     }
+    },
+    "record": {
+     "$type": "app.bsky.feed.post",
+     "createdAt": "2026-12-18T18:27:26.546Z",
+     "embed": {
+      "$type": "app.bsky.embed.recordWithMedia",
+      "media": {
+       "$type": "app.bsky.embed.images",
+       "images": [
+        {
+         "alt": "A pink, purple, and blue sunset above some silhouetted trees. Power lines run through the line of sight ",
+         "aspectRatio": {
+          "height": 4000,
+          "width": 4000
+         },
+         "image": {
+          "$type": "blob",
+          "ref": {
+           "$link": "bafkreidcrxytg3ts5k4fvwulxnt2kpbge3tsdp5ryyubotjnon6hlmbcgi"
+          },
+          "mimeType": "image/jpeg",
+          "size": 1966638
+         }
+        }
+       ]
+      },
+      "record": {
+       "$type": "app.bsky.embed.record",
+       "record": {
+        "cid": "bafyreicyulymga5hvo4ua23iidpwjyoylglomhny7p5k57p3ie3nm7hhqa",
+        "uri": "at://did:plc:v4ohdv3xxwoqbitlvaifelue/app.bsky.feed.post/3n4xa7dpjls2r"
+       }
+      }
+     },
+     "langs": [
+      "en"
+     ],
+     "text": "No cheating. Share the last photo of the sky from your camera roll."
+    },
+    "embed": {
+     "media": {
+      "images": [
+       {
+        "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:z72i7hdynmk6r22z27h6tvur/bafkreidcrxytg3ts5k4fvwulxnt2kpbge3tsdp5ryyubotjnon6hlmbcgi",
+        "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:z72i7hdynmk6r22z27h6tvur/bafkreidcrxytg3ts5k4fvwulxnt2kpbge3tsdp5ryyubotjnon6hlmbcgi",
+        "alt": "A pink, purple, and blue sunset above some silhouetted trees. Power lines run through the line of sight ",
+        "aspectRatio": {
+         "height": 4000,
+         "width": 4000
+        }
+       }
+      ],
+      "$type": "app.bsky.embed.images#view"
+     },
+     "record": {
+      "record": {
+       "uri": "at://did:plc:v4ohdv3xxwoqbitlvaifelue/app.bsky.feed.post/3n4xa7dpjls2r",
+       "cid": "bafyreicyulymga5hvo4ua23iidpwjyoylglomhny7p5k57p3ie3nm7hhqa",
+       "author": {
+        "did": "did:plc:v4ohdv3xxwoqbitlvaifelue",
+        "handle": "boozybadger.lawyersandliquor.com",
+        "displayName": "Col. Boozy Badger",
+        "pronouns": "he/him",
+        "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:v4ohdv3xxwoqbitlvaifelue/bafkreierlocaxd3x5nkhrohtswckdkfyeermn6nblszfiojig5rydi3gc4",
+        "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:v4ohdv3xxwoqbitlvaifelue/bafkreifxjlmxkgvqhtvslbuygv6qhwyib6vf5q7ljdjouehhbs2aqmjwoy",
+        "associated": {
+         "chat": {
+          "allowIncoming": "none"
+         },
+         "activitySubscription": {
+          "allowSubscriptions": "none"
+         }
+        },
+        "labels": [
+         {
+          "src": "did:plc:v4ohdv3xxwoqbitlvaifelue",
+          "uri": "at://did:plc:v4ohdv3xxwoqbitlvaifelue/app.bsky.actor.profile/self",
+          "cid": "bafyreig2jvr3warxhgqwouxihyzdwtliiegx4yippxvalkfwr26uu6guxa",
+          "val": "!no-unauthenticated",
+          "cts": "1970-01-01T00:00:00.000Z"
+         }
+        ],
+        "createdAt": "2023-05-04T00:03:34.801Z",
+        "status": {
+         "uri": "at://did:plc:v4ohdv3xxwoqbitlvaifelue/app.bsky.actor.status/self",
+         "cid": "bafyreihodq2hz6fomyggiheolb6vpxjeh6hbzmxnekgi5els5oxf5sydni",
+         "record": {
+          "$type": "app.bsky.actor.status",
+          "createdAt": "2026-12-02T22:00:12.612Z",
+          "durationMinutes": 75,
+          "embed": {
+           "$type": "app.bsky.embed.external",
+           "external": {
+            "$type": "app.bsky.embed.external#external",
+            "description": "Col. Boozy's Dies Repeatedly:  Wing Commander 2 | Streaming wing commander ii: vengeance of the kilrathi.",
+            "thumb": {
+             "$type": "blob",
+             "ref": {
+              "$link": "bafkreid4ve7zkmykh6gmdpx3rjcdcwutuomjsqou3utrleb2s3lef6gzje"
+             },
+             "mimeType": "image/jpeg",
+             "size": 121557
+            },
+            "title": "BoozyBadger - Live on Twitch",
+            "uri": "https://twitch.tv/boozybadger"
+           }
+          },
+          "status": "app.bsky.actor.status#live"
+         },
+         "status": "app.bsky.actor.status#live",
+         "embed": {
+          "external": {
+           "uri": "https://twitch.tv/boozybadger",
+           "title": "BoozyBadger - Live on Twitch",
+           "description": "Col. Boozy's Dies Repeatedly:  Wing Commander 2 | Streaming wing commander ii: vengeance of the kilrathi.",
+           "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:v4ohdv3xxwoqbitlvaifelue/bafkreid4ve7zkmykh6gmdpx3rjcdcwutuomjsqou3utrleb2s3lef6gzje"
+          },
+          "$type": "app.bsky.embed.external#view"
+         },
+         "labels": [],
+         "expiresAt": "2026-12-02T23:15:12.612Z",
+         "isActive": false
+        }
+       },
+       "value": {
+        "$type": "app.bsky.feed.post",
+        "createdAt": "2026-12-18T14:44:12.560Z",
+        "embed": {
+         "$type": "app.bsky.embed.recordWithMedia",
+         "media": {
+          "$type": "app.bsky.embed.images",
+          "images": [
+           {
+            "alt": "A green field below a blue sky. Misted in a haze in the background are the Great Smoky Mountains ",
+            "aspectRatio": {
+             "height": 1280,
+             "width": 1920
+            },
+            "image": {
+             "$type": "blob",
+             "ref": {
+              "$link": "bafkreidgucf2zlfuovur5ngyp4glg6kqwjmh7z6quxlon45qngn2cwnilm"
+             },
+             "mimeType": "image/jpeg",
+             "size": 1017543
+            }
+           }
+          ]
+         },
+         "record": {
+          "$type": "app.bsky.embed.record",
+          "record": {
+           "cid": "bafyreidwjyncbbxiayxhpvriezucbiyegjgatc2tnhgjh3tqo464zo7vvi",
+           "uri": "at://did:plc:ddqbnz6rk2a7et3sqfrptrog/app.bsky.feed.post/3n4x6zw3s7s2i"
+          }
+         }
+        },
+        "langs": [
+         "en"
+        ],
+        "text": "No cheating. Share the last photo of the sky from your camera roll."
+       },
+       "labels": [],
+       "likeCount": 195,
+       "replyCount": 222,
+       "repostCount": 12,
+       "quoteCount": 211,
+       "opThreadPostIndex": 1,
+       "opThreadPostCount": 3,
+       "indexedAt": "2026-12-18T14:44:14.890Z",
+       "embeds": [
+        {
+         "media": {
+          "images": [
+           {
+            "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:v4ohdv3xxwoqbitlvaifelue/bafkreidgucf2zlfuovur5ngyp4glg6kqwjmh7z6quxlon45qngn2cwnilm",
+            "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:v4ohdv3xxwoqbitlvaifelue/bafkreidgucf2zlfuovur5ngyp4glg6kqwjmh7z6quxlon45qngn2cwnilm",
+            "alt": "A green field below a blue sky. Misted in a haze in the background are the Great Smoky Mountains ",
+            "aspectRatio": {
+             "height": 1280,
+             "width": 1920
+            }
+           }
+          ],
+          "$type": "app.bsky.embed.images#view"
+         },
+         "record": {
+          "record": {
+           "uri": "at://did:plc:ddqbnz6rk2a7et3sqfrptrog/app.bsky.feed.post/3n4x6zw3s7s2i",
+           "cid": "bafyreidwjyncbbxiayxhpvriezucbiyegjgatc2tnhgjh3tqo464zo7vvi",
+           "author": {
+            "did": "did:plc:ddqbnz6rk2a7et3sqfrptrog",
+            "handle": "allikuja.bsky.social",
+            "displayName": "Allikuja⁷",
+            "pronouns": "they/he",
+            "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:ddqbnz6rk2a7et3sqfrptrog/bafkreiaxvi4svmdj2osvc7eiawtgpoikxnccfnkjjpir7ivi45anby5vxa",
+            "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:ddqbnz6rk2a7et3sqfrptrog/bafkreif7ifttd342wvwcpox7qpkoczlhpweh7rj7ncaexiuhg2opgghova",
+            "associated": {
+             "chat": {
+              "allowIncoming": "following"
+             },
+             "activitySubscription": {
+              "allowSubscriptions": "followers"
+             }
+            },
+            "labels": [],
+            "createdAt": "2023-08-13T20:28:00.982Z"
+           },
+           "value": {
+            "$type": "app.bsky.feed.post",
+            "createdAt": "2026-12-18T14:23:16.766Z",
+            "embed": {
+             "$type": "app.bsky.embed.recordWithMedia",
+             "media": {
+              "$type": "app.bsky.embed.images",
+              "images": [
+               {
+                "alt": "Picture of the sunset over a Costco parking lot. The sky is a gray blue, with a thin fade through purple, pink, into yellow and then white as the last of the light shines through leafless treetops. A relatively empty parking lot spans out with Costco on the left side of the photo, its logo perfectly illuminated by store lights.",
+                "aspectRatio": {
+                 "height": 3664,
+                 "width": 2748
+                },
+                "image": {
+                 "$type": "blob",
+                 "ref": {
+                  "$link": "bafkreic6444zgsd7arfteset3vercgfbadolkcwesrcvuvwzswtds6rwpm"
+                 },
+                 "mimeType": "image/jpeg",
+                 "size": 1995780
+                }
+               }
+              ]
+             },
+             "record": {
+              "$type": "app.bsky.embed.record",
+              "record": {
+               "cid": "bafyreigzqyypi6z2gzrpr4ca456h2tcawecaq3ejp2i4hy36c6fcy6zapi",
+               "uri": "at://did:plc:l2y63c3dkfgowlxe6ufzbdos/app.bsky.feed.post/3n4x42zyw622b"
+              }
+             }
+            },
+            "langs": [
+             "en"
+            ],
+            "text": "No cheating. Share the last photo of the sky from your camera roll."
+           },
+           "labels": [],
+           "likeCount": 31,
+           "replyCount": 3,
+           "repostCount": 3,
+           "quoteCount": 12,
+           "opThreadPostIndex": 1,
+           "opThreadPostCount": 2,
+           "indexedAt": "2026-12-18T14:23:18.648Z",
+           "$type": "app.bsky.embed.record#viewRecord"
+          }
+         },
+         "$type": "app.bsky.embed.recordWithMedia#view"
+        }
+       ],
+       "$type": "app.bsky.embed.record#viewRecord"
+      }
+     },
+     "$type": "app.bsky.embed.recordWithMedia#view"
+    },
+    "bookmarkCount": 109,
+    "replyCount": 2698,
+    "repostCount": 142,
+    "likeCount": 1907,
+    "quoteCount": 1017,
+    "indexedAt": "2026-12-18T18:27:28.952Z",
+    "labels": []
+   }
+  },
+  {
+   "post": {
+    "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3n4vbwy5p622a",
+    "cid": "bafyreidefuz26qiuqndg75dtlo6ce5unx4cpp5pyw2l4eq3nifw4mgcbtu",
+    "author": {
+     "did": "did:plc:z72i7hdynmk6r22z27h6tvur",
+     "handle": "bsky.app",
+     "displayName": "Bluesky",
+     "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:z72i7hdynmk6r22z27h6tvur/bafkreihwihm6kpd6zuwhhlro75p5qks5qtrcu55jp3gddbfjsieiv7wuka",
+     "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:z72i7hdynmk6r22z27h6tvur/bafkreichzyovokfzmymz36p5jibbjrhsur6n7hjnzxrpbt5jaydp2szvna",
+     "associated": {
+      "chat": {
+       "allowIncoming": "none"
+      },
+      "activitySubscription": {
+       "allowSubscriptions": "followers"
+      }
+     },
+     "labels": [],
+     "createdAt": "2023-04-12T04:53:57.057Z",
+     "verification": {
+      "verifications": [],
+      "verifiedStatus": "none",
+      "trustedVerifierStatus": "valid"
+     },
+     "status": {
+      "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.actor.status/self",
+      "cid": "bafyreihkojqw7p22odgjcbzjh5sh4vrntow24sd4nvntpqnddrd5pqma44",
+      "record": {
+       "$type": "app.bsky.actor.status",
+       "createdAt": "2026-10-20T16:00:37.680Z",
+       "durationMinutes": 60,
+       "embed": {
+        "$type": "app.bsky.embed.external",
+        "external": {
+         "$type": "app.bsky.embed.external#external",
+         "description": "Elon Take The Wheel Livestream: Alex Gibney, Director of \"MUSK\"",
+         "thumb": {
+          "$type": "blob",
+          "ref": {
+           "$link": "bafkreifbiu2m3dnnhmzq4dk6u4227p3xuq3zzqhhzvibhuojnz6unengny"
+          },
+          "mimeType": "image/jpeg",
+          "size": 195438
+         },
+         "title": "e.w. niedermeyer is live on Streamplace",
+         "uri": "https://stream.place/niedermeyer.online"
+        }
+       },
+       "status": "app.bsky.actor.status#live"
+      },
+      "status": "app.bsky.actor.status#live",
+      "embed": {
+       "external": {
+        "uri": "https://stream.place/niedermeyer.online",
+        "title": "e.w. niedermeyer is live on Streamplace",
+        "description": "Elon Take The Wheel Livestream: Alex Gibney, Director of \"MUSK\"",
+        "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:z72i7hdynmk6r22z27h6tvur/bafkreifbiu2m3dnnhmzq4dk6u4227p3xuq3zzqhhzvibhuojnz6unengny"
+       },
+       "$type": "app.bsky.embed.external#view"
+      },
+      "labels": [],
+      "expiresAt": "2026-10-20T17:00:37.680Z",
+      "isActive": false
+     }
+    },
+    "record": {
+     "$type": "app.bsky.feed.post",
+     "createdAt": "2026-12-17T20:10:00.017Z",
+     "embed": {
+      "$type": "app.bsky.embed.record",
+      "record": {
+       "cid": "bafyreigzuhjis4pqlduqm3h5xq7dcjdeqevf6dakgr363eehnzgrquj24m",
+       "uri": "at://did:plc:eon2iu7v3x2ukgxkqaf7e5np/app.bsky.feed.post/3mle2arkxq22a"
+      }
+     },
+     "langs": [
+      "en"
+     ],
+     "reply": {
+      "parent": {
+       "cid": "bafyreibvziyuqvzlvkhw3hf662penk3t3byen6zeichnuf4y3germmbwja",
+       "uri": "at://did:plc:qmu5auqwzgwutebewndwhzb6/app.bsky.feed.post/3n4snvp3bu22z"
+      },
+      "root": {
+       "cid": "bafyreienbzvdh6xuzkpkx6pwztbesw22vimz6xeckwunfspjvvzz4ojgea",
+       "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3n4sllz2yc22e"
+      }
+     },
+     "text": "I don't know the answer in this case, but in general, the moderation team uses some automated systems, but human beings are always involved in suspensions. The machines make mistakes, and humans make mistakes too. The team tries to correct errors as soon as they learn about them (as they did here)"
+    },
+    "embed": {
+     "record": {
+      "uri": "at://did:plc:eon2iu7v3x2ukgxkqaf7e5np/app.bsky.feed.post/3mle2arkxq22a",
+      "cid": "bafyreigzuhjis4pqlduqm3h5xq7dcjdeqevf6dakgr363eehnzgrquj24m",
+      "author": {
+       "did": "did:plc:eon2iu7v3x2ukgxkqaf7e5np",
+       "handle": "safety.bsky.app",
+       "displayName": "Bluesky Safety",
+       "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:eon2iu7v3x2ukgxkqaf7e5np/bafkreih7mgyv6dugcguewqnuev64i7jsljhtrr6olfadmxq2dasfb7woam",
+       "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:eon2iu7v3x2ukgxkqaf7e5np/bafkreihqiqhobrgb45oe2szs3474er5kjnrizsp5d2waidsirolkzpsblm",
+       "associated": {
+        "chat": {
+         "allowIncoming": "none"
+        },
+        "activitySubscription": {
+         "allowSubscriptions": "followers"
+        }
+       },
+       "labels": [],
+       "createdAt": "2023-07-17T21:54:28.741Z",
+       "verification": {
+        "verifications": [
+         {
+          "issuer": "did:plc:z72i7hdynmk6r22z27h6tvur",
+          "issuerDisplayName": "Bluesky",
+          "issuerHandle": "bsky.app",
+          "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.graph.verification/3lndpv5ev7a2f",
+          "isValid": true,
+          "createdAt": "2025-04-21T10:47:28.774Z"
+         }
+        ],
+        "verifiedStatus": "valid",
+        "trustedVerifierStatus": "none"
+       }
+      },
+      "value": {
+       "$type": "app.bsky.feed.post",
+       "createdAt": "2026-05-08T15:28:45.494Z",
+       "langs": [
+        "en"
+       ],
+       "reply": {
+        "parent": {
+         "cid": "bafyreib7rplimspz536diemtjj43o3qa6es7vks7uywcdot3qtl7bgeqaa",
+         "uri": "at://did:plc:eon2iu7v3x2ukgxkqaf7e5np/app.bsky.feed.post/3mle2arkusc2a"
+        },
+        "root": {
+         "cid": "bafyreib7rplimspz536diemtjj43o3qa6es7vks7uywcdot3qtl7bgeqaa",
+         "uri": "at://did:plc:eon2iu7v3x2ukgxkqaf7e5np/app.bsky.feed.post/3mle2arkusc2a"
+        }
+       },
+       "text": "We use automated systems to help identify repetitive content such as spam. Nuanced violations, such as harassment, always involve human review by our moderation team. No account is suspended or removed without human oversight."
+      },
+      "labels": [],
+      "likeCount": 149,
+      "replyCount": 191,
+      "repostCount": 19,
+      "quoteCount": 224,
+      "indexedAt": "2026-05-08T15:28:46.987Z",
+      "embeds": [],
+      "$type": "app.bsky.embed.record#viewRecord"
+     },
+     "$type": "app.bsky.embed.record#view"
+    },
+    "bookmarkCount": 0,
+    "replyCount": 1,
+    "repostCount": 3,
+    "likeCount": 15,
+    "quoteCount": 1,
+    "indexedAt": "2026-12-17T20:10:00.452Z",
+    "labels": []
+   },
+   "reply": {
+    "root": {
+     "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3n4sllz2yc22e",
+     "cid": "bafyreienbzvdh6xuzkpkx6pwztbesw22vimz6xeckwunfspjvvzz4ojgea",
+     "author": {
+      "did": "did:plc:z72i7hdynmk6r22z27h6tvur",
+      "handle": "bsky.app",
+      "displayName": "Bluesky",
+      "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:z72i7hdynmk6r22z27h6tvur/bafkreihwihm6kpd6zuwhhlro75p5qks5qtrcu55jp3gddbfjsieiv7wuka",
+      "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:z72i7hdynmk6r22z27h6tvur/bafkreichzyovokfzmymz36p5jibbjrhsur6n7hjnzxrpbt5jaydp2szvna",
+      "associated": {
+       "chat": {
+        "allowIncoming": "none"
+       },
+       "activitySubscription": {
+        "allowSubscriptions": "followers"
+       }
+      },
+      "labels": [],
+      "createdAt": "2023-04-12T04:53:57.057Z",
+      "verification": {
+       "verifications": [],
+       "verifiedStatus": "none",
+       "trustedVerifierStatus": "valid"
+      },
+      "status": {
+       "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.actor.status/self",
+       "cid": "bafyreihkojqw7p22odgjcbzjh5sh4vrntow24sd4nvntpqnddrd5pqma44",
+       "record": {
+        "$type": "app.bsky.actor.status",
+        "createdAt": "2026-10-20T16:00:37.680Z",
+        "durationMinutes": 60,
+        "embed": {
+         "$type": "app.bsky.embed.external",
+         "external": {
+          "$type": "app.bsky.embed.external#external",
+          "description": "Elon Take The Wheel Livestream: Alex Gibney, Director of \"MUSK\"",
+          "thumb": {
+           "$type": "blob",
+           "ref": {
+            "$link": "bafkreifbiu2m3dnnhmzq4dk6u4227p3xuq3zzqhhzvibhuojnz6unengny"
+           },
+           "mimeType": "image/jpeg",
+           "size": 195438
+          },
+          "title": "e.w. niedermeyer is live on Streamplace",
+          "uri": "https://stream.place/niedermeyer.online"
+         }
+        },
+        "status": "app.bsky.actor.status#live"
+       },
+       "status": "app.bsky.actor.status#live",
+       "embed": {
+        "external": {
+         "uri": "https://stream.place/niedermeyer.online",
+         "title": "e.w. niedermeyer is live on Streamplace",
+         "description": "Elon Take The Wheel Livestream: Alex Gibney, Director of \"MUSK\"",
+         "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:z72i7hdynmk6r22z27h6tvur/bafkreifbiu2m3dnnhmzq4dk6u4227p3xuq3zzqhhzvibhuojnz6unengny"
+        },
+        "$type": "app.bsky.embed.external#view"
+       },
+       "labels": [],
+       "expiresAt": "2026-10-20T17:00:37.680Z",
+       "isActive": false
+      }
+     },
+     "record": {
+      "$type": "app.bsky.feed.post",
+      "createdAt": "2026-12-16T18:24:50.079Z",
+      "facets": [
+       {
+        "$type": "app.bsky.richtext.facet",
+        "features": [
+         {
+          "$type": "app.bsky.richtext.facet#mention",
+          "did": "did:plc:qrllvid7s54k4hnwtqxwetrf"
+         }
+        ],
+        "index": {
+         "byteEnd": 137,
+         "byteStart": 117
+        }
+       }
+      ],
+      "langs": [
+       "en"
+      ],
+      "text": "The very first Bluesky community office hours are happening tomorrow, 1–2 p.m. ET / 10–11 a.m. PT! \n\nI’m Josh (@joshuajfriedman.com), Bluesky’s head of community. Reply to this post with questions about how things work, what you’d like to see, and what’s frustrating you, and I’ll answer them here."
+     },
+     "bookmarkCount": 168,
+     "replyCount": 528,
+     "repostCount": 320,
+     "likeCount": 1825,
+     "quoteCount": 50,
+     "indexedAt": "2026-12-16T18:24:50.348Z",
+     "labels": [],
+     "$type": "app.bsky.feed.defs#postView"
+    },
+    "parent": {
+     "uri": "at://did:plc:qmu5auqwzgwutebewndwhzb6/app.bsky.feed.post/3n4snvp3bu22z",
+     "cid": "bafyreibvziyuqvzlvkhw3hf662penk3t3byen6zeichnuf4y3germmbwja",
+     "author": {
+      "did": "did:plc:qmu5auqwzgwutebewndwhzb6",
+      "handle": "amaditalks.bsky.social",
+      "displayName": "Amadi Lovelace",
+      "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:qmu5auqwzgwutebewndwhzb6/bafkreignxjd5f22cqbl275o7soghxev7wotiuikinmjio2n6exm73v4gzi",
+      "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:qmu5auqwzgwutebewndwhzb6/bafkreiablherzszj5hbljjcthtk3r63vcfa5lboynq5w4zhirptixy3j7m",
+      "associated": {
+       "chat": {
+        "allowIncoming": "none"
+       },
+       "activitySubscription": {
+        "allowSubscriptions": "followers"
+       }
+      },
+      "labels": [],
+      "createdAt": "2024-11-09T22:28:17.782Z"
+     },
+     "record": {
+      "$type": "app.bsky.feed.post",
+      "createdAt": "2026-12-16T19:06:02.632Z",
+      "embed": {
+       "$type": "app.bsky.embed.record",
+       "record": {
+        "cid": "bafyreigzu2yuy3rjixayddzxfjqpgvt7snm5flvkvu6fytte3atxj42xqa",
+        "uri": "at://did:plc:xgkr6rl3xvo7kncvva45qgwh/app.bsky.feed.post/3n4quk5pmdc26"
+       }
+      },
+      "facets": [
+       {
+        "features": [
+         {
+          "$type": "app.bsky.richtext.facet#link",
+          "uri": "https://bsky.app/profile/badambulist.bsky.social/post/3n4quk5pmdc26"
+         }
+        ],
+        "index": {
+         "byteEnd": 175,
+         "byteStart": 151
+        }
+       }
+      ],
+      "langs": [
+       "en"
+      ],
+      "reply": {
+       "parent": {
+        "cid": "bafyreienbzvdh6xuzkpkx6pwztbesw22vimz6xeckwunfspjvvzz4ojgea",
+        "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3n4sllz2yc22e"
+       },
+       "root": {
+        "cid": "bafyreienbzvdh6xuzkpkx6pwztbesw22vimz6xeckwunfspjvvzz4ojgea",
+        "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3n4sllz2yc22e"
+       }
+      },
+      "text": "Are you using AI to make moderation decisions? It's the most generous explanation I can find for the inexplicable recurring thoughtlessness like this: bsky.app/profile/bada... This is not violent in any way, it's a *political opinion* about a broad, harmful organization. Did a human decide this?"
+     },
+     "embed": {
+      "record": {
+       "uri": "at://did:plc:xgkr6rl3xvo7kncvva45qgwh/app.bsky.feed.post/3n4quk5pmdc26",
+       "cid": "bafyreigzu2yuy3rjixayddzxfjqpgvt7snm5flvkvu6fytte3atxj42xqa",
+       "author": {
+        "did": "did:plc:xgkr6rl3xvo7kncvva45qgwh",
+        "handle": "badambulist.bsky.social",
+        "displayName": "alyson “end the BBC” greaves",
+        "pronouns": "she/her",
+        "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:xgkr6rl3xvo7kncvva45qgwh/bafkreibljfuonlsmtf3htragxax75xefgwo47nsuzzv72xggf26cyw4rlm",
+        "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:xgkr6rl3xvo7kncvva45qgwh/bafkreih7f3w43wlmythlrtlpwe66vlehefq7lfbvz2h3n23arhu4rh4tay",
+        "associated": {
+         "chat": {
+          "allowIncoming": "following"
+         },
+         "activitySubscription": {
+          "allowSubscriptions": "followers"
+         }
+        },
+        "labels": [],
+        "createdAt": "2023-05-28T22:15:08.055Z"
+       },
+       "value": {
+        "$type": "app.bsky.feed.post",
+        "createdAt": "2026-12-16T01:59:32.033Z",
+        "embed": {
+         "$type": "app.bsky.embed.images",
+         "images": [
+          {
+           "alt": "Email from blue sky saying my post was scary and intimidating",
+           "aspectRatio": {
+            "height": 3120,
+            "width": 1440
+           },
+           "image": {
+            "$type": "blob",
+            "ref": {
+             "$link": "bafkreihlh2dnqtlz5hfcdiss65nvqr3zw6o7hh5zee4byrxz4egc4eyn7e"
+            },
+            "mimeType": "image/jpeg",
+            "size": 843739
+           }
+          }
+         ]
+        },
+        "langs": [
+         "en"
+        ],
+        "text": "was a trans woman too angry for a second there"
+       },
+       "labels": [],
+       "likeCount": 4832,
+       "replyCount": 147,
+       "repostCount": 740,
+       "quoteCount": 203,
+       "opThreadPostIndex": 1,
+       "opThreadPostCount": 4,
+       "indexedAt": "2026-12-16T01:59:34.945Z",
+       "embeds": [
+        {
+         "images": [
+          {
+           "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:xgkr6rl3xvo7kncvva45qgwh/bafkreihlh2dnqtlz5hfcdiss65nvqr3zw6o7hh5zee4byrxz4egc4eyn7e",
+           "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:xgkr6rl3xvo7kncvva45qgwh/bafkreihlh2dnqtlz5hfcdiss65nvqr3zw6o7hh5zee4byrxz4egc4eyn7e",
+           "alt": "Email from blue sky saying my post was scary and intimidating",
+           "aspectRatio": {
+            "height": 3120,
+            "width": 1440
+           }
+          }
+         ],
+         "$type": "app.bsky.embed.images#view"
+        }
+       ],
+       "$type": "app.bsky.embed.record#viewRecord"
+      },
+      "$type": "app.bsky.embed.record#view"
+     },
+     "bookmarkCount": 0,
+     "replyCount": 4,
+     "repostCount": 7,
+     "likeCount": 66,
+     "quoteCount": 0,
+     "indexedAt": "2026-12-16T19:06:03.355Z",
+     "labels": [],
+     "$type": "app.bsky.feed.defs#postView"
+    },
+    "grandparentAuthor": {
+     "did": "did:plc:z72i7hdynmk6r22z27h6tvur",
+     "handle": "bsky.app",
+     "displayName": "Bluesky",
+     "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:z72i7hdynmk6r22z27h6tvur/bafkreihwihm6kpd6zuwhhlro75p5qks5qtrcu55jp3gddbfjsieiv7wuka",
+     "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:z72i7hdynmk6r22z27h6tvur/bafkreichzyovokfzmymz36p5jibbjrhsur6n7hjnzxrpbt5jaydp2szvna",
+     "associated": {
+      "chat": {
+       "allowIncoming": "none"
+      },
+      "activitySubscription": {
+       "allowSubscriptions": "followers"
+      }
+     },
+     "labels": [],
+     "createdAt": "2023-04-12T04:53:57.057Z",
+     "verification": {
+      "verifications": [],
+      "verifiedStatus": "none",
+      "trustedVerifierStatus": "valid"
+     },
+     "status": {
+      "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.actor.status/self",
+      "cid": "bafyreihkojqw7p22odgjcbzjh5sh4vrntow24sd4nvntpqnddrd5pqma44",
+      "record": {
+       "$type": "app.bsky.actor.status",
+       "createdAt": "2026-10-20T16:00:37.680Z",
+       "durationMinutes": 60,
+       "embed": {
+        "$type": "app.bsky.embed.external",
+        "external": {
+         "$type": "app.bsky.embed.external#external",
+         "description": "Elon Take The Wheel Livestream: Alex Gibney, Director of \"MUSK\"",
+         "thumb": {
+          "$type": "blob",
+          "ref": {
+           "$link": "bafkreifbiu2m3dnnhmzq4dk6u4227p3xuq3zzqhhzvibhuojnz6unengny"
+          },
+          "mimeType": "image/jpeg",
+          "size": 195438
+         },
+         "title": "e.w. niedermeyer is live on Streamplace",
+         "uri": "https://stream.place/niedermeyer.online"
+        }
+       },
+       "status": "app.bsky.actor.status#live"
+      },
+      "status": "app.bsky.actor.status#live",
+      "embed": {
+       "external": {
+        "uri": "https://stream.place/niedermeyer.online",
+        "title": "e.w. niedermeyer is live on Streamplace",
+        "description": "Elon Take The Wheel Livestream: Alex Gibney, Director of \"MUSK\"",
+        "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:z72i7hdynmk6r22z27h6tvur/bafkreifbiu2m3dnnhmzq4dk6u4227p3xuq3zzqhhzvibhuojnz6unengny"
+       },
+       "$type": "app.bsky.embed.external#view"
+      },
+      "labels": [],
+      "expiresAt": "2026-10-20T17:00:37.680Z",
+      "isActive": false
+     }
+    }
+   }
+  },
+  {
+   "post": {
+    "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3n4sllz2yc22e",
+    "cid": "bafyreienbzvdh6xuzkpkx6pwztbesw22vimz6xeckwunfspjvvzz4ojgea",
+    "author": {
+     "did": "did:plc:z72i7hdynmk6r22z27h6tvur",
+     "handle": "bsky.app",
+     "displayName": "Bluesky",
+     "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:z72i7hdynmk6r22z27h6tvur/bafkreihwihm6kpd6zuwhhlro75p5qks5qtrcu55jp3gddbfjsieiv7wuka",
+     "banner": "https://cdn.bsky.app/img/banner/plain/did:plc:z72i7hdynmk6r22z27h6tvur/bafkreichzyovokfzmymz36p5jibbjrhsur6n7hjnzxrpbt5jaydp2szvna",
+     "associated": {
+      "chat": {
+       "allowIncoming": "none"
+      },
+      "activitySubscription": {
+       "allowSubscriptions": "followers"
+      }
+     },
+     "labels": [],
+     "createdAt": "2023-04-12T04:53:57.057Z",
+     "verification": {
+      "verifications": [],
+      "verifiedStatus": "none",
+      "trustedVerifierStatus": "valid"
+     },
+     "status": {
+      "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.actor.status/self",
+      "cid": "bafyreihkojqw7p22odgjcbzjh5sh4vrntow24sd4nvntpqnddrd5pqma44",
+      "record": {
+       "$type": "app.bsky.actor.status",
+       "createdAt": "2026-10-20T16:00:37.680Z",
+       "durationMinutes": 60,
+       "embed": {
+        "$type": "app.bsky.embed.external",
+        "external": {
+         "$type": "app.bsky.embed.external#external",
+         "description": "Elon Take The Wheel Livestream: Alex Gibney, Director of \"MUSK\"",
+         "thumb": {
+          "$type": "blob",
+          "ref": {
+           "$link": "bafkreifbiu2m3dnnhmzq4dk6u4227p3xuq3zzqhhzvibhuojnz6unengny"
+          },
+          "mimeType": "image/jpeg",
+          "size": 195438
+         },
+         "title": "e.w. niedermeyer is live on Streamplace",
+         "uri": "https://stream.place/niedermeyer.online"
+        }
+       },
+       "status": "app.bsky.actor.status#live"
+      },
+      "status": "app.bsky.actor.status#live",
+      "embed": {
+       "external": {
+        "uri": "https://stream.place/niedermeyer.online",
+        "title": "e.w. niedermeyer is live on Streamplace",
+        "description": "Elon Take The Wheel Livestream: Alex Gibney, Director of \"MUSK\"",
+        "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:z72i7hdynmk6r22z27h6tvur/bafkreifbiu2m3dnnhmzq4dk6u4227p3xuq3zzqhhzvibhuojnz6unengny"
+       },
+       "$type": "app.bsky.embed.external#view"
+      },
+      "labels": [],
+      "expiresAt": "2026-10-20T17:00:37.680Z",
+      "isActive": false
+     }
+    },
+    "record": {
+     "$type": "app.bsky.feed.post",
+     "createdAt": "2026-12-16T18:24:50.079Z",
+     "facets": [
+      {
+       "$type": "app.bsky.richtext.facet",
+       "features": [
+        {
+         "$type": "app.bsky.richtext.facet#mention",
+         "did": "did:plc:qrllvid7s54k4hnwtqxwetrf"
+        }
+       ],
+       "index": {
+        "byteEnd": 137,
+        "byteStart": 117
+       }
+      }
+     ],
+     "langs": [
+      "en"
+     ],
+     "text": "The very first Bluesky community office hours are happening tomorrow, 1–2 p.m. ET / 10–11 a.m. PT! \n\nI’m Josh (@joshuajfriedman.com), Bluesky’s head of community. Reply to this post with questions about how things work, what you’d like to see, and what’s frustrating you, and I’ll answer them here."
+    },
+    "bookmarkCount": 168,
+    "replyCount": 528,
+    "repostCount": 320,
+    "likeCount": 1825,
+    "quoteCount": 50,
+    "indexedAt": "2026-12-16T18:24:50.348Z",
+    "labels": []
+   },
+   "opThreadPostIndex": 1,
+   "opThreadPostCount": 8
+  }
+ ],
+ "cursor": "2026-01-01T00:00:00.000Z"
+}

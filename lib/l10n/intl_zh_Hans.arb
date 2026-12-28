@@ -73,6 +73,8 @@
   "@backup_password_wrong": {},
   "bad_guest_token": "Twitter 使我们的访问令牌无效。请尝试重新打开 QuaX！",
   "@bad_guest_token": {},
+  "bluesky": "Bluesky",
+  "@bluesky": {},
   "cancel": "取消",
   "@cancel": {},
   "catastrophic_failure": "致命问题",

@@ -4,6 +4,8 @@ import 'package:dart_twitter_api/twitter_api.dart';
 import 'package:extended_image/extended_image.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_triple/flutter_triple.dart';
+import 'package:quax/bluesky/bluesky_badge.dart';
+import 'package:quax/bluesky/bluesky_ids.dart';
 import 'package:quax/constants.dart';
 import 'package:quax/database/entities.dart';
 import 'package:quax/generated/l10n.dart';
@@ -92,7 +94,12 @@ class UserTile extends StatelessWidget {
           if (user.verified) Icon(Icons.verified, size: 14, color: Theme.of(context).colorScheme.primary)
         ],
       ),
-      subtitle: Text('@${user.screenName}', maxLines: 1, overflow: TextOverflow.ellipsis),
+      subtitle: Row(
+        children: [
+          Flexible(child: Text('@${user.screenName}', maxLines: 1, overflow: TextOverflow.ellipsis)),
+          if (isBlueskyActor(user.id)) const BlueskyBadge(),
+        ],
+      ),
       trailing: FollowButton(subscription: user),
       onTap: () {
         Navigator.pushNamed(context, routeProfile, arguments: ProfileScreenArguments(user.id, user.screenName, null));

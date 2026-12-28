@@ -73,6 +73,8 @@
   "@backup_password_wrong": {},
   "bad_guest_token": "Twitter erişim belirtecimizi geçersiz kıldı. Lütfen QuaX'ı yeniden açmayı deneyin!",
   "@bad_guest_token": {},
+  "bluesky": "Bluesky",
+  "@bluesky": {},
   "cancel": "İptal et",
   "@cancel": {},
   "catastrophic_failure": "Feci arıza",

@@ -15,6 +15,7 @@ import 'package:quax/tweet/tweet_action_display.dart';
 import 'package:quax/tweet/tweet_actions.dart';
 import 'package:quax/ui/errors.dart';
 import 'package:quax/utils/downloads.dart';
+import 'package:quax/utils/image_urls.dart';
 import 'package:path/path.dart' as path;
 import 'package:pref/pref.dart';
 import 'package:provider/provider.dart';
@@ -267,7 +268,7 @@ Media createMediaFromUrl(String? url, double? height) {
 }
 
 String _originalMediaUrl(Media media, {required bool tweetMedia}) =>
-    (tweetMedia ? '${media.mediaUrlHttps}:orig' : media.mediaUrlHttps) ?? '';
+    tweetMedia ? sizedImageUrl(media.mediaUrlHttps ?? '', 'orig') : media.mediaUrlHttps ?? '';
 
 Future<void> downloadTweetMedia(BuildContext context, Media media, String username, {bool tweetMedia = true}) async {
   if (_isVideo(media)) {
@@ -300,7 +301,11 @@ Future<void> downloadTweetMedia(BuildContext context, Media media, String userna
   );
 }
 
-String _photoFileName(String username, Media media) => '$username-${path.basename(media.mediaUrlHttps!)}';
+String _photoFileName(String username, Media media) {
+  final name = '$username-${path.basename(media.mediaUrlHttps!)}';
+  // The addresses of the pictures of Bluesky have no extension
+  return path.extension(path.basename(media.mediaUrlHttps!)).isEmpty ? '$name.webp' : name;
+}
 
 bool _isVideo(Media media) => media.type == 'animated_gif' || media.type == 'video';
 

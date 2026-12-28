@@ -1,4 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:quax/bluesky/bluesky_client.dart';
+import 'package:quax/bluesky/bluesky_ids.dart';
 import 'package:quax/client/client.dart';
 import 'package:quax/constants.dart';
 import 'package:quax/profile/profile.dart';
@@ -160,7 +162,9 @@ class _StatusScreenState extends State<_StatusScreen> {
   }
 
   Future<CursorPage<String, TweetChain>> _fetchPage(String? cursor) async {
-    var result = await Twitter.getTweet(widget.id, cursor: cursor);
+    final result = isBlueskyPost(widget.id)
+        ? await Bluesky.getThread(widget.id)
+        : await Twitter.getTweet(widget.id, cursor: cursor);
 
     // Cursor didn't advance on a later page -> nothing new, drop the page.
     if (cursor != null && result.cursorBottom == cursor) {

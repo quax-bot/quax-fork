@@ -2,6 +2,8 @@ import 'package:flutter_triple/flutter_triple.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pref/pref.dart';
 import 'package:provider/provider.dart';
+import 'package:quax/bluesky/bluesky_client.dart';
+import 'package:quax/bluesky/bluesky_ids.dart';
 import 'package:quax/client/client.dart';
 import 'package:quax/generated/l10n.dart';
 import 'package:quax/profile/media_grid/media_grid.dart';
@@ -48,16 +50,20 @@ class _ProfileMediaGridState extends State<ProfileMediaGrid> {
   }
 
   Future<CursorPage<String, MediaGridItem>> _fetchPage(MediaKind kind, String? cursor) async {
-    var result = await Twitter.getTweets(
-      widget.user.idStr!,
-      kind == MediaKind.photos ? 'photos' : 'media',
-      const [],
-      cursor: cursor,
-      count: pageSize,
-      includeReplies: false,
-      getTweetsCounter: getLoadTweetsCounter,
-      incrementTweetsCounter: incrementLoadTweetsCounter,
-    );
+    final id = widget.user.idStr!;
+    final type = kind == MediaKind.photos ? 'photos' : 'media';
+    final result = isBlueskyActor(id)
+        ? await Bluesky.getPosts(id, type, includeReplies: false, cursor: cursor)
+        : await Twitter.getTweets(
+            id,
+            type,
+            const [],
+            cursor: cursor,
+            count: pageSize,
+            includeReplies: false,
+            getTweetsCounter: getLoadTweetsCounter,
+            incrementTweetsCounter: incrementLoadTweetsCounter,
+          );
 
     final page = mediaPageFromStatus(result, cursor);
     return (items: page.items.where((item) => (item is PhotoGridItem) == (kind == MediaKind.photos)).toList(), nextCursor: page.nextCursor);

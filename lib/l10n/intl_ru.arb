@@ -73,6 +73,8 @@
   "@backup_password_wrong": {},
   "bad_guest_token": "Twitter признал недействительным наш маркер доступа. Пожалуйста, попробуйте снова открыть QuaX!",
   "@bad_guest_token": {},
+  "bluesky": "Bluesky",
+  "@bluesky": {},
   "cancel": "Отмена",
   "@cancel": {},
   "catastrophic_failure": "Катастрофическая ошибка",

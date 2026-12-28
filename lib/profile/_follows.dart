@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'package:quax/bluesky/bluesky_client.dart';
+import 'package:quax/bluesky/bluesky_ids.dart';
 import 'package:quax/client/client.dart';
 import 'package:quax/database/entities.dart';
 import 'package:quax/ui/errors.dart';
@@ -41,8 +43,11 @@ class _ProfileFollowsState extends State<ProfileFollows> with AutomaticKeepAlive
   }
 
   Future<CursorPage<String, UserWithExtra>> _fetchPage(String? cursor) async {
-    var result = await Twitter.getProfileFollows(widget.user.screenName!, widget.type,
-        cursor: cursor, count: _pageSize, id: widget.user.idStr);
+    final id = widget.user.idStr;
+    final result = id != null && isBlueskyActor(id)
+        ? await Bluesky.getFollows(id, widget.type, cursor: cursor)
+        : await Twitter.getProfileFollows(widget.user.screenName!, widget.type,
+            cursor: cursor, count: _pageSize, id: id);
 
     final next = result.cursorBottom;
     final fresh = result.users.where((u) => u.idStr != null && _seenIds.add(u.idStr!)).toList();

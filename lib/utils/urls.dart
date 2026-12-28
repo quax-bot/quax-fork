@@ -1,6 +1,8 @@
 import 'package:flutter/widgets.dart';
 import 'package:http/http.dart' as http;
 import 'package:pref/pref.dart';
+import 'package:quax/bluesky/bluesky_client.dart';
+import 'package:quax/bluesky/bluesky_ids.dart';
 import 'package:quax/client/chrome.dart';
 import 'package:quax/constants.dart';
 import 'package:quax/profile/profile.dart' show profileTabs;
@@ -200,6 +202,24 @@ SpaceUriInfo? _parseAsSpaceLink(List<String> parts) =>
 
 class UnknownResult extends UriParseResult {}
 
+// https://bsky.app/profile/bsky.app, and https://bsky.app/profile/bsky.app/post/3n2ozugncr22j
+Future<UriParseResult> _parseBlueskyLink(List<String> parts) async {
+  if (parts.length < 2 || parts[0] != 'profile') return UnknownResult();
+  final actor = parts[1];
+  if (parts.length == 2) return ProfileUriInfo(actor, null);
+  if (parts.length < 4 || parts[2] != 'post') return UnknownResult();
+  final did = actor.startsWith('did:') ? actor : await _resolveBlueskyHandle(actor);
+  return did == null ? UnknownResult() : PostUriInfo(actor, blueskyPostId(did, parts[3]));
+}
+
+Future<String?> _resolveBlueskyHandle(String handle) async {
+  try {
+    return await Bluesky.resolveHandle(handle);
+  } catch (_) {
+    return null;
+  }
+}
+
 Future<UriParseResult> parseUri(Uri link) async {
   if (link.host == 't.co') {
     String? lnk = await _resolveShortUrl(link);
@@ -209,6 +229,9 @@ Future<UriParseResult> parseUri(Uri link) async {
       return parseUri(parsed);
     }
     return UnknownResult();
+  }
+  if (link.host == 'bsky.app') {
+    return _parseBlueskyLink(link.pathSegments.where((part) => part.isNotEmpty).toList());
   }
   if (!_xHost.hasMatch(link.host)) {
     return UnknownResult();

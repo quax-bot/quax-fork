@@ -1,5 +1,6 @@
 import 'package:extended_image/extended_image.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:quax/utils/image_urls.dart';
 
 List<double> _doubleTapScales = <double>[1.0, 4.0];
 
@@ -39,7 +40,7 @@ class _TweetPhotoState extends State<TweetPhoto> with SingleTickerProviderStateM
         pageGestureAxis: SlideAxis.vertical,
       ),
       child: ExtendedImage.network(
-        widget.size != null ? '${widget.uri}:${widget.size}' : widget.uri,
+        widget.size != null ? sizedImageUrl(widget.uri, widget.size!) : widget.uri,
         cache: true,
         width: 5000,
         height: 5000,

@@ -73,6 +73,8 @@
   "@backup_password_wrong": {},
   "bad_guest_token": "Twitterrek sarbide-tokena baliogabetu du. Mesedez, saiatu QuaX berriro irekitzen!",
   "@bad_guest_token": {},
+  "bluesky": "Bluesky",
+  "@bluesky": {},
   "cancel": "Ezeztatu",
   "@cancel": {},
   "catastrophic_failure": "Akats katastrofikoa",

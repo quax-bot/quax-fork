@@ -81,6 +81,10 @@
   "@backup_password_wrong": {},
   "bad_guest_token": "X has invalidated our access token. Please try re-opening QuaX!",
   "@bad_guest_token": {},
+  "bluesky": "Bluesky",
+  "@bluesky": {
+    "description": "Name of the social network, not translated"
+  },
   "cancel": "Cancel",
   "@cancel": {},
   "catastrophic_failure": "Catastrophic failure",

@@ -6,6 +6,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:dart_twitter_api/twitter_api.dart';
+import 'package:quax/bluesky/bluesky_badge.dart';
+import 'package:quax/bluesky/bluesky_ids.dart';
 import 'package:quax/client/client.dart';
 import 'package:quax/community/community_screen.dart';
 import 'package:quax/constants.dart';
@@ -143,7 +145,8 @@ class TweetTileState extends State<TweetTile> with SingleTickerProviderStateMixi
     var tweetTextFinal = actualTweet.noteText ?? actualTweet.fullText ?? actualTweet.text!;
     var entitiesFinal = actualTweet.noteEntities ?? actualTweet.entities;
 
-    return buildRichText(context, tweetTextFinal, entitiesFinal, cardUrl: actualTweet.card?['url'] as String?);
+    return buildRichText(context, tweetTextFinal, entitiesFinal,
+        cardUrl: actualTweet.card?['url'] as String?, bluesky: isBlueskyPost(actualTweet.idStr));
   }
 
   Future<void> onClickTranslate(BuildContext context, Locale locale) async {
@@ -311,7 +314,7 @@ class TweetTileState extends State<TweetTile> with SingleTickerProviderStateMixi
 
   VoidCallback? _actionCallback(TweetAction action, _FooterData data) => switch (action) {
         TweetAction.reply => () => onClickOpenTweet(data.tweet),
-        TweetAction.retweet => () => _openQuotes(data.tweet),
+        TweetAction.retweet => data.isBluesky ? null : () => _openQuotes(data.tweet),
         TweetAction.views || TweetAction.more => null,
         TweetAction.like => () => _toggleLike(data.tweet),
         TweetAction.bookmark => () => _toggleSave(data.tweet),
@@ -782,7 +785,12 @@ class TweetTileState extends State<TweetTile> with SingleTickerProviderStateMixi
       children: [
         // Twitter name
         if (!hideAuthorInformation) ...[
-          Flexible(child: Text('@${tweet.user!.screenName!}', overflow: TextOverflow.ellipsis)),
+          Flexible(
+            child: Row(children: [
+              Flexible(child: Text('@${tweet.user!.screenName!}', overflow: TextOverflow.ellipsis)),
+              if (isBlueskyPost(tweet.idStr)) const BlueskyBadge(),
+            ]),
+          ),
           const SizedBox(width: 4),
         ],
         if (createdAt != null)
@@ -1044,7 +1052,11 @@ class _FooterData {
       required this.numberFormat,
       required this.isArticle});
 
-  String get link => '$shareBaseUrl/${tweet.user!.screenName}/status/${tweet.idStr}';
+  bool get isBluesky => isBlueskyPost(tweet.idStr);
+
+  String get link => isBluesky
+      ? blueskyPostUrl(tweet.user!.screenName!, tweet.idStr!)
+      : '$shareBaseUrl/${tweet.user!.screenName}/status/${tweet.idStr}';
 
   List<Media> get media => tweet.extendedEntities?.media ?? const [];
 
@@ -1053,7 +1065,9 @@ class _FooterData {
   bool isAvailable(TweetAction action) => switch (action) {
         TweetAction.retweet => tweet.retweetCount != null && tweet.quoteCount != null,
         TweetAction.views => tweet.viewCount != null,
-        TweetAction.translate || TweetAction.copyText => !isArticle,
+        // X translates the posts, and only knows its own
+        TweetAction.translate => !isArticle && !isBluesky,
+        TweetAction.copyText => !isArticle,
         TweetAction.download => hasMedia,
         TweetAction.downloadAll => media.length > 1,
         _ => true,

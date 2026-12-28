@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_triple/flutter_triple.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
+import 'package:quax/bluesky/bluesky_client.dart';
 import 'package:quax/catcher/exceptions.dart';
 import 'package:quax/client/client.dart';
 import 'package:quax/community/community.dart';
@@ -117,6 +118,20 @@ class SearchUsersModel extends Store<List<UserWithExtra>> {
       }
     });
   }
+}
+
+class SearchBlueskyModel extends Store<List<UserWithExtra>> {
+  String _query = '';
+
+  SearchBlueskyModel() : super([]);
+
+  Future<void> searchUsers(String query) async {
+    if (query == _query) return;
+    _query = query;
+    await retry();
+  }
+
+  Future<void> retry() => execute(() async => _query.isEmpty ? [] : await Bluesky.searchUsers(_query));
 }
 
 class SearchFiltersModel extends Store<SearchFilters> {

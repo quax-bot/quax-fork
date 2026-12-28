@@ -73,6 +73,8 @@
   "@backup_password_wrong": {},
   "bad_guest_token": "لقد ألغى Twitter رمز الوصول الخاص بنا. من فضلك حاول إعادة فتح QuaX!",
   "@bad_guest_token": {},
+  "bluesky": "Bluesky",
+  "@bluesky": {},
   "cancel": "الغاء",
   "@cancel": {},
   "catastrophic_failure": "فشل ذريع",

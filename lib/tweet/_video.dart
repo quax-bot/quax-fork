@@ -61,7 +61,10 @@ class TweetVideoMetadata {
     var mp4Url = qualities.isNotEmpty ? qualities.first.url : null;
     var streamUrl = mp4Url ?? variants.firstWhereOrNull((e) => e.url != null)?.url ?? '';
 
-    return () async => TweetVideoUrls(streamUrl, mp4Url, qualities: qualities);
+    // Without a bitrate, an MP4 is the file sent by the author: too heavy to stream, but the best to download
+    var originalUrl = variants.firstWhereOrNull((e) => e.contentType == 'video/mp4')?.url;
+
+    return () async => TweetVideoUrls(streamUrl, mp4Url ?? originalUrl, qualities: qualities);
   }
 
   // Resolution tag from X's MP4 URL path (`.../1280x720/...`), else the bitrate.

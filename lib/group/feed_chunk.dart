@@ -1,9 +1,10 @@
 import 'package:crypto/crypto.dart';
+import 'package:quax/bluesky/bluesky_ids.dart';
 import 'package:quax/database/entities.dart';
 import 'package:quax/group/search_query.dart';
 import 'package:quax/utils/iterables.dart';
 
-/// A part of a feed. One request to X loads it, and it has its own cache.
+/// A part of a feed. It loads on its own, with one request when it comes from X, and has its own cache.
 sealed class FeedChunk {
   /// The key of its cache.
   String get hash;
@@ -68,13 +69,34 @@ class ListFeedChunk extends SearchFeedChunk {
   int get subscriptionCount => 1;
 }
 
+/// The latest posts of the Bluesky accounts, which its public API sends without an X account.
+class BlueskyFeedChunk extends FeedChunk {
+  final List<UserSubscription> accounts;
+  final bool includeReplies;
+  final bool includeReposts;
+
+  BlueskyFeedChunk(this.accounts, {required this.includeReplies, required this.includeReposts});
+
+  Iterable<String> get _ids => accounts.map((account) => account.id);
+
+  @override
+  String get hash => _sha1('bluesky:$includeReplies:$includeReposts:${_ids.join(',')}');
+
+  @override
+  int get subscriptionCount => accounts.length;
+}
+
+bool _isOnBluesky(Subscription subscription) => subscription is UserSubscription && isBlueskyActor(subscription.id);
+
 int subscriptionCountOf(Iterable<FeedChunk> chunks) => chunks.fold(0, (sum, chunk) => sum + chunk.subscriptionCount);
 
 String _sha1(String text) => sha1.convert(text.codeUnits).toString();
 
 /// Splits a feed into chunks. The oldest subscriptions come first, so a new one only changes the last chunk.
 List<FeedChunk> feedChunksOf(SubscriptionGroupGet group) {
-  final subscriptions = group.feedSubscriptions.sorted((a, b) => a.createdAt.compareTo(b.createdAt)).toList();
+  final sorted = group.feedSubscriptions.sorted((a, b) => a.createdAt.compareTo(b.createdAt));
+  final onBluesky = sorted.where(_isOnBluesky).cast<UserSubscription>().toList();
+  final subscriptions = sorted.where((subscription) => !_isOnBluesky(subscription)).toList();
   final searchable = subscriptions.whereType<SearchableSubscription>().toList();
   final packed = packFeedChunks(
     searchable,
@@ -87,6 +109,8 @@ List<FeedChunk> feedChunksOf(SubscriptionGroupGet group) {
           SharedSearchFeedChunk(chunk, includeReplies: group.includeReplies, includeRetweets: group.includeRetweets),
     ),
     ...subscriptions.map((subscription) => _ownChunk(subscription, group)).nonNulls,
+    if (onBluesky.isNotEmpty)
+      BlueskyFeedChunk(onBluesky, includeReplies: group.includeReplies, includeReposts: group.includeRetweets),
   ];
 }
 

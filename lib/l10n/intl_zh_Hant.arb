@@ -73,6 +73,8 @@
   "@backup_password_wrong": {},
   "bad_guest_token": "X 已使我們的存取權杖失效。請嘗試重新開啟 QuaX！",
   "@bad_guest_token": {},
+  "bluesky": "Bluesky",
+  "@bluesky": {},
   "cancel": "取消",
   "@cancel": {},
   "catastrophic_failure": "災難性故障",

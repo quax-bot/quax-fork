@@ -14,7 +14,9 @@ bool feedLimitLifted(BuildContext context) => PrefService.of(context).get<bool>(
 
 /// The chunks to load, and the warning to show above the feed when some were left out
 ({List<FeedChunk> chunks, Widget? warning}) limitFeed(List<FeedChunk> allChunks, {required bool lifted}) {
-  final chunks = lifted ? allChunks : allChunks.take(1).toList();
+  // Bluesky is read without an account, so nothing can be suspended there
+  final fromX = allChunks.where((chunk) => chunk is! BlueskyFeedChunk);
+  final chunks = lifted ? allChunks : [...fromX.take(1), ...allChunks.whereType<BlueskyFeedChunk>()];
   final warning = chunks.length < allChunks.length
       ? FeedLimitWarning(
           loadedSubscriptions: subscriptionCountOf(chunks),

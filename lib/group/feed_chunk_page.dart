@@ -1,3 +1,4 @@
+import 'package:quax/bluesky/bluesky_client.dart';
 import 'package:quax/client/client.dart';
 import 'package:quax/group/feed_cache.dart';
 import 'package:quax/group/feed_chunk.dart';
@@ -60,6 +61,11 @@ Future<TweetStatus> _loadPage(FeedChunk chunk, String? cursor) => switch (chunk)
       SearchFeedChunk(:final query) => Twitter.searchTweets(query, cursor: cursor),
       CommunityFeedChunk(:final community) =>
         Twitter.getCommunityTweets(community.id, cursor: cursor, ranking: CommunityRanking.latest),
+      BlueskyFeedChunk(:final accounts, :final includeReplies, :final includeReposts) => Bluesky.getMergedPosts(
+          accounts.map((account) => account.id).toList(),
+          includeReplies: includeReplies,
+          includeReposts: includeReposts,
+          cursor: cursor),
     };
 
 bool _containsUnrelatedTweets(FeedChunk chunk, TweetStatus page) => switch (chunk) {
@@ -68,4 +74,5 @@ bool _containsUnrelatedTweets(FeedChunk chunk, TweetStatus page) => switch (chun
       CommunityFeedChunk() => false,
       // A list shows its members, who need not be followed in the group
       ListFeedChunk() => false,
+      BlueskyFeedChunk() => false,
     };

@@ -73,6 +73,8 @@
   "@backup_password_wrong": {},
   "bad_guest_token": "Der Zugangs-Token ist nicht mehr gültig. Versuche QuaX erneut zu öffnen!",
   "@bad_guest_token": {},
+  "bluesky": "Bluesky",
+  "@bluesky": {},
   "cancel": "Abbrechen",
   "@cancel": {},
   "catastrophic_failure": "Totalausfall",

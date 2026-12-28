@@ -866,7 +866,11 @@ Future<void> _openQualitySheet(
   await controller.setVolume(volume);
 }
 
-String videoFileName(String username, Uri videoUri) => '$username-${path.basename(videoUri.path)}';
+String videoFileName(String username, Uri videoUri) {
+  // The id of a file of Bluesky is a parameter of its address
+  final blueskyFile = videoUri.queryParameters['cid'];
+  return '$username-${blueskyFile == null ? path.basename(videoUri.path) : '$blueskyFile.mp4'}';
+}
 
 Future<void> downloadTweetVideo(BuildContext context, String username, String? downloadUrl) async {
   if (downloadUrl == null) {
