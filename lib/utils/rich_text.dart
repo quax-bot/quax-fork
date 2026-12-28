@@ -40,17 +40,22 @@ List<InlineSpan> displayRichText(List<RichTextPart> richText, TextStyle linkStyl
 }
 
 // Generate all the tweet entities (mentions, hashtags, etc.) from the tweet text
-// [cardUrl], the link a card was made from, is dropped when the card shows what it leads to, such as a Grok
-// conversation or a space
+// [cardUrl], the link a card was made from, is dropped when the card shows what it leads to, such as a Grok conversation
+// or a space, and when it ends the text of a post whose card is a preview of the link ([cardPreviewsLink])
 // [bluesky] texts name accounts by their whole handle, such as @bsky.app
 List<RichTextPart> buildRichText(BuildContext context, String rawText, Object? rawEntities,
-    {String? cardUrl, bool bluesky = false}) {
+    {String? cardUrl, bool cardPreviewsLink = false, bool bluesky = false}) {
   Runes runes = Runes(rawText);
   Iterable<int> runesAsIterable = runes.getRange(0, runes.length);
 
   List<Entity> entities = [];
   if (rawEntities != null) {
-    entities = _parseEntities(context, rawEntities, cardUrl: cardUrl);
+    entities = _parseEntities(
+      context,
+      rawEntities,
+      cardUrl: cardUrl,
+      dropCardUrl: cardPreviewsLink && cardUrl != null && rawText.trimRight().endsWith(cardUrl),
+    );
   }
   List<RichTextPart> richTextParts = [];
 
@@ -175,9 +180,9 @@ String? _convertRunesToText(Iterable<int> runes, int start, [int? end]) {
   return HtmlUnescape().convert(string);
 }
 
-final _shownByItsCard = RegExp(r'^https?://(x|twitter)\.com/i/(grok/share|spaces)/');
+final _shownByItsCard = RegExp(r'^https?://(x|twitter)\.com/i/(grok/share|spaces|communities)/');
 
-List<Entity> _parseEntities(BuildContext context, dynamic newEntities, {String? cardUrl}) {
+List<Entity> _parseEntities(BuildContext context, dynamic newEntities, {String? cardUrl, bool dropCardUrl = false}) {
   List<Entity> entities = [];
   if (newEntities == null) return entities;
 
@@ -215,7 +220,7 @@ List<Entity> _parseEntities(BuildContext context, dynamic newEntities, {String? 
   }
 
   for (Url url in newEntities.urls ?? []) {
-    if (url.url == cardUrl && _shownByItsCard.hasMatch(url.expandedUrl ?? '')) {
+    if (url.url == cardUrl && (dropCardUrl || _shownByItsCard.hasMatch(url.expandedUrl ?? ''))) {
       entities.add(HiddenUrlEntity(url));
       continue;
     }

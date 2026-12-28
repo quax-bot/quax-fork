@@ -1,4 +1,7 @@
+import 'dart:convert';
+
 import 'package:http/http.dart';
+import 'package:quax/database/entities.dart';
 
 class HttpException {
   final Response response;
@@ -9,6 +12,16 @@ class HttpException {
   String? get reasonPhrase => response.reasonPhrase;
   String get body => response.body;
   String? get uri => response.request?.url.toString();
+
+  /// The errors X listed in the body, or null when it holds none, such as a web page.
+  XApiError? get apiError {
+    try {
+      final json = jsonDecode(body);
+      return json is Map<String, dynamic> ? XApiError.fromBody(json) : null;
+    } catch (_) {
+      return null;
+    }
+  }
 
   @override
   String toString() {
@@ -24,6 +37,12 @@ class NoAccountAvailableException with SyntheticException implements Exception {
   String toString() => 'No account available';
 }
 
+/// Thrown when the account a request of the background refresh was sent with is deleted before X answered.
+class AccountGoneException implements Exception {
+  @override
+  String toString() => 'The account was deleted';
+}
+
 /// Thrown when every usable account is rate-limited (429) on the requested
 /// endpoint. Surfaced to the user with a dedicated, actionable error widget
 /// rather than reported to the crash catcher.
@@ -36,18 +55,6 @@ class RateLimitedException with SyntheticException implements Exception {
   String toString() => 'Rate limited until $availableAt';
 }
 
-/// A feed that could only partly load because some of its searches were rate
-/// limited: [loaded] of its [total] subscriptions could be loaded.
-class FeedRateLimitedException extends RateLimitedException {
-  final int loaded;
-  final int total;
-
-  FeedRateLimitedException(super.availableAt, {required this.loaded, required this.total});
-
-  @override
-  String toString() => 'Feed rate limited until $availableAt, $loaded/$total subscriptions loaded';
-}
-
 /// Thrown when X answers 401: it no longer accepts the session of the account, e.g. after a logout on x.com.
 class SessionRejectedException with SyntheticException implements Exception {
   final String? screenName;
@@ -56,6 +63,31 @@ class SessionRejectedException with SyntheticException implements Exception {
 
   @override
   String toString() => 'X rejected the session of $screenName';
+}
+
+const _suspendedCode = 64;
+
+/// The gate X names when it refuses a search because the account is suspended.
+const _suspendedGate = 'DenySuspendedUsers';
+
+/// Whether [answer] says that X suspended the account that asked, not the one a page is about.
+bool isSuspension(HttpException answer) => switch (answer.statusCode) {
+  403 => answer.apiError?.errors.any((error) => error['code'] == _suspendedCode) ?? false,
+  // Looks for the text first, as decoding every answer would be slow
+  200 when answer.body.contains(_suspendedGate) =>
+    answer.apiError?.errors.any((error) => '${error['message']}'.contains(_suspendedGate)) ?? false,
+  _ => false,
+};
+
+/// Thrown when X suspended the account a request was sent with.
+class AccountSuspendedException with SyntheticException implements Exception {
+  final Account account;
+  final HttpException answer;
+
+  AccountSuspendedException(this.account, this.answer);
+
+  @override
+  String toString() => 'X suspended the account: $answer';
 }
 
 /// Thrown when X answers 404, which happens now and then in normal use. Surfaced

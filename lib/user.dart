@@ -6,15 +6,18 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_triple/flutter_triple.dart';
 import 'package:quax/bluesky/bluesky_badge.dart';
 import 'package:quax/bluesky/bluesky_ids.dart';
+import 'package:quax/ui/pills.dart';
+import 'package:quax/ui/app_theme.dart';
 import 'package:quax/constants.dart';
 import 'package:quax/database/entities.dart';
 import 'package:quax/generated/l10n.dart';
 import 'package:quax/subscriptions/add_to_groups_sheet.dart';
-import 'package:quax/subscriptions/subscription_display.dart';
 import 'package:quax/subscriptions/subscription_kind.dart';
 import 'package:quax/profile/profile.dart';
 import 'package:quax/subscriptions/users_model.dart';
+import 'package:quax/ui/image_skeleton.dart';
 import 'package:provider/provider.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 Widget _createUserAvatar(String? uri, double size) {
   if (uri == null) {
@@ -29,6 +32,8 @@ Widget _createUserAvatar(String? uri, double size) {
       height: size,
       loadStateChanged: (state) {
         switch (state.extendedImageLoadState) {
+          case LoadState.loading:
+            return const ImageSkeleton();
           case LoadState.failed:
             return const Icon(Icons.error_outline);
           default:
@@ -70,9 +75,12 @@ class UserAvatar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(size),
-      child: _createUserAvatar(uri, size),
+    return Skeleton.replace(
+      replacement: Bone.circle(size: size),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(size),
+        child: _createUserAvatar(uri, size),
+      ),
     );
   }
 }
@@ -108,11 +116,28 @@ class UserTile extends StatelessWidget {
   }
 }
 
+/// A made-up [UserTile], to draw as a skeleton.
+class UserTileSkeleton extends StatelessWidget {
+  const UserTileSkeleton({super.key});
+
+  @override
+  Widget build(BuildContext context) => UserTile(
+    user: UserSubscription(
+      id: '',
+      screenName: BoneMock.name,
+      name: BoneMock.name,
+      profileImageUrlHttps: null,
+      verified: false,
+      createdAt: DateTime.now(),
+      inFeed: false,
+    ),
+  );
+}
+
 class FollowButton extends StatelessWidget {
   final Subscription subscription;
-  final Color? color;
 
-  const FollowButton({super.key, required this.subscription, this.color});
+  const FollowButton({super.key, required this.subscription});
 
   @override
   Widget build(BuildContext context) {
@@ -127,21 +152,24 @@ class FollowButton extends StatelessWidget {
         var inFeed = followed?.inFeed ?? false;
         var hidden = followed != null && kind.canHideFromMainFeed && !inFeed;
 
-        var icon = followed == null
-            ? Icon(kind.followIcon, color: color)
-            : (hidden ? Icon(Icons.visibility_off) : Icon(kind.unfollowIcon, color: color));
         var text = followed != null ? L10n.of(context).unsubscribe : L10n.of(context).subscribe;
 
         return PopupMenuButton<String>(
-          icon: icon,
+          borderRadius: BorderRadius.circular(18),
+          style: discStyle(context),
+          // A search is followed next to its bar, where a text would not fit
+          icon: kind == SubscriptionKind.search ? Icon(followed == null ? Icons.add : Icons.check) : null,
+          child: kind == SubscriptionKind.search ? null : _FollowPill(text, followed: followed != null, hidden: hidden),
           itemBuilder: (context) => [
-            PopupMenuItem(value: 'toggle_subscribe', child: Text(text)),
+            PopupMenuItem(height: menuItemHeight, value: 'toggle_subscribe', child: Text(text)),
             PopupMenuItem(
+              height: menuItemHeight,
               value: 'add_to_group',
               child: Text(L10n.of(context).add_to_groups),
             ),
             if (followed != null && kind.canHideFromMainFeed)
               PopupMenuItem(
+                height: menuItemHeight,
                 value: 'toggle_in_main_feed',
                 child: Text(inFeed ? L10n.of(context).hide_from_main_feed : L10n.of(context).show_in_main_feed),
               ),
@@ -165,6 +193,33 @@ class FollowButton extends StatelessWidget {
       },
     );
   }
+}
+
+class _FollowPill extends StatelessWidget {
+  final String label;
+  final bool followed;
+
+  /// Whether the main feed leaves it out.
+  final bool hidden;
+
+  const _FollowPill(this.label, {required this.followed, required this.hidden});
+
+  @override
+  Widget build(BuildContext context) => ConstrainedBox(
+    // Long in some languages, it would leave no room for the name beside it
+    constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width * 0.4),
+    child: Pill(
+      action: !followed,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        spacing: 6,
+        children: [
+          if (hidden) const Icon(Icons.visibility_off, size: 16),
+          Flexible(child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis)),
+        ],
+      ),
+    ),
+  );
 }
 
 class UserWithExtra extends User {

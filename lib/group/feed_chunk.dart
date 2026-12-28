@@ -8,9 +8,6 @@ import 'package:quax/utils/iterables.dart';
 sealed class FeedChunk {
   /// The key of its cache.
   String get hash;
-
-  /// The number of subscriptions it loads.
-  int get subscriptionCount;
 }
 
 /// A chunk loaded by one X search. The search keeps or leaves out replies and reposts, as the feed asks.
@@ -36,9 +33,6 @@ class SharedSearchFeedChunk extends SearchFeedChunk {
   @override
   String get query =>
       buildFeedSearchQuery(subscriptions, includeReplies: includeReplies, includeRetweets: includeRetweets);
-
-  @override
-  int get subscriptionCount => subscriptions.length;
 }
 
 /// The latest posts of one community. X search cannot find them.
@@ -50,9 +44,6 @@ class CommunityFeedChunk extends FeedChunk {
 
   @override
   String get hash => _sha1('community:${community.id}');
-
-  @override
-  int get subscriptionCount => 1;
 }
 
 /// The posts of the members of one list.
@@ -64,12 +55,9 @@ class ListFeedChunk extends SearchFeedChunk {
 
   @override
   String get query => buildListSearchQuery(list.id, includeReplies: includeReplies, includeRetweets: includeRetweets);
-
-  @override
-  int get subscriptionCount => 1;
 }
 
-/// The latest posts of the Bluesky accounts, which its public API sends without an X account.
+/// The latest posts of the Bluesky accounts, which its public API sends without an account.
 class BlueskyFeedChunk extends FeedChunk {
   final List<UserSubscription> accounts;
   final bool includeReplies;
@@ -81,14 +69,9 @@ class BlueskyFeedChunk extends FeedChunk {
 
   @override
   String get hash => _sha1('bluesky:$includeReplies:$includeReposts:${_ids.join(',')}');
-
-  @override
-  int get subscriptionCount => accounts.length;
 }
 
 bool _isOnBluesky(Subscription subscription) => subscription is UserSubscription && isBlueskyActor(subscription.id);
-
-int subscriptionCountOf(Iterable<FeedChunk> chunks) => chunks.fold(0, (sum, chunk) => sum + chunk.subscriptionCount);
 
 String _sha1(String text) => sha1.convert(text.codeUnits).toString();
 

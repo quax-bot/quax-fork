@@ -1,7 +1,5 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_triple/flutter_triple.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
-import 'package:quax/bluesky/bluesky_client.dart';
 import 'package:quax/catcher/exceptions.dart';
 import 'package:quax/client/client.dart';
 import 'package:quax/community/community.dart';
@@ -11,6 +9,11 @@ import 'package:quax/search/search_filters.dart';
 import 'package:quax/tweet/paginated_tweet_list.dart';
 import 'package:quax/user.dart';
 import 'package:quax/utils/paging.dart';
+
+/// The last search sent to X.
+class SentQuery extends Store<String> {
+  SentQuery(super.initialState);
+}
 
 /// Holds the paging controller and loader for one tab of the tweet search
 /// (Top / Latest). The query string is mutable — [updateQuery] swaps it in and
@@ -106,32 +109,44 @@ class SearchListsPagination extends SearchPagination<XList> {
   SearchListsPagination({super.initialQuery}) : super((query, cursor) => Twitter.searchLists(query, cursor: cursor));
 }
 
+/// The people found for a search.
 class SearchUsersModel extends Store<List<UserWithExtra>> {
-  SearchUsersModel() : super([]);
+  final Future<List<UserWithExtra>> Function(String query) _fetch;
 
-  Future<void> searchUsers(String query, BuildContext context) async {
-    await execute(() async {
-      if (query.isEmpty) {
-        return [];
-      } else {
-        return await Twitter.searchUsers(query);
-      }
-    });
+  SearchUsersModel([this._fetch = Twitter.searchUsers]) : super([]) {
+    // Until the first search
+    setLoading(true);
   }
-}
 
-class SearchBlueskyModel extends Store<List<UserWithExtra>> {
-  String _query = '';
+  String? _query;
+  bool _failed = false;
 
-  SearchBlueskyModel() : super([]);
-
-  Future<void> searchUsers(String query) async {
-    if (query == _query) return;
+  /// Loads the people found for [query], unless they are already loaded.
+  Future<void> load(String query) async {
+    if (query == _query && !_failed) return;
     _query = query;
-    await retry();
+    await reload();
   }
 
-  Future<void> retry() => execute(() async => _query.isEmpty ? [] : await Bluesky.searchUsers(_query));
+  /// Loads the people found for the last query again.
+  Future<void> reload() async {
+    final query = _query ?? '';
+    _failed = false;
+    // The people of the last query would show until the new ones load
+    setLoading(true);
+    await execute(() => _search(query));
+  }
+
+  Future<List<UserWithExtra>> _search(String query) async {
+    if (query.isEmpty) return [];
+    try {
+      return await _fetch(query);
+    } catch (_) {
+      // A search replaced meanwhile does not count
+      if (query == _query) _failed = true;
+      rethrow;
+    }
+  }
 }
 
 class SearchFiltersModel extends Store<SearchFilters> {

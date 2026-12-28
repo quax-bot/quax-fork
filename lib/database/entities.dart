@@ -63,17 +63,21 @@ class LikedTweet with ToMappable {
   final String id;
   final String? user;
   final String? content;
+  final String? likedAt;
 
-  LikedTweet({required this.id, required this.user, required this.content});
+  LikedTweet({required this.id, required this.user, required this.content, this.likedAt});
 
   factory LikedTweet.fromMap(Map<String, Object?> map) {
     return LikedTweet(
-        id: map['id'] as String, user: map['user_id'] as String?, content: map['content'] as String?);
+        id: map['id'] as String,
+        user: map['user_id'] as String?,
+        content: map['content'] as String?,
+        likedAt: map['liked_at'] as String?);
   }
 
   @override
   Map<String, dynamic> toMap() {
-    return {'id': id, 'content': content, 'user_id': user};
+    return {'id': id, 'content': content, 'user_id': user, 'liked_at': ?likedAt};
   }
 }
 
@@ -223,7 +227,6 @@ class UserSubscription extends SearchableSubscription {
   factory UserSubscription.fromMap(Map<String, Object?> map) {
     var verified = map['verified'] is int;
     var createdAt = map['created_at'] == null ? DateTime.now() : DateTime.parse(map['created_at'] as String);
-    var inFeed = map['in_feed'] is int;
 
     return UserSubscription(
         id: map['id'] as String,
@@ -232,7 +235,8 @@ class UserSubscription extends SearchableSubscription {
         profileImageUrlHttps: map['profile_image_url_https'] as String?,
         verified: verified ? map['verified'] == 1 : false,
         createdAt: createdAt,
-        inFeed: inFeed ? map['in_feed'] == 1 : false
+        // Missing from the backups made before v4.0.18, when every account was in the main feed
+        inFeed: map['in_feed'] != 0
     );
   }
 
@@ -301,6 +305,8 @@ class SubscriptionGroup with ToMappable {
   final Color? color;
   final int numberOfMembers;
   final DateTime createdAt;
+  final bool includeReplies;
+  final bool includeRetweets;
 
   IconData get iconData => deserializeIconData(icon);
 
@@ -310,7 +316,9 @@ class SubscriptionGroup with ToMappable {
       required this.icon,
       required this.color,
       required this.numberOfMembers,
-      required this.createdAt});
+      required this.createdAt,
+      this.includeReplies = true,
+      this.includeRetweets = true});
 
   factory SubscriptionGroup.fromMap(Map<String, Object?> json) {
     // This is here to handle imports of data from before v2.15.0
@@ -325,12 +333,22 @@ class SubscriptionGroup with ToMappable {
         icon: icon,
         color: json['color'] == null ? null : Color(json['color'] as int),
         numberOfMembers: json['number_of_members'] == null ? 0 : json['number_of_members'] as int,
-        createdAt: DateTime.parse(json['created_at'] as String));
+        createdAt: DateTime.parse(json['created_at'] as String),
+        includeReplies: json['include_replies'] != 0,
+        includeRetweets: json['include_retweets'] != 0);
   }
 
   @override
   Map<String, dynamic> toMap() {
-    return {'id': id, 'name': name, 'icon': icon, 'color': color?.toARGB32(), 'created_at': createdAt.toIso8601String()};
+    return {
+      'id': id,
+      'name': name,
+      'icon': icon,
+      'color': color?.toARGB32(),
+      'created_at': createdAt.toIso8601String(),
+      'include_replies': includeReplies ? 1 : 0,
+      'include_retweets': includeRetweets ? 1 : 0,
+    };
   }
 }
 
@@ -385,15 +403,37 @@ class Account with ToMappable {
   final String id;
   final dynamic authHeader;
   final String? screenName;
+  final String? name;
+  final String? pictureUrl;
 
-  Account({required this.id, required this.authHeader, required this.screenName});
+  /// The id of the account on X, which stays the same from one login to the next. Unknown for those saved before.
+  final String? userId;
+
+  Account(
+      {required this.id,
+      required this.authHeader,
+      required this.screenName,
+      this.name,
+      this.pictureUrl,
+      this.userId});
 
   factory Account.fromMap(Map<String, Object?> map) {
     return Account(
         id: map['id'] as String,
         authHeader: map['auth_header'],
-        screenName: map['screen_name'] as String?);
+        screenName: map['screen_name'] as String?,
+        name: map['name'] as String?,
+        pictureUrl: map['picture_url'] as String?,
+        userId: map['user_id'] as String?);
   }
+
+  Account withProfile({String? screenName, String? name, String? pictureUrl}) => Account(
+      id: id,
+      authHeader: authHeader,
+      screenName: screenName ?? this.screenName,
+      name: name,
+      pictureUrl: pictureUrl,
+      userId: userId);
 
   @override
   bool operator ==(Object other) =>
@@ -404,6 +444,13 @@ class Account with ToMappable {
 
   @override
   Map<String, dynamic> toMap() {
-    return {'id': id, 'auth_header': authHeader, 'screen_name': screenName};
+    return {
+      'id': id,
+      'auth_header': authHeader,
+      'screen_name': screenName,
+      'name': name,
+      'picture_url': pictureUrl,
+      'user_id': userId,
+    };
   }
 }

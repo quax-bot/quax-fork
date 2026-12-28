@@ -7,6 +7,8 @@ import 'package:quax/client/client.dart';
 import 'package:quax/profile/profile_model.dart';
 import 'package:quax/user.dart';
 
+const blueskyFeedPath = '/xrpc/app.bsky.feed.getAuthorFeed';
+
 /// Reads the public API of Bluesky, which needs no account.
 class Bluesky {
   static const _host = 'public.api.bsky.app';
