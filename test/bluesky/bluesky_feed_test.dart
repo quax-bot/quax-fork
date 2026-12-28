@@ -19,13 +19,13 @@ UserSubscription _onBluesky(String name) => UserSubscription(
   inFeed: true,
 );
 
-SubscriptionGroupGet _group(List<Subscription> subscriptions) => SubscriptionGroupGet(
+SubscriptionGroupGet _group(List<Subscription> subscriptions, {bool includeRetweets = true}) => SubscriptionGroupGet(
   id: 'group',
   name: 'group',
   icon: defaultGroupIcon,
   subscriptions: subscriptions,
   includeReplies: true,
-  includeRetweets: true,
+  includeRetweets: includeRetweets,
 );
 
 void main() {
@@ -47,6 +47,44 @@ void main() {
 
     expect(page.chains, isNotEmpty, reason: 'The posts should show in the feed');
     expect(sent.last.queryParameters['cursor'], page.cursorBottom, reason: 'The next page starts where this one ends');
+  });
+
+  test('Should search the first page of all the accounts at once', () async {
+    final sent = answerAsBluesky({
+      'app.bsky.feed.searchPostsV2': blueskyFixture('search_posts'),
+      'app.bsky.feed.getAuthorFeed': blueskyFixture('feed'),
+    });
+    final chunk = feedChunksOf(_group([_onBluesky('bob'), _onBluesky('carol')], includeRetweets: false)).single;
+
+    final page = await fetchChunkPage(chunk, null);
+
+    expect(sent.single.queryParametersAll['authors'], hasLength(2), reason: 'One request should be enough');
+    expect(page.chains, isNotEmpty, reason: 'The posts found should show in the feed');
+    expect(page.cursorBottom, (blueskyFixture('search_posts')['posts'] as List).last['indexedAt'],
+        reason: 'The next page starts where this one ends');
+    sent.clear();
+    await fetchChunkPage(chunk, page.cursorBottom);
+    expect(sent.map((uri) => uri.pathSegments.last).toSet(), {'app.bsky.feed.getAuthorFeed'},
+        reason: 'The next pages of a search need an account');
+  });
+
+  test('Should split the accounts that do not fit in one search', () async {
+    final sent = answerAsBluesky({'app.bsky.feed.searchPostsV2': blueskyFixture('search_posts')});
+    final accounts = List.generate(450, (i) => 'did:plc:${'$i'.padLeft(24, 'a')}');
+
+    await Bluesky.getMergedPosts(accounts, includeReplies: true, includeReposts: false);
+
+    expect(sent, hasLength(3), reason: 'A search takes up to 200 accounts');
+    expect(sent.map((uri) => uri.toString().length), everyElement(lessThan(10000)),
+        reason: 'Bluesky refuses longer addresses');
+  });
+
+  test('Should read the accounts one by one when the feed has reposts', () async {
+    final sent = answerAsBluesky({'app.bsky.feed.getAuthorFeed': blueskyFixture('feed')});
+
+    await Bluesky.getMergedPosts(['did:plc:bob', 'did:plc:carol'], includeReplies: true, includeReposts: true);
+
+    expect(sent, hasLength(2), reason: 'A search would leave the reposts out');
   });
 
   test('Should not let a deleted account block the others', () async {

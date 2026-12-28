@@ -7,6 +7,7 @@ import 'package:quax/catcher/exceptions.dart';
 import 'package:quax/client/client.dart';
 import 'package:quax/profile/profile_model.dart';
 import 'package:quax/user.dart';
+import 'package:quax/utils/iterables.dart';
 
 const blueskyFeedPath = '/xrpc/app.bsky.feed.getAuthorFeed';
 
@@ -19,7 +20,7 @@ class Bluesky {
 
   static http.Client client = http.Client();
 
-  static Future<Map<String, dynamic>> _get(String method, Map<String, String?> parameters) async {
+  static Future<Map<String, dynamic>> _get(String method, Map<String, Object?> parameters) async {
     final query = {
       for (final MapEntry(:key, :value) in parameters.entries) key: ?value,
     };
@@ -109,7 +110,32 @@ class Bluesky {
   static Future<TweetStatus> getThread(String id) async =>
       parseBlueskyThread(await _get('app.bsky.feed.getPostThread', {'uri': id, 'depth': '6', 'parentHeight': '50'}));
 
+  /// The addresses longer than about 10,000 characters are refused.
+  static const _actorsPerSearch = 200;
+
+  /// The latest posts of [actors], in one search for up to 200 of them. Null when it finds none.
+  ///
+  /// The next pages of a search need an account, so the cursor is the one of the feeds of the accounts, a date.
+  static Future<TweetStatus?> _searchLatestPosts(List<String> actors, {required bool includeReplies}) async {
+    final found = await Future.wait(
+      actors.slices(_actorsPerSearch).map(
+        (authors) => _get('app.bsky.feed.searchPostsV2', {
+          'query': '*',
+          'sort': 'recent',
+          'authors': authors,
+          'excludeReplies': includeReplies ? null : 'true',
+          'limit': '100',
+        }),
+      ),
+    );
+    final page = mergeBlueskyFeeds(found.map(searchAsBlueskyFeed).toList(), includeReposts: false);
+    return page.chains.isEmpty ? null : page;
+  }
+
   /// The latest posts of several accounts, merged from the newest to the oldest.
+  ///
+  /// The first page takes one search, unless it needs the reposts, which searches leave out. The others take a request
+  /// per account.
   static Future<TweetStatus> getMergedPosts(
     List<String> actors, {
     required bool includeReplies,
@@ -117,6 +143,10 @@ class Bluesky {
     String? cursor,
     int emptyPagesAllowed = 5,
   }) async {
+    if (cursor == null && !includeReposts) {
+      final latest = await _searchLatestPosts(actors, includeReplies: includeReplies);
+      if (latest != null) return latest;
+    }
     final filter = includeReplies ? 'posts_with_replies' : 'posts_no_replies';
     final feeds = await Future.wait(actors.map((actor) => _feedOrNothing(actor, filter, cursor)));
     final page = mergeBlueskyFeeds(feeds.nonNulls.toList(), includeReposts: includeReposts);
