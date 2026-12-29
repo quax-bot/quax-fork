@@ -23,7 +23,7 @@ void main() {
           child: Column(
             children: [
               for (final chain in profileTimeline('UserOriginalsTimeline', quaxTestsId))
-                TweetConversation(id: chain.id, username: null, isPinned: false, tweets: chain.tweets),
+                TweetConversation(chain),
             ],
           ),
         ),
@@ -53,7 +53,7 @@ void main() {
       tester,
       withAppModels(
         SingleChildScrollView(
-          child: TweetConversation(id: post.id, username: null, isPinned: false, tweets: post.tweets),
+          child: TweetConversation(post),
         ),
       ),
       settle: false,

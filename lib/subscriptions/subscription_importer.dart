@@ -38,9 +38,9 @@ class SubscriptionImporter {
     : this(context.read<ImportDataModel>(), context.read<GroupsModel>(), context.read<SubscriptionsModel>());
 
   Future<SubscriptionImportSize> size(String screenName) async {
-    final user = (await Twitter.getProfileByScreenName(screenName)).user;
+    final profile = await Twitter.getProfileByScreenName(screenName);
     return SubscriptionImportSize(
-        userId: user.idStr!, count: user.friendsCount, limit: subscriptionLimit((await getAccounts()).length));
+        userId: profile.author.id, count: profile.following, limit: subscriptionLimit((await getAccounts()).length));
   }
 
   /// Imports at most [maxCount] of the accounts the user [userId] follows, emitting how many were imported so far.
@@ -53,22 +53,21 @@ class SubscriptionImporter {
 
     try {
       while (true) {
-        final response = await Twitter.getProfileFollows(userId, 'following', cursor: cursor);
+        final response = await Twitter.getFollowing(userId, cursor: cursor);
 
-        final next = response.cursorBottom;
-        final fresh =
-            response.users.where((e) => e.idStr != null && seenIds.add(e.idStr!)).take(maxCount - total).toList();
+        final next = response.nextCursor;
+        final fresh = response.items.where((author) => seenIds.add(author.id)).take(maxCount - total).toList();
 
         if (fresh.isNotEmpty) {
           total = total + fresh.length;
           await importModel.importData({
             tableSubscription: [
-              ...fresh.where((e) => !alreadyFollowed.contains(e.idStr)).map((e) => UserSubscription(
-                  id: e.idStr!,
-                  name: e.name!,
-                  profileImageUrlHttps: e.profileImageUrlHttps,
-                  screenName: e.screenName!,
-                  verified: e.verified ?? false,
+              ...fresh.where((author) => !alreadyFollowed.contains(author.id)).map((author) => UserSubscription(
+                  id: author.id,
+                  name: author.name,
+                  profileImageUrlHttps: author.avatarUrl,
+                  screenName: author.handle,
+                  verified: author.verified,
                   createdAt: createdAt,
                   inFeed: true))
             ]

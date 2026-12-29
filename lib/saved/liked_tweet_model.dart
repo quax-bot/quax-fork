@@ -1,9 +1,12 @@
 import 'dart:convert';
 
 import 'package:flutter_triple/flutter_triple.dart';
+import 'package:logging/logging.dart';
 import 'package:quax/database/entities.dart';
 import 'package:quax/database/repository.dart';
-import 'package:logging/logging.dart';
+import 'package:quax/post/author.dart';
+import 'package:quax/post/post.dart';
+import 'package:quax/saved/stored_post.dart';
 import 'package:sqflite/sqflite.dart';
 
 class LikedTweetModel extends Store<List<LikedTweet>> {
@@ -40,11 +43,12 @@ class LikedTweetModel extends Store<List<LikedTweet>> {
     update(tweets, force: true);
   }
 
-  Future<void> likeTweet(String id, String? user, Map<String, dynamic> content) async {
+  Future<void> likeTweet(Post post) async {
+    final Post(:id, author: Author(id: user)) = post;
     log.info('Liking tweet with the ID $id');
 
     var database = await Repository.writable();
-    var encodedContent = jsonEncode(content);
+    var encodedContent = jsonEncode(storedPost(post));
 
     // Idempotent: the same tweet can surface twice in a feed (e.g. a pinned/retweeted
     // copy and its older chronological one), so a second "like" of an id already present

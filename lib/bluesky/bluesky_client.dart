@@ -1,13 +1,14 @@
+import 'package:logging/logging.dart';
 import 'package:quax/bluesky/bluesky_account.dart';
-import 'package:quax/network/network_http.dart';
 import 'package:quax/bluesky/bluesky_parser.dart';
-import 'package:quax/bluesky/bluesky_replies.dart';
-import 'package:quax/bluesky/bluesky_trend.dart';
-import 'package:quax/client/client.dart';
-import 'package:quax/network/network_json.dart';
-import 'package:quax/profile/profile_model.dart';
-import 'package:quax/user.dart';
+import 'package:quax/network/network_http.dart';
+import 'package:quax/network/network_search.dart';
+import 'package:quax/network/profile_tab.dart';
+import 'package:quax/post/author.dart';
+import 'package:quax/post/conversation.dart';
 import 'package:quax/utils/iterables.dart';
+import 'package:quax/utils/json.dart';
+import 'package:quax/utils/paging.dart';
 
 const blueskySearchMethod = 'app.bsky.feed.searchPostsV2';
 
@@ -19,6 +20,8 @@ const maxBlueskyProfiles = 25;
 
 /// Reads the public API of Bluesky, which needs no account but for the next pages of a search.
 class Bluesky {
+  static final _log = Logger('Bluesky');
+
   // public.api.bsky.app refuses the searches of posts, and is sometimes down when this one answers
   static const _host = 'api.bsky.app';
   static const _pageSize = 30;
@@ -27,16 +30,16 @@ class Bluesky {
       NetworkHttp.read(await NetworkHttp.get(Uri.https(_host, '/xrpc/$method', setParameters(parameters))));
 
   static Future<Profile> getProfile(String actor) async =>
-      Profile(parseBlueskyUser(await _get('app.bsky.actor.getProfile', {'actor': actor})), const []);
+      parseBlueskyProfile(await _get('app.bsky.actor.getProfile', {'actor': actor}));
 
-  static Future<List<UserWithExtra>> getUsers(List<String> ids) async =>
-      parseBlueskyUsers((await _get('app.bsky.actor.getProfiles', {'actors': ids}))['profiles']);
+  static Future<List<Author>> getUsers(List<String> ids) async =>
+      parseBlueskyAuthors((await _get('app.bsky.actor.getProfiles', {'actors': ids}))['profiles']);
 
   static Future<String?> resolveHandle(String handle) async =>
       (await _get('com.atproto.identity.resolveHandle', {'handle': handle}))['did'] as String?;
 
-  static Future<List<UserWithExtra>> searchUsers(String query) async =>
-      parseBlueskyUsers((await _get('app.bsky.actor.searchActors', {'q': query, 'limit': '50'}))['actors']);
+  static Future<List<Author>> searchUsers(String query) async =>
+      parseBlueskyAuthors((await _get('app.bsky.actor.searchActors', {'q': query, 'limit': '50'}))['actors']);
 
   /// A page of a search of posts. Bluesky only gives the first one without an account.
   static Future<Json> _search(Map<String, Object?> parameters, {String? cursor}) async {
@@ -51,51 +54,62 @@ class Bluesky {
     return cursor == null ? {...await _get(blueskySearchMethod, asked)} : const {};
   }
 
-  /// The posts found for [query] in a tab of the search. [product] is the one X uses for the same tab.
-  static Future<TweetStatus> searchPosts(String query, {required String product, String? cursor}) async =>
-      _pageOf(await _search({
-        'query': query,
-        'sort': product == 'Latest' ? 'recent' : 'top',
-        'allTime': product == 'Latest' ? 'true' : null,
-        'hasMedia': product == 'Media' ? 'true' : null,
-      }, cursor: cursor));
+  static Future<PostPage> searchPosts(String query, SearchTab tab, {String? cursor}) async => _pageOf(
+    await _search({
+      'query': query,
+      'sort': tab == SearchTab.latest ? 'recent' : 'top',
+      'allTime': tab == SearchTab.latest ? 'true' : null,
+      'hasMedia': tab == SearchTab.media ? 'true' : null,
+    }, cursor: cursor),
+  );
 
-  static Future<TweetStatus> _pageOf(Json body) =>
-      withRepliedAccounts(parseBlueskySearch(body, hasNextPage: blueskyAccount.isConnected));
+  static Future<PostPage> _pageOf(Json body) async => parseBlueskySearch(
+    body,
+    hasNextPage: blueskyAccount.isConnected,
+    handles: await _handlesOf(repliedAccountsOf(body)),
+  );
 
-  static Future<List<BlueskyTrend>> getTrends() async =>
-      parseBlueskyTrends(await _get('app.bsky.unspecced.getTrends', {'limit': '25'}));
+  static Future<Handles> _handlesOf(Set<String> ids) async {
+    try {
+      final found = await Future.wait(ids.toList().slices(maxBlueskyProfiles).map(getUsers));
+      return {for (final author in found.expand((authors) => authors)) author.id: author.handle};
+    } catch (error, stackTrace) {
+      // The posts matter more than whom they answer
+      _log.warning('Could not find whom the replies answer', error, stackTrace);
+      return const {};
+    }
+  }
+
+  static Future<Json> getTrends() => _get('app.bsky.unspecced.getTrends', {'limit': '25'});
 
   /// The posts of the feed [uri], which anyone can make on Bluesky.
-  static Future<TweetStatus> getFeed(String uri, {String? cursor}) async =>
+  static Future<PostPage> getFeed(String uri, {String? cursor}) async =>
       parseBlueskyFeed(await _get('app.bsky.feed.getFeed', {'feed': uri, 'limit': '$_pageSize', 'cursor': cursor}));
 
-  static Future<Follows> getFollows(String actor, String type, {String? cursor}) async {
-    final following = type == 'following';
+  static Future<CursorPage<String, Author>> getFollows(String actor, {required bool following, String? cursor}) async {
     final body = await _get(following ? 'app.bsky.graph.getFollows' : 'app.bsky.graph.getFollowers', {
       'actor': actor,
       'limit': '50',
       'cursor': cursor,
     });
-    return Follows(
-      cursorBottom: body['cursor'] as String?,
-      cursorTop: null,
-      users: parseBlueskyUsers(body[following ? 'follows' : 'followers']),
+    return (
+      items: parseBlueskyAuthors(body[following ? 'follows' : 'followers']),
+      nextCursor: body['cursor'] as String?,
     );
   }
 
-  /// The posts of a tab of a profile. [type] is the one X uses for the same tab.
-  static Future<TweetStatus> getPosts(String actor, String type, {required bool includeReplies, String? cursor}) async {
-    final filter = switch (type) {
-      'media' => 'posts_with_video',
-      'photos' => 'posts_with_media',
-      _ => includeReplies ? 'posts_with_replies' : 'posts_and_author_threads',
+  static Future<PostPage> getPosts(String actor, ProfileTab tab, {String? cursor}) async {
+    final filter = switch (tab) {
+      ProfileTab.media => 'posts_with_video',
+      ProfileTab.photos => 'posts_with_media',
+      ProfileTab.postsAndReplies => 'posts_with_replies',
+      ProfileTab.posts || ProfileTab.saved => 'posts_and_author_threads',
     };
-    final body = await _getAuthorFeed(actor, filter, cursor: cursor, includePins: type == 'profile');
-    return parseBlueskyFeed(body);
+    final hasPins = tab == ProfileTab.posts || tab == ProfileTab.postsAndReplies;
+    return parseBlueskyFeed(await _getAuthorFeed(actor, filter, cursor: cursor, includePins: hasPins));
   }
 
-  static Future<Map<String, dynamic>> _getAuthorFeed(
+  static Future<Json> _getAuthorFeed(
     String actor,
     String filter, {
     String? cursor,
@@ -108,24 +122,23 @@ class Bluesky {
     'cursor': cursor,
   });
 
-  static Future<TweetStatus> getThread(String id) async =>
+  static Future<PostPage> getThread(String id) async =>
       parseBlueskyThread(await _get('app.bsky.feed.getPostThread', {'uri': id, 'depth': '6', 'parentHeight': '50'}));
 
   /// Without an account, a search has a single page of 100 posts: the fewer accounts share it, the further it goes back.
   static const _authorsPerSinglePage = 25;
 
   /// The latest posts of [authors], from the newest to the oldest, without their reposts, which searches leave out.
-  static Future<TweetStatus> searchLatestPosts(List<String> authors, {required bool includeReplies}) async =>
-      withRepliedAccounts(
-        mergeBlueskySearches(
-          await Future.wait(
-            authors.slices(_authorsPerSinglePage).map((some) => _searchAuthors(some, includeReplies: includeReplies)),
-          ),
-        ),
-      );
+  static Future<PostPage> searchLatestPosts(List<String> authors, {required bool includeReplies}) async {
+    final searches = await Future.wait(
+      authors.slices(_authorsPerSinglePage).map((some) => _searchAuthors(some, includeReplies: includeReplies)),
+    );
+    final replied = searches.expand(repliedAccountsOf).toSet();
+    return mergeBlueskySearches(searches, handles: await _handlesOf(replied));
+  }
 
   /// A page of the latest posts of [authors], [maxBlueskyAuthors] at most.
-  static Future<TweetStatus> searchLatestPage(
+  static Future<PostPage> searchLatestPage(
     List<String> authors, {
     required bool includeReplies,
     String? cursor,

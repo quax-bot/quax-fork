@@ -1,10 +1,11 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:quax/client/client.dart';
 import 'package:quax/group/feed_refresh_controller.dart';
-import 'package:quax/release_notes/release_notes_model.dart';
+import 'package:quax/network/post_loader.dart';
+import 'package:quax/post/conversation.dart';
 import 'package:quax/release_notes/release_notes_banner.dart';
+import 'package:quax/release_notes/release_notes_model.dart';
 import 'package:quax/tweet/conversation.dart';
 import 'package:quax/tweet/tweet_card_style.dart';
 import 'package:quax/tweet/tweet_skeleton.dart';
@@ -13,49 +14,49 @@ import 'package:quax/ui/paged_results.dart';
 import 'package:quax/ui/skeleton.dart';
 import 'package:quax/utils/paging.dart';
 
-typedef TweetPageResult = ({List<TweetChain> chains, String? nextCursor});
-typedef TweetPageLoader = Future<TweetPageResult> Function(String? cursor);
-
-/// Owns a [CursorPagingController] for cursor-paginated tweet chains, bridging
-/// it onto the app's `(chains, nextCursor)` loaders.
+/// Owns a [CursorPagingController] for cursor-paginated conversations, bridging
+/// it onto a [PostLoader].
 ///
 /// [PagingController] takes its fetch callback at construction, yet several
 /// feeds create the controller away from the loader. So the loader lives in a
 /// rebindable field that [PaginatedTweetList] sets on mount.
 class TweetFeedController {
-  late final CursorPagingController<String, TweetChain> _paging;
-  TweetPageLoader? _loader;
+  late final CursorPagingController<String, Conversation> _paging;
+  PostLoader? _loader;
 
   /// Error of the last soft refresh when it failed while tweets were shown, kept apart from the paging error so that
   /// it is displayed above the tweets and does not block the next pages
   final ValueNotifier<PagingError?> refreshError = ValueNotifier(null);
 
-  /// Error of the part of the last page that could not be loaded while the rest could, shown above the tweets. Set by
-  /// the search
+  /// Error of the part of the last page that could not be loaded while the rest could, shown above the tweets
   final ValueNotifier<PagingError?> partialError = ValueNotifier(null);
 
   TweetFeedController() {
-    _paging = CursorPagingController<String, TweetChain>(_fetch);
+    _paging = CursorPagingController<String, Conversation>(_fetch);
   }
 
-  PagingController<int, TweetChain> get controller => _paging.pagingController;
+  PagingController<int, Conversation> get controller => _paging.pagingController;
 
-  set loader(TweetPageLoader loader) => _loader = loader;
+  set loader(PostLoader loader) => _loader = loader;
 
   bool get hasFetched => controller.value.hasFetched;
 
-  List<TweetChain> get items => controller.items;
+  List<Conversation> get items => controller.items;
 
-  Future<CursorPage<String, TweetChain>> _fetch(String? cursor) async {
-    final result = await _loader!(cursor);
-    final next = result.nextCursor;
-    return (items: result.chains, nextCursor: _isLastPage(result.chains, next, cursor) ? null : next);
+  Future<CursorPage<String, Conversation>> _fetch(String? cursor) async {
+    final page = await _load(cursor);
+    return (items: page.conversations, nextCursor: page.nextCursor);
   }
 
-  // Pagination ends on an empty page, a missing/blank cursor, or a cursor that
-  // didn't advance (which would otherwise loop forever).
-  bool _isLastPage(List<TweetChain> chains, String? next, String? cursor) =>
-      chains.isEmpty || next == null || next.isEmpty || next == cursor;
+  Future<PostPage> _load(String? cursor) async {
+    final page = await _loader!(cursor);
+    if (page.error case final error?) {
+      partialError.value = PagingError(error, StackTrace.current);
+    } else if (cursor == null) {
+      partialError.value = null;
+    }
+    return page.withoutDeadEnd(cursor);
+  }
 
   /// Reloads the first page and replaces the items in place, *without* resetting
   /// to the first-page spinner the way [PagingController.refresh] does. Used by
@@ -66,9 +67,8 @@ class TweetFeedController {
     // Before the first page, the spinner only shows while hasNextPage is true.
     if (hasFetched) controller.value = controller.value.copyWith(hasNextPage: false);
     try {
-      final result = await _loader!(null);
-      final next = result.nextCursor;
-      _paging.replaceFirstPage(result.chains, _isLastPage(result.chains, next, null) ? null : next);
+      final page = await _load(null);
+      _paging.replaceFirstPage(page.conversations, page.nextCursor);
       refreshError.value = null;
     } catch (e, stackTrace) {
       controller.value = controller.value.copyWith(hasNextPage: hadNextPage);
@@ -95,8 +95,7 @@ class TweetFeedController {
 /// at the call site — this widget only binds the loader.
 class PaginatedTweetList extends StatefulWidget {
   final TweetFeedController feed;
-  final TweetPageLoader loadPage;
-  final String? username;
+  final PostLoader loadPage;
   final Future<void> Function()? onRefresh;
   final ErrorPrefix firstPageErrorPrefix;
   final ErrorPrefix newPageErrorPrefix;
@@ -106,7 +105,6 @@ class PaginatedTweetList extends StatefulWidget {
     super.key,
     required this.feed,
     required this.loadPage,
-    required this.username,
     required this.firstPageErrorPrefix,
     required this.newPageErrorPrefix,
     required this.emptyMessage,
@@ -123,7 +121,7 @@ class _PaginatedTweetListState extends State<PaginatedTweetList> {
   // The same widget for the same post, so that a page that loads does not rebuild the posts on screen
   final Expando<Widget> _posts = Expando();
 
-  PagingController<int, TweetChain> get _controller => widget.feed.controller;
+  PagingController<int, Conversation> get _controller => widget.feed.controller;
 
   @override
   void initState() {
@@ -188,12 +186,8 @@ class _PaginatedTweetListState extends State<PaginatedTweetList> {
     await _refreshKey.currentState?.show();
   }
 
-  Widget _buildChain(TweetChain chain) => _posts[chain] ??= TweetConversation(
-        id: chain.id,
-        tweets: chain.tweets,
-        username: widget.username,
-        isPinned: chain.isPinned,
-      );
+  Widget _buildConversation(Conversation conversation) =>
+      _posts[conversation] ??= TweetConversation(conversation);
 
   /// Soft refresh used by the pull-to-refresh gesture. Runs the caller's
   /// [onRefresh] side effects, then reloads the first page while keeping the
@@ -225,7 +219,7 @@ class _PaginatedTweetListState extends State<PaginatedTweetList> {
 
   @override
   Widget build(BuildContext context) {
-    final list = PagingListener<int, TweetChain>(
+    final list = PagingListener<int, Conversation>(
       controller: _controller,
       builder: (context, state, fetchNextPage) => FadeFromSkeleton(
         loading: state.status == PagingStatus.loadingFirstPage,
@@ -236,7 +230,7 @@ class _PaginatedTweetListState extends State<PaginatedTweetList> {
     return _wrapWithRefresh(list);
   }
 
-  Widget _scrollView(PagingState<int, TweetChain> state, NextPageCallback fetchNextPage) => CustomScrollView(
+  Widget _scrollView(PagingState<int, Conversation> state, NextPageCallback fetchNextPage) => CustomScrollView(
     slivers: [
       SliverToBoxAdapter(
         child: _errorAbove(widget.feed.refreshError.value ?? widget.feed.partialError.value, _showRefresh),
@@ -249,14 +243,14 @@ class _PaginatedTweetListState extends State<PaginatedTweetList> {
     ],
   );
 
-  Widget _pagedList(PagingState<int, TweetChain> state, NextPageCallback fetchNextPage) =>
-      PagedSliverList<int, TweetChain>.separated(
+  Widget _pagedList(PagingState<int, Conversation> state, NextPageCallback fetchNextPage) =>
+      PagedSliverList<int, Conversation>.separated(
         state: state,
         fetchNextPage: fetchNextPage,
         separatorBuilder: (_, _) => const TweetSeparator(),
         addAutomaticKeepAlives: false,
         builderDelegate: pagedBuilderDelegate(
-          itemBuilder: (context, chain, index) => _buildChain(chain),
+          itemBuilder: (_, conversation, _) => _buildConversation(conversation),
           firstPageSkeleton: const TweetsSkeletonPage(),
           newPageSkeleton: const NextTweetsSkeleton(),
           firstPageErrorPrefix: widget.firstPageErrorPrefix,

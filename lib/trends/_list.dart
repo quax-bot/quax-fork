@@ -1,14 +1,14 @@
-import 'package:dart_twitter_api/twitter_api.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:dart_twitter_api/twitter_api.dart' show Trends;
 import 'package:flutter_triple/flutter_triple.dart';
-import 'package:quax/constants.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
+import 'package:quax/client/x_network.dart';
 import 'package:quax/generated/l10n.dart';
-import 'package:quax/search/search.dart';
+import 'package:quax/network/trend.dart';
 import 'package:quax/trends/trend_tile.dart';
 import 'package:quax/trends/trends_model.dart';
 import 'package:quax/ui/errors.dart';
 import 'package:quax/ui/skeleton_builder.dart';
-import 'package:provider/provider.dart';
 
 class TrendsList extends StatefulWidget {
   final ScrollController scrollController;
@@ -60,15 +60,16 @@ class _TrendsListState extends State<TrendsList> {
               controller: widget.scrollController,
               itemCount: trends.length,
               itemBuilder: (context, index) {
-                var trend = trends[index];
-
+                final trend = trends[index];
                 return TrendTile(
-                    rank: index + 1,
-                    name: trend.name!,
+                  network: const XNetwork(),
+                  rank: index + 1,
+                  trend: Trend(
+                    name: trend.name ?? '',
                     postCount: trend.tweetVolume,
-                    onTap: () => Navigator.pushNamed(context, routeSearch,
-                        arguments: SearchArguments(SearchTab.top,
-                            focusInputOnOpen: false, query: Uri.decodeQueryComponent(trend.query!))));
+                    target: TrendSearch(Uri.decodeQueryComponent(trend.query ?? '')),
+                  ),
+                );
               },
             ));
       },

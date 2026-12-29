@@ -49,7 +49,10 @@ class AccountGoneException implements Exception {
 class RateLimitedException with SyntheticException implements Exception {
   final DateTime? availableAt;
 
-  RateLimitedException([this.availableAt]);
+  /// The address of the server that refused. Null for X.
+  final String? server;
+
+  RateLimitedException([this.availableAt, this.server]);
 
   @override
   String toString() => 'Rate limited until $availableAt';
@@ -94,6 +97,11 @@ class AccountSuspendedException with SyntheticException implements Exception {
 /// with a dedicated error widget offering to retry, rather than reported to the
 /// crash catcher.
 class NotFoundException with SyntheticException implements Exception {
+  /// The address of the server that answered. Null for X.
+  final String? server;
+
+  NotFoundException([this.server]);
+
   @override
   String toString() => 'Not found';
 }

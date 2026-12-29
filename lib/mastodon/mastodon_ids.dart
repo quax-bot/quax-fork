@@ -8,10 +8,7 @@ const mastodonServer = 'mastodon.social';
 const _prefix = 'mastodon:';
 const _postPrefix = 'mastodon:post:';
 
-/// Whether [actor], an account id or a handle, is one of Mastodon. Its handles name a server, as `user@server`.
-bool isMastodonActor(String actor) => actor.startsWith(_prefix) && !isMastodonPost(actor) || actor.indexOf('@') > 0;
-
-bool isMastodonPost(String id) => id.startsWith(_postPrefix);
+bool isMastodonId(String id) => id.startsWith(_prefix);
 
 String mastodonAccountId(String number) => '$_prefix$number';
 

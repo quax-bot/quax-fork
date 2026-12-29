@@ -1,9 +1,11 @@
 import 'dart:io';
 
-import 'package:dart_twitter_api/twitter_api.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:quax/client/client.dart';
+import 'package:quax/post/author.dart';
+import 'package:quax/post/conversation.dart';
+import 'package:quax/post/post.dart';
+import 'package:quax/post/post_text.dart';
 import 'package:quax/tweet/conversation.dart';
 
 import '../ui/fake_images.dart';
@@ -12,21 +14,18 @@ import 'pump_tweets.dart';
 
 final _longText = [for (var line = 1; line <= 20; line++) 'Line $line'].join('\n');
 
-TweetWithCard _longPost() => TweetWithCard()
-  ..idStr = '1'
-  ..fullText = _longText
-  ..displayTextRange = [0, _longText.length]
-  ..isQuoteStatus = false
-  ..createdAt = DateTime.utc(2026)
-  ..user = (User()
-    ..name = 'Test'
-    ..screenName = 'quax_tests');
+Post _longPost() => Post(
+  id: '1',
+  author: const Author(id: '1', name: 'Test', handle: 'quax_tests'),
+  createdAt: DateTime.utc(2026),
+  text: PostText.plain(_longText),
+);
 
 Future<void> _pumpPost(WidgetTester tester, {String? openedId}) => pumpInApp(
   tester,
   withAppModels(
     SingleChildScrollView(
-      child: TweetConversation(id: '1', username: null, isPinned: false, tweets: [_longPost()], openedId: openedId),
+      child: TweetConversation(Conversation.of(_longPost()), openedId: openedId),
     ),
   ),
   settle: false,

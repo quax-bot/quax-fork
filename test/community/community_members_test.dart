@@ -2,13 +2,13 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:quax/client/client.dart';
+import 'package:quax/client/x_timeline.dart';
 import 'package:quax/community/_header.dart';
+import 'package:quax/profile/profile_arguments.dart';
+import 'package:quax/ui/user_tile.dart';
 import 'package:quax/ui/users_screen.dart';
 import 'package:quax/constants.dart';
-import 'package:quax/profile/profile.dart';
 import 'package:quax/ui/errors.dart';
-import 'package:quax/user.dart';
 
 import '../fixture_client.dart';
 import '../fixtures.dart';
@@ -36,13 +36,13 @@ void main() {
 
   testWidgets('Should list the members of the community when the member count is tapped', (tester) async {
     await _openMembers(tester);
-    final firstPage = Twitter.parseCommunityMembers(_pagesInOrder().first.body).items;
+    final firstPage = parseCommunityMembers(_pagesInOrder().first.body).items;
 
     expect(find.byType(UsersScreen), findsOneWidget, reason: 'The member count opens the members');
     expect(find.text('Members of ${community.name}'), findsOneWidget, reason: 'The title names the community');
     final tiles = tester.widgetList<UserTile>(find.byType(UserTile)).map((tile) => tile.user.screenName).toList();
     expect(tiles, isNotEmpty, reason: 'The first page of members should be listed');
-    expect(tiles, firstPage.map((user) => user.screenName).take(tiles.length),
+    expect(tiles, firstPage.map((user) => user.handle).take(tiles.length),
         reason: 'The members should keep the order X gives');
   });
 
@@ -73,7 +73,7 @@ void main() {
 
     final route = pushed.last;
     expect(route.settings.name, routeProfile, reason: 'A member opens their profile');
-    expect((route.settings.arguments as ProfileScreenArguments).screenName, first.screenName,
+    expect((route.settings.arguments as ProfileScreenArguments).account.handle, first.screenName,
         reason: 'The profile opened should be the one of the tapped member');
   });
 

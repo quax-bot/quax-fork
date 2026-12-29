@@ -8,7 +8,7 @@ import 'package:flutter_iconpicker/flutter_iconpicker.dart';
 import 'package:flutter_triple/flutter_triple.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:quax/generated/l10n.dart';
-import 'package:quax/group/group_model.dart';
+import 'package:quax/group/group_icon.dart';
 import 'package:quax/subscriptions/group_appearance.dart';
 import 'package:quax/subscriptions/group_editor_model.dart';
 import 'package:quax/ui/color_dot.dart';

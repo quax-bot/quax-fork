@@ -67,7 +67,7 @@ void main() {
 
   test('Should find the sign module by following the recorded x.com files', () async {
     await expectLater(ClientTransaction.fetchSources(fetch: _replay), completes,
-        reason: 'The chain page -> entry script -> importer -> sign module no longer leads to the sign module: '
+        reason: 'The conversation page -> entry script -> importer -> sign module no longer leads to the sign module: '
             'read the recorded files and fix ClientTransaction._findSignFileUrl / constants.dart');
   });
 

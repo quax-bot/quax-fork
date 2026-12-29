@@ -1,9 +1,9 @@
-import 'package:material_ui/material_ui.dart';
-import 'package:quax/group/group_model.dart';
-import 'package:quax/user.dart';
 import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:quax/community/community.dart';
+import 'package:quax/group/group_icon.dart';
 import 'package:quax/lists/x_list.dart';
+import 'package:quax/post/author.dart';
 
 final DateFormat sqliteDateFormat = DateFormat('yyyy-MM-dd HH:mm:ss', 'en_US');
 
@@ -128,7 +128,7 @@ sealed class Subscription with ToMappable {
       });
 }
 
-/// An account or a saved search. X finds its posts with a search.
+/// An account or a saved search, whose posts X finds with a search.
 sealed class SearchableSubscription extends Subscription {
   SearchableSubscription(
       {required super.id,
@@ -138,9 +138,6 @@ sealed class SearchableSubscription extends Subscription {
       required super.verified,
       required super.createdAt,
       required super.inFeed});
-
-  /// How X looks this subscription up in a search query.
-  String get searchTerm;
 }
 
 /// A subscription stored and shown with a name and a banner, such as a community.
@@ -204,9 +201,6 @@ class SearchSubscription extends SearchableSubscription {
   int get hashCode => id.hashCode;
 
   @override
-  String get searchTerm => '($id)';
-
-  @override
   Map<String, dynamic> toMap() {
     // TODO: Created at date format
     return {'id': id, 'created_at': sqliteDateFormat.format(createdAt)};
@@ -240,18 +234,20 @@ class UserSubscription extends SearchableSubscription {
     );
   }
 
-  factory UserSubscription.fromUser(UserWithExtra user) {
-    return UserSubscription(
-        id: user.idStr!,
-        screenName: user.screenName!,
-        name: user.name!,
-        profileImageUrlHttps: user.profileImageUrlHttps,
-        verified: user.verified ?? false,
+  UserSubscription.of(Author author)
+    : this(
+        id: author.id,
+        screenName: author.handle,
+        name: author.name,
+        profileImageUrlHttps: author.avatarUrl,
+        verified: author.verified,
         // Some lists, like the members of a community, send no account creation date
-        createdAt: user.createdAt ?? DateTime.now(),
-        inFeed: true
-    );
-  }
+        createdAt: author.joinedAt ?? DateTime.now(),
+        inFeed: true,
+      );
+
+  Author get author =>
+      Author(id: id, name: name, handle: screenName, avatarUrl: profileImageUrlHttps, verified: verified);
 
   UserSubscription copyWith({String? name, String? profileImageUrlHttps}) {
     return UserSubscription(
@@ -272,9 +268,6 @@ class UserSubscription extends SearchableSubscription {
   int get hashCode => id.hashCode;
 
   @override
-  String get searchTerm => 'from:$screenName';
-
-  @override
   Map<String, dynamic> toMap() {
     return {
       'id': id,
@@ -285,16 +278,6 @@ class UserSubscription extends SearchableSubscription {
       'created_at': sqliteDateFormat.format(createdAt),
       'in_feed': inFeed ? 1 : 0,
     };
-  }
-
-  UserWithExtra toUser() {
-    return UserWithExtra.fromJson({
-      'id_str': id,
-      'screen_name': screenName,
-      'name': name,
-      'profile_image_url_https': profileImageUrlHttps,
-      'verified': verified
-    });
   }
 }
 

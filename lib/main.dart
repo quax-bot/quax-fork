@@ -3,26 +3,23 @@ import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
 import 'dart:math' show Random;
+import 'dart:math' show max;
 
-import 'package:material_ui/material_ui.dart';
+import 'package:app_links/app_links.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_portal/flutter_portal.dart';
+import 'package:logging/logging.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:package_info_plus/package_info_plus.dart';
+import 'package:pref/pref.dart';
+import 'package:provider/provider.dart';
 import 'package:pub_semver/pub_semver.dart';
 import 'package:quax/client/accounts.dart';
 import 'package:quax/client/regulated_fetch.dart';
-
-import 'package:quax/bluesky/bluesky_account.dart';
+import 'package:quax/community/community_screen.dart';
 import 'package:quax/constants.dart';
 import 'package:quax/database/repository.dart';
 import 'package:quax/generated/l10n.dart';
-import 'package:quax/ui/image_skeleton.dart';
-import 'package:quax/ui/locale_fallback.dart';
-import 'package:quax/community/community_screen.dart';
-import 'package:quax/lists/x_list_screen.dart';
-import 'package:quax/space/space_screen.dart';
-import 'package:quax/tweet/tweet_actions.dart';
-import 'package:quax/tweet/video_controller_pool.dart';
-import 'package:quax/tweet/video_player_budget.dart';
 import 'package:quax/group/feed_cache.dart';
 import 'package:quax/group/feed_chunks_changed.dart';
 import 'package:quax/group/feed_source.dart';
@@ -34,40 +31,45 @@ import 'package:quax/home/home_feeds.dart';
 import 'package:quax/home/home_model.dart';
 import 'package:quax/home/home_screen.dart';
 import 'package:quax/import_data_model.dart';
+import 'package:quax/lists/x_list_screen.dart';
+import 'package:quax/network/link_target.dart';
+import 'package:quax/network/networks.dart';
+import 'package:quax/network/profile_tab.dart';
 import 'package:quax/onboarding/onboarding_screen.dart';
 import 'package:quax/profile/profile.dart';
+import 'package:quax/profile/profile_arguments.dart';
 import 'package:quax/release_notes/release_notes_model.dart';
 import 'package:quax/saved/liked_tweet_model.dart';
 import 'package:quax/saved/saved_folders_screen.dart';
 import 'package:quax/saved/saved_tweet_folder_model.dart';
 import 'package:quax/saved/saved_tweet_model.dart';
 import 'package:quax/search/search.dart';
-import 'package:quax/search/search_network.dart';
-import 'package:quax/search/search_model.dart';
 import 'package:quax/settings/_home.dart';
 import 'package:quax/settings/media_quality_migration.dart';
 import 'package:quax/settings/settings.dart';
 import 'package:quax/settings/settings_export_screen.dart';
+import 'package:quax/space/space_screen.dart';
 import 'package:quax/status.dart';
+import 'package:quax/status_arguments.dart';
 import 'package:quax/subscriptions/users_model.dart';
 import 'package:quax/trends/trends_model.dart';
 import 'package:quax/tweet/_video.dart';
-import 'package:quax/ui/discord_popup.dart';
+import 'package:quax/tweet/tweet_actions.dart';
+import 'package:quax/tweet/video_controller_pool.dart';
+import 'package:quax/tweet/video_player_budget.dart';
+import 'package:quax/ui/app_theme.dart';
 import 'package:quax/ui/back_interceptors.dart';
 import 'package:quax/ui/confirm.dart';
-import 'package:quax/ui/app_theme.dart';
+import 'package:quax/ui/discord_popup.dart';
 import 'package:quax/ui/errors.dart';
+import 'package:quax/ui/image_skeleton.dart';
+import 'package:quax/ui/locale_fallback.dart';
 import 'package:quax/ui/page_transitions.dart';
-import 'package:logging/logging.dart';
-import 'package:pref/pref.dart';
-import 'package:provider/provider.dart';
-import 'package:quax/utils/urls.dart';
 import 'package:quax/utils/math_font.dart';
+import 'package:quax/utils/urls.dart';
 import 'package:secure_content/secure_content.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'package:timeago/timeago.dart' as timeago;
-import 'package:app_links/app_links.dart';
-import 'package:package_info_plus/package_info_plus.dart';
 
 /// Whether the release tagged [tag] is newer than the [installed] version.
 bool isUpdate(String tag, {required String installed}) =>
@@ -242,7 +244,7 @@ Future<void> main() async {
     optionHomePages: defaultHomePages.map((e) => e.id).toList(),
     optionLocale: optionLocaleDefault,
     optionHomeInitialTab: 'feed',
-    optionSearchNetwork: SearchNetwork.x.name,
+    optionSearchNetwork: networks.first.key,
     optionHomeDefaultFeedTab: feedTabs[0].id.name,
     optionImageQuality: 'medium',
     optionMediaVideoQuality: 'medium',
@@ -276,7 +278,7 @@ Future<void> main() async {
     optionSavedFolderHintShown: false,
     optionLikedFirstToastShown: false,
     optionUseAbsoluteTimestamp: false,
-    optionDefaultProfileTab: profileTabs[0].id.name,
+    optionDefaultProfileTab: ProfileTab.posts.name,
     optionUserTrendsLocations: jsonEncode({
       'active': {'name': 'Worldwide', 'woeid': 1},
       'locations': [
@@ -310,8 +312,11 @@ Future<void> main() async {
     await subscriptionsModel.reloadSubscriptions();
     final savedPosts = loadSavedPosts();
     final feedCache = FeedCache(Repository.writable);
-    await blueskyAccount.load();
-    blueskyAccount.observer(onState: (_) => FeedChunksChanged.emit());
+    // Before the cache drops the chunks no feed is made of, as they depend on the accounts
+    for (final account in networks.map((network) => network.account).nonNulls) {
+      await account.load();
+      account.observe(FeedChunksChanged.emit);
+    }
     FeedChunksChanged.changes.listen((_) => feedCache.purgeOrphans());
     unawaited(feedCache.purgeOrphans());
     final defaultTab = feedTabFromId(prefService.get<String>(optionHomeDefaultFeedTab));
@@ -360,7 +365,6 @@ Future<void> main() async {
             Provider(create: (context) => savedPosts.saved),
             Provider(create: (context) => SavedTweetFolderModel()),
             Provider(create: (context) => savedPosts.liked),
-            Provider(create: (context) => SearchUsersModel()),
             Provider(create: (context) => trendLocationModel),
             Provider(create: (context) => TrendLocationsModel()),
             Provider(create: (context) => TrendsModel(trendLocationModel)),
@@ -630,64 +634,51 @@ class _DefaultPageState extends State<DefaultPage> {
   StackTrace? _migrationStackTrace;
   StreamSubscription<Uri>? _sub;
 
-  void handleInitialLink(Uri link) async {
-    final parsed = await parseUri(link);
-    if (!mounted) {
-      return;
-    }
-    switch (parsed) {
-      case ProfileUriInfo(screenName: final screenName, profileTabIndex: final tab):
-        Navigator.pushNamed(context, routeProfile,
-            arguments: ProfileScreenArguments.fromScreenName(screenName, tab));
-        return;
-      case PostUriInfo(screenName: final screenName, id: final id, direct: final direct, photoNumber: final photoNumber):
-        Navigator.pushNamed(context, routeStatus,
-            arguments: StatusScreenArguments(
-              id: id,
-              username: screenName,
-              initialMediaIndex: photoNumber == null || photoNumber < 1 ? 0 : photoNumber - 1,
-              openMediaFullScreen: direct || photoNumber != null,
-            ));
-        return;
-      case CommunityUriInfo(id: final id, about: final about):
-        openCommunity(context, id, showAbout: about);
-        return;
-      case ListUriInfo(id: final id, members: final members):
-        Navigator.pushNamed(context, routeList, arguments: XListScreenArguments(id, showMembers: members));
-        return;
-      case SpaceUriInfo(id: final id):
-        openSpace(context, id);
-        return;
-      case UnknownResult():
-        showDialog(
-          context: context,
-          builder: (BuildContext context) {
-            return AlertDialog(
-              icon: Icon(Icons.error),
-              title: Text(L10n.of(context).unable_to_open_link),
-              content: Text(L10n.of(context).unable_to_open_link_details),
-              actions: [
-                TextButton(
-                  child: Text(L10n.of(context).report),
-                  onPressed:  () => openUri(context, issuesUrl),
-                ),
-                FilledButton(
-                  child: Text(L10n.of(context).open_in_browser),
-                  onPressed: () {
-                    openInDefaultBrowser(link.toString());
-                    if(context.mounted) {
-                      Navigator.of(context).pop();
-                    }
-                  },
-                ),
-              ],
-            );
-          },
+  Future<void> handleInitialLink(Uri link) async {
+    final resolved = await resolveLink(link);
+    if (!mounted) return;
+    switch (resolved?.target) {
+      case ProfileLink(:final account, :final tab):
+        openProfile(context, ProfileScreenArguments(resolved!.network, account, tab: tab));
+      case PostLink(:final id, :final handle, :final opensMedia, :final photoNumber):
+        openStatus(
+          context,
+          StatusScreenArguments(
+            id: id,
+            handle: handle,
+            initialMediaIndex: max(0, (photoNumber ?? 1) - 1),
+            openMediaFullScreen: opensMedia || photoNumber != null,
+          ),
         );
-
-        return;
+      case CommunityLink(:final id, :final about):
+        openCommunity(context, id, showAbout: about);
+      case ListLink(:final id, :final members):
+        Navigator.pushNamed(context, routeList, arguments: XListScreenArguments(id, showMembers: members));
+      case SpaceLink(:final id):
+        openSpace(context, id);
+      case RedirectLink() || null:
+        _showUnknownLink(link);
     }
   }
+
+  void _showUnknownLink(Uri link) => showDialog<void>(
+    context: context,
+    builder: (context) => AlertDialog(
+      icon: const Icon(Icons.error),
+      title: Text(L10n.of(context).unable_to_open_link),
+      content: Text(L10n.of(context).unable_to_open_link_details),
+      actions: [
+        TextButton(child: Text(L10n.of(context).report), onPressed: () => openUri(context, issuesUrl)),
+        FilledButton(
+          child: Text(L10n.of(context).open_in_browser),
+          onPressed: () {
+            openInDefaultBrowser(link.toString());
+            Navigator.of(context).pop();
+          },
+        ),
+      ],
+    ),
+  );
 
   @override
   void initState() {

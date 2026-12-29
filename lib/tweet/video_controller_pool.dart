@@ -3,8 +3,8 @@ import 'dart:collection';
 
 import 'package:better_player_plus/better_player_plus.dart';
 import 'package:flutter/scheduler.dart';
-import 'package:quax/utils/iterables.dart';
 import 'package:quax/tweet/video_quality.dart';
+import 'package:quax/utils/iterables.dart';
 
 /// One cached video player: a [BetterPlayerController] together with the
 /// resolved download URL and the selectable [qualities]. The pool owns this

@@ -1,11 +1,12 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_triple/flutter_triple.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pref/pref.dart';
 import 'package:provider/provider.dart';
 import 'package:quax/constants.dart';
 import 'package:quax/database/entities.dart';
 import 'package:quax/generated/l10n.dart';
+import 'package:quax/post/post.dart';
 import 'package:quax/saved/saved_tab_order.dart';
 import 'package:quax/saved/saved_tweet_folder_model.dart';
 import 'package:quax/saved/saved_tweet_model.dart';
@@ -13,8 +14,7 @@ import 'package:quax/ui/confirm.dart';
 import 'package:quax/ui/list_sheet.dart';
 
 /// Opens the "save to folder" bottom sheet for a post, saving it first if needed.
-Future<void> showSaveToFolderSheet(BuildContext context,
-    {required String tweetId, String? userId, required Map<String, dynamic> content}) async {
+Future<void> showSaveToFolderSheet(BuildContext context, Post post) async {
   var savedModel = context.read<SavedTweetModel>();
   var folderModel = context.read<SavedTweetFolderModel>();
   var messenger = ScaffoldMessenger.of(context);
@@ -29,9 +29,7 @@ Future<void> showSaveToFolderSheet(BuildContext context,
   await showListSheet(
     context,
     (_) => _SaveToFolderSheet(
-        tweetId: tweetId,
-        userId: userId,
-        content: content,
+        post: post,
         savedModel: savedModel,
         folderModel: folderModel,
         messenger: messenger),
@@ -39,17 +37,13 @@ Future<void> showSaveToFolderSheet(BuildContext context,
 }
 
 class _SaveToFolderSheet extends StatelessWidget {
-  final String tweetId;
-  final String? userId;
-  final Map<String, dynamic> content;
+  final Post post;
   final SavedTweetModel savedModel;
   final SavedTweetFolderModel folderModel;
   final ScaffoldMessengerState messenger;
 
   const _SaveToFolderSheet(
-      {required this.tweetId,
-      required this.userId,
-      required this.content,
+      {required this.post,
       required this.savedModel,
       required this.folderModel,
       required this.messenger});
@@ -57,10 +51,10 @@ class _SaveToFolderSheet extends StatelessWidget {
   Future<void> _file(BuildContext context, String? folderId, String label) async {
     Navigator.pop(context);
 
-    if (savedModel.isSaved(tweetId)) {
-      await savedModel.setFolder(tweetId, folderId);
+    if (savedModel.isSaved(post.id)) {
+      await savedModel.setFolder(post.id, folderId);
     } else {
-      await savedModel.saveTweet(tweetId, userId, content, folderId: folderId);
+      await savedModel.saveTweet(post, folderId: folderId);
     }
 
     messenger.showSnackBar(SnackBar(
@@ -81,7 +75,7 @@ class _SaveToFolderSheet extends StatelessWidget {
     return ScopedBuilder<SavedTweetFolderModel, List<SavedTweetFolder>>(
       store: folderModel,
       onState: (context, folders) {
-        var current = savedModel.folderOf(tweetId);
+        var current = savedModel.folderOf(post.id);
         var ordered = foldersInTabOrder(folders, PrefService.of(context, listen: false).get(optionSavedTabOrder));
 
         return ListSheet(

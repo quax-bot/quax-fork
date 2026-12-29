@@ -29,10 +29,10 @@ void main() {
       },
     });
     final page = await Bluesky.searchLatestPosts(['did:plc:bob'], includeReplies: true);
-    final reply = page.chains.first.tweets.first;
+    final reply = page.conversations.first.posts.first;
 
-    expect(reply.inReplyToScreenName, 'alice.bsky.social', reason: 'The post shows whom it answers');
-    expect(reply.inReplyToStatusIdStr, 'at://did:plc:alice/app.bsky.feed.post/1', reason: 'It opens the post answered');
+    expect(reply.replyTo?.handle, 'alice.bsky.social', reason: 'The post shows whom it answers');
+    expect(reply.replyTo?.postId, 'at://did:plc:alice/app.bsky.feed.post/1', reason: 'It opens the post answered');
     expect(sent, hasLength(2), reason: 'An account answered twice should be asked for once');
   });
 
@@ -40,6 +40,6 @@ void main() {
     answerAsBluesky({blueskySearchMethod: search});
     final page = await Bluesky.searchLatestPosts(['did:plc:bob'], includeReplies: true);
 
-    expect(page.chains, hasLength(2), reason: 'The posts matter more than whom they answer');
+    expect(page.conversations, hasLength(2), reason: 'The posts matter more than whom they answer');
   });
 }

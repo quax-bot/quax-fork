@@ -12,7 +12,7 @@ PagedChildBuilderDelegate<T> pagedBuilderDelegate<T>({
   required Widget newPageSkeleton,
   required ErrorPrefix firstPageErrorPrefix,
   required ErrorPrefix newPageErrorPrefix,
-  String? errorScreenName,
+  String? profileUrl,
   required VoidCallback onRetry,
   required Widget empty,
 }) => PagedChildBuilderDelegate(
@@ -23,14 +23,14 @@ PagedChildBuilderDelegate<T> pagedBuilderDelegate<T>({
     error: pagingErrorOf(error)?.error,
     stackTrace: pagingErrorOf(error)?.stackTrace,
     prefix: firstPageErrorPrefix,
-    screenName: errorScreenName,
+    profileUrl: profileUrl,
     onRetry: onRetry,
   ),
   newPageErrorIndicatorBuilder: (_, error) => ErrorCard(
     error: pagingErrorOf(error)?.error,
     stackTrace: pagingErrorOf(error)?.stackTrace,
     prefix: newPageErrorPrefix,
-    screenName: errorScreenName,
+    profileUrl: profileUrl,
     onRetry: onRetry,
   ),
   noItemsFoundIndicatorBuilder: (_) => empty,
@@ -49,7 +49,7 @@ class PagedResults<T> extends StatelessWidget {
 
   /// By default the same as [errorPrefix].
   final ErrorPrefix? newPageErrorPrefix;
-  final String? errorScreenName;
+  final String? profileUrl;
 
   /// By default, tells there are no results.
   final String? emptyMessage;
@@ -63,7 +63,7 @@ class PagedResults<T> extends StatelessWidget {
     this.firstPageSkeleton,
     required this.errorPrefix,
     this.newPageErrorPrefix,
-    this.errorScreenName,
+    this.profileUrl,
     this.emptyMessage,
   });
 
@@ -85,7 +85,7 @@ class PagedResults<T> extends StatelessWidget {
             newPageSkeleton: LoadingSkeleton(child: skeleton),
             firstPageErrorPrefix: errorPrefix,
             newPageErrorPrefix: newPageErrorPrefix ?? errorPrefix,
-            errorScreenName: errorScreenName,
+            profileUrl: profileUrl,
             onRetry: fetchNextPage,
             empty: Center(child: Text(emptyMessage ?? L10n.of(context).no_results)),
           ),

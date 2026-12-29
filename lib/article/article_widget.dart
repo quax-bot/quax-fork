@@ -1,26 +1,27 @@
-import 'package:dart_twitter_api/twitter_api.dart' show Media;
-import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:quax/article/article.dart';
-import 'package:quax/article/article_parser.dart';
 import 'package:quax/article/block_selection_area.dart';
 import 'package:quax/article/embedded_posts.dart';
-import 'package:quax/constants.dart';
 import 'package:quax/generated/l10n.dart';
-import 'package:quax/profile/profile.dart';
-import 'package:quax/tweet/attachment_block.dart';
+import 'package:quax/network/social_network.dart';
+import 'package:quax/post/article.dart';
+import 'package:quax/post/media.dart';
 import 'package:quax/tweet/_media.dart';
+import 'package:quax/tweet/attachment_block.dart';
+import 'package:quax/tweet/tweet_card_style.dart';
 import 'package:quax/ui/kept_alive.dart';
-import 'package:quax/ui/link_style.dart';
+import 'package:quax/ui/post_text_spans.dart';
 import 'package:quax/ui/sized_image.dart';
 import 'package:quax/ui/skeleton.dart';
 import 'package:quax/utils/clipboard.dart';
+import 'package:quax/utils/image_urls.dart';
 import 'package:quax/utils/iterables.dart';
-import 'package:quax/utils/urls.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 class ArticleWidget extends StatelessWidget {
   final Article article;
+
+  /// Where the accounts and the posts it refers to are.
+  final SocialNetwork? network;
   final String username;
   final bool expand;
   final bool loading;
@@ -30,6 +31,7 @@ class ArticleWidget extends StatelessWidget {
   const ArticleWidget({
     super.key,
     required this.article,
+    required this.network,
     required this.username,
     required this.expand,
     this.loading = false,
@@ -37,122 +39,48 @@ class ArticleWidget extends StatelessWidget {
     this.bottomBar,
   });
 
-  TextSpan _tapSpan(
-    BuildContext context, {
-    required String? text,
-    required TextStyle? style,
-    required VoidCallback onTap,
-  }) => TextSpan(
-    text: text,
-    style: (style ?? const TextStyle()).merge(linkStyle(context)),
-    recognizer: TapGestureRecognizer()..onTap = onTap,
+  /// The blocks, where the items of a list are numbered and the quotes that follow each other make one.
+  List<Widget> _blocks() => article.blocks.splitBetween((block, next) => !_continues(block, next)).expand(_run).toList();
+
+  bool _continues(ArticleBlock block, ArticleBlock next) =>
+      block is TextBlock && next is TextBlock && block.kind == next.kind;
+
+  /// The [blocks] of the same kind that follow each other, such as the items of a list.
+  Iterable<Widget> _run(List<ArticleBlock> blocks) {
+    final texts = blocks.whereType<TextBlock>();
+    if (texts.firstOrNull?.kind == TextBlockKind.quote) {
+      return [_Quote(paragraphs: [for (final text in texts) _text(text)])];
+    }
+    return [
+      for (final (index, block) in blocks.indexed)
+        switch (block) {
+          TextBlock(:final kind) => _TextBlock(kind: kind, number: index + 1, child: _text(block)),
+          // An embedded post has its own margin above
+          EmbeddedPostBlock(:final id) => _outOfText(EmbeddedPost(id), top: 0),
+          MediaBlock(:final media, :final caption) => _outOfText(
+            _ArticleMedia(media: media, caption: caption, username: username, fullScreenMedia: article.media),
+          ),
+          CodeBlock(:final language, :final code) => _outOfText(_CodeBlock(language: language, code: code)),
+          DividerBlock() => _outOfText(const Divider(height: 1)),
+        },
+    ];
+  }
+
+  Widget _text(TextBlock block) => PostTextSpans(
+    text: block.text,
+    network: network,
+    builder: (_, spans) => Text.rich(TextSpan(style: _styleOf(block.kind), children: spans)),
   );
 
-  TextSpan _linkSpan(BuildContext context, {required String? text, required TextStyle? style, required String url}) {
-    if (!url.startsWith('https://') && !url.startsWith('http://')) {
-      url = 'https://$url';
-    }
-    return _tapSpan(context, text: text, style: style, onTap: () => openUri(context, url));
-  }
+  Widget _outOfText(Widget child, {double top = 10}) => Padding(
+    padding: EdgeInsets.only(top: top, bottom: 10),
+    child: SelectionContainer.disabled(child: child),
+  );
 
-  TextSpan _mentionSpan(
-    BuildContext context, {
-    required String? text,
-    required TextStyle? style,
-    required String screenName,
-  }) {
-    return _tapSpan(
-      context,
-      text: text,
-      style: style,
-      onTap: () {
-        Navigator.pushNamed(context, routeProfile, arguments: ProfileScreenArguments(null, screenName, null));
-      },
-    );
-  }
-
-  InlineSpan entityPlaceHolderReplace(BuildContext context, EntityPlaceHolderTextSpan placeHolder) {
-    final key = placeHolder.entityKey;
-    if (!article.entities.containsKey(key)) {
-      return placeHolder;
-    }
-
-    final entity = article.entities[key];
-    if (entity is LinkEntity) {
-      return _linkSpan(context, text: placeHolder.text, style: placeHolder.style, url: entity.url);
-    }
-    return placeHolder;
-  }
-
-  InlineSpan replacePlaceHolders(BuildContext context, InlineSpan span) {
-    if (span is TextSpan) {
-      if (span is EntityPlaceHolderTextSpan) {
-        return entityPlaceHolderReplace(context, span);
-      }
-
-      if (span is DataUrlTextSpan) {
-        return _linkSpan(context, text: span.text, style: span.style, url: span.url);
-      }
-
-      if (span is DataMentionTextSpan) {
-        return _mentionSpan(context, text: span.text, style: span.style, screenName: span.screenName);
-      }
-
-      if (span.children != null && span.children!.isNotEmpty) {
-        final newChildren = span.children!.map((child) => replacePlaceHolders(context, child)).toList();
-        return TextSpan(text: span.text, style: span.style, children: newChildren);
-      }
-
-      return span;
-    }
-
-    return span;
-  }
-
-  List<Widget> _blocks(BuildContext context) => article.textParts
-      .splitBetween((part, next) => part.type != next.type)
-      .expand((parts) => _run(context, parts))
-      .toList();
-
-  /// The [parts] of the same type that follow each other, such as the items of a list.
-  List<Widget> _run(BuildContext context, List<ArticleTextBlock> parts) => switch (parts.first.type) {
-    ArticleTextBlockType.blockquote => [
-      _Quote(paragraphs: [for (final part in parts) replacePlaceHolders(context, part.inlineSpan)]),
-    ],
-    ArticleTextBlockType.atomic => [for (final part in parts) ..._entities(context, part)],
-    final type => [
-      for (final (index, part) in parts.indexed) ...[
-        _TextBlock(type: type, number: index + 1, text: replacePlaceHolders(context, part.inlineSpan)),
-        ..._entities(context, part),
-      ],
-    ],
+  String? get _coverPicture => switch (article.cover) {
+    final Photo photo => photoUrl(photo, 'medium'),
+    final cover => cover?.pictureUrl,
   };
-
-  List<Widget> _entities(BuildContext context, ArticleTextBlock part) => [
-    for (final range in part.entityRanges) ?_entity(context, article.entities[range['key']]),
-  ];
-
-  /// Null for an entity that is part of the text.
-  Widget? _entity(BuildContext context, EntityValue? entity) {
-    final child = switch (entity) {
-      null || LinkEntity() => null,
-      ArticleMediaEntity(:final media, :final caption) => _ArticleMedia(
-        media: media,
-        caption: caption,
-        username: username,
-        fullScreenMedia: article.media,
-      ),
-      TweetEntity(:final id) => EmbeddedPost(id),
-      MarkdownEntity(:final language, :final code) => _CodeBlock(language: language, code: code),
-      DividerEntity() => const Divider(height: 1),
-    };
-    if (child == null) return null;
-    return Padding(
-      // An embedded post has its own margin above
-      padding: EdgeInsets.only(top: entity is TweetEntity ? 0 : 10, bottom: 10),
-      child: SelectionContainer.disabled(child: child),
-    );
-  }
 
   Widget _buildCollapsed(BuildContext context) {
     final theme = Theme.of(context);
@@ -163,8 +91,7 @@ class ArticleWidget extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          if (article.cover case final cover?)
-            AspectRatio(aspectRatio: 5 / 2, child: SizedImage('${cover.mediaUrlHttps}:medium')),
+          if (_coverPicture case final picture?) AspectRatio(aspectRatio: 5 / 2, child: SizedImage(picture)),
           Padding(
             padding: const EdgeInsets.all(12),
             child: Column(
@@ -176,10 +103,10 @@ class ArticleWidget extends StatelessWidget {
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                 ),
-                if (article.previewText.isNotEmpty) ...[
+                if (article.preview.isNotEmpty) ...[
                   const SizedBox(height: 4),
                   Text(
-                    article.previewText,
+                    article.preview,
                     style: TextStyle(fontSize: 14, height: 1.35, color: colorScheme.onSurfaceVariant),
                     maxLines: 3,
                     overflow: TextOverflow.ellipsis,
@@ -218,9 +145,10 @@ class ArticleWidget extends StatelessWidget {
               const _ArticleTextSkeleton()
             else
               EmbeddedPosts(
-                ids: article.embeddedPostIds,
+                ids: article.embeddedPosts,
+                load: (ids) async => await network?.postsById(ids) ?? const {},
                 child: BlockSelectionArea(
-                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: _blocks(context)),
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: _blocks()),
                 ),
               ),
           ],
@@ -230,26 +158,40 @@ class ArticleWidget extends StatelessWidget {
   }
 }
 
+/// As large as the text of an opened post.
+const _textStyle = TextStyle(fontSize: largePostTextSize, height: 1.6);
+
+TextStyle _styleOf(TextBlockKind kind) => switch (kind) {
+  TextBlockKind.largeHeader => _headerStyle(24),
+  TextBlockKind.mediumHeader => _headerStyle(22),
+  TextBlockKind.smallHeader => _headerStyle(20),
+  _ => _textStyle,
+};
+
+TextStyle _headerStyle(double size) =>
+    TextStyle(fontSize: size, height: 1.3, fontWeight: FontWeight.w700, letterSpacing: -0.2);
+
 /// A paragraph, a heading or an item of a list.
 class _TextBlock extends StatelessWidget {
-  final ArticleTextBlockType type;
+  final TextBlockKind kind;
 
   /// The place of the item in its list.
   final int number;
-  final InlineSpan text;
+  final Widget child;
 
-  const _TextBlock({required this.type, required this.number, required this.text});
+  const _TextBlock({required this.kind, required this.number, required this.child});
 
   @override
-  Widget build(BuildContext context) {
-    final content = Text.rich(text);
-    return switch (type) {
-      ArticleTextBlockType.header => Padding(padding: const EdgeInsets.only(top: 22, bottom: 2), child: content),
-      ArticleTextBlockType.unorderedListItem => _ListItem(marker: const _Bullet(), child: content),
-      ArticleTextBlockType.orderedListItem => _ListItem(marker: _ItemNumber(number), child: content),
-      _ => Padding(padding: const EdgeInsets.symmetric(vertical: 8), child: content),
-    };
-  }
+  Widget build(BuildContext context) => switch (kind) {
+    TextBlockKind.largeHeader || TextBlockKind.mediumHeader || TextBlockKind.smallHeader => Padding(
+      padding: const EdgeInsets.only(top: 22, bottom: 2),
+      child: child,
+    ),
+    TextBlockKind.bulletItem => _ListItem(marker: const _Bullet(), child: child),
+    TextBlockKind.numberedItem => _ListItem(marker: _ItemNumber(number), child: child),
+    TextBlockKind.paragraph ||
+    TextBlockKind.quote => Padding(padding: const EdgeInsets.symmetric(vertical: 8), child: child),
+  };
 }
 
 class _ListItem extends StatelessWidget {
@@ -277,7 +219,7 @@ class _Bullet extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     width: 18,
-    height: MediaQuery.textScalerOf(context).scale(articleTextStyle.fontSize!) * articleTextStyle.height!,
+    height: MediaQuery.textScalerOf(context).scale(_textStyle.fontSize!) * _textStyle.height!,
     alignment: AlignmentDirectional.centerStart,
     child: Icon(Icons.circle, size: 6, color: Theme.of(context).colorScheme.onSurface),
   );
@@ -291,12 +233,12 @@ class _ItemNumber extends StatelessWidget {
   @override
   Widget build(BuildContext context) => ConstrainedBox(
     constraints: const BoxConstraints(minWidth: 26),
-    child: Text('$number.', style: articleTextStyle.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant)),
+    child: Text('$number.', style: _textStyle.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant)),
   );
 }
 
 class _Quote extends StatelessWidget {
-  final List<InlineSpan> paragraphs;
+  final List<Widget> paragraphs;
 
   const _Quote({required this.paragraphs});
 
@@ -320,7 +262,7 @@ class _Quote extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   spacing: 12,
-                  children: [for (final paragraph in paragraphs) Text.rich(paragraph)],
+                  children: paragraphs,
                 ),
               ),
             ),
@@ -416,7 +358,7 @@ class _ArticleTextSkeleton extends StatelessWidget {
         for (final length in const [220, 160, 260, 120])
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 8),
-            child: Text(BoneMock.chars(length), style: articleTextStyle),
+            child: Text(BoneMock.chars(length), style: _textStyle),
           ),
       ],
     ),

@@ -2,12 +2,12 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:quax/client/client.dart';
+import 'package:quax/client/x_timeline.dart';
 import 'package:quax/community/community.dart';
 import 'package:quax/community/community_screen.dart';
 import 'package:quax/community/community_tile.dart';
 import 'package:quax/constants.dart';
-import 'package:quax/search/search.dart';
+import 'package:quax/network/network_search.dart';
 import 'package:quax/search/search_filters_button.dart';
 import 'package:quax/ui/paged_results.dart';
 
@@ -37,7 +37,7 @@ void main() {
 
   testWidgets('Should list the communities X finds, in its order', (tester) async {
     await _search(tester, _recordedQuery);
-    final firstPage = Twitter.parseCommunitiesSearch(_pagesInOrder().first.body).items;
+    final firstPage = parseCommunitySearch(_pagesInOrder().first.body).items;
 
     final shown = tester.widgetList<CommunityTile>(find.byType(CommunityTile)).map((tile) => tile.community.id).toList();
     expect(shown, isNotEmpty, reason: 'The Communities tab should list what X found');

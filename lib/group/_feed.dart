@@ -1,7 +1,8 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
-
+import 'package:pref/pref.dart';
+import 'package:provider/provider.dart';
 import 'package:quax/catcher/exceptions.dart';
 import 'package:quax/client/accounts.dart';
 import 'package:quax/constants.dart';
@@ -9,16 +10,14 @@ import 'package:quax/database/entities.dart';
 import 'package:quax/database/repository.dart';
 import 'package:quax/generated/l10n.dart';
 import 'package:quax/group/feed_cache.dart';
-import 'package:quax/group/feed_chunk.dart';
 import 'package:quax/group/feed_tweet_list.dart';
 import 'package:quax/group/refresh/shown_feed_id.dart';
 import 'package:quax/group/shown_feed_model.dart';
+import 'package:quax/network/feed_chunk.dart';
 import 'package:quax/subscriptions/users_model.dart';
 import 'package:quax/tweet/tweet_context_scope.dart';
 import 'package:quax/tweet/tweet_skeleton.dart';
 import 'package:quax/ui/errors.dart';
-import 'package:pref/pref.dart';
-import 'package:provider/provider.dart';
 
 class SubscriptionGroupFeed extends StatefulWidget {
   final SubscriptionGroupGet group;
@@ -65,8 +64,8 @@ class _SubscriptionGroupFeedState extends State<SubscriptionGroupFeed> {
     });
   }
 
-  Future<void> _storePosition(String chainId) async =>
-      storeFeedPosition(await Repository.writable(), widget.group.id, chainId);
+  Future<void> _storePosition(String postId) async =>
+      storeFeedPosition(await Repository.writable(), widget.group.id, postId);
 
   @override
   void didUpdateWidget(SubscriptionGroupFeed oldWidget) {

@@ -2,15 +2,18 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:extended_nested_scroll_view/extended_nested_scroll_view.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_triple/flutter_triple.dart';
-import 'package:quax/client/client.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:quax/community/community.dart';
 import 'package:quax/community/community_tile.dart';
 import 'package:quax/database/entities.dart';
 import 'package:quax/generated/l10n.dart';
 import 'package:quax/lists/x_list.dart';
 import 'package:quax/lists/x_list_tile.dart';
+import 'package:quax/network/network_search.dart';
+import 'package:quax/network/social_network.dart';
+import 'package:quax/post/author.dart';
+import 'package:quax/search/search_arguments.dart';
 import 'package:quax/search/search_filter_chips.dart';
 import 'package:quax/search/search_filter_labels.dart';
 import 'package:quax/search/search_filters.dart';
@@ -20,55 +23,18 @@ import 'package:quax/search/search_media_grid.dart';
 import 'package:quax/search/search_model.dart';
 import 'package:quax/search/search_network.dart';
 import 'package:quax/search/search_query.dart';
+import 'package:quax/subscriptions/follow_button.dart';
 import 'package:quax/tweet/paginated_tweet_list.dart';
 import 'package:quax/tweet/tweet_context_scope.dart';
-import 'package:quax/ui/search_field.dart';
 import 'package:quax/ui/banner_tile.dart';
 import 'package:quax/ui/errors.dart';
-import 'package:quax/ui/paged_results.dart';
-import 'package:quax/ui/skeleton.dart';
-import 'package:quax/ui/skeleton_builder.dart';
-import 'package:quax/user.dart';
 import 'package:quax/ui/kept_alive.dart';
 import 'package:quax/ui/page_tab_bar.dart';
-
-/// The tabs of the search results, in the order they are shown.
-enum SearchTab {
-  top(filterable: true),
-  latest(filterable: true),
-  media(filterable: true),
-  // X ignores the filters when it searches accounts
-  people(filterable: false),
-  // X only searches lists by their name and description
-  lists(filterable: false),
-  // X only searches communities by their name and description
-  communities(filterable: false);
-
-  const SearchTab({required this.filterable});
-
-  /// Whether the filters of the search apply to the results of this tab.
-  final bool filterable;
-
-  static List<SearchTab> of(SearchNetwork network) => switch (network) {
-        SearchNetwork.x => values,
-        SearchNetwork.bluesky => const [top, latest, media, people],
-        SearchNetwork.mastodon => const [latest, media, people],
-      };
-}
-
-class SearchArguments {
-  final SearchNetwork network;
-  final SearchTab initialTab;
-  final String? query;
-  final SearchFilters filters;
-  final bool focusInputOnOpen;
-
-  SearchArguments(this.initialTab,
-      {this.network = SearchNetwork.x,
-      this.query,
-      this.filters = SearchFilters.none,
-      this.focusInputOnOpen = false});
-}
+import 'package:quax/ui/paged_results.dart';
+import 'package:quax/ui/search_field.dart';
+import 'package:quax/ui/skeleton.dart';
+import 'package:quax/ui/skeleton_builder.dart';
+import 'package:quax/ui/user_tile.dart';
 
 /// The search shown, opened again on another network when the user picks it.
 class SearchArgumentsModel extends Store<SearchArguments> {
@@ -109,8 +75,8 @@ class _SearchedNetworkState extends State<ResultsScreen> {
 }
 
 class _ResultsScreen extends StatefulWidget {
-  final SearchNetwork network;
-  final SearchTab initialTab;
+  final SocialNetwork network;
+  final SearchTab? initialTab;
   final String? query;
   final SearchFilters filters;
   final bool focusInputOnOpen;
@@ -136,10 +102,11 @@ class _ResultsScreenState extends State<_ResultsScreen> with SingleTickerProvide
   final FocusNode _focusNode = FocusNode();
   final String _appLanguage = appSearchLanguage();
 
-  late final List<SearchTab> _tabs = SearchTab.of(widget.network);
+  late final NetworkSearch _search = widget.network.search!;
+  late final List<SearchTab> _tabs = _search.tabs;
   late final TabController _tabController;
-  late final SearchTweetsPagination _topTweets;
-  late final SearchTweetsPagination _latestTweets;
+  late final SearchPostsPagination _topTweets;
+  late final SearchPostsPagination _latestTweets;
   late final SearchMediaPagination _mediaResults;
   late final SearchCommunitiesPagination _communities;
   late final SearchListsPagination _lists;
@@ -153,21 +120,18 @@ class _ResultsScreenState extends State<_ResultsScreen> with SingleTickerProvide
   void initState() {
     super.initState();
 
-    _tabController = TabController(length: _tabs.length, vsync: this, initialIndex: max(0, _tabs.indexOf(widget.initialTab)));
+    _tabController = TabController(length: _tabs.length, vsync: this, initialIndex: max(0, _tabs.indexWhere((tab) => tab == widget.initialTab)));
 
     final parsed = _parse(widget.query ?? '');
     final opened = SearchQuery(parsed.text, widget.filters.merge(parsed.filters));
-    final initialQuery = _isOnX ? opened.compose(_appLanguage) : opened.text;
+    final initialQuery = _hasFilters ? opened.compose(_appLanguage) : opened.text;
     _filters = SearchFiltersModel(opened.filters);
-    final source = widget.network.source;
-    final searchPosts = source?.searchPosts ?? searchPostsOfX;
-    final searchUsers = source?.searchUsers ?? Twitter.searchUsers;
-    _topTweets = SearchTweetsPagination(product: 'Top', search: searchPosts, initialQuery: initialQuery);
-    _latestTweets = SearchTweetsPagination(product: 'Latest', search: searchPosts, initialQuery: initialQuery);
-    _mediaResults = SearchMediaPagination(search: searchPosts, initialQuery: initialQuery);
+    _topTweets = _pagination(SearchTab.top, initialQuery);
+    _latestTweets = _pagination(SearchTab.latest, initialQuery);
+    _mediaResults = SearchMediaPagination(_search, initialQuery: initialQuery);
     _communities = SearchCommunitiesPagination(initialQuery: opened.text);
     _lists = SearchListsPagination(initialQuery: opened.text);
-    _searchUsersModel = SearchUsersModel(searchUsers);
+    _searchUsersModel = SearchUsersModel(_search.accounts);
 
     _queryController.text = opened.text;
     _sentQuery = SentQuery(initialQuery);
@@ -196,14 +160,17 @@ class _ResultsScreenState extends State<_ResultsScreen> with SingleTickerProvide
     super.dispose();
   }
 
-  bool get _isOnX => widget.network == SearchNetwork.x;
+  SearchPostsPagination _pagination(SearchTab tab, String query) =>
+      SearchPostsPagination((query) => _search.posts(query, tab), initialQuery: query);
 
-  /// Reads the filters of X typed in [text]. The other networks get the text as typed.
-  SearchQuery _parse(String text) => _isOnX ? SearchQuery.parse(text, _appLanguage) : SearchQuery(text.trim());
+  bool get _hasFilters => _search.hasFilters;
+
+  /// Reads the filters typed in [text]. A network without filters gets the text as typed.
+  SearchQuery _parse(String text) => _hasFilters ? SearchQuery.parse(text, _appLanguage) : SearchQuery(text.trim());
 
   /// What is sent to the network: the bar text, with the operators typed in it, and the filters.
   String _effectiveQuery() {
-    if (!_isOnX) return _queryController.text.trim();
+    if (!_hasFilters) return _queryController.text.trim();
     final typed = _parse(_queryController.text);
     return SearchQuery(typed.text, _filters.state.merge(typed.filters)).compose(_appLanguage);
   }
@@ -255,13 +222,13 @@ class _ResultsScreenState extends State<_ResultsScreen> with SingleTickerProvide
     }
   }
 
-  /// Shows the same words on [network]. The filters are kept for when the user comes back to X.
-  void _openOn(SearchNetwork network) {
+  /// Shows the same words on [network]. The filters are kept for when the user comes back to a network that has them.
+  void _openOn(SocialNetwork network) {
     if (network == widget.network) return;
     final typed = _parse(_queryController.text);
     widget.onNetworkPicked(SearchArguments(
+      network,
       _tabs[_tabController.index],
-      network: network,
       query: typed.text,
       filters: _filters.state.merge(typed.filters),
     ));
@@ -293,7 +260,7 @@ class _ResultsScreenState extends State<_ResultsScreen> with SingleTickerProvide
   /// Shows [child] only on the tabs whose results the filters apply to.
   Widget _whenFilterable(Widget child) => ListenableBuilder(
         listenable: _tabController,
-        builder: (context, _) => _isOnX && _tabs[_tabController.index].filterable ? child : const SizedBox.shrink(),
+        builder: (context, _) => _hasFilters && _tabs[_tabController.index].filterable ? child : const SizedBox.shrink(),
       );
 
   Widget _filterChips() {
@@ -317,10 +284,9 @@ class _ResultsScreenState extends State<_ResultsScreen> with SingleTickerProvide
     };
   }
 
-  Widget _tweets(SearchTweetsPagination pagination) => PaginatedTweetList(
+  Widget _tweets(SearchPostsPagination pagination) => PaginatedTweetList(
         feed: pagination.feed,
         loadPage: pagination.loadPage,
-        username: null,
         firstPageErrorPrefix: (l10n) => l10n.unable_to_load_the_search_results,
         newPageErrorPrefix: (l10n) => l10n.unable_to_load_the_next_page_of_tweets,
         emptyMessage: L10n.of(context).no_results,
@@ -379,7 +345,7 @@ class _ResultsScreenState extends State<_ResultsScreen> with SingleTickerProvide
           body: ScopedBuilder<SentQuery, String>(
             store: _sentQuery,
             onState: (_, query) => TabBarView(
-              // Closes the tabs kept, or each of them would send the new search to X
+              // Closes the tabs kept, or each of them would send the new search
               key: ValueKey(query),
               controller: _tabController,
               children: [for (final tab in _tabs) KeptAlive(child: _results(tab))],
@@ -399,7 +365,7 @@ class _UserSearchResultList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SkeletonBuilder<SearchUsersModel, List<UserWithExtra>>(
+    return SkeletonBuilder<SearchUsersModel, List<Author>>(
       store: store,
       onLoading: (_) => const SkeletonPage(UserTileSkeleton()),
       onError: (_, error) => FullPageErrorWidget(
@@ -416,7 +382,7 @@ class _UserSearchResultList extends StatelessWidget {
           padding: EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom),
           itemCount: items.length,
           itemBuilder: (context, index) {
-            return UserTile(user: UserSubscription.fromUser(items[index]));
+            return UserTile(user: UserSubscription.of(items[index]));
           },
         );
       },

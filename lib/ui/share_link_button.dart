@@ -5,20 +5,15 @@ import 'package:quax/ui/pills.dart';
 import 'package:quax/utils/urls.dart';
 import 'package:share_plus/share_plus.dart';
 
-/// Shares a link to a page.
+/// Shares the link to a page, on the site chosen in the settings if it is one of X.
 class ShareLinkButton extends StatelessWidget {
-  final String Function(BuildContext context) _linkIn;
+  final String url;
 
-  /// Shares the page of X at [path], such as `/i/lists/1`, on the domain chosen in the settings.
-  ShareLinkButton({super.key, required String path})
-    : _linkIn = ((context) => '${shareBaseUrlOf(PrefService.of(context))}$path');
-
-  /// Shares [link] as it is.
-  ShareLinkButton.to(String link, {super.key}) : _linkIn = ((_) => link);
+  const ShareLinkButton(this.url, {super.key});
 
   @override
   Widget build(BuildContext context) {
-    final link = _linkIn(context);
+    final link = sharedLink(PrefService.of(context), url);
     return DiscButton(
       icon: Icons.ios_share,
       label: L10n.of(context).share,

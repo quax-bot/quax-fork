@@ -7,9 +7,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_triple/flutter_triple.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:quax/article/article.dart';
 import 'package:quax/article/article_widget.dart';
+import 'package:quax/client/x_network.dart';
 import 'package:quax/constants.dart';
+import 'package:quax/post/article.dart';
+import 'package:quax/post/media.dart';
 import 'package:quax/profile/media_grid/media_grid_skeleton.dart';
 import 'package:quax/tweet/_photo.dart';
 import 'package:quax/tweet/tweet_actions.dart';
@@ -42,7 +44,7 @@ Future<Uint8List> _pixels(WidgetTester tester, Key key) async {
 
 Future<void> _pumpImage(WidgetTester tester, {required bool fullScreen}) => pumpInApp(
   tester,
-  TweetPhoto(uri: 'https://example.com/$fullScreen.jpg', size: null, pullToClose: fullScreen, inPageView: false),
+  TweetPhoto(photo: Photo('https://example.com/$fullScreen.jpg'), size: null, pullToClose: fullScreen, inPageView: false),
   settle: false,
 );
 
@@ -314,11 +316,18 @@ void main() {
       testWidgets('Should ${loading ? '' : 'not '}show a skeleton for its text when loading is $loading', (
         tester,
       ) async {
-        final article = Article('Title', '', [], {}, null);
+        final article = Article(title: 'Title');
         await pumpInApp(
           tester,
           SingleChildScrollView(
-            child: ArticleWidget(article: article, username: 'quax_tests', expand: true, loading: loading, onTap: null),
+            child: ArticleWidget(
+              article: article,
+              network: const XNetwork(),
+              username: 'quax_tests',
+              expand: true,
+              loading: loading,
+              onTap: null,
+            ),
           ),
           settle: false,
         );

@@ -1,7 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:quax/client/client.dart';
+import 'package:quax/client/x_timeline.dart';
 import 'package:quax/status.dart';
+import 'package:quax/status_arguments.dart';
 import 'package:quax/tweet/tweet.dart';
 
 import '../fixtures.dart';
@@ -11,14 +12,14 @@ void main() {
   testWidgets('Should draw the main post large and the opened reply like the others', (tester) async {
     const reply = '2095915988608823380';
     final recorded = fixture('TweetDetail', reply);
-    final posts = Twitter.parseTweetDetail(recorded.body).chains.expand((chain) => chain.tweets);
-    final main = posts.firstWhere((post) => post.inReplyToStatusIdStr == null).idStr!;
+    final posts = parsePostDetail(recorded.body).conversations.expand((conversation) => conversation.posts);
+    final main = posts.firstWhere((post) => post.replyTo?.postId == null).id;
 
     await ignoringOverflow(
       () => pumpScreen(
         tester,
         const StatusScreen(),
-        arguments: StatusScreenArguments(id: reply, username: 'quax_tests'),
+        arguments: StatusScreenArguments(id: reply, handle: 'quax_tests'),
         fixtures: {'TweetDetail': recorded},
       ),
     );

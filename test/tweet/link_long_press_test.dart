@@ -4,7 +4,8 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:quax/client/client.dart';
+import 'package:quax/client/x_timeline.dart';
+import 'package:quax/post/post_text.dart';
 
 import '../fixtures.dart';
 import '../ui/fake_images.dart';
@@ -33,8 +34,8 @@ void main() {
   setUpAll(() => HttpOverrides.global = FakeImageHttpOverrides());
 
   testWidgets('Should copy a link with a long press on it', (tester) async {
-    final chains = Twitter.parseTweetDetail(fixture('TweetDetail', _postWithLink).body).chains;
-    final link = tweetsOf(chains).firstWhere((tweet) => tweet.idStr == _postWithLink).entities!.urls!.single;
+    final conversations = parsePostDetail(fixture('TweetDetail', _postWithLink).body).conversations;
+    final link = postsOf(conversations).firstWhere((post) => post.id == _postWithLink).text.parts.whereType<LinkPart>().single;
     String? copied;
     final platformCalls = <String>[];
     tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
@@ -42,12 +43,12 @@ void main() {
       if (call.method == 'Clipboard.setData') copied = (call.arguments as Map)['text'] as String?;
       return null;
     });
-    await pumpChains(tester, chains);
+    await pumpChains(tester, conversations);
 
-    await tester.longPressAt(_centerOf(tester, _postWithLink, link.displayUrl!));
+    await tester.longPressAt(_centerOf(tester, _postWithLink, link.text));
     await tester.pump();
 
-    expect(copied, link.expandedUrl, reason: 'The full link should be copied, not the shortened one shown');
+    expect(copied, link.url, reason: 'The full link should be copied, not the shortened one shown');
     expect(find.text('Select all'), findsNothing, reason: 'The long press should copy the link, not select text');
     expect(platformCalls, contains('HapticFeedback.vibrate'), reason: 'The phone should vibrate, as for any long press');
   });

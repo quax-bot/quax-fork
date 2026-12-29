@@ -1,23 +1,21 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:quax/client/client.dart';
 import 'package:quax/group/feed_cache.dart';
 import 'package:quax/group/shown_feed.dart';
+import 'package:quax/post/conversation.dart';
+import 'package:quax/post/post.dart';
 
 final _now = DateTime(2026, 12, 21, 12);
 
 /// A post written [minutesAgo] before noon.
-TweetChain _post(String id, int minutesAgo) => TweetChain(
+Conversation _post(String id, int minutesAgo) => Conversation(
   id: id,
-  tweets: [TweetWithCard()..createdAt = _now.subtract(Duration(minutes: minutesAgo))],
-  isPinned: false,
+  posts: [Post(id: id, createdAt: _now.subtract(Duration(minutes: minutesAgo)))],
 );
 
-TweetStatus _page(List<TweetChain> chains, {String? cursor = 'next'}) =>
-    TweetStatus(chains: chains, cursorBottom: cursor, cursorTop: null);
+PostPage _page(List<Conversation> conversations, {String? cursor = 'next'}) =>
+    PostPage(conversations, nextCursor: cursor);
 
-List<String> _ids(List<TweetChain> chains) => chains.map((chain) => chain.id).toList();
-
-
+List<String> _ids(List<Conversation> conversations) => conversations.map((conversation) => conversation.id).toList();
 
 void main() {
   // a1 to a3 in chunk a, b2 and b10 in chunk b: a reaches back 3 minutes, b 10 minutes
@@ -84,8 +82,8 @@ void main() {
 
     test('Should have no next page once every chunk reached its end', () {
       final feed = built
-          .applyNextPage('a', _page(const []), askedAt: built.generation)
-          .applyNextPage('b', _page(const []), askedAt: built.generation);
+          .applyNextPage('a', _page(const []).withoutDeadEnd('a-next'), askedAt: built.generation)
+          .applyNextPage('b', _page(const []).withoutDeadEnd('b-next'), askedAt: built.generation);
 
       expect(feed.hasMore, isFalse, reason: 'An empty page ends its chunk, whatever cursor X sent');
       expect(_ids(feed.held), isEmpty, reason: 'Nothing holds the posts back anymore');
@@ -109,7 +107,7 @@ void main() {
       expect(_ids(changed.shown), _ids(built.shown), reason: 'The list on screen stays as it is');
       expect(changed.positions.keys, ['a'], reason: 'Chunk b is gone, and c was never loaded');
       expect(
-        changed.rebuild(cache).shown.map((chain) => chain.id),
+        changed.rebuild(cache).shown.map((conversation) => conversation.id),
         isNot(contains('b2')),
         reason: 'The next rebuild uses the chunks of the feed now',
       );
@@ -117,7 +115,7 @@ void main() {
   });
 
   test('Should never hold a post without date', () {
-    final undated = TweetChain(id: 'undated', tweets: [TweetWithCard()], isPinned: false);
+    final undated = Conversation(id: 'undated', posts: [const Post(id: 'undated')]);
     final feed = const ShownFeed(hashes: {'a', 'b'}).rebuild({
       ...cache,
       'b': [

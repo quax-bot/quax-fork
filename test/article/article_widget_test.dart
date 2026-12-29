@@ -4,9 +4,14 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:quax/article/article.dart';
+import 'package:quax/ui/sized_image.dart';
+import 'package:quax/post/media.dart';
 import 'package:quax/article/article_widget.dart';
+import 'package:quax/client/x_article.dart';
+import 'package:quax/client/x_network.dart';
+import 'package:quax/post/article.dart';
 import 'package:quax/status.dart';
+import 'package:quax/status_arguments.dart';
 import 'package:quax/tweet/_media.dart';
 import 'package:quax/tweet/_video.dart';
 import 'package:quax/tweet/tweet.dart';
@@ -50,7 +55,7 @@ Map<String, dynamic> video(String id) => {
   },
 };
 
-Article article(List<Map<String, dynamic>> blocks) => Article.fromGraphqlJson({
+Article article(List<Map<String, dynamic>> blocks) => articleOfX({
   'title': 'The title',
   'content_state': {
     'blocks': blocks,
@@ -74,6 +79,7 @@ Future<void> open(WidgetTester tester, List<Map<String, dynamic>> blocks) => pum
   SingleChildScrollView(
     child: ArticleWidget(
       article: article(blocks),
+      network: const XNetwork(),
       username: 'flutterdev',
       expand: true,
       onTap: null,
@@ -82,17 +88,19 @@ Future<void> open(WidgetTester tester, List<Map<String, dynamic>> blocks) => pum
   ),
 );
 
-/// The style of [text] in the article, whichever span holds it.
-TextStyle styleOf(WidgetTester tester, String text) {
-  TextStyle? style;
-  for (final widget in tester.widgetList<Text>(find.byType(Text))) {
-    widget.textSpan?.visitChildren((span) {
-      if (span is TextSpan && span.text == text) style = span.style;
-      return style == null;
-    });
-  }
-  return style!;
+/// The style of [text] in [span], over the [inherited] one.
+TextStyle? _styleIn(InlineSpan? span, String text, [TextStyle inherited = const TextStyle()]) {
+  if (span is! TextSpan) return null;
+  final style = inherited.merge(span.style);
+  return span.text == text ? style : span.children?.map((child) => _styleIn(child, text, style)).nonNulls.firstOrNull;
 }
+
+/// The style of [text] in the article, whichever span holds it.
+TextStyle styleOf(WidgetTester tester, String text) => tester
+    .widgetList<Text>(find.byType(Text))
+    .map((widget) => _styleIn(widget.textSpan, text))
+    .nonNulls
+    .first;
 
 void main() {
   testWidgets('Should write the text of an article as large as an opened post', (tester) async {
@@ -203,6 +211,7 @@ void main() {
         SingleChildScrollView(
           child: ArticleWidget(
             article: article([atomic(1), atomic(2)]),
+            network: const XNetwork(),
             username: 'flutterdev',
             expand: true,
             onTap: null,
@@ -228,7 +237,7 @@ void main() {
         () => pumpScreen(
           tester,
           const StatusScreen(),
-          arguments: StatusScreenArguments(id: id, username: null),
+          arguments: const StatusScreenArguments(id: id),
           fixtures: {
             'TweetDetail': fixture('TweetDetail', id, unstable: true),
             if (withPosts) 'TweetResultsByRestIds': posts,
@@ -246,7 +255,7 @@ void main() {
 
       final ids = posts.variables['tweetIds'] as List<dynamic>;
       expect(
-        tester.widgetList<TweetTile>(embedded()).map((tile) => tile.tweet.idStr),
+        tester.widgetList<TweetTile>(embedded()).map((tile) => tile.tweet.id),
         ids,
         reason: 'Every embedded post should show, in the order of the article',
       );
@@ -264,7 +273,7 @@ void main() {
 
       expect(find.byType(ErrorCard), findsOneWidget, reason: 'One card should say that the posts did not load');
       final article = tester.widget<ArticleWidget>(find.byType(ArticleWidget).first).article;
-      final texts = article.textParts.map((part) => part.inlineSpan.toPlainText());
+      final texts = article.blocks.whereType<TextBlock>().map((block) => block.text.plain);
       expect(
         find.text(texts.firstWhere((text) => text.trim().isNotEmpty), findRichText: true),
         findsWidgets,
@@ -312,5 +321,13 @@ void main() {
         reason: 'Building a long article freezes the scroll',
       );
     });
+  });
+
+  testWidgets('Should show the picture of a cover that is a video', (tester) async {
+    final article = articleOfX({'title': 'The title', 'cover_media': video('cover')});
+    await pumpInApp(tester, ArticleWidget(article: article, network: const XNetwork(), username: 'x', expand: false, onTap: null));
+
+    expect(article.cover, isA<Video>(), reason: 'The cover plays once the article is opened');
+    expect(find.byType(SizedImage), findsOneWidget, reason: 'The card of the article shows its first frame');
   });
 }

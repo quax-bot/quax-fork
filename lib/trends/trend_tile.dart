@@ -1,6 +1,10 @@
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:quax/generated/l10n.dart';
+import 'package:quax/network/social_network.dart';
+import 'package:quax/network/trend.dart';
+import 'package:quax/search/search_arguments.dart';
+import 'package:quax/trends/trend_feed_screen.dart';
 import 'package:quax/ui/locale_fallback.dart';
 import 'package:quax/ui/skeleton.dart';
 import 'package:skeletonizer/skeletonizer.dart';
@@ -9,24 +13,34 @@ const _nameStyle = TextStyle(fontSize: 15);
 
 /// A trend of a network, with its place in the list.
 class TrendTile extends StatelessWidget {
+  final SocialNetwork network;
   final int rank;
-  final String name;
-  final int? postCount;
-  final VoidCallback onTap;
+  final Trend trend;
 
-  const TrendTile({super.key, required this.rank, required this.name, required this.postCount, required this.onTap});
+  const TrendTile({super.key, required this.network, required this.rank, required this.trend});
+
+  void _open(BuildContext context) => switch (trend.target) {
+    TrendSearch(:final query) => openSearch(
+      context,
+      SearchArguments(network, null, query: query),
+    ),
+    TrendFeed(:final posts) => Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => TrendFeedScreen(name: trend.name, load: posts())),
+    ),
+  };
 
   @override
   Widget build(BuildContext context) {
-    final count = postCount;
+    final count = trend.postCount;
     return ListTile(
       dense: true,
       leading: Text('$rank'),
-      title: Text(name, style: _nameStyle),
+      title: Text(trend.name, style: _nameStyle),
       subtitle: count == null
           ? null
           : Text(L10n.of(context).tweets_number(count, NumberFormat.compact(locale: formattingLocale()).format(count))),
-      onTap: onTap,
+      onTap: () => _open(context),
     );
   }
 }

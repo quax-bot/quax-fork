@@ -3,12 +3,13 @@ import 'dart:io' show Cookie;
 
 import 'package:flutter/foundation.dart';
 import 'package:quax/catcher/exceptions.dart';
+import 'package:quax/client/account_endpoint_status.dart';
 import 'package:quax/client/account_status.dart';
 import 'package:quax/client/client.dart';
-import 'package:quax/client/account_endpoint_status.dart';
+import 'package:quax/client/x_profile.dart';
 import 'package:quax/constants.dart';
 import 'package:quax/database/entities.dart';
-import 'package:quax/user.dart';
+import 'package:quax/post/author.dart';
 
 const _sessionCookies = {"guest_id", "gt", "att", "auth_token", "ct0"};
 
@@ -37,19 +38,19 @@ Future<Account> accountOf(List<Cookie> cookies) async {
   return Account(
     id: csrfToken,
     authHeader: jsonEncode(authHeader),
-    screenName: user?.screenName,
+    screenName: user?.handle,
     name: user?.name,
-    pictureUrl: user?.profileImageUrlHttps,
+    pictureUrl: user?.avatarUrl,
     userId: userId,
   );
 }
 
 /// Asks X for the profile of [userId], the account that logs in. Null when X suspended it.
-Future<UserWithExtra?> _profileOf(String userId, Map<String, String> authHeader) async {
+Future<Author?> _profileOf(String userId, Map<String, String> authHeader) async {
   try {
     // The home page of X does not always hold the screen name
-    final user = (await Twitter.getProfileByIdWithAuthHeader(userId, authHeader)).user;
-    if (user.screenName?.isNotEmpty ?? false) return user;
+    final user = (await Twitter.getProfileByIdWithAuthHeader(userId, authHeader)).author;
+    if (user.handle.isNotEmpty) return user;
   } on HttpException catch (error) {
     if (isSuspension(error)) return null;
     rethrow;

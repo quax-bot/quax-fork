@@ -1,88 +1,115 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:quax/client/client.dart';
-import 'package:quax/constants.dart';
+import 'package:quax/database/entities.dart';
 import 'package:quax/generated/l10n.dart';
 import 'package:quax/mastodon/mastodon_client.dart';
+import 'package:quax/mastodon/mastodon_feed_chunk.dart';
 import 'package:quax/mastodon/mastodon_ids.dart';
+import 'package:quax/mastodon/mastodon_parser.dart';
+import 'package:quax/network/account_ref.dart';
+import 'package:quax/network/feed_chunk.dart';
+import 'package:quax/network/link_target.dart';
+import 'package:quax/network/network_search.dart';
+import 'package:quax/network/post_loader.dart';
+import 'package:quax/network/profile_tab.dart';
 import 'package:quax/network/social_network.dart';
-import 'package:quax/profile/profile_model.dart';
-import 'package:quax/search/search.dart';
-import 'package:quax/search/search_network.dart';
-import 'package:quax/user.dart';
+import 'package:quax/network/trend.dart';
+import 'package:quax/post/author.dart';
+import 'package:quax/post/conversation.dart';
+import 'package:quax/post/post.dart';
+import 'package:quax/utils/paging.dart';
 
-class MastodonNetwork implements SocialNetwork {
+class MastodonNetwork extends SocialNetwork {
   const MastodonNetwork();
 
   @override
-  IconData get icon => Icons.hub;
-
-  @override
-  Color get color => const Color(0xFF7B7DFF);
+  String get key => 'mastodon';
 
   @override
   String nameIn(L10n l10n) => l10n.mastodon;
 
   @override
-  bool ownsActor(String actor) => isMastodonActor(actor);
+  NetworkLook get look => (icon: Icons.hub, color: const Color(0xFF7B7DFF));
 
   @override
-  bool ownsPost(String id) => isMastodonPost(id);
+  bool owns(String id) => isMastodonId(id);
 
   @override
-  Future<Profile> getProfile(String actor) => Mastodon.getProfile(actor);
+  Future<Profile> profile(AccountRef account) => Mastodon.getProfile(account);
 
   @override
-  Future<Follows> getFollows(String actor, String type, {String? cursor}) =>
-      Mastodon.getFollows(actor, type, cursor: cursor);
-
-  @override
-  Future<TweetStatus> getPosts(String actor, String type, {required bool includeReplies, String? cursor}) async {
-    final isMediaTab = type == 'media' || type == 'photos';
-    final (latest, pinned) = await (
-      Mastodon.getLatestPosts(
-        actor,
-        includeReplies: includeReplies || isMediaTab,
+  PostLoader profilePosts(Author author, ProfileTab tab) => (cursor) async {
+    final isMediaTab = tab == ProfileTab.media || tab == ProfileTab.photos;
+    final (statuses, pinned) = await (
+      Mastodon.getLatestStatuses(
+        author.id,
+        includeReplies: tab == ProfileTab.postsAndReplies || isMediaTab,
         includeReposts: !isMediaTab,
         onlyMedia: isMediaTab,
         cursor: cursor,
       ),
-      type == 'profile' && cursor == null ? Mastodon.getPinnedPosts(actor) : Future.value(TweetStatus(chains: const [], cursorBottom: null, cursorTop: null)),
+      isMediaTab || cursor != null ? Future.value(PostPage.empty) : Mastodon.getPinnedPosts(author.id),
     ).wait;
-    final pinnedIds = pinned.chains.map((chain) => chain.id).toSet();
-    return TweetStatus(
-      chains: [...pinned.chains, ...latest.chains.where((chain) => !pinnedIds.contains(chain.id))],
-      cursorBottom: latest.cursorBottom,
-      cursorTop: null,
-    );
-  }
+    final latest = parseMastodonPage(statuses.toList());
+    final pinnedIds = pinned.conversations.map((conversation) => conversation.id).toSet();
+    return PostPage([
+      ...pinned.conversations,
+      ...latest.conversations.where((conversation) => !pinnedIds.contains(conversation.id)),
+    ], nextCursor: latest.nextCursor);
+  };
 
   @override
-  Future<TweetStatus> getThread(String id) => Mastodon.getThread(id);
+  PostLoader thread(String id) =>
+      (_) => Mastodon.getThread(id);
 
   @override
-  Future<TweetStatus> searchPosts(String query, {required String product, String? cursor}) =>
-      Mastodon.getTagPosts(query, onlyMedia: product == 'Media', cursor: cursor);
+  Future<CursorPage<String, Author>> follows(Author author, {required bool following, String? cursor}) =>
+      Mastodon.getFollows(author.id, following: following, cursor: cursor);
 
   @override
-  Future<List<UserWithExtra>> searchUsers(String query) => Mastodon.searchUsers(query);
+  NetworkSearch get search => const _MastodonSearch();
 
   @override
-  Future<List<NetworkTrend>> getTrends() async => [
-    for (final trend in await Mastodon.getTrends())
-      NetworkTrend(
-        name: '#${trend.tag}',
-        postCount: trend.postCount,
-        open: (context) => Navigator.pushNamed(
-          context,
-          routeSearch,
-          arguments: SearchArguments(SearchTab.latest, network: SearchNetwork.mastodon, query: '#${trend.tag}'),
-        ),
-      ),
+  NetworkTrends get trends => const WorldTrends(Mastodon.getTrends);
+
+  @override
+  List<FeedChunk> chunksOf(List<Subscription> subscriptions, FeedOptions options) => [
+    for (final account in subscriptions) MastodonFeedChunk(account, options),
   ];
 
   @override
-  String profileUrl(String handle) => mastodonProfileUrl(handle);
+  String profileUrl(Profile profile) => profile.url ?? mastodonProfileUrl(profile.author.handle);
 
   @override
-  String postUrl(String handle, String id) => mastodonPostUrl(handle, id);
+  String postUrl(Post post) => post.url ?? mastodonPostUrl(post.author.handle, post.id);
+
+  // https://mastodon.social/@Mastodon, and https://mastodon.social/@Mastodon/115100000000000000
+  @override
+  Future<LinkTarget?> resolve(Uri link) async {
+    if (link.host != mastodonServer) return null;
+    return switch (link.pathSegments.where((part) => part.isNotEmpty).toList()) {
+      [final account] when account.startsWith('@') => ProfileLink(AccountRef(handle: _handleIn(account))),
+      [final account, final number] when account.startsWith('@') && int.tryParse(number) != null => PostLink(
+        mastodonPostId(number),
+        handle: _handleIn(account),
+      ),
+      _ => null,
+    };
+  }
+
+  static String _handleIn(String account) => mastodonHandle(account.substring(1));
+}
+
+/// Without an account, the server only searches posts by hashtag.
+class _MastodonSearch extends NetworkSearch {
+  const _MastodonSearch();
+
+  @override
+  List<SearchTab> get tabs => const [SearchTab.latest, SearchTab.media, SearchTab.people];
+
+  @override
+  PostLoader posts(String query, SearchTab tab) =>
+      (cursor) => Mastodon.getTagPosts(query, onlyMedia: tab == SearchTab.media, cursor: cursor);
+
+  @override
+  Future<List<Author>> accounts(String query) => Mastodon.searchUsers(query);
 }

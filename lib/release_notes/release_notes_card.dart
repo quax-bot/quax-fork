@@ -5,7 +5,7 @@ import 'package:quax/constants.dart';
 import 'package:quax/generated/l10n.dart';
 import 'package:quax/release_notes/release_notes.dart';
 import 'package:quax/ui/link_style.dart';
-import 'package:quax/user.dart';
+import 'package:quax/ui/user_avatar.dart';
 import 'package:quax/utils/urls.dart';
 
 // Issue numbers and GitHub accounts, like #311 or @quax-bot

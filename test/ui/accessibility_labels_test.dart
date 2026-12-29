@@ -8,11 +8,16 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:quax/client/client.dart';
+import 'package:quax/client/x_network.dart';
+import 'package:quax/client/x_timeline.dart';
 import 'package:quax/group/_feed_shell.dart';
 import 'package:quax/group/feed_scroll_controller.dart';
 import 'package:quax/group/group_model.dart';
+import 'package:quax/network/network_search.dart';
 import 'package:quax/onboarding/_theme_picker.dart';
+import 'package:quax/post/media.dart';
 import 'package:quax/search/search.dart';
+import 'package:quax/search/search_arguments.dart';
 import 'package:quax/search/search_filters.dart';
 import 'package:quax/search/search_filters_screen.dart';
 import 'package:quax/settings/_accessibility.dart';
@@ -157,7 +162,7 @@ const _everyTapTargetIsSpoken = _SpokenTapTargetGuideline();
 /// The screens rendered for the screen reader check, each by the name a failure reports.
 Map<String, Future<void> Function(WidgetTester tester)> _screens() => {
       for (final post in fixturesOf('TweetDetail'))
-        'the post "$post" (${post.path.split('/').last})': (tester) => pumpChains(tester, Twitter.parseTweetDetail(post.body).chains),
+        'the post "$post" (${post.path.split('/').last})': (tester) => pumpChains(tester, parsePostDetail(post.body).conversations),
       'the feed toolbar': (tester) => pumpInApp(
           tester,
           Builder(
@@ -169,7 +174,7 @@ Map<String, Future<void> Function(WidgetTester tester)> _screens() => {
           tester,
           TweetMediaView(
               initialIndex: 0,
-              media: [createMediaFromUrl('https://pbs.twimg.com/media/photo.jpg')],
+              media: [const Photo('https://pbs.twimg.com/media/photo.jpg')],
               username: 'quax_tests',
               tweetMedia: false),
           settle: false),
@@ -181,7 +186,7 @@ Map<String, Future<void> Function(WidgetTester tester)> _screens() => {
       'the theme settings': (tester) => pumpInApp(tester, const SettingsThemeFragment()),
       'the accessibility settings': (tester) => pumpInApp(tester, const SettingsAccessibilityFragment()),
       'the search results with filters': (tester) => pumpScreen(tester, const ResultsScreen(),
-          arguments: SearchArguments(SearchTab.latest, query: 'from:FlutterDev filter:images'),
+          arguments: SearchArguments(const XNetwork(), SearchTab.latest, query: 'from:FlutterDev filter:images'),
           fixtures: {'SearchTimeline': fixture('SearchTimeline', 'from-flutterdev-filter-images', unstable: true)}),
       'the search bar of the trends': (tester) {
         Twitter.client = const FixtureTwitterClient({});

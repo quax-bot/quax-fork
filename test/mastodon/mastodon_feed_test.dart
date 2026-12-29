@@ -1,11 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quax/database/entities.dart';
-import 'package:quax/group/feed_chunk.dart';
-import 'package:quax/group/feed_chunk_page.dart';
-import 'package:quax/group/group_model.dart';
+import 'package:quax/group/feed_chunks.dart';
+import 'package:quax/group/group_icon.dart';
 import 'package:quax/mastodon/mastodon_client.dart';
 import 'package:quax/mastodon/mastodon_latest_posts.dart';
-import 'package:quax/network/network_json.dart';
+import 'package:quax/utils/json.dart';
 
 import 'mastodon_fixtures.dart';
 
@@ -53,7 +52,7 @@ void main() {
   });
 
   Future<void> refresh(SubscriptionGroupGet group) =>
-      Future.wait(feedChunksOf(group).map((chunk) => fetchChunkPage(chunk, null)));
+      Future.wait(feedChunksOf(group).map((chunk) => chunk.load(null)));
 
   test('Should only load again the accounts that posted since', () async {
     final group = _groupOf(50);
@@ -72,8 +71,8 @@ void main() {
 
   test('Should follow the filters of the feed, and load the next pages', () async {
     final chunk = feedChunksOf(_groupOf(1, includeRetweets: false)).single;
-    final page = await fetchChunkPage(chunk, null);
-    await fetchChunkPage(chunk, page.cursorBottom);
+    final page = await chunk.load(null);
+    await chunk.load(page.nextCursor);
 
     expect(server.sent.first.queryParameters, containsPair('exclude_reblogs', 'true'), reason: 'The feed hides them');
     expect(server.sent.first.queryParameters, containsPair('exclude_replies', 'true'), reason: 'The feed hides them');
@@ -93,6 +92,6 @@ void main() {
       'link': '<https://mastodon.social/api/v1/accounts/1/following?limit=40&max_id=12>; rel="next", '
           '<https://mastodon.social/api/v1/accounts/1/following?limit=40&since_id=99>; rel="prev"',
     });
-    expect((await Mastodon.getFollows('mastodon:1', 'following')).cursorBottom, '12', reason: 'The list goes on');
+    expect((await Mastodon.getFollows('mastodon:1', following: true)).nextCursor, '12', reason: 'The list goes on');
   });
 }

@@ -8,6 +8,7 @@ import 'package:quax/catcher/exceptions.dart';
 import 'package:quax/client/account_status.dart';
 import 'package:quax/client/accounts.dart';
 import 'package:quax/client/client.dart';
+import 'package:quax/client/x_profile.dart';
 import 'package:quax/database/entities.dart';
 
 import 'fresh_accounts.dart';
@@ -74,7 +75,7 @@ void main() {
     await logIn('alice');
 
     await expectLater(
-      _answeredWith(_json(200, _refusedSearch), () => Twitter.searchTweets('from:flutterdev')),
+      _answeredWith(_json(200, _refusedSearch), () => Twitter.searchPosts('from:flutterdev')),
       _suspensionOf('alice', 'DenySuspendedUsers'),
       reason: 'X answers 200 to a search it refuses, so the status does not tell',
     );
@@ -83,7 +84,7 @@ void main() {
   test('Should remember which account X refused, and why', () async {
     await logIn('alice');
 
-    await _answeredWith(_json(200, _refusedSearch), () => Twitter.searchTweets('from:flutterdev'))
+    await _answeredWith(_json(200, _refusedSearch), () => Twitter.searchPosts('from:flutterdev'))
         .then<void>((_) {}, onError: (_) {});
     expect(AccountStatusTracker.of('csrf-alice'), AccountStatus.suspended, reason: 'The page of the accounts shows it');
 
@@ -101,7 +102,7 @@ void main() {
     await logIn(null);
 
     await expectLater(
-      _answeredWith(_json(403, _suspended), () => Twitter.searchTweets('from:flutterdev')),
+      _answeredWith(_json(403, _suspended), () => Twitter.searchPosts('from:flutterdev')),
       _suspensionOf(null, 'Your account is suspended'),
       reason: 'The card then says it without a name',
     );

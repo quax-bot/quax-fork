@@ -1,4 +1,4 @@
-import 'package:quax/utils/urls.dart';
+import 'package:quax/client/x_links.dart';
 
 class Community {
   final String id;

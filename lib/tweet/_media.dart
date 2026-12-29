@@ -1,25 +1,25 @@
 import 'dart:math' as math;
 
 import 'package:async_button_builder/async_button_builder.dart';
-import 'package:dart_twitter_api/twitter_api.dart';
 import 'package:extended_image/extended_image.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:quax/tweet/tweet_context_scope.dart';
-import 'package:quax/ui/sensitive_notice.dart';
-import 'package:quax/constants.dart';
-import 'package:quax/generated/l10n.dart';
-import 'package:quax/tweet/attachment_block.dart';
-import 'package:quax/tweet/_photo.dart';
-import 'package:quax/tweet/_video.dart';
-import 'package:quax/tweet/_video_controls.dart';
-import 'package:quax/tweet/tweet_action_display.dart';
-import 'package:quax/tweet/tweet_actions.dart';
-import 'package:quax/ui/errors.dart';
-import 'package:quax/utils/downloads.dart';
-import 'package:quax/utils/image_urls.dart';
 import 'package:path/path.dart' as path;
 import 'package:pref/pref.dart';
 import 'package:provider/provider.dart';
+import 'package:quax/constants.dart';
+import 'package:quax/generated/l10n.dart';
+import 'package:quax/post/media.dart';
+import 'package:quax/tweet/_photo.dart';
+import 'package:quax/tweet/_video.dart';
+import 'package:quax/tweet/_video_controls.dart';
+import 'package:quax/tweet/attachment_block.dart';
+import 'package:quax/tweet/tweet_action_display.dart';
+import 'package:quax/tweet/tweet_actions.dart';
+import 'package:quax/tweet/tweet_context_scope.dart';
+import 'package:quax/ui/errors.dart';
+import 'package:quax/ui/sensitive_notice.dart';
+import 'package:quax/utils/downloads.dart';
+import 'package:quax/utils/image_urls.dart';
 import 'package:share_plus/share_plus.dart';
 
 class _TweetMediaItem extends StatefulWidget {
@@ -52,7 +52,9 @@ class _TweetMediaItemState extends State<_TweetMediaItem> {
     var disableAutoload = PrefService.of(context, listen: false).get<bool>(optionMediaDisableAutoload) ?? false;
     if (disableAutoload) {
       // If the image is cached already, show the media
-      cachedImageExists(widget.media.mediaUrlHttps!).then((value) {
+      final picture = widget.media.pictureUrl;
+      if (picture == null) return;
+      cachedImageExists(picture).then((value) {
         if (mounted) {
           setState(() {
             _showMedia = value;
@@ -63,19 +65,6 @@ class _TweetMediaItemState extends State<_TweetMediaItem> {
       setState(() {
         _showMedia = true;
       });
-    }
-  }
-
-  String getMediaType(String? type) {
-    switch (type) {
-      case 'animated_gif':
-        return 'GIF';
-      case 'photo':
-        return 'photo';
-      case 'video':
-        return 'video';
-      default:
-        return 'media';
     }
   }
 
@@ -103,7 +92,7 @@ class _TweetMediaItemState extends State<_TweetMediaItem> {
           color: Theme.of(context).colorScheme.surfaceContainerHigh,
           child: Center(
             child: Text(
-              L10n.of(context).tap_to_show_getMediaType_item_type(getMediaType(item.type)),
+              L10n.of(context).tap_to_show_getMediaType_item_type(mediaTypeOf(item)),
             ),
           ),
         ),
@@ -123,7 +112,7 @@ class _TweetMediaItemState extends State<_TweetMediaItem> {
         Center(child: media),
         // The buttons of a video are at the top right
         Align(
-          alignment: item.type == 'video' ? Alignment.topLeft : Alignment.topRight,
+          alignment: isPlayedByHand(item) ? Alignment.topLeft : Alignment.topRight,
           child: Container(
             margin: const EdgeInsets.all(8),
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
@@ -140,7 +129,7 @@ class _TweetMediaItemState extends State<_TweetMediaItem> {
 }
 
 class TweetMedia extends StatefulWidget {
-  final bool? sensitive;
+  final bool sensitive;
   final List<Media> media;
   final String username;
   final int initialMediaIndex;
@@ -187,11 +176,10 @@ class _TweetMediaState extends State<TweetMedia> {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    var largestAspectRatio =
-    widget.media.map((e) => ((e.sizes!.large!.w) ?? 1) / ((e.sizes!.large!.h) ?? 1)).reduce(math.min);
+    final largestAspectRatio = widget.media.map((media) => media.aspectRatio ?? 1).reduce(math.min);
 
     return Consumer<TweetContextState>(builder: (context, model, child) {
-      if (model.hideSensitive && (widget.sensitive ?? false)) {
+      if (model.hideSensitive && widget.sensitive) {
         return SensitiveNotice(details: L10n.of(context).possibly_sensitive_tweet, margin: widget.margin);
       }
 
@@ -215,7 +203,7 @@ class _TweetMediaState extends State<TweetMedia> {
 
               // A video has its own tap controls and must never open the
               // fullscreen media viewer. Photos and GIFs still open it.
-              final isVideo = item.type == 'video';
+              final isVideo = isPlayedByHand(item);
 
               final tile = GestureDetector(
                 onTap: isVideo
@@ -236,7 +224,9 @@ class _TweetMediaState extends State<TweetMedia> {
                     username: widget.username,
                     tweetId: widget.tweetId),
               );
-              return isVideo ? tile : Semantics(button: true, label: L10n.of(context).image, child: tile);
+              return isVideo
+                  ? tile
+                  : Semantics(button: true, label: item.description ?? L10n.of(context).image, child: tile);
             },
           ),
         ),
@@ -254,7 +244,9 @@ class TweetMediaView extends StatefulWidget {
   final int initialIndex;
   final List<Media> media;
   final String username;
-  final bool tweetMedia;  // True if the media comes from a tweet
+
+  /// Whether the media come from a post.
+  final bool tweetMedia;
   final String? tweetId;
 
   const TweetMediaView(
@@ -269,24 +261,21 @@ class TweetMediaView extends StatefulWidget {
   State<TweetMediaView> createState() => _TweetMediaViewState();
 }
 
-Media createMediaFromUrl(String? url) {
-  Media media = Media();
-  if (url != null) {
-    media.url = url;
-    media.mediaUrlHttps = url;
-    media.displayUrl = url;
-    media.expandedUrl = url;
-    media.type = 'photo';
-  }
-  return media;
-}
+/// The kind of [media] as the settings of the user name it.
+String mediaTypeOf(Media media) => switch (media) {
+  Photo() => 'photo',
+  Video(isGif: true) => 'GIF',
+  Video() => 'video',
+};
 
-String _originalMediaUrl(Media media, {required bool tweetMedia}) =>
-    tweetMedia ? sizedImageUrl(media.mediaUrlHttps ?? '', 'orig') : media.mediaUrlHttps ?? '';
+/// Whether [media] has its own controls, unlike a GIF, which plays by itself.
+bool isPlayedByHand(Media media) => media is Video && !media.isGif;
 
-Future<void> downloadTweetMedia(BuildContext context, Media media, String username, {bool tweetMedia = true}) async {
-  if (_isVideo(media)) {
-    var urls = await TweetVideoMetadata.fromMedia(media).streamUrlsBuilder();
+String _originalUrl(Photo photo) => photoUrl(photo, 'orig');
+
+Future<void> downloadTweetMedia(BuildContext context, Media media, String username) async {
+  if (media is! Photo) {
+    var urls = await TweetVideoMetadata.of(media as Video).streamUrlsBuilder();
     if (context.mounted) {
       await downloadTweetVideo(context, username, urls.downloadUrl);
     }
@@ -294,7 +283,7 @@ Future<void> downloadTweetMedia(BuildContext context, Media media, String userna
   }
 
   var fileName = _photoFileName(username, media);
-  var uri = Uri.parse(_originalMediaUrl(media, tweetMedia: tweetMedia));
+  var uri = Uri.parse(_originalUrl(media));
 
   await downloadUriToPickedFile(
     context,
@@ -315,25 +304,22 @@ Future<void> downloadTweetMedia(BuildContext context, Media media, String userna
   );
 }
 
-String _photoFileName(String username, Media media) {
-  final name = '$username-${path.basename(media.mediaUrlHttps!)}';
+String _photoFileName(String username, Photo photo) {
+  final file = path.basename(photo.url);
   // The addresses of the pictures of Bluesky have no extension
-  return path.extension(path.basename(media.mediaUrlHttps!)).isEmpty ? '$name.webp' : name;
+  return '$username-$file${path.extension(file).isEmpty ? '.webp' : ''}';
 }
 
-bool _isVideo(Media media) => media.type == 'animated_gif' || media.type == 'video';
-
 Future<MediaDownload?> _mediaDownload(Media media, String username) async {
-  if (!_isVideo(media)) {
-    return MediaDownload(Uri.parse(_originalMediaUrl(media, tweetMedia: true)), _photoFileName(username, media));
+  switch (media) {
+    case final Photo photo:
+      return MediaDownload(Uri.parse(_originalUrl(photo)), _photoFileName(username, photo));
+    case final Video video:
+      final downloadUrl = (await TweetVideoMetadata.of(video).streamUrlsBuilder()).downloadUrl;
+      if (downloadUrl == null) return null;
+      final uri = Uri.parse(downloadUrl);
+      return MediaDownload(uri, videoFileName(username, uri));
   }
-
-  final downloadUrl = (await TweetVideoMetadata.fromMedia(media).streamUrlsBuilder()).downloadUrl;
-  if (downloadUrl == null) {
-    return null;
-  }
-  final uri = Uri.parse(downloadUrl);
-  return MediaDownload(uri, videoFileName(username, uri));
 }
 
 Future<List<MediaDownload>> mediaDownloads(List<Media> media, String username) async =>
@@ -390,7 +376,7 @@ class _TweetMediaViewState extends State<TweetMediaView> {
             builder: (context, child, callback, buttonState) {
               return IconButton(onPressed: callback, icon: Semantics(label: L10n.of(context).download, child: child));
             },
-            onPressed: () => downloadTweetMedia(context, _media, widget.username, tweetMedia: widget.tweetMedia),
+            onPressed: () => downloadTweetMedia(context, _media, widget.username),
           ),
           if (widget.tweetMedia && widget.media.length > 1)
             AsyncButtonBuilder(
@@ -407,7 +393,8 @@ class _TweetMediaViewState extends State<TweetMediaView> {
               return IconButton(onPressed: callback, icon: Semantics(label: L10n.of(context).share, child: child));
             },
             onPressed: () async {
-              var uri = Uri.parse(_originalMediaUrl(_media, tweetMedia: widget.tweetMedia));
+              final media = _media;
+              final uri = Uri.parse(media is Photo ? _originalUrl(media) : media.pictureUrl ?? '');
 
               var fileBytes = await downloadFile(context, uri);
 
@@ -461,32 +448,24 @@ class _TweetMediaThing extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // The media of an article belong to no post, so their own id tells their players apart
-    final (videoId, videoIndex) = tweetId == null ? (item.idStr, 0) : (tweetId, mediaIndex);
-    Widget media;
-    if (item.type == 'animated_gif') {
-      media = TweetVideo(
-          metadata: TweetVideoMetadata.fromMedia(item),
-          loop: true,
-          username: username,
-          alwaysPlay: true,
-          disableControls: true,
-          tweetId: videoId,
-          mediaIndex: videoIndex);
-    } else if (item.type == 'video') {
-      media = TweetVideo(
-          metadata: TweetVideoMetadata.fromMedia(item),
-          loop: false,
-          username: username,
-          tweetId: videoId,
-          mediaIndex: videoIndex);
-    } else if (item.type == 'photo') {
-      media = TweetPhoto(
-          size: size, uri: item.mediaUrlHttps!, fit: BoxFit.contain, pullToClose: pullToClose, inPageView: inPageView);
-    } else {
-      media = Text(L10n.of(context).unknown);
-    }
-
-    return media;
+    return switch (item) {
+      final Photo photo => TweetPhoto(
+        size: size,
+        photo: photo,
+        fit: BoxFit.contain,
+        pullToClose: pullToClose,
+        inPageView: inPageView,
+      ),
+      final Video video => TweetVideo(
+        metadata: TweetVideoMetadata.of(video),
+        loop: video.isGif,
+        alwaysPlay: video.isGif,
+        disableControls: video.isGif,
+        username: username,
+        // The videos of an article belong to no post, so their own id tells their players apart
+        tweetId: tweetId ?? video.id,
+        mediaIndex: tweetId == null ? 0 : mediaIndex,
+      ),
+    };
   }
 }

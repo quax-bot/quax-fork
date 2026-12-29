@@ -5,11 +5,10 @@ import 'package:quax/client/account_status.dart';
 import 'package:quax/client/accounts.dart';
 import 'package:quax/client/account_endpoint_status.dart';
 import 'package:quax/database/entities.dart';
-import 'package:quax/profile/profile_model.dart';
+import 'package:quax/post/author.dart';
 import 'package:quax/settings/_account.dart';
 import 'package:quax/settings/account_row.dart';
 import 'package:quax/settings/accounts_model.dart';
-import 'package:quax/user.dart';
 
 import '../client/fresh_accounts.dart';
 import '../ui/pump_app.dart';
@@ -160,7 +159,7 @@ void main() {
     final asked = <String>[];
     await pumpAccounts(tester, [_account('alice'), _account('bob', name: 'Bob')], profileOf: (screenName) async {
       asked.add(screenName);
-      return Profile(UserWithExtra()..name = 'Alice A.', []);
+      return const Profile(author: Author(id: '1', name: 'Alice A.', handle: 'alice'));
     });
 
     expect(find.text('Alice A.'), findsOneWidget, reason: 'The name shows as soon as X gave it');

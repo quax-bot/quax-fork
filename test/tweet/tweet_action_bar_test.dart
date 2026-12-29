@@ -1,11 +1,12 @@
-import 'package:dart_twitter_api/twitter_api.dart' show User;
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:quax/client/client.dart';
 import 'package:quax/constants.dart';
 import 'package:quax/database/entities.dart';
+import 'package:quax/post/author.dart';
+import 'package:quax/post/post.dart';
+import 'package:quax/post/post_text.dart';
 import 'package:quax/saved/saved_tweet_model.dart';
 import 'package:quax/tweet/tweet.dart';
 import 'package:quax/tweet/tweet_actions.dart';
@@ -13,20 +14,13 @@ import 'package:quax/tweet/tweet_actions.dart';
 import '../ui/pump_app.dart';
 import 'pump_tweets.dart';
 
-TweetWithCard textTweet() => TweetWithCard()
-  ..idStr = '42'
-  ..fullText = 'Hello'
-  ..displayTextRange = [0, 5]
-  ..createdAt = DateTime(2026, 1, 1)
-  ..replyCount = 1
-  ..retweetCount = 2
-  ..quoteCount = 0
-  ..favoriteCount = 3
-  ..viewCount = 4
-  ..user = (User()
-    ..idStr = '1'
-    ..name = 'Someone'
-    ..screenName = 'someone');
+Post textTweet() => Post(
+  id: '42',
+  author: const Author(id: '1', name: 'Someone', handle: 'someone'),
+  createdAt: DateTime(2026, 1, 1),
+  text: PostText.plain('Hello'),
+  counts: const PostCounts(replies: 1, reposts: 2, quotes: 0, likes: 3, views: 4),
+);
 
 Future<void> pumpTweet(WidgetTester tester, TweetActionsConfig config) =>
     pumpInApp(tester, withAppModels(TweetTile(tweet: textTweet())), prefs: {optionTweetActions: config.encode()});

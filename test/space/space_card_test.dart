@@ -2,13 +2,13 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:quax/client/client.dart';
+import 'package:quax/client/x_post.dart';
 import 'package:quax/constants.dart';
 import 'package:quax/space/space.dart';
 import 'package:quax/space/space_card.dart';
 import 'package:quax/space/space_model.dart';
 import 'package:quax/space/space_screen.dart';
-import 'package:quax/tweet/_card.dart';
+import 'package:quax/tweet/attachments/post_attachment.dart';
 import 'package:quax/ui/skeleton.dart';
 
 import '../pump_route.dart';
@@ -23,8 +23,8 @@ SpaceScreenArguments _openedSpace(List<Route<dynamic>> pushed) =>
     pushed.single.settings.arguments as SpaceScreenArguments;
 
 // The post that shared [recorded], as AudioSpaceById sends it along with the space
-TweetWithCard _sharingPost(Fixture recorded) =>
-    TweetWithCard.fromGraphqlJson(recorded.body['data']['audioSpace']['metadata']['tweet_results']['result']);
+Map<String, dynamic> _sharingResult(Fixture recorded) =>
+    recorded.body['data']['audioSpace']['metadata']['tweet_results']['result'];
 
 void main() {
   setUpAll(() => HttpOverrides.global = FakeImageHttpOverrides());
@@ -105,13 +105,13 @@ void main() {
     });
   });
 
-  group('TweetCard', () {
+  group('PostAttachment', () {
     testWidgets('Should show the space a post shares', (tester) async {
-      final post = _sharingPost(recordedSpace((space) => true));
+      final post = postOfX(_sharingResult(recordedSpace((space) => true)));
       await pumpRoute(
         tester,
         Scaffold(
-          body: TweetCard(tweet: post, card: post.card),
+          body: PostAttachment(post.attachments.single, post: post),
         ),
         const RouteSettings(name: '/'),
       );
@@ -120,12 +120,17 @@ void main() {
     });
 
     testWidgets('Should say a space card is unsupported when X left out the id of the space', (tester) async {
-      final post = _sharingPost(recordedSpace((space) => true));
-      final card = {...post.card!, 'binding_values': <String, dynamic>{}};
+      final result = _sharingResult(recordedSpace((space) => true));
+      final post = postOfX({
+        ...result,
+        'card': {
+          'legacy': <String, dynamic>{...result['card']['legacy'], 'binding_values': <dynamic>[]},
+        },
+      });
       await pumpRoute(
         tester,
         Scaffold(
-          body: TweetCard(tweet: post, card: card),
+          body: PostAttachment(post.attachments.single, post: post),
         ),
         const RouteSettings(name: '/'),
       );

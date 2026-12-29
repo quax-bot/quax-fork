@@ -45,7 +45,7 @@ void main() {
       'boom',
       null,
       version: '4.13.4',
-      screenName: 'jack',
+      profileUrl: 'https://x.com/jack',
     ).queryParameters['body'];
     expect(
       body,

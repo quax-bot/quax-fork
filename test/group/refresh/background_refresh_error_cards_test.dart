@@ -5,15 +5,19 @@ import 'dart:math';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:quax/catcher/exceptions.dart';
+import 'package:quax/client/account_endpoint_status.dart';
 import 'package:quax/client/client.dart';
+import 'package:quax/client/x_feed_chunk.dart';
 import 'package:quax/database/entities.dart';
-import 'package:quax/group/feed_chunk.dart';
 import 'package:quax/generated/l10n.dart';
 import 'package:quax/group/refresh/background_refresh_error_cards.dart';
 import 'package:quax/group/refresh/background_refresh_model.dart';
 import 'package:quax/group/refresh/background_refresh_state.dart';
 import 'package:quax/group/refresh/refresh_errors.dart';
 import 'package:quax/group/refresh/shown_feed_id.dart';
+import 'package:quax/network/feed_chunk.dart';
+import 'package:quax/network/networks.dart';
+import 'package:quax/network/social_network.dart';
 import 'package:quax/ui/errors.dart';
 
 import '../../helpers/recording_feed_cache.dart';
@@ -21,10 +25,22 @@ import '../../helpers/regulated_fetch.dart';
 import '../../subscriptions/fixtures.dart';
 import '../../ui/pump_app.dart';
 
-final _list = ListFeedChunk(followedList('Dart news'), includeReplies: true, includeRetweets: true);
+const FeedOptions _options = (includeReplies: true, includeReposts: true);
+
+ListFeedChunk _listChunk(String name) => ListFeedChunk(followedList(name), _options);
+
+final _list = _listChunk('Dart news');
+
+List<FeedChunk> _chunksOf(String id) =>
+    networkOf(id)!.chunksOf([UserSubscription(id: id, name: id, screenName: id, profileImageUrlHttps: null, verified: false, createdAt: DateTime(2026), inFeed: true)], _options);
 
 RefreshFailure _failure(Object error, {String account = 'alice', String? hash}) =>
-    (error: error, hash: hash ?? _list.hash, account: account, endpoint: searchTimelinePath, sent: 1);
+    (
+  error: error,
+  hash: hash ?? _list.hash,
+  sentOn: AccountEndpoint(account: account, endpoint: searchTimelinePath),
+  sent: 1,
+);
 
 RefreshFailure _suspensionOf(String account) => _failure(
   AccountSuspendedException(
@@ -37,6 +53,7 @@ Future<void> _pump(
   WidgetTester tester,
   BackgroundRefreshState state, {
   List<String> accounts = const ['alice', 'bob'],
+  List<FeedChunk>? chunks,
 }) {
   final refresh = BackgroundRefreshModel(
     cache: RecordingFeedCache(),
@@ -52,7 +69,7 @@ Future<void> _pump(
     tester,
     Provider<BackgroundRefreshModel?>.value(
       value: refresh,
-      child: BackgroundRefreshErrorCards(chunks: [_list]),
+      child: BackgroundRefreshErrorCards(chunks: chunks ?? [_list]),
     ),
   );
 }
@@ -186,5 +203,34 @@ void main() {
 
       expect(find.text('Retry'), findsOneWidget, reason: 'The request can be sent again');
     });
+  });
+
+  testWidgets('Should send X one request only when Retry is tapped while several chunks failed', (tester) async {
+    final lists = [for (final name in ['Dart news', 'Flutter news']) _listChunk(name)];
+    await _pump(
+      tester,
+      BackgroundRefreshState(
+        chunkErrors: {for (final list in lists) list.hash: _failure(NotFoundException(), hash: list.hash)},
+      ),
+      chunks: lists,
+    );
+
+    expect(find.byType(ErrorCard), findsNWidgets(2), reason: 'Each Retry should send the request of its own chunk');
+  });
+
+  testWidgets('Should show one card for the chunks of another network that failed the same way', (tester) async {
+    final chunks = [for (final id in ['mastodon:1', 'mastodon:2']) ..._chunksOf(id)];
+    await _pump(
+      tester,
+      BackgroundRefreshState(
+        chunkErrors: {
+          for (final chunk in chunks)
+            chunk.hash: (error: NotFoundException('mastodon.social'), hash: chunk.hash, sentOn: null, sent: 1),
+        },
+      ),
+      chunks: chunks,
+    );
+
+    expect(find.byType(ErrorCard), findsOneWidget, reason: 'A server that is down should not fill the feed with cards');
   });
 }

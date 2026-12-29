@@ -2,16 +2,15 @@ import 'package:flutter_triple/flutter_triple.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pref/pref.dart';
 import 'package:provider/provider.dart';
-import 'package:quax/ui/home_app_bar.dart';
-import 'package:quax/constants.dart';
+import 'package:quax/client/x_network.dart';
 import 'package:quax/database/entities.dart';
 import 'package:quax/generated/l10n.dart';
 import 'package:quax/group/group_model.dart';
-import 'package:quax/search/search.dart';
+import 'package:quax/network/network_search.dart';
+import 'package:quax/search/search_arguments.dart';
 import 'package:quax/subscriptions/_groups.dart';
 import 'package:quax/subscriptions/_import.dart';
 import 'package:quax/subscriptions/_list.dart';
-import 'package:quax/ui/search_field.dart';
 import 'package:quax/subscriptions/_selection.dart';
 import 'package:quax/subscriptions/subscription_display.dart';
 import 'package:quax/subscriptions/subscription_kind.dart';
@@ -21,7 +20,9 @@ import 'package:quax/subscriptions/subscriptions_page_model.dart';
 import 'package:quax/subscriptions/users_model.dart';
 import 'package:quax/ui/back_interceptors.dart';
 import 'package:quax/ui/errors.dart';
+import 'package:quax/ui/home_app_bar.dart';
 import 'package:quax/ui/pills.dart';
+import 'package:quax/ui/search_field.dart';
 
 /// The id of the subscriptions page among the pages of the home screen.
 const subscriptionsPageId = 'subscriptions';
@@ -233,7 +234,7 @@ class _SubscriptionsBody extends StatelessWidget {
         message: l10n.no_subscription_matches(query),
         actionIcon: Icons.travel_explore,
         actionLabel: l10n.search_on_x(query),
-        onAction: () => Navigator.pushNamed(context, routeSearch, arguments: SearchArguments(tab, query: query)),
+        onAction: () => openSearch(context, SearchArguments(const XNetwork(), tab, query: query)),
       );
     }
     return switch (page.kind) {
@@ -255,7 +256,7 @@ class _SubscriptionsBody extends StatelessWidget {
     actionIcon: Icons.search,
     actionLabel: L10n.of(context).search,
     onAction: () =>
-        Navigator.pushNamed(context, routeSearch, arguments: SearchArguments(kind.searchTab, focusInputOnOpen: true)),
+        openSearch(context, SearchArguments(const XNetwork(), kind.searchTab, focusInputOnOpen: true)),
   );
 }
 

@@ -1,10 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quax/bluesky/bluesky_client.dart';
+import 'package:quax/bluesky/bluesky_feed_chunk.dart';
+import 'package:quax/client/x_feed_chunk.dart';
 import 'package:quax/database/entities.dart';
-import 'package:quax/group/feed_chunk.dart';
-import 'package:quax/group/feed_chunk_page.dart';
-import 'package:quax/group/group_model.dart';
-import 'package:quax/utils/urls.dart';
+import 'package:quax/group/feed_chunks.dart';
+import 'package:quax/group/group_icon.dart';
+import 'package:quax/network/link_target.dart';
+import 'package:quax/network/networks.dart';
 
 import '../subscriptions/fixtures.dart';
 import 'bluesky_fixtures.dart';
@@ -42,13 +44,13 @@ void main() {
     final sent = answerAsBluesky({'app.bsky.feed.searchPostsV2': blueskyFixture('search_posts')});
     final chunk = feedChunksOf(_group([_onBluesky('bob'), _onBluesky('carol')])).single;
 
-    final page = await fetchChunkPage(chunk, null);
+    final page = await chunk.load(null);
 
     expect(sent.searches.single.queryParametersAll['authors'], hasLength(2), reason: 'One request should be enough');
-    expect(page.chains, isNotEmpty, reason: 'The posts found should show in the feed');
+    expect(page.conversations, isNotEmpty, reason: 'The posts found should show in the feed');
     expect(sent.searches.single.queryParameters, containsPair('allTime', 'true'),
         reason: 'An account that seldom posts should show too');
-    expect(page.cursorBottom, isNull, reason: 'Bluesky refuses the next page without an account');
+    expect(page.nextCursor, isNull, reason: 'Bluesky refuses the next page without an account');
   });
 
   test('Should leave the replies out when the feed does', () async {
@@ -76,13 +78,13 @@ void main() {
       'com.atproto.identity.resolveHandle': {'did': 'did:plc:bob'},
     });
 
-    final profile = await parseUri(Uri.parse('https://bsky.app/profile/bob.bsky.social'));
-    final post = await parseUri(Uri.parse('https://bsky.app/profile/bob.bsky.social/post/3abc'));
+    final profile = await resolveLink(Uri.parse('https://bsky.app/profile/bob.bsky.social'));
+    final post = await resolveLink(Uri.parse('https://bsky.app/profile/bob.bsky.social/post/3abc'));
 
-    expect((profile as ProfileUriInfo).screenName, 'bob.bsky.social', reason: 'The handle names the profile');
-    expect((post as PostUriInfo).id, 'at://did:plc:bob/app.bsky.feed.post/3abc',
+    expect((profile?.target as ProfileLink).account.handle, 'bob.bsky.social', reason: 'The handle names the profile');
+    expect((post?.target as PostLink).id, 'at://did:plc:bob/app.bsky.feed.post/3abc',
         reason: 'The id should match the one Bluesky gives to the post');
-    expect(await parseUri(Uri.parse('https://bsky.app/settings')), isA<UnknownResult>(),
+    expect(await resolveLink(Uri.parse('https://bsky.app/settings')), isNull,
         reason: 'QuaX has no page for it');
   });
 }

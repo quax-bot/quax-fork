@@ -1,20 +1,23 @@
 import 'package:extended_image/extended_image.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:quax/utils/image_urls.dart';
+import 'package:quax/post/media.dart';
 import 'package:quax/ui/sized_image.dart';
+import 'package:quax/utils/image_urls.dart';
 
 List<double> _doubleTapScales = <double>[1.0, 4.0];
 
 class TweetPhoto extends StatefulWidget {
-  final String uri;
+  final Photo photo;
   final BoxFit fit;
+
+  /// The size to load, or null for the original.
   final String? size;
   final bool pullToClose;
   final bool inPageView;
 
   const TweetPhoto({
     super.key,
-    required this.uri,
+    required this.photo,
     this.fit = BoxFit.fitWidth,
     required this.size,
     required this.pullToClose,
@@ -49,7 +52,10 @@ class _TweetPhotoState extends State<TweetPhoto> with SingleTickerProviderStateM
 
   Widget _photo(BuildContext context, [int? cacheWidth]) {
     final photo = ExtendedImage.network(
-      widget.size != null ? sizedImageUrl(widget.uri, widget.size!) : widget.uri,
+      switch (widget.size) {
+        final size? => photoUrl(widget.photo, size),
+        null => widget.photo.url,
+      },
       cache: true,
       cacheWidth: cacheWidth,
       width: 5000,

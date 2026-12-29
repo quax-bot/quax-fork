@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:quax/user.dart';
+import 'package:quax/ui/user_avatar.dart';
 
 /// The small round photos of a few accounts, such as members or followers, a little over each other.
 class Facepile extends StatelessWidget {

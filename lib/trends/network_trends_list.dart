@@ -1,31 +1,33 @@
 import 'package:flutter_triple/flutter_triple.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:quax/network/social_network.dart';
+import 'package:quax/network/trend.dart';
 import 'package:quax/trends/trend_tile.dart';
 import 'package:quax/ui/errors.dart';
 import 'package:quax/ui/skeleton_builder.dart';
 
-class NetworkTrendsModel extends Store<List<NetworkTrend>> {
-  final SocialNetwork network;
+class NetworkTrendsModel extends Store<List<Trend>> {
+  final Future<List<Trend>> Function() _load;
 
-  NetworkTrendsModel(this.network) : super([]);
+  NetworkTrendsModel(this._load) : super([]);
 
-  Future<void> load() => execute(network.getTrends);
+  Future<void> load() => execute(_load);
 }
 
-/// The trends of a network other than X, the same everywhere in the world.
+/// The trends of a network where they are the same everywhere in the world.
 class NetworkTrendsList extends StatefulWidget {
   final SocialNetwork network;
+  final Future<List<Trend>> Function() load;
   final ScrollController scrollController;
 
-  const NetworkTrendsList({super.key, required this.network, required this.scrollController});
+  const NetworkTrendsList({super.key, required this.network, required this.load, required this.scrollController});
 
   @override
   State<NetworkTrendsList> createState() => _NetworkTrendsListState();
 }
 
 class _NetworkTrendsListState extends State<NetworkTrendsList> {
-  late final _model = NetworkTrendsModel(widget.network);
+  late final _model = NetworkTrendsModel(widget.load);
 
   @override
   void initState() {
@@ -40,7 +42,7 @@ class _NetworkTrendsListState extends State<NetworkTrendsList> {
   }
 
   @override
-  Widget build(BuildContext context) => SkeletonBuilder<NetworkTrendsModel, List<NetworkTrend>>(
+  Widget build(BuildContext context) => SkeletonBuilder<NetworkTrendsModel, List<Trend>>(
     store: _model,
     onLoading: (_) => const TrendsSkeleton(),
     onError: (context, error) => FullPageErrorWidget(
@@ -54,12 +56,7 @@ class _NetworkTrendsListState extends State<NetworkTrendsList> {
       child: ListView.builder(
         controller: widget.scrollController,
         itemCount: trends.length,
-        itemBuilder: (context, index) => TrendTile(
-          rank: index + 1,
-          name: trends[index].name,
-          postCount: trends[index].postCount,
-          onTap: () => trends[index].open(context),
-        ),
+        itemBuilder: (context, index) => TrendTile(network: widget.network, rank: index + 1, trend: trends[index]),
       ),
     ),
   );

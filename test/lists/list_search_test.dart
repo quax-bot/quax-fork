@@ -1,12 +1,12 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:quax/client/client.dart';
+import 'package:quax/client/x_timeline.dart';
 import 'package:quax/constants.dart';
 import 'package:quax/lists/x_list.dart';
 import 'package:quax/lists/x_list_screen.dart';
 import 'package:quax/lists/x_list_tile.dart';
-import 'package:quax/search/search.dart';
+import 'package:quax/network/network_search.dart';
 import 'package:quax/search/search_filters_button.dart';
 import 'package:quax/ui/paged_results.dart';
 
@@ -19,7 +19,7 @@ import 'pump_list.dart';
 
 /// The recorded pages of the search of lists, in the order the cursors chain them.
 List<Fixture> _pagesInOrder() =>
-    chainPages(listSearchPages(), (page) => Twitter.parseListsSearch(page.body).nextCursor);
+    chainPages(listSearchPages(), (page) => parseListSearch(page.body).nextCursor);
 
 String get _recordedQuery => _pagesInOrder().first.variables['rawQuery'];
 
@@ -28,7 +28,7 @@ void main() {
 
   testWidgets('Should list the lists X finds, in its order', (tester) async {
     await pumpSearch(tester, _recordedQuery, SearchTab.lists);
-    final firstPage = Twitter.parseListsSearch(_pagesInOrder().first.body).items;
+    final firstPage = parseListSearch(_pagesInOrder().first.body).items;
 
     final shown = tester.widgetList<XListTile>(find.byType(XListTile)).map((tile) => tile.list.id).toList();
     expect(shown, isNotEmpty, reason: 'The Lists tab should list what X found');

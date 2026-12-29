@@ -1,23 +1,20 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:quax/client/client.dart';
 import 'package:quax/database/repository.dart';
 import 'package:quax/group/feed_cache.dart';
-import 'package:quax/group/feed_chunk.dart';
+import 'package:quax/group/feed_chunks.dart';
 import 'package:quax/group/feed_chunks_changed.dart';
 import 'package:quax/group/group_model.dart';
+import 'package:quax/post/conversation.dart';
+import 'package:quax/post/post.dart';
 
 import 'open_feed.dart';
 
 Future<List<String>> _hashesIn(String table) async =>
     (await (await Repository.readOnly()).query(table)).map((e) => e['hash'] as String).toList();
 
-TweetStatus _page(String id) => TweetStatus(
-  chains: [
-    TweetChain(id: id, tweets: [TweetWithCard()..idStr = id], isPinned: false),
-  ],
-  cursorBottom: 'next',
-  cursorTop: null,
-);
+PostPage _page(String id) => PostPage([
+  Conversation(id: id, posts: [Post(id: id)]),
+], nextCursor: 'next');
 
 void main() {
   useFreshDatabase();

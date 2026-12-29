@@ -22,7 +22,7 @@ class XListTile extends StatelessWidget {
       title: list.name,
       subtitle: [
         '$members ${L10n.of(context).members_after_count(list.memberCount)}',
-        if (owner != null) '@${owner.screenName}',
+        if (owner != null) '@${owner.handle}',
       ].join(' · '),
       onTap: () => Navigator.pushNamed(context, routeList, arguments: XListScreenArguments(list.id)),
     );

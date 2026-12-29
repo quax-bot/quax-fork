@@ -1,6 +1,12 @@
+import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:quax/client/client.dart';
-import 'package:quax/network/social_network.dart';
+import 'package:quax/network/networks.dart';
+import 'package:quax/network/post_loader.dart';
+import 'package:quax/post/author.dart';
+import 'package:quax/post/conversation.dart';
+import 'package:quax/post/post.dart';
+import 'package:quax/post/post_text.dart';
+import 'package:quax/status_arguments.dart';
 import 'package:quax/tweet/_media.dart';
 import 'package:quax/tweet/conversation.dart';
 import 'package:quax/tweet/tweet_card_style.dart';
@@ -9,78 +15,49 @@ import 'package:quax/tweet/tweet_skeleton.dart';
 import 'package:quax/tweet/unavailable_tweet.dart';
 import 'package:quax/ui/paged_results.dart';
 import 'package:quax/ui/skeleton.dart';
-import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:quax/utils/iterables.dart';
 import 'package:quax/utils/paging.dart';
 import 'package:scroll_to_index/scroll_to_index.dart';
-
-class StatusScreenArguments {
-  final String id;
-  final String? username;
-  final int initialMediaIndex;
-  final bool openMediaFullScreen;
-  final TweetWithCard? initialTweet;
-
-  StatusScreenArguments(
-      {required this.id,
-      required this.username,
-      this.initialMediaIndex = 0,
-      this.openMediaFullScreen = false,
-      this.initialTweet});
-
-  @override
-  String toString() {
-    return 'StatusScreenArguments{id: $id, username: $username}';
-  }
-}
 
 class StatusScreen extends StatelessWidget {
   const StatusScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final args = ModalRoute.of(context)!.settings.arguments as StatusScreenArguments;
+    final arguments = ModalRoute.of(context)!.settings.arguments as StatusScreenArguments;
 
     return _StatusScreen(
-        username: args.username,
-        id: args.id,
-        initialMediaIndex: args.initialMediaIndex,
-        openMediaFullScreen: args.openMediaFullScreen,
-        initialTweet: args.initialTweet);
+      // Another post is another conversation
+      key: ValueKey(arguments.id),
+      arguments: arguments,
+    );
   }
 }
 
 class _StatusScreen extends StatefulWidget {
-  final String? username;
-  final String id;
-  final int initialMediaIndex;
-  final bool openMediaFullScreen;
-  final TweetWithCard? initialTweet;
+  final StatusScreenArguments arguments;
 
-  const _StatusScreen(
-      {required this.username,
-      required this.id,
-      this.initialMediaIndex = 0,
-      this.openMediaFullScreen = false,
-      this.initialTweet});
+  const _StatusScreen({super.key, required this.arguments});
 
   @override
-  _StatusScreenState createState() => _StatusScreenState();
+  State<_StatusScreen> createState() => _StatusScreenState();
 }
 
 class _StatusScreenState extends State<_StatusScreen> {
-  late final CursorPagingController<String, TweetChain> _paging;
-  PagingController<int, TweetChain> get _pagingController => _paging.pagingController;
+  StatusScreenArguments get _arguments => widget.arguments;
+
+  late final PostLoader _load = networkOf(_arguments.id)?.thread(_arguments.id) ?? (_) async => PostPage.empty;
+  late final CursorPagingController<String, Conversation> _paging;
+  PagingController<int, Conversation> get _pagingController => _paging.pagingController;
   final _scrollController = AutoScrollController();
 
-  final _seenAlready = <String>{};
   bool _firstLoadStarted = false;
 
   @override
   void initState() {
     super.initState();
 
-    _paging = CursorPagingController<String, TweetChain>(_fetchPage);
+    _paging = CursorPagingController<String, Conversation>(_fetchPage);
     // While the instant preview is shown the PagedListView isn't mounted, so we
     // rebuild to swap it in as soon as the first page (or an error) arrives.
     _pagingController.addListener(_onControllerChanged);
@@ -100,7 +77,7 @@ class _StatusScreenState extends State<_StatusScreen> {
 
   bool get _showingPreview {
     final state = _pagingController.value;
-    return widget.initialTweet != null && !state.hasFetched && state.error == null;
+    return _arguments.initialPost != null && !state.hasFetched && state.error == null;
   }
 
   void _maybeStartFirstLoad() {
@@ -115,11 +92,11 @@ class _StatusScreenState extends State<_StatusScreen> {
     });
   }
 
-  void _scrollToFocalTweet(List<TweetChain> chains) {
-    // Find the chain holding the opened tweet. Ancestors arrive as earlier
-    // chains, so index 0 means there's nothing above it (a top-level tweet,
+  void _scrollToFocalTweet(List<Conversation> conversations) {
+    // Find the conversation holding the opened tweet. Ancestors arrive as earlier
+    // conversations, so index 0 means there's nothing above it (a top-level tweet,
     // already at the top) — leave the view and highlight alone.
-    final index = chains.indexWhere((c) => c.tweets.any((t) => t.idStr == widget.id));
+    final index = conversations.indexWhere((one) => one.posts.any((post) => post.id == _arguments.id));
     if (index <= 0) return;
     // Defer one frame: the instant preview is still on screen here; the
     // PagedListView (and its scroll controller) only mounts after the rebuild
@@ -131,61 +108,33 @@ class _StatusScreenState extends State<_StatusScreen> {
     });
   }
 
-  void _openFocalTweetMedia(List<TweetChain> chains) {
-    final focal = chains.expand((chain) => chain.tweets).firstWhereOrNull((t) => t.idStr == widget.id);
-    final tweet = focal?.retweetedStatusWithCard ?? focal;
-    final media = tweet?.extendedEntities?.media;
-    if (tweet == null || media == null || media.isEmpty) {
-      return;
-    }
-
+  void _openFocalTweetMedia(List<Conversation> conversations) {
+    final post = conversations.expand((one) => one.posts).firstWhereOrNull((post) => post.id == _arguments.id)?.shown;
+    if (post == null || post.media.isEmpty) return;
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) {
-        return;
-      }
-
+      if (!mounted) return;
       Navigator.push(
-          context,
-          MediaViewRoute(
-              builder: (context) => TweetMediaView(
-                  initialIndex: widget.initialMediaIndex.clamp(0, media.length - 1),
-                  media: media,
-                  username: tweet.user?.screenName ?? widget.username ?? '',
-                  tweetId: tweet.idStr)));
+        context,
+        MediaViewRoute(
+          builder: (context) => TweetMediaView(
+            initialIndex: _arguments.initialMediaIndex.clamp(0, post.media.length - 1),
+            media: post.media,
+            username: post.author.handle,
+            tweetId: post.id,
+          ),
+        ),
+      );
     });
   }
 
-  Future<CursorPage<String, TweetChain>> _fetchPage(String? cursor) async {
-    final network = networkOfPost(widget.id);
-    final result = network != null
-        ? await network.getThread(widget.id)
-        : await Twitter.getTweet(widget.id, cursor: cursor);
-
-    // Cursor didn't advance on a later page -> nothing new, drop the page.
-    if (cursor != null && result.cursorBottom == cursor) {
-      return (items: const <TweetChain>[], nextCursor: null);
-    }
-
-    // Twitter sometimes sends the original replies with all pages, so we need to manually exclude ones that we've already seen
-    var chains = result.chains.skipWhile((element) => _seenAlready.contains(element.id)).toList();
-
-    for (var chain in chains) {
-      _seenAlready.add(chain.id);
-    }
-
-    // On the first page (null cursor), anchor the view on the opened tweet.
+  Future<CursorPage<String, Conversation>> _fetchPage(String? cursor) async {
+    final page = await _load.pages(cursor);
+    // On the first page, anchor the view on the opened post
     if (cursor == null) {
-      _scrollToFocalTweet(chains);
-
-      if (widget.openMediaFullScreen) {
-        _openFocalTweetMedia(chains);
-      }
+      _scrollToFocalTweet(page.items);
+      if (_arguments.openMediaFullScreen) _openFocalTweetMedia(page.items);
     }
-
-    // No new tweets returned, or the cursor doesn't advance -> stop pagination.
-    final next = result.cursorBottom;
-    final stop = chains.isEmpty || next == null || next == cursor;
-    return (items: chains, nextCursor: stop ? null : next);
+    return page;
   }
 
   @override
@@ -200,18 +149,14 @@ class _StatusScreenState extends State<_StatusScreen> {
 
   Widget _buildPreview(BuildContext context) {
     _maybeStartFirstLoad();
-    var tweet = widget.initialTweet!;
     return ListView(
       padding: EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom),
       children: [
         TweetConversation(
-          id: tweet.idStr!,
-          tweets: [tweet],
-          username: null,
-          isPinned: false,
-          openedId: widget.id,
+          Conversation.of(_arguments.initialPost!),
+          openedId: _arguments.id,
           articleLoading: true,
-          initialMediaIndex: widget.initialMediaIndex,
+          initialMediaIndex: _arguments.initialMediaIndex,
         ),
         const TweetSeparator(),
         const NextTweetsSkeleton(),
@@ -220,9 +165,9 @@ class _StatusScreenState extends State<_StatusScreen> {
   }
 
   Widget _buildConversation(BuildContext context) {
-    return PagingListener<int, TweetChain>(
+    return PagingListener<int, Conversation>(
       controller: _pagingController,
-      builder: (context, state, fetchNextPage) => PagedListView<int, TweetChain>.separated(
+      builder: (context, state, fetchNextPage) => PagedListView<int, Conversation>.separated(
         padding: EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom),
         state: state,
         fetchNextPage: fetchNextPage,
@@ -230,22 +175,20 @@ class _StatusScreenState extends State<_StatusScreen> {
         scrollController: _scrollController,
         shrinkWrap: true,
         builderDelegate: pagedBuilderDelegate(
-          itemBuilder: (context, chain, index) {
+          itemBuilder: (context, conversation, index) {
             return AutoScrollTag(
-              key: ValueKey(chain.id),
+              key: ValueKey(conversation.id),
               controller: _scrollController,
               index: index,
               builder: (context, highlight) => _Highlighted(
                 highlight: highlight,
-                child: chain.id == widget.id && (chain.tweets.single.isTombstone ?? false)
-                  ? _buildUnavailable(chain.tweets.single.text)
-                  : TweetConversation(
-                      id: chain.id,
-                      tweets: chain.tweets,
-                      username: null,
-                      isPinned: chain.isPinned,
-                      openedId: widget.id,
-                      initialMediaIndex: chain.id == widget.id ? widget.initialMediaIndex : 0),
+                child: conversation.id == _arguments.id && conversation.posts.first.isUnavailable
+                    ? _buildUnavailable(conversation.posts.first.text)
+                    : TweetConversation(
+                        conversation,
+                        openedId: _arguments.id,
+                        initialMediaIndex: _arguments.initialMediaIndex,
+                      ),
               ),
             );
           },
@@ -254,15 +197,20 @@ class _StatusScreenState extends State<_StatusScreen> {
           firstPageErrorPrefix: (l10n) => l10n.unable_to_load_the_tweet,
           newPageErrorPrefix: (l10n) => l10n.unable_to_load_the_next_page_of_replies,
           onRetry: fetchNextPage,
-          empty: _buildUnavailable(null),
+          empty: _buildUnavailable(PostText.empty),
         ),
       ),
     );
   }
 
-  /// The opened post, which X does not show. Its author is known when it was opened from a link or a quote
-  Widget _buildUnavailable(String? reason) =>
-      UnavailableTweetCard(reason: reason, screenName: widget.username, id: widget.id);
+  /// The opened post, which its network does not show. Its author is known when it was opened from a link or a quote
+  Widget _buildUnavailable(PostText reason) => UnavailableTweetCard(
+    post: Post.unavailable(
+      _arguments.id,
+      reason: reason,
+      author: Author(id: '', name: '', handle: _arguments.handle ?? ''),
+    ),
+  );
 }
 
 /// Covers [child] with a light tint while [highlight] runs.

@@ -1,16 +1,17 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_localized_locales/flutter_localized_locales.dart';
+import 'package:logging/logging.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:pref/pref.dart';
 import 'package:quax/constants.dart';
 import 'package:quax/generated/l10n.dart';
 import 'package:quax/home/home_feeds.dart';
 import 'package:quax/home/home_screen.dart';
+import 'package:quax/network/profile_tab.dart';
 import 'package:quax/profile/profile.dart';
 import 'package:quax/search/search_network.dart';
-import 'package:quax/utils/iterables.dart';
-import 'package:logging/logging.dart';
-import 'package:pref/pref.dart';
 import 'package:quax/ui/choice_pref.dart';
 import 'package:quax/ui/labeled_pref.dart';
+import 'package:quax/utils/iterables.dart';
 
 class SettingLocale {
   final String code;
@@ -127,13 +128,13 @@ class SettingsGeneralFragment extends StatelessWidget {
             title: L10n.of(context).default_profile_tab,
             subtitle: L10n.of(context).default_profile_tab_description,
             pref: optionDefaultProfileTab,
-            choices: {for (final tab in profileTabs) tab.id.name: tab.titleBuilder(context)},
+            choices: {for (final tab in ProfileTab.values) tab.name: profileTabTitle(L10n.of(context), tab)},
           ),
           ChoicePref<String>(
             title: L10n.of(context).default_search_network,
             subtitle: L10n.of(context).default_search_network_description,
             pref: optionSearchNetwork,
-            choices: SearchNetwork.namesOf(L10n.of(context)),
+            choices: networkNames(L10n.of(context)),
           ),
           PrefDialogButton(
             title: Text(L10n.of(context).share_base_url),

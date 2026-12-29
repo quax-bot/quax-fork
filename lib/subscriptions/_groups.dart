@@ -2,13 +2,13 @@ import 'dart:math';
 
 import 'package:flutter/semantics.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:quax/ui/app_theme.dart';
 import 'package:quax/constants.dart';
 import 'package:quax/database/entities.dart';
 import 'package:quax/generated/l10n.dart';
 import 'package:quax/group/group_screen.dart';
 import 'package:quax/subscriptions/group_appearance.dart';
 import 'package:quax/subscriptions/group_editor.dart';
+import 'package:quax/ui/app_theme.dart';
 
 class GroupsHeader extends StatelessWidget {
   final bool collapsed;

@@ -1,6 +1,6 @@
 import 'package:quax/bluesky/bluesky_client.dart';
 import 'package:quax/network/network_http.dart';
-import 'package:quax/network/network_json.dart';
+import 'package:quax/utils/json.dart';
 
 const _blueskyServer = 'https://bsky.social';
 

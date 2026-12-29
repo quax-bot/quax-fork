@@ -4,22 +4,25 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quax/catcher/exceptions.dart';
 import 'package:quax/client/client.dart';
+import 'package:quax/client/x_feed_chunk.dart';
 import 'package:quax/group/feed_cache.dart';
-import 'package:quax/group/feed_chunk.dart';
 import 'package:quax/group/shown_feed_model.dart';
-import 'package:quax/user.dart';
+import 'package:quax/network/feed_chunk.dart';
+import 'package:quax/post/author.dart';
+import 'package:quax/post/conversation.dart';
+import 'package:quax/post/post.dart';
 
 import '../fixtures.dart';
 import '../helpers/regulated_fetch.dart';
+import '../mock_x_client.dart';
 import '../subscriptions/fixtures.dart';
 
-final _chunk = SharedSearchFeedChunk([account('a')], includeReplies: true, includeRetweets: true);
+final _chunk = SharedSearchFeedChunk([account('a')], (includeReplies: true, includeReposts: true));
 final _now = DateTime(2026, 12, 21, 12);
 
-TweetChain _post(String id, int minutesAgo) => TweetChain(
+Conversation _post(String id, int minutesAgo) => Conversation(
   id: id,
-  tweets: [TweetWithCard()..createdAt = _now.subtract(Duration(minutes: minutesAgo))],
-  isPinned: false,
+  posts: [Post(id: id, createdAt: _now.subtract(Duration(minutes: minutesAgo)))],
 );
 
 /// A cache whose reads the test answers, and whose writes it tells.
@@ -61,32 +64,32 @@ class _Cache extends Fake implements FeedCache {
   }
 
   @override
-  Future<void> storeNextPage(String hash, String cursor, TweetStatus nextPage) async {
+  Future<void> storeNextPage(String hash, String cursor, PostPage nextPage) async {
     nextPagesStored.add(cursor);
   }
 }
 
 Future<ShownFeedModel> _open(
   _Cache cache, {
-  List<UserWithExtra>? authors,
+  List<Author>? authors,
   List<Uri>? sent,
   List<FeedChunk>? chunks,
   int status = 200,
   List<int>? statuses,
 }) async {
+  Twitter.client = ScriptedXClient((uri) async {
+    sent?.add(uri);
+    return checkStatusCode(
+      xResponse(
+        statuses == null || statuses.isEmpty ? status : statuses.removeAt(0),
+        body: jsonEncode(fixture('SearchTimeline', 'flutter-or-dart-from-flutterdev', unstable: true).body),
+      ),
+    );
+  });
   final model = ShownFeedModel(
     cache: cache,
     chunks: chunks ?? [_chunk],
     onAuthors: (found) => authors?.addAll(found),
-    send: (uri) async {
-      sent?.add(uri);
-      return checkStatusCode(
-        xResponse(
-          statuses == null || statuses.isEmpty ? status : statuses.removeAt(0),
-          body: jsonEncode(fixture('SearchTimeline', 'flutter-or-dart-from-flutterdev', unstable: true).body),
-        ),
-      );
-    },
   );
   await model.open();
   return model;
@@ -104,7 +107,7 @@ void main() {
       sent: sent,
     );
 
-    expect(model.feed.shown.map((chain) => chain.id), ['a1'], reason: 'The cache shows at once');
+    expect(model.feed.shown.map((conversation) => conversation.id), ['a1'], reason: 'The cache shows at once');
     expect(sent, isEmpty, reason: 'Opening a feed asks X nothing');
   });
 
@@ -121,7 +124,7 @@ void main() {
     cache.storedEvents.add(_chunk.hash);
     await Future<void>.delayed(Duration.zero);
 
-    expect(model.feed.shown.map((chain) => chain.id), ['a1'], reason: 'The list fills itself');
+    expect(model.feed.shown.map((conversation) => conversation.id), ['a1'], reason: 'The list fills itself');
   });
 
   test('F51 Should take the next page from the cache when it holds it', () async {
@@ -139,11 +142,11 @@ void main() {
     await model.loadMore();
 
     expect(sent, isEmpty, reason: 'Another view stored the page already');
-    expect(model.feed.shown.map((chain) => chain.id), ['a1', 'a5'], reason: 'The cached page shows');
+    expect(model.feed.shown.map((conversation) => conversation.id), ['a1', 'a5'], reason: 'The cached page shows');
   });
 
   test('Should go on loading while a page only brings held posts', () async {
-    final other = SharedSearchFeedChunk([account('b')], includeReplies: true, includeRetweets: true);
+    final other = SharedSearchFeedChunk([account('b')], (includeReplies: true, includeReposts: true));
     final cache = _Cache({
       _chunk.hash: [
         CachedPage([_post('a1', 1)], 'a2'),
@@ -160,7 +163,7 @@ void main() {
 
     await model.loadMore();
 
-    expect(model.feed.shown.map((chain) => chain.id), [
+    expect(model.feed.shown.map((conversation) => conversation.id), [
       'a1',
       'b1',
       'a7',
@@ -169,7 +172,7 @@ void main() {
 
   test('F69 Should ask X a next page it does not hold, store it and refresh its authors', () async {
     final sent = <Uri>[];
-    final authors = <UserWithExtra>[];
+    final authors = <Author>[];
     final cache = _Cache({
       _chunk.hash: [
         CachedPage([_post('a1', 1)], 'page2'),
@@ -218,7 +221,7 @@ void main() {
     cache.storedEvents.add(_chunk.hash);
     await Future<void>.delayed(Duration.zero);
 
-    expect(model.feed.shown.map((chain) => chain.id), [
+    expect(model.feed.shown.map((conversation) => conversation.id), [
       'a1',
     ], reason: 'A list with posts is not rebuilt behind the user');
   });
@@ -336,7 +339,7 @@ void main() {
     final model = await opening;
     await Future<void>.delayed(Duration.zero);
 
-    expect(model.feed.shown.map((chain) => chain.id), [
+    expect(model.feed.shown.map((conversation) => conversation.id), [
       'a1',
     ], reason: 'The read missed the write, so the empty list reads the cache again');
   });
@@ -389,7 +392,7 @@ void main() {
   });
 
   test('F43 Should fill an empty list with a chunk added that already holds posts', () async {
-    final other = SharedSearchFeedChunk([account('b')], includeReplies: true, includeRetweets: true);
+    final other = SharedSearchFeedChunk([account('b')], (includeReplies: true, includeReposts: true));
     final cache = _Cache({
       other.hash: [
         CachedPage([_post('b1', 1)], 'next'),
@@ -400,12 +403,12 @@ void main() {
     model.withChunks([other]);
     await Future<void>.delayed(Duration.zero);
 
-    expect(model.feed.shown.map((chain) => chain.id), ['b1'],
+    expect(model.feed.shown.map((conversation) => conversation.id), ['b1'],
         reason: 'A new chunk may already hold posts, shared with another feed');
   });
 
   test('F41 Should not rebuild a list with posts when its chunks change', () async {
-    final other = SharedSearchFeedChunk([account('b')], includeReplies: true, includeRetweets: true);
+    final other = SharedSearchFeedChunk([account('b')], (includeReplies: true, includeReposts: true));
     final cache = _Cache({
       _chunk.hash: [
         CachedPage([_post('a1', 1)], 'next'),
@@ -419,6 +422,6 @@ void main() {
     model.withChunks([other]);
     await Future<void>.delayed(Duration.zero);
 
-    expect(model.feed.shown.map((chain) => chain.id), ['a1'], reason: 'The list on screen stays until a rebuild');
+    expect(model.feed.shown.map((conversation) => conversation.id), ['a1'], reason: 'The list on screen stays until a rebuild');
   });
 }

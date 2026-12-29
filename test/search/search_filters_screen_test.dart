@@ -3,12 +3,15 @@ import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:quax/client/x_network.dart';
+import 'package:quax/network/network_search.dart';
 import 'package:quax/search/search.dart';
+import 'package:quax/search/search_arguments.dart';
 import 'package:quax/search/search_filter_chips.dart';
 import 'package:quax/search/search_filter_fields.dart';
 import 'package:quax/search/search_filters_screen.dart';
+import 'package:quax/subscriptions/follow_button.dart';
 import 'package:quax/tweet/tweet.dart';
-import 'package:quax/user.dart';
 
 import '../fixtures.dart';
 import '../tweet/pump_tweets.dart';
@@ -30,7 +33,7 @@ Future<List<Uri>> _openSearch(WidgetTester tester, {String query = ''}) async {
   await pumpScreen(
     tester,
     const ResultsScreen(),
-    arguments: SearchArguments(SearchTab.latest, query: query),
+    arguments: SearchArguments(const XNetwork(), SearchTab.latest, query: query),
     fixtures: {'SearchTimeline': fixture('SearchTimeline', 'from-flutterdev-filter-images', unstable: true)},
     requestedUris: uris,
   );

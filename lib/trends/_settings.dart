@@ -2,13 +2,13 @@ import 'dart:convert';
 
 import 'package:dart_twitter_api/twitter_api.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:pref/pref.dart';
+import 'package:provider/provider.dart';
 import 'package:quax/constants.dart';
+import 'package:quax/generated/l10n.dart';
 import 'package:quax/trends/trends_model.dart';
 import 'package:quax/ui/errors.dart';
 import 'package:quax/ui/skeleton.dart';
-import 'package:pref/pref.dart';
-import 'package:provider/provider.dart';
-import 'package:quax/generated/l10n.dart';
 import 'package:quax/ui/skeleton_builder.dart';
 import 'package:quax/utils/iterables.dart';
 import 'package:skeletonizer/skeletonizer.dart';

@@ -1,15 +1,9 @@
-import 'package:flutter/widgets.dart';
-import 'package:http/http.dart' as http;
-import 'package:pref/pref.dart';
-import 'package:quax/bluesky/bluesky_client.dart';
-import 'package:quax/bluesky/bluesky_ids.dart';
-import 'package:quax/client/chrome.dart';
-import 'package:quax/constants.dart';
-import 'package:quax/profile/profile.dart' show profileTabs;
-import 'package:url_launcher/url_launcher_string.dart';
-
-import 'package:flutter/services.dart';
 import 'package:android_intent_plus/android_intent.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
+import 'package:pref/pref.dart';
+import 'package:quax/constants.dart';
+import 'package:url_launcher/url_launcher_string.dart';
 
 const _channel = MethodChannel('browser_resolver');
 
@@ -23,10 +17,12 @@ Future<void> openInDefaultBrowser(String url) async {
   await intent.launch();
 }
 
-/// The site shared links point to: the one chosen in the settings, or x.com.
-String shareBaseUrlOf(BasePrefService prefs) {
-  final chosen = prefs.get<String>(optionShareBaseUrl);
-  return chosen == null || chosen.isEmpty ? 'https://x.com' : chosen;
+const _xSite = 'https://x.com';
+
+/// The link to share for [url]: a page of X is shared on the site chosen in the settings.
+String sharedLink(BasePrefService prefs, String url) {
+  final chosen = prefs.get<String>(optionShareBaseUrl) ?? '';
+  return chosen.isEmpty || !url.startsWith('$_xSite/') ? url : url.replaceFirst(_xSite, chosen);
 }
 
 /// Whether [uri] opens a web page. A link of a post, or of a post from an imported backup, could otherwise launch any
@@ -43,217 +39,4 @@ Future<void> openUri(BuildContext context, String uri) async {
     uri,
     mode: embedded ? LaunchMode.inAppBrowserView : LaunchMode.externalApplication,
   );
-}
-
-sealed class UriParseResult {}
-
-enum ProfileTabs {
-  posts,
-  postsAndReplies,
-
-  /// The videos. Its name is the one the settings kept while the photos were in the same tab
-  media,
-  photos,
-  saved,
-}
-
-class ProfileUriInfo extends UriParseResult {
-  String screenName;
-  int? profileTabIndex;
-
-  ProfileUriInfo(this.screenName, ProfileTabs? tab) {
-    if (tab != null) {
-      profileTabIndex = profileTabs.indexWhere((e) => e.id == tab);
-    }
-  }
-}
-
-ProfileUriInfo? _parseAsProfileLink(List<String> parts) {
-  if (parts.isEmpty) return null;
-
-  // https://x.com/i/... does not refer to a profile
-  if (parts[0] == "i") {
-    return null;
-  }
-
-  // https://x.com/DogsTrust
-  if (parts.length == 1) {
-    return ProfileUriInfo(parts.first, null);
-  }
-
-  const Map<String, ProfileTabs?> supportedProfileSubpaths = {
-    "with_replies": ProfileTabs.postsAndReplies, // https://x.com/DogsTrust/with_replies
-    "media": ProfileTabs.media, // https://x.com/DogsTrust/media
-    // All following sublinks are not supported by QuaX, but remain valid for an account link
-    "highlights": null, // https://x.com/DogsTrust/highlights
-    "affiliates": null, // https://x.com/DogsTrust/affiliates
-    "about": null, // https://x.com/DogsTrust/about
-    "topics": null, // https://x.com/DogsTrust/topics
-    "lists": null, // https://x.com/DogsTrust/lists
-  };
-
-  if (supportedProfileSubpaths.containsKey(parts[1])) {
-    return ProfileUriInfo(parts.first, supportedProfileSubpaths[parts[1]]);
-  }
-
-  // The URI is not an account link
-  return null;
-}
-
-class PostUriInfo extends UriParseResult {
-  String? screenName;
-  String id;
-  bool direct = false;
-  int? photoNumber;
-
-  PostUriInfo(this.screenName, this.id, {this.photoNumber}) {
-    direct = id.endsWith(".jpg") || id.endsWith(".mp4");
-    // In case of FX Twitter links
-    // https://github.com/FxEmbed/FxEmbed?tab=readme-ov-file#direct-media-links
-    id = id.replaceAll(RegExp(r'\.(?:jpg|mp4)$'), '');
-  }
-}
-
-int? extractPhotoNumber(List<String> parts, int index) {
-  if (parts.length < index + 2) return null;
-  if (parts[index] != "photo") return null;
-  return int.tryParse(parts[index + 1]);
-}
-
-PostUriInfo? _parseAsPostLink(List<String> parts) {
-  if (parts.length < 3) return null;
-
-  if (parts[1] == "status") {
-    return PostUriInfo(parts[0], parts[2], photoNumber: extractPhotoNumber(parts, 3));
-  }
-
-  if (parts.length < 4) return null;
-
-  if (parts[0] == "i" && parts[1] == "topics" && parts[2] == "tweet") {
-    return PostUriInfo(null, parts[3], photoNumber: extractPhotoNumber(parts, 4));
-  }
-
-  // The URI is not a post link
-  return null;
-}
-
-/// Reads a post link without resolving it, so not for t.co links
-PostUriInfo? parsePostLink(Uri link) => _parseAsPostLink(link.pathSegments);
-
-/// Reads a community link of X without resolving it, so not for t.co links
-CommunityUriInfo? parseCommunityLink(Uri link) =>
-    _xHost.hasMatch(link.host) ? _parseAsCommunityLink(link.pathSegments) : null;
-
-/// Wayback Machine list of the captures of a post. Most predate x.com, and the trailing star also matches the
-/// variants with a query
-Uri waybackSearchUri(String screenName, String id) =>
-    Uri.parse('https://web.archive.org/web/*/twitter.com/$screenName/status/$id*');
-
-/// Where a t.co link leads, or null when t.co could not be reached
-Future<String?> _resolveShortUrl(Uri shortUrl) async {
-  // Android refuses plain HTTP, and t.co answers the same over HTTPS
-  final request = http.Request('GET', shortUrl.replace(scheme: 'https'))
-    ..followRedirects = false
-    ..headers.addAll(chromeHeaders);
-
-  try {
-    final response = await request.send();
-    if (response.isRedirect || response.statusCode == 301 || response.statusCode == 302) {
-      return response.headers['location'];
-    }
-    return response.request?.url.toString();
-  } catch (_) {
-    return null;
-  }
-}
-
-// The sites whose links QuaX opens, as listed in AndroidManifest.xml, with any of their subdomains
-final _xHost = RegExp(r'^(?:[\w-]+\.)*(?:x\.com|twitter\.com|fxtwitter\.com|vxtwitter\.com|fixupx\.com)$');
-
-class CommunityUriInfo extends UriParseResult {
-  final String id;
-  final bool about;
-
-  CommunityUriInfo(this.id, {this.about = false});
-}
-
-// https://x.com/i/communities/1472249315724771329, and its /about page
-CommunityUriInfo? _parseAsCommunityLink(List<String> parts) {
-  if (parts.length < 3 || parts[0] != "i" || parts[1] != "communities") return null;
-  if (int.tryParse(parts[2]) == null) return null;
-  return CommunityUriInfo(parts[2], about: parts.length > 3 && parts[3] == "about");
-}
-
-class ListUriInfo extends UriParseResult {
-  final String id;
-  final bool members;
-
-  ListUriInfo(this.id, {this.members = false});
-}
-
-// https://x.com/i/lists/1273859202318864390, and its /members page
-ListUriInfo? _parseAsListLink(List<String> parts) {
-  if (parts.length < 3 || parts[0] != "i" || parts[1] != "lists") return null;
-  if (int.tryParse(parts[2]) == null) return null;
-  return ListUriInfo(parts[2], members: parts.length > 3 && parts[3] == "members");
-}
-
-class SpaceUriInfo extends UriParseResult {
-  final String id;
-
-  SpaceUriInfo(this.id);
-}
-
-// https://x.com/i/spaces/1nxeLMgMZVEJX, and its /peek page
-SpaceUriInfo? _parseAsSpaceLink(List<String> parts) =>
-    parts.length < 3 || parts[0] != "i" || parts[1] != "spaces" ? null : SpaceUriInfo(parts[2]);
-
-class UnknownResult extends UriParseResult {}
-
-// https://bsky.app/profile/bsky.app, and https://bsky.app/profile/bsky.app/post/3n2ozugncr22j
-Future<UriParseResult> _parseBlueskyLink(List<String> parts) async {
-  if (parts.length < 2 || parts[0] != 'profile') return UnknownResult();
-  final actor = parts[1];
-  if (parts.length == 2) return ProfileUriInfo(actor, null);
-  if (parts.length < 4 || parts[2] != 'post') return UnknownResult();
-  final did = actor.startsWith('did:') ? actor : await _resolveBlueskyHandle(actor);
-  return did == null ? UnknownResult() : PostUriInfo(actor, blueskyPostId(did, parts[3]));
-}
-
-Future<String?> _resolveBlueskyHandle(String handle) async {
-  try {
-    return await Bluesky.resolveHandle(handle);
-  } catch (_) {
-    return null;
-  }
-}
-
-Future<UriParseResult> parseUri(Uri link) async {
-  if (link.host == 't.co') {
-    String? lnk = await _resolveShortUrl(link);
-    if (lnk == null) return UnknownResult();
-    final parsed = Uri.tryParse(lnk);
-    if (parsed != null && parsed.host != 't.co') {
-      return parseUri(parsed);
-    }
-    return UnknownResult();
-  }
-  if (link.host == 'bsky.app') {
-    return _parseBlueskyLink(link.pathSegments.where((part) => part.isNotEmpty).toList());
-  }
-  if (!_xHost.hasMatch(link.host)) {
-    return UnknownResult();
-  }
-  link = link.replace(path: link.path.replaceAll(RegExp(r'/$'), ''));
-  final parts = link.pathSegments;
-
-  final profileInfo = _parseAsProfileLink(parts);
-  if (profileInfo != null) {
-    return profileInfo;
-  }
-  final postInfo = _parseAsPostLink(parts);
-  if (postInfo != null) {
-    return postInfo;
-  }
-  return _parseAsCommunityLink(parts) ?? _parseAsListLink(parts) ?? _parseAsSpaceLink(parts) ?? UnknownResult();
 }

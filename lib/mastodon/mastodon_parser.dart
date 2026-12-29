@@ -1,38 +1,37 @@
-import 'package:dart_twitter_api/twitter_api.dart';
-import 'package:quax/client/client.dart';
 import 'package:quax/mastodon/mastodon_embed.dart';
 import 'package:quax/mastodon/mastodon_ids.dart';
 import 'package:quax/mastodon/mastodon_text.dart';
-import 'package:quax/network/network_json.dart';
-import 'package:quax/user.dart';
+import 'package:quax/network/thread.dart';
+import 'package:quax/post/author.dart';
+import 'package:quax/post/conversation.dart';
+import 'package:quax/post/post.dart';
+import 'package:quax/post/post_text.dart';
 import 'package:quax/utils/iterables.dart';
+import 'package:quax/utils/json.dart';
 
-List<UserWithExtra> parseMastodonUsers(dynamic accounts) => jsonObjects(accounts).map(parseMastodonUser).toList();
+List<Author> parseMastodonAuthors(dynamic accounts) => jsonObjects(accounts).map(parseMastodonAuthor).toList();
 
-UserWithExtra parseMastodonUser(Json account) {
+Author parseMastodonAuthor(Json account) {
   final handle = mastodonHandle(account['acct'] as String? ?? '');
   final name = withoutCustomEmojis(account['display_name'] as String? ?? '', account['emojis']);
-  final description = readMastodonHtml(account['note'] as String? ?? '');
-  final link = _profileLink(account);
-  return UserWithExtra.fromArguments(
-    idStr: mastodonAccountId('${account['id']}'),
-    screenName: handle,
+  return Author(
+    id: mastodonAccountId('${account['id']}'),
+    handle: handle,
     name: name.isEmpty ? handle.split('@').first : name,
-    description: description.text,
-    url: link?.url,
-    entities: UserEntities()
-      ..description = (UserEntityUrl()..urls = description.links)
-      ..url = (UserEntityUrl()..urls = [?link]),
-    verified: false,
-    followersCount: account['followers_count'] as int?,
-    friendsCount: account['following_count'] as int?,
-    statusesCount: account['statuses_count'] as int?,
-    createdAt: DateTime.tryParse(account['created_at'] as String? ?? ''),
-    profileImageUrlHttps: account['avatar'] as String?,
-    profileBannerUrl: _bannerOf(account),
-    possiblySensitive: false,
+    avatarUrl: account['avatar'] as String?,
+    joinedAt: DateTime.tryParse(account['created_at'] as String? ?? ''),
   );
 }
+
+Profile parseMastodonProfile(Json account) => Profile(
+  author: parseMastodonAuthor(account),
+  bio: readMastodonHtml(account['note'] as String? ?? ''),
+  website: _websiteOf(account),
+  bannerUrl: _bannerOf(account),
+  following: account['following_count'] as int?,
+  followers: account['followers_count'] as int?,
+  url: account['url'] as String?,
+);
 
 /// The server sends a blank picture for an account without a banner.
 String? _bannerOf(Json account) {
@@ -40,110 +39,67 @@ String? _bannerOf(Json account) {
   return banner == null || banner.endsWith('/missing.png') ? null : banner;
 }
 
-/// The first link of the fields of a profile, as X only has one.
-Url? _profileLink(Json account) => jsonObjects(
+/// The first link of the fields of a profile.
+LinkPart? _websiteOf(Json account) => jsonObjects(
   account['fields'],
-).map((field) => readMastodonHtml(field['value'] as String? ?? '').links.firstOrNull).nonNulls.firstOrNull;
+).expand((field) => readMastodonHtml(field['value'] as String? ?? '').parts).whereType<LinkPart>().firstOrNull;
 
 /// Reads a post, or the repost of a post.
-TweetWithCard parseMastodonPost(Json status) {
-  final reposted = status['reblog'];
-  final tweet = TweetWithCard()
-    ..idStr = mastodonPostId('${status['id']}')
-    ..user = parseMastodonUser(status['account'] as Json? ?? const {})
-    ..createdAt = DateTime.tryParse(status['created_at'] as String? ?? '')
-    ..isQuoteStatus = false;
-  if (reposted is Json) {
-    final post = parseMastodonPost(reposted);
-    return tweet
-      ..fullText = post.fullText
-      ..text = post.text
-      ..displayTextRange = post.displayTextRange
-      ..retweetedStatusWithCard = post;
+Post parseMastodonPost(Json status) {
+  final id = mastodonPostId('${status['id']}');
+  final author = parseMastodonAuthor(status['account'] as Json? ?? const {});
+  final createdAt = DateTime.tryParse(status['created_at'] as String? ?? '');
+  if (status['reblog'] case final Json reposted) {
+    return Post(id: id, author: author, createdAt: createdAt, repostOf: parseMastodonPost(reposted));
   }
-  _setText(tweet, status);
-  _setRepliedPost(tweet, status);
-  addMastodonEmbeds(tweet, status);
-  return tweet
-    ..lang = status['language'] as String?
-    ..replyCount = status['replies_count'] as int?
-    ..retweetCount = status['reblogs_count'] as int?
-    ..quoteCount = status['quotes_count'] as int? ?? 0
-    ..favoriteCount = status['favourites_count'] as int?
-    ..possiblySensitive = status['sensitive'] as bool?;
-}
-
-void _setText(TweetWithCard tweet, Json status) {
   final warning = status['spoiler_text'] as String? ?? '';
-  final content = status['content'] as String? ?? '';
-  final read = readMastodonHtml(warning.isEmpty ? content : '<p>⚠️ $warning</p>$content', mentions: status['mentions']);
-  tweet
-    ..fullText = read.text
-    ..text = read.text
-    ..displayTextRange = [0, read.text.runes.length]
-    ..entities = (Entities()
-      ..urls = read.links
-      ..userMentions = read.mentions);
+  return Post(
+    id: id,
+    author: author,
+    createdAt: createdAt,
+    text: readMastodonHtml(status['content'] as String? ?? '', mentions: status['mentions']),
+    warning: warning.isEmpty ? null : warning,
+    media: mastodonMediaOf(status),
+    attachments: mastodonAttachmentsOf(status),
+    replyTo: _replyTo(status),
+    counts: PostCounts(
+      replies: status['replies_count'] as int?,
+      reposts: status['reblogs_count'] as int?,
+      quotes: status['quotes_count'] as int?,
+      likes: status['favourites_count'] as int?,
+    ),
+    language: status['language'] as String?,
+    sensitive: status['sensitive'] == true,
+    url: status['url'] as String?,
+  );
 }
 
-void _setRepliedPost(TweetWithCard tweet, Json status) {
+ReplyTo? _replyTo(Json status) {
   final repliedPost = status['in_reply_to_id'];
   final repliedAccount = status['in_reply_to_account_id'];
-  if (repliedPost == null || repliedAccount == null) return;
+  if (repliedPost == null || repliedAccount == null) return null;
   final account = [
     ...jsonObjects(status['mentions']),
     ?status['account'] as Json?,
   ].where((account) => account['id'] == repliedAccount).firstOrNull;
-  tweet
-    ..inReplyToStatusIdStr = mastodonPostId('$repliedPost')
-    ..inReplyToUserIdStr = mastodonAccountId('$repliedAccount')
-    ..inReplyToScreenName = account == null ? null : mastodonHandle(account['acct'] as String? ?? '');
+  return ReplyTo(
+    postId: mastodonPostId('$repliedPost'),
+    handle: account == null ? null : mastodonHandle(account['acct'] as String? ?? ''),
+  );
 }
-
-TweetChain _chainOf(List<TweetWithCard> tweets, {bool isPinned = false}) =>
-    TweetChain(id: tweets.first.idStr ?? '', tweets: tweets, isPinned: isPinned);
 
 /// Reads a page of posts. The next one starts after its last post.
-TweetStatus parseMastodonPage(dynamic statuses, {bool arePinned = false}) {
+PostPage parseMastodonPage(dynamic statuses, {bool arePinned = false}) {
   final posts = jsonObjects(statuses);
-  return TweetStatus(
-    chains: posts.map((status) => _chainOf([parseMastodonPost(status)], isPinned: arePinned)).toList(),
-    cursorBottom: arePinned ? null : posts.lastOrNull?['id'] as String?,
-    cursorTop: null,
+  return PostPage(
+    posts.map(parseMastodonPost).map((post) => Conversation.of(post, isPinned: arePinned)).toList(),
+    nextCursor: arePinned ? null : posts.lastOrNull?['id'] as String?,
   );
 }
 
-/// Reads [status] with its [context]: the posts it answers above it, and its replies below: what its author went on to
-/// say, then the most liked ones.
-TweetStatus parseMastodonThread(Json status, Json context) {
-  final replies = <dynamic, List<Json>>{};
-  for (final reply in jsonObjects(context['descendants'])) {
-    replies.putIfAbsent(reply['in_reply_to_id'], () => []).add(reply);
-  }
-  final author = _authorOf(status);
-  final direct = (replies[status['id']] ?? const <Json>[]).sorted(
-    (a, b) => (b['favourites_count'] as int? ?? 0).compareTo(a['favourites_count'] as int? ?? 0),
-  );
-  return TweetStatus(
-    chains: [
-      ...jsonObjects(context['ancestors']).map((post) => _chainOf([parseMastodonPost(post)])),
-      _chainOf([parseMastodonPost(status)]),
-      for (final reply in [
-        ...direct.where((reply) => _authorOf(reply) == author),
-        ...direct.where((reply) => _authorOf(reply) != author),
-      ])
-        _chainOf(_followAuthor(reply, replies).map(parseMastodonPost).toList()),
-    ],
-    cursorBottom: null,
-    cursorTop: null,
-  );
-}
-
-dynamic _authorOf(Json status) => status['account']?['id'];
-
-/// [reply], followed by what its author went on to answer to it.
-Iterable<Json> _followAuthor(Json reply, Map<dynamic, List<Json>> replies) sync* {
-  yield reply;
-  final next = replies[reply['id']]?.where((child) => _authorOf(child) == _authorOf(reply)).firstOrNull;
-  if (next != null) yield* _followAuthor(next, replies);
-}
+/// Reads [status] with its [context]: the posts it answers above it, and its replies below.
+PostPage parseMastodonThread(Json status, Json context) => threadOf(
+  parseMastodonPost(status),
+  ancestors: jsonObjects(context['ancestors']).map(parseMastodonPost),
+  answers: jsonObjects(context['descendants']).map(parseMastodonPost),
+);

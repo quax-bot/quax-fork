@@ -1,8 +1,10 @@
-import 'package:dart_twitter_api/twitter_api.dart' show User;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:quax/client/client.dart';
+import 'package:quax/post/author.dart';
+import 'package:quax/post/conversation.dart';
+import 'package:quax/post/post.dart';
+import 'package:quax/post/post_text.dart';
 import 'package:quax/saved/liked_tweet_model.dart';
 import 'package:quax/saved/saved_tweet_model.dart';
 import 'package:quax/tweet/_like_button.dart';
@@ -11,32 +13,25 @@ import 'package:quax/tweet/conversation.dart';
 import '../ui/pump_app.dart';
 import 'pump_tweets.dart';
 
-TweetWithCard _post(String id) => TweetWithCard()
-  ..idStr = id
-  ..fullText = 'Post $id'
-  ..displayTextRange = [0, 5 + id.length]
-  ..replyCount = 0
-  ..retweetCount = 0
-  ..quoteCount = 0
-  ..favoriteCount = int.parse(id)
-  ..user = (User()
-    ..idStr = '1'
-    ..name = 'QuaX'
-    ..screenName = 'quax');
+Post _post(String id) => Post(
+  id: id,
+  author: const Author(id: '1', name: 'QuaX', handle: 'quax'),
+  text: PostText.plain('Post $id'),
+  counts: PostCounts(replies: 0, reposts: 0, quotes: 0, likes: int.parse(id)),
+);
 
 class _RecordedLikes extends LikedTweetModel {
   final liked = <String>[];
 
   @override
-  Future<void> likeTweet(String id, String? user, Map<String, dynamic> content) async => liked.add(id);
+  Future<void> likeTweet(Post post) async => liked.add(post.id);
 }
 
 class _RecordedSaves extends SavedTweetModel {
   final saved = <String>[];
 
   @override
-  Future<void> saveTweet(String id, String? user, Map<String, dynamic> content, {String? folderId}) async =>
-      saved.add(id);
+  Future<void> saveTweet(Post post, {String? folderId}) async => saved.add(post.id);
 }
 
 void main() {
@@ -61,8 +56,7 @@ void main() {
             valueListenable: ids,
             builder: (_, ids, _) => ListView.builder(
               itemCount: ids.length,
-              itemBuilder: (_, index) =>
-                  TweetConversation(id: ids[index], username: null, isPinned: false, tweets: [_post(ids[index])]),
+              itemBuilder: (_, index) => TweetConversation(Conversation.of(_post(ids[index]))),
             ),
           ),
         ),

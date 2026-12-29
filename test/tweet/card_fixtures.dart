@@ -1,6 +1,7 @@
 import 'dart:convert';
 
-import 'package:quax/client/client.dart';
+import 'package:quax/client/x_timeline.dart';
+import 'package:quax/post/post.dart';
 
 import '../fixtures.dart';
 
@@ -12,20 +13,20 @@ const imagePollTweet = '2109301223363064091';
 const communityCardTweet = '2134309559581708582';
 
 /// The tweet [id] as the app reads it from its recorded TweetDetail.
-TweetWithCard detailTweet(String id, {bool unstable = false}) =>
-    Twitter.parseTweetDetail(fixture('TweetDetail', id, unstable: unstable).body)
-    .chains
-    .expand((chain) => chain.tweets)
-    .firstWhere((tweet) => tweet.idStr == id);
+Post detailTweet(String id, {bool unstable = false}) =>
+    parsePostDetail(fixture('TweetDetail', id, unstable: unstable).body)
+        .conversations
+        .expand((conversation) => conversation.posts)
+        .firstWhere((post) => post.id == id);
 
 const _imageWebsiteTweet = '2117668796538167536';
 
 /// A post with an image website card, opened on its own page: X mostly sends these cards in ads, which the app drops
 /// from a timeline and which change with every recording.
-TweetWithCard imageWebsiteTweet() => detailTweet(_imageWebsiteTweet, unstable: true);
+Post imageWebsiteTweet() => detailTweet(_imageWebsiteTweet, unstable: true);
 
 /// The card of the tweet [id] exactly as X sent it, its binding values still a list.
-Map<String, dynamic> rawCard(String id) {
+Map<String, dynamic> rawCard(String id, {bool unstable = false}) {
   Map<String, dynamic>? find(Object? node) {
     if (node is Map<String, dynamic>) {
       if (node['rest_id'] == id && node['card']?['legacy'] != null) return node['card']['legacy'];
@@ -34,7 +35,7 @@ Map<String, dynamic> rawCard(String id) {
     return node is List ? node.map(find).nonNulls.firstOrNull : null;
   }
 
-  return _copy(find(fixture('TweetDetail', id).body)!);
+  return _copy(find(fixture('TweetDetail', id, unstable: unstable).body)!);
 }
 
 Map<String, dynamic> _copy(Map<String, dynamic> json) => jsonDecode(jsonEncode(json)) as Map<String, dynamic>;
@@ -57,6 +58,3 @@ Map<String, dynamic> withUnified(Map<String, dynamic> card, void Function(Map<St
   _unifiedEntry(copy)['string_value'] = jsonEncode(unified);
   return copy;
 }
-
-/// The card [card] of a tweet, as the tweet carries it once read by the app.
-Map<String, dynamic> cardOf(TweetWithCard tweet) => _copy(tweet.card!);

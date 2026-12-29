@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:quax/client/x_feed_chunk.dart';
 import 'package:quax/database/entities.dart';
-import 'package:quax/group/feed_chunk.dart';
+import 'package:quax/group/feed_chunks.dart';
 
 import '../subscriptions/fixtures.dart';
 

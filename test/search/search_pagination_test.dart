@@ -6,7 +6,7 @@ void main() {
   group('SearchPagination', () {
     test('Should send nothing to X while the search is empty', () async {
       final sent = <String>[];
-      final pagination = SearchPagination<String>((query, cursor) async {
+      final pagination = SearchPagination<String>((query) => (cursor) async {
         sent.add(query);
         return (items: [query], nextCursor: null);
       });
@@ -21,7 +21,7 @@ void main() {
 
     test('Should load the new query from its first page when the query changes', () async {
       final sent = <(String, String?)>[];
-      final pagination = SearchPagination<String>((query, cursor) async {
+      final pagination = SearchPagination<String>((query) => (cursor) async {
         sent.add((query, cursor));
         return (items: ['$query ${sent.length}'], nextCursor: 'next');
       }, initialQuery: 'flutter');
@@ -43,7 +43,7 @@ void main() {
 
     test('Should not reload when the same query is set again', () async {
       var fetches = 0;
-      final pagination = SearchPagination<String>((query, cursor) async {
+      final pagination = SearchPagination<String>((query) => (cursor) async {
         fetches++;
         return (items: [query], nextCursor: null);
       }, initialQuery: 'flutter');

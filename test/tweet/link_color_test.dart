@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:flutter/gestures.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:quax/client/client.dart';
+import 'package:quax/client/x_timeline.dart';
 import 'package:quax/constants.dart';
 import 'package:quax/tweet/_expandable_tweet_text.dart';
 import 'package:quax/tweet/conversation.dart';
@@ -17,16 +17,14 @@ import 'pump_tweets.dart';
 const _postWithEntities = '2095921351106146703';
 
 Future<void> _pumpPost(WidgetTester tester, ThemeData theme) async {
-  final chains = Twitter.parseTweetDetail(fixture('TweetDetail', _postWithEntities).body).chains;
+  final conversations = parsePostDetail(fixture('TweetDetail', _postWithEntities).body).conversations;
   await pumpInApp(
       tester,
       withAppModels(Theme(
         data: theme,
         child: SingleChildScrollView(
           child: Column(
-            children: chains
-                .map((chain) => TweetConversation(id: chain.id, username: null, isPinned: false, tweets: chain.tweets))
-                .toList(),
+            children: conversations.map(TweetConversation.new).toList(),
           ),
         ),
       )),

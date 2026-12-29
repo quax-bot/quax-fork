@@ -2,13 +2,16 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:quax/client/client.dart';
+import 'package:quax/client/x_network.dart';
+import 'package:quax/client/x_timeline.dart';
+import 'package:quax/network/network_search.dart';
 import 'package:quax/search/search.dart';
+import 'package:quax/search/search_arguments.dart';
 import 'package:quax/search/search_filter_chips.dart';
 import 'package:quax/search/search_filters_button.dart';
 import 'package:quax/tweet/conversation.dart';
 import 'package:quax/ui/errors.dart';
-import 'package:quax/user.dart';
+import 'package:quax/ui/user_tile.dart';
 
 import '../fixtures.dart';
 import '../tweet/pump_tweets.dart';
@@ -30,17 +33,17 @@ void main() {
   setUpAll(() => HttpOverrides.global = FakeImageHttpOverrides());
 
   testWidgets('Should show every tweet of the Latest tab', (tester) async {
-    final chains = Twitter.parseSearchTimeline(fixture('SearchTimeline', 'quax', unstable: true).body).chains;
-    await pumpChains(tester, chains);
+    final conversations = parsePostSearch(fixture('SearchTimeline', 'quax', unstable: true).body).conversations;
+    await pumpChains(tester, conversations);
 
-    expect(tweetsOf(chains), isNotEmpty, reason: 'A search for a common word should find tweets');
-    expectEveryTweetRendered(chains);
+    expect(postsOf(conversations), isNotEmpty, reason: 'A search for a common word should find tweets');
+    expectEveryTweetRendered(conversations);
   });
 
   testWidgets('Should show the tweets X sent along with an error, and the error above them', (tester) async {
     final recorded = fixture('SearchTimeline', 'from-flutterdev-filter-links', unstable: true);
     await pumpScreen(tester, const ResultsScreen(),
-        arguments: SearchArguments(SearchTab.latest, query: 'from:FlutterDev filter:links'),
+        arguments: SearchArguments(const XNetwork(), SearchTab.latest, query: 'from:FlutterDev filter:links'),
         fixtures: {'SearchTimeline': answering(recorded, withXError(recorded.body, internalXError))});
 
     expect(find.byType(TweetConversation), findsWidgets, reason: 'The tweets X sent should still be listed');
@@ -53,7 +56,7 @@ void main() {
     final people = fixture('SearchTimeline', 'quax-605beb', unstable: true);
     final first = _firstAccount(people.body);
     await pumpScreen(tester, const ResultsScreen(),
-        arguments: SearchArguments(SearchTab.people, query: 'quax'), fixtures: {'SearchTimeline': people});
+        arguments: SearchArguments(const XNetwork(), SearchTab.people, query: 'quax'), fixtures: {'SearchTimeline': people});
 
     expect(find.byType(ErrorCard), findsNothing, reason: 'The People tab should load without error');
     final tiles = tester.widgetList<UserTile>(find.byType(UserTile)).toList();
@@ -66,7 +69,7 @@ void main() {
   testWidgets('Should search people with the words only, and hide the filters', (tester) async {
     final uris = <Uri>[];
     await pumpScreen(tester, const ResultsScreen(),
-        arguments: SearchArguments(SearchTab.people, query: 'quax lang:en min_faves:10'),
+        arguments: SearchArguments(const XNetwork(), SearchTab.people, query: 'quax lang:en min_faves:10'),
         fixtures: {'SearchTimeline': fixture('SearchTimeline', 'quax-605beb', unstable: true)},
         requestedUris: uris);
     final sent = uris
@@ -80,7 +83,7 @@ void main() {
 
   testWidgets('Should scroll the results at the speed of the finger while the filter chips hide', (tester) async {
     await pumpScreen(tester, const ResultsScreen(),
-        arguments: SearchArguments(SearchTab.latest, query: 'from:FlutterDev filter:links'),
+        arguments: SearchArguments(const XNetwork(), SearchTab.latest, query: 'from:FlutterDev filter:links'),
         fixtures: {'SearchTimeline': fixture('SearchTimeline', 'from-flutterdev-filter-links', unstable: true)});
     final chipsHeight = tester.getSize(find.byType(SearchFilterChips)).height;
     final gesture = await tester.startGesture(tester.getCenter(find.byType(TweetConversation).first));

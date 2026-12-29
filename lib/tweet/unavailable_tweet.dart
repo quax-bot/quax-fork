@@ -1,22 +1,23 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:quax/client/x_links.dart';
+import 'package:quax/client/x_network.dart';
 import 'package:quax/generated/l10n.dart';
+import 'package:quax/post/author.dart';
+import 'package:quax/post/post.dart';
 import 'package:quax/tweet/attachment_block.dart';
 import 'package:quax/ui/link_style.dart';
 import 'package:quax/utils/urls.dart';
 
-/// Stands for a post X does not show. Its captures can be searched in the Wayback Machine when its author is known
+/// Stands for a post that its network does not show. The captures of a post of X can be searched in the Wayback Machine
+/// when its author is known.
 class UnavailableTweetCard extends StatelessWidget {
-  /// Why X does not show the post, when it says
-  final String? reason;
-  final String? screenName;
-  final String? id;
+  /// The post, whose text is the reason its network gives, if any.
+  final Post post;
   final EdgeInsetsGeometry margin;
 
   const UnavailableTweetCard({
     super.key,
-    this.reason,
-    this.screenName,
-    this.id,
+    required this.post,
     this.margin = const EdgeInsets.all(12),
   });
 
@@ -24,8 +25,7 @@ class UnavailableTweetCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = L10n.of(context);
     final muted = Theme.of(context).colorScheme.onSurfaceVariant;
-    final screenName = this.screenName;
-    final id = this.id;
+    final Post(:id, :text, author: Author(:handle)) = post;
 
     return AttachmentBlock(
       margin: margin,
@@ -42,13 +42,13 @@ class UnavailableTweetCard extends StatelessWidget {
               children: [
                 Text(l10n.tweet_unavailable, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500)),
                 Text(
-                  reason ?? l10n.tweet_unavailable_no_reason,
+                  text.isBlank ? l10n.tweet_unavailable_no_reason : text.plain,
                   style: TextStyle(fontSize: 13, height: 1.35, color: muted),
                 ),
-                if (screenName != null && id != null)
+                if (handle.isNotEmpty && const XNetwork().owns(id))
                   TextButton(
                     style: TextButton.styleFrom(padding: EdgeInsets.zero),
-                    onPressed: () => openUri(context, waybackSearchUri(screenName, id).toString()),
+                    onPressed: () => openUri(context, waybackSearchUri(handle, id).toString()),
                     child: Text(l10n.search_web_archive, style: linkStyle(context).copyWith(fontSize: 13)),
                   ),
               ],

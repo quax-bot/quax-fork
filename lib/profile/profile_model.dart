@@ -1,24 +1,19 @@
 import 'package:flutter_triple/flutter_triple.dart';
-import 'package:quax/client/client.dart';
+import 'package:quax/network/account_ref.dart';
 import 'package:quax/network/social_network.dart';
-import 'package:quax/user.dart';
-
-class Profile {
-  final UserWithExtra user;
-  final List<String> pinnedTweets;
-
-  /// The account is protected and the viewer does not follow it: X shows none of its posts.
-  final bool postsHidden;
-
-  Profile(this.user, this.pinnedTweets, {this.postsHidden = false});
-}
+import 'package:quax/post/author.dart';
 
 class ProfileModel extends Store<Profile> {
-  ProfileModel() : super(Profile(UserWithExtra(), []));
+  final SocialNetwork network;
+  final AccountRef account;
 
-  Future<void> loadProfileById(String id) =>
-      execute(() => networkOfActor(id)?.getProfile(id) ?? Twitter.getProfileById(id));
+  ProfileModel(this.network, this.account) : super(const Profile(author: Author.unknown));
 
-  Future<void> loadProfileByScreenName(String screenName) =>
-      execute(() => networkOfActor(screenName)?.getProfile(screenName) ?? Twitter.getProfileByScreenName(screenName));
+  /// The page of the account on the web, known before it is loaded when the link told its handle.
+  String? get url => switch (account.handle) {
+    final handle? => network.profileUrl(Profile(author: Author(id: account.id ?? '', name: '', handle: handle))),
+    null => null,
+  };
+
+  Future<void> load() => execute(() => network.profile(account));
 }

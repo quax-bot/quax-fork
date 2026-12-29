@@ -24,7 +24,7 @@ const _network = BlueskyNetwork();
 Widget _blueskyDisc(BuildContext context) => CircleAvatar(
   radius: ActionRow.leadingSize / 2,
   backgroundColor: Theme.of(context).colorScheme.surfaceContainerHigh,
-  child: Icon(_network.icon, color: _network.color),
+  child: Icon(_network.look.icon, color: _network.look.color),
 );
 
 class _LogInRow extends StatelessWidget {

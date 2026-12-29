@@ -1,10 +1,15 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:quax/network/network_json.dart';
+import 'package:quax/post/conversation.dart';
+import 'package:quax/post/attachment.dart';
+import 'package:quax/post/media.dart';
+import 'package:quax/post/post.dart';
+import 'package:quax/post/post_text.dart';
+import 'package:quax/profile/media_grid/media_grid_item.dart';
+import 'package:quax/saved/stored_post.dart';
+import 'package:quax/utils/json.dart';
 import 'package:quax/bluesky/bluesky_parser.dart';
-import 'package:quax/client/client.dart';
-import 'package:quax/profile/media_grid/media_grid_items/media_grid_item.dart';
 
 import 'bluesky_fixtures.dart';
 
@@ -15,102 +20,109 @@ Json _post(String name, String postedAt) => {
   'indexedAt': postedAt,
 };
 
-List<String?> _texts(TweetStatus page) => page.chains.map((chain) => chain.tweets.single.text).toList();
+List<String> _texts(PostPage page) => page.conversations.map((conversation) => conversation.posts.single.text.plain).toList();
 
 void main() {
   final feed = parseBlueskyFeed(blueskyFixture('feed'));
-  final tweets = feed.chains.map((chain) => chain.tweets.single).toList();
+  final tweets = feed.conversations.map((conversation) => conversation.posts.single).toList();
 
   test('Should read every post of a recorded feed', () {
     expect(tweets, hasLength(7), reason: 'Each recorded item is a post or a repost');
     for (final tweet in tweets) {
-      expect(tweet.idStr, startsWith('at://'), reason: 'The id tells that the post comes from Bluesky');
-      expect(tweet.user?.screenName, contains('.'), reason: 'The handle of the author is a domain name');
+      expect(tweet.id, startsWith('at://'), reason: 'The id tells that the post comes from Bluesky');
+      expect(tweet.author.handle, contains('.'), reason: 'The handle of the author is a domain name');
       expect(tweet.createdAt, isNotNull, reason: 'Feeds are sorted by date');
     }
   });
 
   test('Should show a repost with the post it shares', () {
-    final repost = tweets.singleWhere((tweet) => tweet.retweetedStatusWithCard != null);
+    final repost = tweets.singleWhere((tweet) => tweet.repostOf != null);
 
-    expect(repost.idStr, isNot(repost.retweetedStatusWithCard?.idStr), reason: 'A post and its repost can both show');
-    expect(repost.retweetedStatusWithCard?.user?.idStr, isNot(repost.user?.idStr), reason: 'Each has its own author');
+    expect(repost.id, isNot(repost.repostOf?.id), reason: 'A post and its repost can both show');
+    expect(repost.repostOf?.author.id, isNot(repost.author.id), reason: 'Each has its own author');
   });
 
   test('Should read photos, videos, links and quotes', () {
-    final media = tweets.expand((tweet) => tweet.extendedEntities?.media ?? []).toList();
-    final video = media.firstWhere((m) => m.type == 'video');
+    final media = tweets.expand((tweet) => tweet.media);
+    final video = media.whereType<Video>().first;
+    final attachments = tweets.expand((tweet) => tweet.attachments);
 
-    expect(media.where((m) => m.type == 'photo'), isNotEmpty, reason: 'A recorded post has photos');
-    expect(video.videoInfo?.variants?.first.url, endsWith('.m3u8'), reason: 'Bluesky streams its videos with HLS');
-    expect(video.videoInfo?.variants?.last.contentType, 'video/mp4', reason: 'The original file can be downloaded');
-    expect(tweets.where((tweet) => tweet.card != null), isNotEmpty, reason: 'A recorded post shares a link');
-    expect(tweets.where((tweet) => tweet.quotedStatusWithCard != null), isNotEmpty, reason: 'One quotes a post');
+    expect(media.whereType<Photo>(), isNotEmpty, reason: 'A recorded post has photos');
+    expect(video.sources.first.url, endsWith('.m3u8'), reason: 'Bluesky streams its videos with HLS');
+    expect(video.sources.last.contentType, 'video/mp4', reason: 'The original file can be downloaded');
+    expect(attachments.whereType<LinkPreview>(), isNotEmpty, reason: 'A recorded post shares a link');
+    expect(attachments.whereType<Quote>(), isNotEmpty, reason: 'One quotes a post');
   });
 
   test('Should place the links on the text they cover, even after characters of several bytes', () {
-    final (tweet, url) = tweets
-        .where((tweet) => tweet.text!.runes.any((r) => r > 127))
-        .expand((tweet) => [for (final url in tweet.entities?.urls ?? []) (tweet, url)])
-        .first;
+    final records = jsonObjects(blueskyFixture('feed')['feed']).map((item) => item['post']['record'] as Json);
+    final record = records.firstWhere(
+      (record) => (record['text'] as String).runes.any((r) => r > 127) && jsonObjects(record['facets']).isNotEmpty,
+    );
+    final bytes = utf8.encode(record['text'] as String);
+    final covered = jsonObjects(record['facets']).map((facet) => facet['index']).map(
+          (index) => utf8.decode(bytes.sublist(index['byteStart'] as int, index['byteEnd'] as int)),
+        );
 
-    final covered = String.fromCharCodes(tweet.text!.runes.toList().sublist(url.indices![0], url.indices![1]));
-    expect(covered, url.displayUrl, reason: 'Bluesky counts in bytes and the app in characters');
+    final text = tweets.map((tweet) => tweet.shown.text).firstWhere((text) => text.plain == record['text']);
+
+    expect(text.parts.where((part) => part is! PlainPart).map((part) => part.text), covered,
+        reason: 'Bluesky counts in bytes and the app in characters');
   });
 
   test('Should keep a post intact in the cache', () {
-    List<Object?> shownIn(TweetWithCard? tweet) => tweet == null
+    List<Object?> shownIn(Post? tweet) => tweet == null
         ? const []
         : [
-            tweet.idStr,
-            tweet.fullText,
+            tweet.id,
+            tweet.text.plain,
             tweet.createdAt,
-            tweet.user?.screenName,
-            tweet.card,
-            for (final media in tweet.extendedEntities?.media ?? []) media.mediaUrlHttps,
-            for (final url in tweet.entities?.urls ?? []) url.expandedUrl,
-            ...shownIn(tweet.quotedStatusWithCard),
-            ...shownIn(tweet.retweetedStatusWithCard),
+            tweet.author.handle,
+            for (final media in tweet.media) media.pictureUrl,
+            for (final link in tweet.text.parts.whereType<LinkPart>()) link.url,
+            for (final preview in tweet.attachments.whereType<LinkPreview>()) ...[preview.url, preview.title],
+            for (final quote in tweet.attachments.whereType<Quote>()) ...shownIn(quote.post),
+            ...shownIn(tweet.repostOf),
           ];
 
-    for (final chain in feed.chains) {
-      final read = TweetChain.fromJson(jsonDecode(jsonEncode(chain.toJson())) as Json);
+    for (final conversation in feed.conversations) {
+      final read = readStoredConversation(jsonDecode(jsonEncode(storedConversation(conversation))) as Json);
 
-      expect(shownIn(read.tweets.single), shownIn(chain.tweets.single),
+      expect(shownIn(read.posts.single), shownIn(conversation.posts.single),
           reason: 'Cached and saved posts should show like fresh ones');
     }
   });
 
   test('Should show the media of an account that fit in a single page', () {
-    final page = mediaPageFromStatus(TweetStatus(chains: feed.chains, cursorBottom: null, cursorTop: null), null);
+    final page = PostPage(feed.conversations).withoutDeadEnd(null);
 
-    expect(page.items, isNotEmpty, reason: 'A first page without a cursor is also the last one, not an empty one');
+    expect(mediaItemsOf(page.conversations), isNotEmpty, reason: 'A first page without a cursor is also the last one, not an empty one');
     expect(page.nextCursor, isNull, reason: 'There is nothing more to load');
   });
 
   test('Should read a profile', () {
-    final user = parseBlueskyUser(blueskyFixture('profile'));
+    final profile = parseBlueskyProfile(blueskyFixture('profile'));
 
-    expect(user.idStr, 'did:plc:eclio37ymobqex2ncko63h4r', reason: 'Subscriptions are stored under this id');
-    expect(user.screenName, 'nytimes.com', reason: 'The handle is shown under the name');
-    expect(user.verified, isTrue, reason: 'Bluesky verified this account');
-    expect(user.entities?.description?.urls, hasLength(1), reason: 'The link of the description should open');
+    expect(profile.author.id, 'did:plc:eclio37ymobqex2ncko63h4r', reason: 'Subscriptions are stored under this id');
+    expect(profile.author.handle, 'nytimes.com', reason: 'The handle is shown under the name');
+    expect(profile.author.verified, isTrue, reason: 'Bluesky verified this account');
+    expect(profile.bio.parts.whereType<LinkPart>(), hasLength(1), reason: 'The link of the description should open');
   });
 
   test('Should show a thread around the opened post', () {
     final body = blueskyFixture('thread');
-    final chains = parseBlueskyThread(body).chains;
-    final opened = chains.indexWhere((chain) => chain.id == body['thread']['post']['uri']);
+    final conversations = parseBlueskyThread(body).conversations;
+    final opened = conversations.indexWhere((conversation) => conversation.id == body['thread']['post']['uri']);
 
     expect(opened, greaterThan(0), reason: 'The post it answers comes above it');
-    expect(chains[opened].tweets.single.inReplyToScreenName, chains[opened - 1].tweets.single.user?.screenName,
+    expect(conversations[opened].posts.single.replyTo?.handle, conversations[opened - 1].posts.single.author.handle,
         reason: 'The opened post says who it answers');
-    expect(chains.length, greaterThan(opened + 1), reason: 'The replies come below it');
+    expect(conversations.length, greaterThan(opened + 1), reason: 'The replies come below it');
 
-    final replies = chains.skip(opened + 1).map((chain) => chain.tweets.first);
-    expect(replies.map((reply) => reply.inReplyToStatusIdStr), everyElement(chains[opened].id),
+    final replies = conversations.skip(opened + 1).map((conversation) => conversation.posts.first);
+    expect(replies.map((reply) => reply.replyTo?.postId), everyElement(conversations[opened].id),
         reason: 'A reply says which post it answers, or it is drawn as large as the start of a conversation');
-    expect(replies.map((reply) => reply.inReplyToScreenName), everyElement(chains[opened].tweets.single.user?.screenName),
+    expect(replies.map((reply) => reply.replyTo?.handle), everyElement(conversations[opened].posts.single.author.handle),
         reason: 'A reply says who it answers');
   });
 
@@ -128,7 +140,7 @@ void main() {
 
       expect(_texts(page), ['busy', 'quiet', 'busy'],
           reason: 'Posts of the busy accounts are missing before that, so the feed would have a gap');
-      expect(page.cursorBottom, isNull, reason: 'The next pages need an account');
+      expect(page.nextCursor, isNull, reason: 'The next pages need an account');
     });
 
     test('Should show everything the searches found when none stops early', () {

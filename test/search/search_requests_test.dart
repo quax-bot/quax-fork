@@ -3,9 +3,12 @@ import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:quax/client/x_network.dart';
+import 'package:quax/network/network_search.dart';
 import 'package:quax/search/search.dart';
-import 'package:quax/user.dart';
+import 'package:quax/search/search_arguments.dart';
 import 'package:quax/ui/skeleton.dart';
+import 'package:quax/ui/user_tile.dart';
 
 import '../fixtures.dart';
 import '../tweet/pump_tweets.dart';
@@ -36,7 +39,7 @@ void main() {
     testWidgets('Should send a single search when a search opens', (tester) async {
       final uris = <Uri>[];
       await pumpScreen(tester, const ResultsScreen(),
-          arguments: SearchArguments(SearchTab.top, query: 'quax'),
+          arguments: SearchArguments(const XNetwork(), SearchTab.top, query: 'quax'),
           fixtures: {'SearchTimeline': people},
           requestedUris: uris);
 
@@ -46,7 +49,7 @@ void main() {
     testWidgets('Should load the People tab when it is opened', (tester) async {
       final uris = <Uri>[];
       await pumpScreen(tester, const ResultsScreen(),
-          arguments: SearchArguments(SearchTab.top, query: 'quax'),
+          arguments: SearchArguments(const XNetwork(), SearchTab.top, query: 'quax'),
           fixtures: {'SearchTimeline': people},
           requestedUris: uris);
       await tapTab(tester, 'People');
@@ -60,7 +63,7 @@ void main() {
       final uris = <Uri>[];
       final fixtures = <String, Fixture>{};
       await pumpScreen(tester, const ResultsScreen(),
-          arguments: SearchArguments(SearchTab.people, query: 'quax'), fixtures: fixtures, requestedUris: uris);
+          arguments: SearchArguments(const XNetwork(), SearchTab.people, query: 'quax'), fixtures: fixtures, requestedUris: uris);
       expect(find.text('Retry'), findsOneWidget, reason: 'The first load fails, as no answer is recorded yet');
 
       fixtures['SearchTimeline'] = people;
@@ -74,7 +77,7 @@ void main() {
     testWidgets('Should search the new words of the bar while People is shown', (tester) async {
       final uris = <Uri>[];
       await pumpScreen(tester, const ResultsScreen(),
-          arguments: SearchArguments(SearchTab.people, query: 'quax'),
+          arguments: SearchArguments(const XNetwork(), SearchTab.people, query: 'quax'),
           fixtures: {'SearchTimeline': people},
           requestedUris: uris);
       await type(tester, 'flutter');
@@ -85,7 +88,7 @@ void main() {
     testWidgets('Should search the new words once when People is opened after a new search', (tester) async {
       final uris = <Uri>[];
       await pumpScreen(tester, const ResultsScreen(),
-          arguments: SearchArguments(SearchTab.top, query: 'quax'),
+          arguments: SearchArguments(const XNetwork(), SearchTab.top, query: 'quax'),
           fixtures: {'SearchTimeline': people},
           requestedUris: uris);
       await type(tester, 'flutter');
@@ -102,7 +105,7 @@ void main() {
 
     testWidgets('Should hide the people of the last words while the new ones load', (tester) async {
       await pumpScreen(tester, const ResultsScreen(),
-          arguments: SearchArguments(SearchTab.people, query: 'quax'), fixtures: {'SearchTimeline': people});
+          arguments: SearchArguments(const XNetwork(), SearchTab.people, query: 'quax'), fixtures: {'SearchTimeline': people});
       await tester.enterText(find.byType(TextField), 'flutter');
       // Past the wait for the typing to stop, before the answer of X
       await tester.pump(const Duration(milliseconds: 760));
@@ -114,7 +117,7 @@ void main() {
     testWidgets('Should load People again when it is opened after an error', (tester) async {
       final fixtures = <String, Fixture>{};
       await pumpScreen(tester, const ResultsScreen(),
-          arguments: SearchArguments(SearchTab.people, query: 'quax'), fixtures: fixtures);
+          arguments: SearchArguments(const XNetwork(), SearchTab.people, query: 'quax'), fixtures: fixtures);
 
       expect(find.text('Retry'), findsOneWidget, reason: 'The first load fails, as no answer is recorded yet');
 
@@ -130,7 +133,7 @@ void main() {
     testWidgets('Should show no people without a request when the bar is empty', (tester) async {
       final uris = <Uri>[];
       await pumpScreen(tester, const ResultsScreen(),
-          arguments: SearchArguments(SearchTab.people), fixtures: {'SearchTimeline': people}, requestedUris: uris);
+          arguments: SearchArguments(const XNetwork(), SearchTab.people), fixtures: {'SearchTimeline': people}, requestedUris: uris);
 
       expect(peopleSearchedIn(uris), isEmpty, reason: 'There are no words to search');
       expect(find.text('No results'), findsOneWidget, reason: 'An empty bar finds nobody');

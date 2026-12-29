@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:pref/pref.dart';
 import 'package:quax/constants.dart';
 import 'package:quax/generated/l10n.dart';
-import 'package:pref/pref.dart';
 import 'package:quax/ui/labeled_pref.dart';
 
 class SettingsAccessibilityFragment extends StatelessWidget {

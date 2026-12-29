@@ -1,120 +1,112 @@
-import 'package:dart_twitter_api/twitter_api.dart';
 import 'package:quax/bluesky/bluesky_ids.dart';
 import 'package:quax/bluesky/bluesky_parser.dart';
-import 'package:quax/client/client.dart';
-import 'package:quax/network/network_json.dart';
+import 'package:quax/post/attachment.dart';
+import 'package:quax/post/media.dart';
+import 'package:quax/post/post.dart';
+import 'package:quax/utils/json.dart';
 
-/// Adds to [tweet] what comes with the text of a Bluesky post: photos, a video, a link, a quoted post
-/// or something else of Bluesky, like a feed.
-void addBlueskyEmbed(TweetWithCard tweet, Json embed) {
-  switch (embed[r'$type']) {
-    case 'app.bsky.embed.images#view':
-      _setMedia(tweet, jsonObjects(embed['images']).map(_photo));
-    case 'app.bsky.embed.gallery#view':
-      _setMedia(tweet, jsonObjects(embed['items']).map(_photo));
-    case 'app.bsky.embed.video#view':
-      _setMedia(tweet, [_video(embed)]);
-    case 'app.bsky.embed.external#view':
-      tweet.card = _linkCard(embed['external'] as Json? ?? const {});
-    case 'app.bsky.embed.record#view':
-      _setQuote(tweet, embed['record'] as Json? ?? const {});
-    case 'app.bsky.embed.recordWithMedia#view':
-      if (embed['media'] case final Json media) addBlueskyEmbed(tweet, media);
-      _setQuote(tweet, embed['record']?['record'] as Json? ?? const {});
-  }
-}
+/// What comes with the text of a Bluesky post: its media, and a link, a quoted post or something else of Bluesky.
+typedef BlueskyEmbed = ({List<Media> media, List<Attachment> attachments});
 
-void _setMedia(TweetWithCard tweet, Iterable<Media?> media) =>
-    tweet.extendedEntities = Entities()..media = media.nonNulls.toList();
+const BlueskyEmbed _nothing = (media: [], attachments: []);
 
-Sizes _sizes(Json? ratio) => sameSizes(width: ratio?['width'] as int?, height: ratio?['height'] as int?);
+BlueskyEmbed readBlueskyEmbed(dynamic embed) => switch (embed is Json ? embed[r'$type'] : null) {
+  'app.bsky.embed.images#view' => _mediaOnly(jsonObjects(embed['images']).map(_photo)),
+  'app.bsky.embed.gallery#view' => _mediaOnly(jsonObjects(embed['items']).map(_photo)),
+  'app.bsky.embed.video#view' => _mediaOnly([_video(embed as Json)]),
+  'app.bsky.embed.external#view' => (media: const [], attachments: [?_linkPreview(embed['external'])]),
+  'app.bsky.embed.record#view' => (media: const [], attachments: [?_recordOf(embed['record'])]),
+  'app.bsky.embed.recordWithMedia#view' => _withRecord(readBlueskyEmbed(embed['media']), embed['record']?['record']),
+  _ => _nothing,
+};
 
-Media? _photo(Json image) {
+BlueskyEmbed _mediaOnly(Iterable<Media?> media) => (media: media.nonNulls.toList(), attachments: const []);
+
+BlueskyEmbed _withRecord(BlueskyEmbed embed, dynamic record) =>
+    (media: embed.media, attachments: [...embed.attachments, ?_recordOf(record)]);
+
+Photo? _photo(Json image) {
   final url = image['fullsize'] as String?;
-  if (url == null) return null;
-  return Media()
-    ..type = 'photo'
-    ..mediaUrlHttps = url
-    ..sizes = _sizes(image['aspectRatio'] as Json?);
+  final ratio = image['aspectRatio'];
+  return url == null
+      ? null
+      : Photo(
+          url,
+          width: ratio?['width'] as int?,
+          height: ratio?['height'] as int?,
+          description: filledText(image['alt']),
+        );
 }
 
-Media? _video(Json video) {
+Video? _video(Json video) {
   final playlist = video['playlist'] as String?;
-  final thumbnail = video['thumbnail'] as String?;
+  final ratio = video['aspectRatio'];
   if (playlist == null) return null;
-  final ratio = video['aspectRatio'] as Json?;
-  return Media()
-    ..type = video['presentation'] == 'gif' ? 'animated_gif' : 'video'
-    ..mediaUrlHttps = thumbnail ?? ''
-    ..sizes = _sizes(ratio)
-    ..videoInfo = (VideoInfo()
-      ..aspectRatio = [ratio?['width'] as int? ?? 1, ratio?['height'] as int? ?? 1]
-      ..variants = [
-        Variant()
-          ..contentType = 'application/x-mpegURL'
-          ..url = playlist,
-        ?_originalVideo(playlist, video['cid'] as String?),
-      ]);
-}
-
-/// The file the author uploaded. It has no bitrate, so it is only used for downloads.
-Variant? _originalVideo(String playlist, String? cid) {
-  final did = Uri.tryParse(playlist)?.pathSegments.where((part) => part.startsWith('did:')).firstOrNull;
-  if (did == null || cid == null) return null;
-  return Variant()
-    ..contentType = 'video/mp4'
-    ..url = Uri.https('bsky.social', '/xrpc/com.atproto.sync.getBlob', {'did': did, 'cid': cid}).toString();
-}
-
-/// The card X draws for a link, with or without its picture.
-Json? _linkCard(Json external) {
-  final uri = external['uri'] as String?;
-  if (uri == null) return null;
-  return linkCard(
-    'summary_large_image',
-    uri,
-    title: external['title'] as String?,
-    description: external['description'] as String?,
-    site: Uri.tryParse(uri)?.host,
-    // Bluesky does not send the size of the picture: this is the ratio sites make theirs for
-    picture: {'url': external['thumb'], 'width': 1200, 'height': 630},
+  return Video(
+    video['thumbnail'] as String?,
+    width: ratio?['width'] as int?,
+    height: ratio?['height'] as int?,
+    sources: [
+      MediaSource(playlist, contentType: 'application/x-mpegURL'),
+      ?_originalVideo(playlist, video['cid'] as String?),
+    ],
+    isGif: video['presentation'] == 'gif',
+    description: filledText(video['alt']),
   );
 }
 
-void _setQuote(TweetWithCard tweet, Json record) {
-  switch (record[r'$type']) {
-    case 'app.bsky.embed.record#viewRecord':
-      tweet
-        ..isQuoteStatus = true
-        ..quotedStatusIdStr = record['uri'] as String?
-        ..quotedStatusWithCard = parseBlueskyPost(record);
-    case 'app.bsky.embed.record#viewNotFound' ||
-        'app.bsky.embed.record#viewBlocked' ||
-        'app.bsky.embed.record#viewDetached':
-      tweet.isQuoteStatus = true;
-    case 'app.bsky.feed.defs#generatorView':
-      _setSharedCard(tweet, record, 'feed', title: record['displayName'], picture: record['avatar']);
-    case 'app.bsky.graph.defs#listView':
-      _setSharedCard(tweet, record, 'lists', title: record['name'], picture: record['avatar']);
-    case 'app.bsky.graph.defs#starterPackViewBasic':
-      _setSharedCard(tweet, record, 'starter-pack', title: record['record']?['name']);
-    case 'app.bsky.labeler.defs#labelerView':
-      final creator = record['creator'] as Json? ?? const {};
-      _setSharedCard(tweet, record, 'labeler', title: creator['displayName'], picture: creator['avatar']);
-  }
+/// The file the author uploaded. It has no bitrate, so it is only used for downloads.
+MediaSource? _originalVideo(String playlist, String? cid) {
+  final did = Uri.tryParse(playlist)?.pathSegments.where((part) => part.startsWith('did:')).firstOrNull;
+  if (did == null || cid == null) return null;
+  final url = Uri.https('bsky.social', '/xrpc/com.atproto.sync.getBlob', {'did': did, 'cid': cid});
+  return MediaSource('$url', contentType: 'video/mp4');
 }
 
-/// Shows the feed, the list, the starter pack or the moderation service a post shares as a link to its page.
-void _setSharedCard(TweetWithCard tweet, Json record, String kind, {dynamic title, dynamic picture}) {
+LinkPreview? _linkPreview(dynamic external) {
+  final url = external?['uri'] as String?;
+  if (url == null) return null;
+  final picture = external['thumb'] as String?;
+  return LinkPreview(
+    url: url,
+    title: filledText(external['title']) ?? url,
+    description: external['description'] as String?,
+    site: Uri.tryParse(url)?.host,
+    media: [
+      // Bluesky does not send the size of the picture: this is the ratio sites make theirs for
+      if (picture != null) Photo(picture, width: 1200, height: 630),
+    ],
+  );
+}
+
+/// The record a post shares: another post, or a feed, a list, a starter pack or a moderation service, which open on the
+/// website.
+Attachment? _recordOf(dynamic record) => switch (record is Json ? record[r'$type'] : null) {
+  'app.bsky.embed.record#viewRecord' => Quote(parseBlueskyPost(record as Json)),
+  'app.bsky.embed.record#viewNotFound' ||
+  'app.bsky.embed.record#viewBlocked' ||
+  'app.bsky.embed.record#viewDetached' => Quote(Post.unavailable(record['uri'] as String? ?? '')),
+  'app.bsky.feed.defs#generatorView' => _sharedPreview(record, 'feed', record['displayName'], record['avatar']),
+  'app.bsky.graph.defs#listView' => _sharedPreview(record, 'lists', record['name'], record['avatar']),
+  'app.bsky.graph.defs#starterPackViewBasic' => _sharedPreview(record, 'starter-pack', record['record']?['name']),
+  'app.bsky.labeler.defs#labelerView' => _sharedPreview(
+    record,
+    'labeler',
+    record['creator']?['displayName'],
+    record['creator']?['avatar'],
+  ),
+  _ => null,
+};
+
+LinkPreview? _sharedPreview(dynamic record, String kind, dynamic title, [dynamic picture]) {
   final url = blueskySharedUrl(record['uri'] as String? ?? '', kind);
-  if (url == null) return;
+  if (url == null) return null;
   final handle = record['creator']?['handle'] as String?;
-  // A post with a link of its own keeps the card of that link
-  tweet.card ??= linkCard(
-    'summary',
-    url,
-    title: title as String?,
+  return LinkPreview(
+    url: url,
+    title: filledText(title) ?? url,
     site: handle == null ? null : '@$handle',
-    picture: {'url': picture, 'width': 1, 'height': 1},
+    media: [if (picture is String) Photo(picture, width: 1, height: 1)],
+    isSmall: true,
   );
 }

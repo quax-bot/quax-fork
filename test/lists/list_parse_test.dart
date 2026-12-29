@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:quax/client/client.dart';
+import 'package:quax/client/x_timeline.dart';
 import 'package:quax/lists/x_list.dart';
 
 import '../fixtures.dart';
@@ -43,7 +43,7 @@ void main() {
       expect(list.bannerUrl, startsWith('https://'), reason: 'Every list has a custom or default banner');
       expect(list.memberCount, greaterThan(0), reason: 'The header shows how many accounts the list holds');
       expect(list.followerCount, greaterThan(0), reason: 'The header shows how many accounts follow the list');
-      expect(list.owner?.screenName, isNotEmpty, reason: 'The header shows who made the list, and opens their profile');
+      expect(list.owner?.handle, isNotEmpty, reason: 'The header shows who made the list, and opens their profile');
       expect(list.followerAvatarUrls, isNotEmpty, reason: 'The header shows the photos of a few followers');
       expect(
         list.followerAvatarUrls,
@@ -79,26 +79,26 @@ void main() {
     });
   });
 
-  group('Twitter.parseListTweets()', () {
+  group('parseListPosts()', () {
     test('Should read the posts of the list with their authors and the next page cursor', () {
-      final status = Twitter.parseListTweets(_firstPage(listPages('ListLatestTweetsTimeline')).body);
+      final page = parseListPosts(_firstPage(listPages('ListLatestTweetsTimeline')).body);
 
-      expect(status.chains, isNotEmpty, reason: 'A busy list shows the posts of its members');
+      expect(page.conversations, isNotEmpty, reason: 'A busy list shows the posts of its members');
       expect(
-        status.chains.expand((chain) => chain.tweets).map((tweet) => tweet.user?.screenName),
-        everyElement(isNotNull),
+        page.conversations.expand((conversation) => conversation.posts).map((post) => post.author.handle),
+        everyElement(isNotEmpty),
         reason: 'Each post should have its author',
       );
-      expect(status.cursorBottom, isNotNull, reason: 'The next page loads from the bottom cursor');
+      expect(page.nextCursor, isNotNull, reason: 'The next page loads from the bottom cursor');
     });
 
     test('Should show the threads of the members, with the posts around them', () {
       final pages = listPages('ListLatestTweetsTimeline').toList();
       final threads = pages.expand(_threadPostIds).toList();
       final shown = pages
-          .expand((page) => Twitter.parseListTweets(page.body).chains)
-          .expand((chain) => chain.tweets)
-          .map((tweet) => tweet.idStr);
+          .expand((page) => parseListPosts(page.body).conversations)
+          .expand((conversation) => conversation.posts)
+          .map((post) => post.id);
 
       expect(threads, isNotEmpty, reason: 'The capture should hold threads for this test to mean much');
       expect(
@@ -112,10 +112,10 @@ void main() {
       final pages = listPages('ListLatestTweetsTimeline');
       final page = pages.firstWhere((page) => _wrappedRepostIds(page).isNotEmpty, orElse: () => _firstPage(pages));
       final wrapped = _wrappedRepostIds(page);
-      final reposts = Twitter.parseListTweets(page.body).chains
-          .expand((chain) => chain.tweets)
-          .where((tweet) => tweet.retweetedStatus != null)
-          .map((tweet) => tweet.idStr);
+      final reposts = parseListPosts(page.body).conversations
+          .expand((conversation) => conversation.posts)
+          .where((post) => post.repostOf != null)
+          .map((post) => post.id);
 
       expect(wrapped, isNotEmpty, reason: 'The capture should hold such reposts for this test to mean much');
       expect(
@@ -126,27 +126,27 @@ void main() {
     });
 
     test('Should give no posts when X sends no timeline', () {
-      final status = Twitter.parseListTweets({
+      final page = parseListPosts({
         'data': {'list': {}},
       });
 
-      expect(status.chains, isEmpty, reason: 'A missing timeline should not throw');
-      expect(status.cursorBottom, isNull, reason: 'Without a timeline there is no next page');
+      expect(page.conversations, isEmpty, reason: 'A missing timeline should not throw');
+      expect(page.nextCursor, isNull, reason: 'Without a timeline there is no next page');
     });
   });
 
-  group('Twitter.parseListMembers()', () {
+  group('parseListMembers()', () {
     test('Should read the members of a page with what their tile shows, and the next page cursor', () {
-      final page = Twitter.parseListMembers(_firstPage(listPages('ListMembers')).body);
+      final page = parseListMembers(_firstPage(listPages('ListMembers')).body);
 
       expect(page.items, isNotEmpty, reason: 'The recorded list has members');
       expect(
-        page.items.map((user) => user.screenName),
+        page.items.map((user) => user.handle),
         everyElement(isNotEmpty),
         reason: 'Tapping a member opens their profile from the handle',
       );
       expect(
-        page.items.map((user) => user.profileImageUrlHttps),
+        page.items.map((user) => user.avatarUrl),
         everyElement(startsWith('https://')),
         reason: 'Each tile shows the photo',
       );
@@ -154,10 +154,10 @@ void main() {
     });
 
     test('Should read the followers of a list like its members', () {
-      final page = Twitter.parseListFollowers(_firstPage(listPages('ListSubscribers')).body);
+      final page = parseListFollowers(_firstPage(listPages('ListSubscribers')).body);
 
       expect(
-        page.items.map((user) => user.screenName),
+        page.items.map((user) => user.handle),
         allOf(isNotEmpty, everyElement(isNotEmpty)),
         reason: 'Each follower is shown and opened like a member',
       );
@@ -174,19 +174,19 @@ void main() {
         reason: 'X sends a cursor even with its last page, which is what this test is about',
       );
       expect(
-        Twitter.parseListMembers(last.body).nextCursor,
+        parseListMembers(last.body).nextCursor,
         isNull,
         reason: 'The website does not follow that cursor, so QuaX should not either',
       );
     });
   });
 
-  group('Twitter.parseListsSearch()', () {
+  group('parseListSearch()', () {
     test('Should read the lists of the first page and of the next ones', () {
       final pages = listSearchPages().toList();
-      final first = Twitter.parseListsSearch(_firstPage(pages).body).items;
+      final first = parseListSearch(_firstPage(pages).body).items;
       final next = pages.where((page) => page.variables['cursor'] != null).expand((page) {
-        return Twitter.parseListsSearch(page.body).items;
+        return parseListSearch(page.body).items;
       }).toList();
 
       expect(first, isNotEmpty, reason: 'The first page puts its lists in a module');
@@ -197,8 +197,8 @@ void main() {
         reason: 'Each result shows the name of the list',
       );
       expect(
-        [...first, ...next].map((list) => list.owner?.screenName),
-        everyElement(isNotNull),
+        [...first, ...next].map((list) => list.owner?.handle),
+        everyElement(allOf(isNotNull, isNotEmpty)),
         reason: 'Each result shows who made the list',
       );
     });

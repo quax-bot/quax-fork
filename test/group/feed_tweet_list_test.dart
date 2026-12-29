@@ -6,7 +6,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:quax/catcher/exceptions.dart';
+import 'package:quax/client/account_endpoint_status.dart';
 import 'package:quax/client/client.dart';
+import 'package:quax/client/x_timeline.dart';
 import 'package:quax/constants.dart';
 import 'package:quax/group/feed_cache.dart';
 import 'package:quax/group/feed_refresh_controller.dart';
@@ -17,6 +19,7 @@ import 'package:quax/group/refresh/background_refresh_state.dart';
 import 'package:quax/group/refresh/shown_feed_id.dart';
 import 'package:quax/group/shown_feed_model.dart';
 import 'package:quax/group/unrelated_tweets_warning.dart';
+import 'package:quax/post/conversation.dart';
 import 'package:quax/release_notes/release_notes.dart';
 import 'package:quax/release_notes/release_notes_card.dart';
 import 'package:quax/release_notes/release_notes_model.dart';
@@ -30,12 +33,15 @@ import '../helpers/regulated_fetch.dart';
 import '../tweet/pump_tweets.dart';
 import '../ui/fake_images.dart';
 import '../ui/pump_app.dart';
+import '../mock_x_client.dart';
 import '../ui/skeleton_picture.dart';
 import 'open_feed.dart';
 
-final _posts = Twitter.parseSearchTimeline(
+final _posts = parsePostSearch(
   fixture('SearchTimeline', 'from-flutterdev-filter-links', unstable: true).body,
-).chains;
+).conversations;
+
+const _aliceSearch = AccountEndpoint(account: 'alice', endpoint: searchTimelinePath);
 
 /// A cache the test fills, that tells its writes as the background refresh would.
 class _Cache extends Fake implements FeedCache {
@@ -58,7 +64,7 @@ class _Cache extends Fake implements FeedCache {
   Future<CachedPage?> cachedPageAfter(String hash, String cursor) async => null;
 
   @override
-  Future<void> storeNextPage(String hash, String cursor, TweetStatus nextPage) async {}
+  Future<void> storeNextPage(String hash, String cursor, PostPage nextPage) async {}
 }
 
 /// The refresh of the app, telling the screens [state].
@@ -108,15 +114,11 @@ Future<ShownFeedModel> _show(
   void Function(String id)? onTopItemChanged,
 }) async {
   final scrollController = scroll ?? FeedScrollController();
-  final model = ShownFeedModel(
-    cache: cache,
-    chunks: [flutterDevChunk],
-    onAuthors: (_) {},
-    send: (uri) async {
-      sent?.add(uri);
-      return checkStatusCode(xResponse(status));
-    },
-  );
+  Twitter.client = ScriptedXClient((uri) async {
+    sent?.add(uri);
+    return checkStatusCode(xResponse(status));
+  });
+  final model = ShownFeedModel(cache: cache, chunks: [flutterDevChunk], onAuthors: (_) {});
   await model.open();
   await pumpInApp(
     tester,
@@ -156,8 +158,8 @@ Future<void> _settle(WidgetTester tester) async {
   }
 }
 
-Map<String, List<CachedPage>> _cached(List<TweetChain> chains, {String? cursor}) => {
-  flutterDevChunk.hash: [CachedPage(chains, cursor)],
+Map<String, List<CachedPage>> _cached(List<Conversation> conversations, {String? cursor}) => {
+  flutterDevChunk.hash: [CachedPage(conversations, cursor)],
 };
 
 void main() {
@@ -173,7 +175,7 @@ void main() {
     await _settle(tester);
 
     expect(
-      find.byWidgetPredicate((w) => w is TweetConversation && w.id == _posts.first.id),
+      find.byWidgetPredicate((w) => w is TweetConversation && w.conversation.id == _posts.first.id),
       findsOneWidget,
       reason: 'The newest post the refresh stored shows at the top',
     );
@@ -192,7 +194,7 @@ void main() {
         return answer.future;
       }),
     );
-    final newest = find.byWidgetPredicate((w) => w is TweetConversation && w.id == _posts.first.id);
+    final newest = find.byWidgetPredicate((w) => w is TweetConversation && w.conversation.id == _posts.first.id);
 
     await tester.fling(find.byType(TweetConversation).first, const Offset(0, 400), 1000);
     await _settle(tester);
@@ -217,8 +219,7 @@ void main() {
             'alice': (
               error: RateLimitedException(null),
               hash: flutterDevChunk.hash,
-              account: 'alice',
-              endpoint: searchTimelinePath,
+              sentOn: _aliceSearch,
               sent: 1,
             ),
           },
@@ -236,7 +237,7 @@ void main() {
   });
 
   group('F48: back to the top', () {
-    Finder newest() => find.byWidgetPredicate((w) => w is TweetConversation && w.id == _posts.first.id);
+    Finder newest() => find.byWidgetPredicate((w) => w is TweetConversation && w.conversation.id == _posts.first.id);
     double topOfList(WidgetTester tester) => tester.getTopLeft(find.byType(CustomScrollView)).dy + 4;
 
     testWidgets('Should jump to the top of a list opened on the post kept', (tester) async {
@@ -336,8 +337,7 @@ void main() {
           flutterDevChunk.hash: (
             error: NotFoundException(),
             hash: flutterDevChunk.hash,
-            account: 'alice',
-            endpoint: searchTimelinePath,
+            sentOn: _aliceSearch,
             sent: 1,
           ),
         },
@@ -375,7 +375,7 @@ void main() {
     await _settle(tester);
 
     expect(
-      find.byWidgetPredicate((w) => w is TweetConversation && w.id == _posts.first.id),
+      find.byWidgetPredicate((w) => w is TweetConversation && w.conversation.id == _posts.first.id),
       findsOneWidget,
       reason: 'The button does what a pull does',
     );
@@ -411,9 +411,9 @@ void main() {
   testWidgets('F38 Should end on the newest post at the top, when the list opened lower', (tester) async {
     final button = FeedRefreshController();
     await _show(tester, _Cache(_cached(_posts)), refreshButton: button, initialTopItem: _posts[5].id);
-    final newest = find.byWidgetPredicate((w) => w is TweetConversation && w.id == _posts.first.id);
+    final newest = find.byWidgetPredicate((w) => w is TweetConversation && w.conversation.id == _posts.first.id);
     expect(
-      tester.getTopLeft(find.byWidgetPredicate((w) => w is TweetConversation && w.id == _posts[5].id)).dy,
+      tester.getTopLeft(find.byWidgetPredicate((w) => w is TweetConversation && w.conversation.id == _posts[5].id)).dy,
       tester.getTopLeft(find.byType(CustomScrollView)).dy,
       reason: 'The list opened on the post kept',
     );
@@ -432,7 +432,7 @@ void main() {
     await _show(tester, _Cache(_cached(_posts)), initialTopItem: 'gone');
 
     expect(
-      tester.getTopLeft(find.byWidgetPredicate((w) => w is TweetConversation && w.id == _posts.first.id)).dy,
+      tester.getTopLeft(find.byWidgetPredicate((w) => w is TweetConversation && w.conversation.id == _posts.first.id)).dy,
       tester.getTopLeft(find.byType(CustomScrollView)).dy + 4,
       reason: 'The post kept left the cache, so the list opens on its newest post',
     );
@@ -448,8 +448,7 @@ void main() {
           'alice': (
             error: NotFoundException(),
             hash: flutterDevChunk.hash,
-            account: 'alice',
-            endpoint: searchTimelinePath,
+            sentOn: _aliceSearch,
             sent: 1,
           ),
         },
@@ -457,7 +456,7 @@ void main() {
     );
 
     expect(
-      tester.getTopLeft(find.byWidgetPredicate((w) => w is TweetConversation && w.id == _posts.first.id)).dy,
+      tester.getTopLeft(find.byWidgetPredicate((w) => w is TweetConversation && w.conversation.id == _posts.first.id)).dy,
       tester.getTopLeft(find.byType(CustomScrollView)).dy + 4,
       reason: 'The newest post stays at the top of the screen',
     );
@@ -476,8 +475,7 @@ void main() {
           'alice': (
             error: NotFoundException(),
             hash: flutterDevChunk.hash,
-            account: 'alice',
-            endpoint: searchTimelinePath,
+            sentOn: _aliceSearch,
             sent: 1,
           ),
         },

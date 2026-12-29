@@ -1,8 +1,9 @@
-import 'package:material_ui/material_ui.dart';
+import 'dart:async';
+
 import 'package:http/http.dart' as http;
 import 'package:logging/logging.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:quax/client/headers.dart';
-import 'dart:async';
 
 class XRegularAccount extends ChangeNotifier {
   static final log = Logger('XRegularAccount');

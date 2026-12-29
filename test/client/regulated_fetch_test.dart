@@ -10,9 +10,8 @@ import 'package:quax/client/account_endpoint_status.dart';
 import 'package:quax/client/client.dart';
 import 'package:quax/client/regulated_fetch.dart';
 import 'package:quax/client/request_regulator.dart';
+import 'package:quax/client/x_feed_chunk.dart';
 import 'package:quax/database/entities.dart';
-import 'package:quax/group/feed_chunk.dart';
-import 'package:quax/group/feed_chunk_page.dart';
 
 import '../helpers/regulated_fetch.dart';
 
@@ -50,7 +49,7 @@ void main() {
     test('Should send the searches of Twitter through RegulatedFetch', () async {
       install(ScriptedX());
 
-      await Twitter.searchTweets('from:quax');
+      await Twitter.searchPosts('from:quax');
 
       expect(x!.sent.map((request) => request.operation), [
         'SearchTimeline',
@@ -60,7 +59,7 @@ void main() {
     test('Should send the posts of a community through RegulatedFetch', () async {
       install(ScriptedX());
 
-      await Twitter.getCommunityTweets('1');
+      await Twitter.getCommunityPosts('1');
 
       expect(x!.sent.map((request) => request.operation), [
         'CommunityTweetsTimeline',
@@ -71,37 +70,29 @@ void main() {
       install(ScriptedX());
       final sentBy = <Uri>[];
 
-      await fetchChunkPage(
-        SharedSearchFeedChunk(const [], includeReplies: true, includeRetweets: true),
-        null,
-        send: (uri) async {
+      await const SharedSearchFeedChunk([], (includeReplies: true, includeReposts: true)).loadWith((uri) async {
           sentBy.add(uri);
           return xResponse(200);
-        },
-      );
+        }, null);
 
       expect(sentBy, hasLength(1), reason: 'The background refresh sends its requests itself, with its own account');
       expect(x!.sent, isEmpty, reason: 'The client should not send the page a second time');
     });
 
     test('Should give the endpoint each chunk is asked for on', () async {
-      final chunks = [
-        SharedSearchFeedChunk(const [], includeReplies: true, includeRetweets: true),
+      final chunks = <XFeedChunk>[
+        const SharedSearchFeedChunk([], (includeReplies: true, includeReposts: true)),
         CommunityFeedChunk(CommunitySubscription(id: '1', name: 'Dart', bannerUrl: null, createdAt: DateTime(2026))),
       ];
       final sentTo = <String>[];
       for (final chunk in chunks) {
-        await fetchChunkPage(
-          chunk,
-          null,
-          send: (uri) async {
+        await chunk.loadWith((uri) async {
             sentTo.add(uri.path);
             return xResponse(200);
-          },
-        );
+          }, null);
       }
 
-      expect(sentTo, chunks.map(endpointOf), reason: 'The refresh counts the quota of the endpoint X gets');
+      expect(sentTo, chunks.map((chunk) => chunk.endpoint), reason: 'The refresh counts the quota of the endpoint X gets');
     });
 
     test('Should send a guest request when there is no account', () async {

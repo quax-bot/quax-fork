@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -5,7 +6,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:quax/community/community.dart';
 import 'package:quax/community/community_screen.dart';
 import 'package:quax/constants.dart';
-import 'package:quax/tweet/_card.dart';
+import 'package:quax/post/attachment.dart';
+import 'package:quax/tweet/attachments/post_attachment.dart';
 import 'package:quax/ui/sized_image.dart';
 
 import '../pump_route.dart';
@@ -14,11 +16,19 @@ import '../ui/fake_images.dart';
 
 Map<String, dynamic> _details(Map<String, dynamic> unified) => unified['component_objects']['details_1']['data'];
 
+/// A copy of the unified card [data] that went through [edit], to break one thing of a real card at a time.
+Map<String, dynamic> _edited(Map<String, dynamic> data, void Function(Map<String, dynamic> unified) edit) {
+  final copy = jsonDecode(jsonEncode(data)) as Map<String, dynamic>;
+  edit(copy);
+  return copy;
+}
+
 void main() {
   setUpAll(() => HttpOverrides.global = FakeImageHttpOverrides());
 
-  final tweet = detailTweet(communityCardTweet, unstable: true);
-  final unified = unifiedOf(tweet.card!);
+  final post = detailTweet(communityCardTweet, unstable: true);
+  final card = post.attachments.whereType<NativeAttachment>().single;
+  final unified = card.data;
 
   group('Community.fromUnifiedCard()', () {
     test('Should read the community, its banner and its members from the card', () {
@@ -41,37 +51,37 @@ void main() {
     });
 
     test('Should skip the members the card does not describe', () {
-      final card = withUnified(tweet.card!, (unified) => unified.remove('users'));
+      final edited = _edited(unified, (unified) => unified.remove('users'));
 
       expect(
-        Community.fromUnifiedCard(unifiedOf(card))!.memberAvatarUrls,
+        Community.fromUnifiedCard(edited)!.memberAvatarUrls,
         isEmpty,
         reason: 'A member without a picture cannot be drawn in the facepile',
       );
     });
 
     test('Should find the members whose ids X sends as numbers', () {
-      final card = withUnified(tweet.card!, (unified) {
+      final edited = _edited(unified, (unified) {
         final details = _details(unified);
         details['members_facepile'] = (details['members_facepile'] as List).map((id) => int.parse(id)).toList();
       });
 
       expect(
-        Community.fromUnifiedCard(unifiedOf(card))!.memberAvatarUrls,
+        Community.fromUnifiedCard(edited)!.memberAvatarUrls,
         hasLength((_details(unified)['members_facepile'] as List).length),
         reason: 'The users of the card are keyed by the text of their id',
       );
     });
 
     test('Should not throw on fields of an unexpected type', () {
-      final card = withUnified(tweet.card!, (unified) {
+      final edited = _edited(unified, (unified) {
         final details = _details(unified);
         details['name'] = 'Flutter';
         details['member_count'] = '20765';
         unified['media_entities']['media_1']['media_url_https'] = 42;
         unified['users'] = [];
       });
-      final community = Community.fromUnifiedCard(unifiedOf(card))!;
+      final community = Community.fromUnifiedCard(edited)!;
 
       expect(
         [community.name, community.memberCount, community.bannerUrl, community.memberAvatarUrls],
@@ -81,25 +91,25 @@ void main() {
     });
 
     test('Should give nothing when the details of the card are not an object', () {
-      final card = withUnified(tweet.card!, (unified) => unified['component_objects']['details_1']['data'] = 'Flutter');
+      final edited = _edited(unified, (unified) => unified['component_objects']['details_1']['data'] = 'Flutter');
 
-      expect(Community.fromUnifiedCard(unifiedOf(card)), isNull, reason: 'Details in another shape cannot be read');
+      expect(Community.fromUnifiedCard(edited), isNull, reason: 'Details in another shape cannot be read');
     });
 
     test('Should give nothing when the card does not link to a community', () {
-      final withoutDestination = withUnified(tweet.card!, (unified) => unified.remove('destination_objects'));
-      final toAnotherPage = withUnified(tweet.card!, (unified) {
+      final withoutDestination = _edited(unified, (unified) => unified.remove('destination_objects'));
+      final toAnotherPage = _edited(unified, (unified) {
         unified['destination_objects'][_details(unified)['destination']]['data']['url_data']['url'] =
             'https://x.com/i/lists/1';
       });
 
       expect(
-        Community.fromUnifiedCard(unifiedOf(withoutDestination)),
+        Community.fromUnifiedCard(withoutDestination),
         isNull,
         reason: 'A card without destination has no community to open',
       );
       expect(
-        Community.fromUnifiedCard(unifiedOf(toAnotherPage)),
+        Community.fromUnifiedCard(toAnotherPage),
         isNull,
         reason: 'A card that leads elsewhere is not a community',
       );
@@ -109,12 +119,12 @@ void main() {
   group('CommunityCard', () {
     Future<List<Route<dynamic>>> pumpCard(
       WidgetTester tester, {
-      Map<String, dynamic>? card,
+      Map<String, dynamic>? data,
       Map<String, dynamic> prefs = const {},
     }) => pumpRoute(
       tester,
       SingleChildScrollView(
-        child: TweetCard(tweet: tweet, card: card ?? tweet.card),
+        child: PostAttachment(NativeAttachment(card.kind, data ?? card.data, url: card.url), post: post),
       ),
       const RouteSettings(name: Navigator.defaultRouteName),
       prefs: prefs,
@@ -171,7 +181,7 @@ void main() {
     }
 
     testWidgets('Should say a shared community without link is not supported', (tester) async {
-      await pumpCard(tester, card: withUnified(tweet.card!, (unified) => unified.remove('destination_objects')));
+      await pumpCard(tester, data: _edited(unified, (unified) => unified.remove('destination_objects')));
 
       expect(
         find.textContaining("isn't supported yet"),

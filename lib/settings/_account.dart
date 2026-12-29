@@ -2,12 +2,13 @@ import 'dart:async';
 
 import 'package:flutter_triple/flutter_triple.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:quax/bluesky/bluesky_account_row.dart';
 import 'package:quax/client/appeal_webview.dart';
-import 'package:quax/constants.dart';
+import 'package:quax/client/x_network.dart';
 import 'package:quax/database/entities.dart';
 import 'package:quax/generated/l10n.dart';
-import 'package:quax/profile/profile.dart';
+import 'package:quax/network/account_ref.dart';
+import 'package:quax/network/networks.dart';
+import 'package:quax/profile/profile_arguments.dart';
 import 'package:quax/settings/account_row.dart';
 import 'package:quax/settings/accounts_model.dart';
 import 'package:quax/ui/action_row.dart';
@@ -50,8 +51,7 @@ class _SettingsAccountFragment extends State<SettingsAccountFragment> {
   Future<void> _run(AccountAction action, Account account) => switch (action) {
         AccountAction.appeal => _openThenReload(() => openAppeal(context, account)),
         AccountAction.logIn => _openThenReload(() => widget.logIn(context)),
-        AccountAction.viewProfile => _openThenReload(() => Navigator.pushNamed(context, routeProfile,
-            arguments: ProfileScreenArguments.fromScreenName(account.screenName!, null))),
+        AccountAction.viewProfile => _openThenReload(() => openProfile(context, ProfileScreenArguments(const XNetwork(), AccountRef(handle: account.screenName)))),
         AccountAction.remove => _remove(account),
       };
 
@@ -124,7 +124,7 @@ class _SettingsAccountFragment extends State<SettingsAccountFragment> {
         title: l10n.add_account,
         onTap: () => _openThenReload(() => widget.logIn(context)),
       ),
-      const BlueskyAccountRow(),
+      for (final account in networks.map((network) => network.account).nonNulls) account.row,
     ],
   );
 }

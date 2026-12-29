@@ -1,32 +1,14 @@
-import 'dart:convert';
-
 import 'package:flutter/foundation.dart' show setEquals;
-import 'package:material_ui/material_ui.dart';
-import 'package:flutter_iconpicker/flutter_iconpicker.dart';
 import 'package:flutter_triple/flutter_triple.dart';
-import 'package:quax/group/feed_chunks_changed.dart';
+import 'package:logging/logging.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:quax/database/entities.dart';
 import 'package:quax/database/repository.dart';
-import 'package:logging/logging.dart';
+import 'package:quax/group/feed_chunks_changed.dart';
+import 'package:quax/group/group_icon.dart';
 import 'package:quax/subscriptions/subscription_kind.dart';
 import 'package:sqflite/sqflite.dart';
 import 'package:uuid/uuid.dart';
-
-var defaultGroupIcon = '{"pack":"custom","key":"rss_feed"}';
-
-IconData deserializeIconData(String iconData) {
-  try {
-    var icon = deserializeIcon(jsonDecode(iconData));
-    if (icon != null) {
-      return icon.data;
-    }
-  } catch (e) {
-    // Simply ignore this exception (failed to deserialize icon)
-  }
-
-  // Use this as a default;
-  return Icons.rss_feed;
-}
 
 /// Every group, the main feed included.
 Future<List<SubscriptionGroupGet>> readSubscriptionGroups(DatabaseExecutor database) async {

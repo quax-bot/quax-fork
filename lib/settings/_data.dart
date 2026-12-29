@@ -1,8 +1,11 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_file_dialog/flutter_file_dialog.dart';
+import 'package:logging/logging.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:pref/pref.dart';
+import 'package:provider/provider.dart';
 import 'package:quax/client/accounts.dart';
 import 'package:quax/constants.dart';
 import 'package:quax/database/entities.dart';
@@ -19,9 +22,6 @@ import 'package:quax/settings/media_quality_migration.dart';
 import 'package:quax/subscriptions/subscription_filters.dart';
 import 'package:quax/subscriptions/subscription_kind.dart';
 import 'package:quax/subscriptions/users_model.dart';
-import 'package:logging/logging.dart';
-import 'package:pref/pref.dart';
-import 'package:provider/provider.dart';
 
 final _log = Logger('importFromFile');
 

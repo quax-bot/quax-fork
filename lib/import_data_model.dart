@@ -1,7 +1,7 @@
+import 'package:logging/logging.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:quax/database/entities.dart';
 import 'package:quax/database/repository.dart';
-import 'package:logging/logging.dart';
 import 'package:sqflite/sqflite.dart';
 
 class ImportDataModel extends ChangeNotifier {

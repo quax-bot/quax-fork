@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:quax/client/x_feed_query.dart';
 import 'package:quax/database/entities.dart';
-import 'package:quax/group/search_query.dart';
 
 void main() {
   UserSubscription user(String screenName) => UserSubscription(
@@ -16,42 +16,42 @@ void main() {
 
   group('buildFeedSearchQuery() subscriptions', () {
     test('Should put the subscriptions in brackets so the filters apply to all of them', () {
-      expect(buildFeedSearchQuery([user('a'), user('b')], includeReplies: false, includeRetweets: true),
+      expect(buildFeedSearchQuery([user('a'), user('b')], (includeReplies: false, includeReposts: true)),
           '(from:a OR from:b) -filter:replies include:nativeretweets',
           reason: 'X binds an implicit AND tighter than OR, so without the brackets the filter would only '
               'apply to from:b, and replies from every other account of the group would still come back');
     });
 
     test('Should keep the brackets around a single subscription', () {
-      expect(buildFeedSearchQuery([user('a')], includeReplies: false, includeRetweets: true),
+      expect(buildFeedSearchQuery([user('a')], (includeReplies: false, includeReposts: true)),
           '(from:a) -filter:replies include:nativeretweets',
           reason: 'A group of one is the same query with nothing to group, and brackets that are always '
               'there are one shape to read rather than two');
     });
 
     test('Should join the subscriptions with OR', () {
-      expect(buildFeedSearchQuery([user('a'), user('b'), user('c')], includeReplies: true, includeRetweets: true),
+      expect(buildFeedSearchQuery([user('a'), user('b'), user('c')], (includeReplies: true, includeReposts: true)),
           '(from:a OR from:b OR from:c) include:nativeretweets',
           reason: 'A group feed is every subscription at once, so a post matching any one of them belongs '
               'in it. An AND would ask for a post written by all three at the same time');
     });
 
     test('Should search a saved search as it was typed', () {
-      expect(buildFeedSearchQuery([search('list:123 flutter')], includeReplies: true, includeRetweets: true),
+      expect(buildFeedSearchQuery([search('list:123 flutter')], (includeReplies: true, includeReposts: true)),
           '((list:123 flutter)) include:nativeretweets',
           reason: 'Quoted, the saved search was looked up as literal text, so its operators were ignored and '
               'the group showed old or no posts while the same search opened alone showed the latest');
     });
 
     test('Should keep the words of a saved search together when mixed with other subscriptions', () {
-      expect(buildFeedSearchQuery([user('a'), search('flutter dart')], includeReplies: true, includeRetweets: true),
+      expect(buildFeedSearchQuery([user('a'), search('flutter dart')], (includeReplies: true, includeReposts: true)),
           '(from:a OR (flutter dart)) include:nativeretweets',
           reason: 'X binds an implicit AND tighter than OR, so without its brackets the saved search would '
               'become from:a OR flutter, then AND dart, and the posts of from:a without dart would be lost');
     });
 
     test('Should leave out the brackets when the group has no subscription', () {
-      expect(buildFeedSearchQuery([], includeReplies: true, includeRetweets: true), 'include:nativeretweets',
+      expect(buildFeedSearchQuery([], (includeReplies: true, includeReposts: true)), 'include:nativeretweets',
           reason: 'Empty brackets are not a query X can read, so a group with nothing in it should not '
               'break the request');
     });
@@ -59,14 +59,14 @@ void main() {
 
   group('buildFeedSearchQuery() replies', () {
     test('Should ask X to leave out replies when the group hides them', () {
-      expect(buildFeedSearchQuery([user('a')], includeReplies: false, includeRetweets: true),
+      expect(buildFeedSearchQuery([user('a')], (includeReplies: false, includeReposts: true)),
           contains('-filter:replies'),
           reason: 'Letting X drop the replies keeps the pages full. Dropping them here once the answer '
               'has come back shortens every page and can empty one entirely');
     });
 
     test('Should not name the replies filter when the group shows them', () {
-      expect(buildFeedSearchQuery([user('a')], includeReplies: true, includeRetweets: true),
+      expect(buildFeedSearchQuery([user('a')], (includeReplies: true, includeReposts: true)),
           isNot(contains('filter:replies')),
           reason: 'Replies belong in the feed unless the group says otherwise, so nothing about them '
               'should be asked for');
@@ -75,35 +75,35 @@ void main() {
 
   group('buildFeedSearchQuery() retweets', () {
     test('Should ask X to leave out retweets when the group hides them', () {
-      expect(buildFeedSearchQuery([user('a')], includeReplies: true, includeRetweets: false),
+      expect(buildFeedSearchQuery([user('a')], (includeReplies: true, includeReposts: false)),
           '(from:a) -filter:retweets',
           reason: 'The retweet setting works the same way as the reply one, and should sit next to the '
               'reply filter rather than replace it');
     });
 
     test('Should ask X for native retweets when the group shows them', () {
-      expect(buildFeedSearchQuery([user('a')], includeReplies: true, includeRetweets: true),
+      expect(buildFeedSearchQuery([user('a')], (includeReplies: true, includeReposts: true)),
           '(from:a) include:nativeretweets',
           reason: 'X leaves retweets out of a search unless they are asked for, so showing them needs a '
               'keyword of its own rather than the absence of a filter');
     });
 
     test('Should keep both filters when the group hides replies and retweets', () {
-      expect(buildFeedSearchQuery([user('a'), user('b')], includeReplies: false, includeRetweets: false),
+      expect(buildFeedSearchQuery([user('a'), user('b')], (includeReplies: false, includeReposts: false)),
           '(from:a OR from:b) -filter:replies -filter:retweets',
           reason: 'The two settings are independent, so turning both off should give both filters, after '
               'the bracketed subscriptions so they cover all of them');
     });
 
     test('Should never ask for retweets with filter:retweets', () {
-      expect(buildFeedSearchQuery([user('a')], includeReplies: true, includeRetweets: true),
+      expect(buildFeedSearchQuery([user('a')], (includeReplies: true, includeReposts: true)),
           isNot(contains('filter:retweets')),
           reason: 'filter: narrows a search down to what it names, so filter:retweets would leave the '
               'feed with retweets and quotes and no posts of its own. include: is the one that adds');
     });
 
     test('Should not ask for native retweets when the group hides retweets', () {
-      expect(buildFeedSearchQuery([user('a')], includeReplies: true, includeRetweets: false),
+      expect(buildFeedSearchQuery([user('a')], (includeReplies: true, includeReposts: false)),
           isNot(contains('nativeretweets')),
           reason: 'The two keywords pull against each other, so asking X to add native retweets in the '
               'same breath as hiding retweets would leave what comes back up to X');
@@ -114,8 +114,8 @@ void main() {
     test('Should give a query for each of the four settings a group can have', () {
       final queries = [
         for (var replies in [true, false])
-          for (var retweets in [true, false])
-            buildFeedSearchQuery([user('a')], includeReplies: replies, includeRetweets: retweets)
+          for (var reposts in [true, false])
+            buildFeedSearchQuery([user('a')], (includeReplies: replies, includeReposts: reposts))
       ];
 
       expect(queries, [
@@ -132,7 +132,7 @@ void main() {
     test('Should trip its own guard when a packed chunk builds a query X would reject', () {
       final overflowing = List.generate(20, (i) => user('handle${i.toString().padLeft(9, '0')}'));
 
-      expect(() => buildFeedSearchQuery(overflowing, includeReplies: false, includeRetweets: true),
+      expect(() => buildFeedSearchQuery(overflowing, (includeReplies: false, includeReposts: true)),
           throwsA(isA<AssertionError>()),
           reason: 'Twenty of the longest handles join to 476 characters, under the limit, but build a 517 '
               'character query once the brackets and filters are added, so the guard has to measure the '
@@ -140,7 +140,7 @@ void main() {
     });
 
     test('Should stay silent for a single subscription too long to ever fit', () {
-      expect(() => buildFeedSearchQuery([search('x' * 600)], includeReplies: true, includeRetweets: true),
+      expect(() => buildFeedSearchQuery([search('x' * 600)], (includeReplies: true, includeReposts: true)),
           returnsNormally,
           reason: 'No packing can make one oversized subscription fit, so it is left to fail against X as a '
               'retryable error rather than crashing the app in debug');
@@ -149,14 +149,14 @@ void main() {
 
   group('packFeedChunks()', () {
     List<List<SearchableSubscription>> pack(List<SearchableSubscription> subscriptions) =>
-        packFeedChunks(subscriptions, includeReplies: false, includeRetweets: true);
+        packFeedChunks(subscriptions, (includeReplies: false, includeReposts: true));
 
     test('Should never build a query longer than the limit', () {
       final chunks = pack(List.generate(50, (i) => user('h${i.toString().padLeft(14, '0')}')));
 
       expect(
           chunks.map((chunk) =>
-              buildFeedSearchQuery(chunk, includeReplies: false, includeRetweets: true).length <= maxQueryLength),
+              buildFeedSearchQuery(chunk, (includeReplies: false, includeReposts: true)).length <= maxQueryLength),
           everyElement(isTrue),
           reason: 'The packer exists to keep every chunk under the length X accepts, so no chunk it produces '
               'may build a query over it');
@@ -196,13 +196,13 @@ void main() {
 
   group('buildListSearchQuery()', () {
     test('Should search a list alone, with the filters of the group', () {
-      expect(buildListSearchQuery('123', includeReplies: false, includeRetweets: false),
+      expect(buildListSearchQuery('123', (includeReplies: false, includeReposts: false)),
           'list:123 -filter:replies -filter:retweets',
           reason: 'The list should be searched alone, followed by the filters of the group');
     });
 
     test('Should ask X for the reposts of a list when the group shows them', () {
-      expect(buildListSearchQuery('123', includeReplies: true, includeRetweets: true), 'list:123 include:nativeretweets',
+      expect(buildListSearchQuery('123', (includeReplies: true, includeReposts: true)), 'list:123 include:nativeretweets',
           reason: 'Without it, the latest posts of a search leave the reposts out');
     });
   });

@@ -6,7 +6,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:quax/constants.dart';
 import 'package:quax/database/repository.dart';
+import 'package:quax/group/group_icon.dart';
 import 'package:quax/group/group_model.dart';
+import 'package:quax/post/author.dart';
+import 'package:quax/post/post.dart';
 import 'package:quax/saved/liked_tweet_model.dart';
 import 'package:quax/saved/saved_tweet_folder_model.dart';
 import 'package:quax/saved/saved_tweet_model.dart';
@@ -52,9 +55,10 @@ Future<void> _openWithData(WidgetTester tester) async {
       GroupDraft(id: null, name: 'Pets', icon: defaultGroupIcon, color: null, members: {refOf(dogs)}),
       'Pets',
     );
+    const author = Author(id: 'dogs', name: 'dogs', handle: 'dogs');
     final folder = await SavedTweetFolderModel().createFolder('Reading');
-    await SavedTweetModel().saveTweet('1', 'dogs', const {'id_str': '1'}, folderId: folder.id);
-    await LikedTweetModel().likeTweet('2', 'dogs', const {'id_str': '2'});
+    await SavedTweetModel().saveTweet(const Post(id: '1', author: author), folderId: folder.id);
+    await LikedTweetModel().likeTweet(const Post(id: '2', author: author));
   });
   await pumpInApp(
     tester,

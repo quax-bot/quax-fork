@@ -3,18 +3,19 @@ import 'package:provider/provider.dart';
 import 'package:quax/database/entities.dart';
 import 'package:quax/generated/l10n.dart';
 import 'package:quax/home/_saved.dart';
+import 'package:quax/network/networks.dart';
+import 'package:quax/post/author.dart';
 import 'package:quax/saved/saved_tweet_model.dart';
 import 'package:quax/tweet/tweet_card_style.dart';
 import 'package:quax/tweet/tweet_skeleton.dart';
 import 'package:quax/ui/errors.dart';
 import 'package:quax/ui/skeleton_builder.dart';
-import 'package:quax/user.dart';
 
-/// The posts of [user] that are saved.
+/// The posts of [author] that are saved.
 class ProfileSaved extends StatefulWidget {
-  final UserWithExtra user;
+  final Author author;
 
-  const ProfileSaved({super.key, required this.user});
+  const ProfileSaved({super.key, required this.author});
 
   @override
   State<ProfileSaved> createState() => _ProfileSavedState();
@@ -50,9 +51,9 @@ class _ProfileSavedState extends State<ProfileSaved> {
       error: error,
       stackTrace: null,
       prefix: (l10n) => l10n.unable_to_load_the_tweets,
-      screenName: widget.user.screenName,
+      profileUrl: profileUrlOf(widget.author),
       onRetry: _savedTweets.listSavedTweets,
     ),
-    onState: (context, tweets) => _list(context, tweets.where((tweet) => tweet.user == widget.user.idStr).toList()),
+    onState: (context, tweets) => _list(context, tweets.where((tweet) => tweet.user == widget.author.id).toList()),
   );
 }

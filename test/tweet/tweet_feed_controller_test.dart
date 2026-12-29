@@ -2,18 +2,18 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
-import 'package:quax/client/client.dart';
+import 'package:quax/post/conversation.dart';
 import 'package:quax/tweet/paginated_tweet_list.dart';
 import 'package:quax/utils/paging.dart';
 
-TweetChain chain(String id) => TweetChain(id: id, tweets: const [], isPinned: false);
+PostPage pageOf(String id, String nextCursor) => PostPage([Conversation(id: id, posts: const [])], nextCursor: nextCursor);
 
 void main() {
   group('TweetFeedController.softRefresh()', () {
     test('Should keep a failed refresh apart from the paging error when tweets are shown', () async {
       final feed = TweetFeedController();
       addTearDown(feed.dispose);
-      feed.loader = (cursor) async => (chains: [chain('1')], nextCursor: 'next');
+      feed.loader = (cursor) async => pageOf('1', 'next');
       await feed.softRefresh();
 
       feed.loader = (cursor) async => throw StateError('refresh failed');
@@ -41,26 +41,26 @@ void main() {
     test('Should keep the first-page spinner while refreshing before the first page', () async {
       final feed = TweetFeedController();
       addTearDown(feed.dispose);
-      final firstPage = Completer<TweetPageResult>();
+      final firstPage = Completer<PostPage>();
       feed.loader = (cursor) => firstPage.future;
 
       final refresh = feed.softRefresh();
 
       expect(feed.controller.value.status, PagingStatus.loadingFirstPage,
           reason: 'An empty feed message would wrongly say there are no tweets while they load');
-      firstPage.complete((chains: [chain('1')], nextCursor: 'next'));
+      firstPage.complete(pageOf('1', 'next'));
       await refresh;
     });
 
     test('Should clear the refresh error once a refresh succeeds', () async {
       final feed = TweetFeedController();
       addTearDown(feed.dispose);
-      feed.loader = (cursor) async => (chains: [chain('1')], nextCursor: 'next');
+      feed.loader = (cursor) async => pageOf('1', 'next');
       await feed.softRefresh();
       feed.loader = (cursor) async => throw StateError('refresh failed');
       await feed.softRefresh();
 
-      feed.loader = (cursor) async => (chains: [chain('2')], nextCursor: 'next');
+      feed.loader = (cursor) async => pageOf('2', 'next');
       await feed.softRefresh();
 
       expect(feed.refreshError.value, isNull, reason: 'The error card should go away once the tweets are fresh');
@@ -70,12 +70,12 @@ void main() {
   test('Should not load a next page during a refresh, and follow the refreshed page afterwards', () async {
     final feed = TweetFeedController();
     addTearDown(feed.dispose);
-    final refreshed = Completer<TweetPageResult>();
+    final refreshed = Completer<PostPage>();
     final cursors = <String?>[];
     feed.loader = (cursor) {
       cursors.add(cursor);
-      if (cursor != null) return Future.value((chains: [chain('next')], nextCursor: 'after'));
-      return cursors.length == 1 ? Future.value((chains: [chain('cached')], nextCursor: 'cached')) : refreshed.future;
+      if (cursor != null) return Future.value(pageOf('next', 'after'));
+      return cursors.length == 1 ? Future.value(pageOf('cached', 'cached')) : refreshed.future;
     };
     feed.controller.fetchNextPage();
     await pumpEventQueue();
@@ -83,7 +83,7 @@ void main() {
     final refresh = feed.softRefresh();
     feed.controller.fetchNextPage();
     await pumpEventQueue();
-    refreshed.complete((chains: [chain('fresh')], nextCursor: 'fresh'));
+    refreshed.complete(pageOf('fresh', 'fresh'));
     await refresh;
     feed.controller.fetchNextPage();
     await pumpEventQueue();

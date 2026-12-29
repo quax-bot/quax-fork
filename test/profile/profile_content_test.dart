@@ -4,16 +4,22 @@ import 'package:extended_image/extended_image.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:quax/client/client.dart';
+import 'package:quax/client/x_network.dart';
+import 'package:quax/client/x_profile.dart';
+import 'package:quax/network/account_ref.dart';
+import 'package:quax/network/profile_tab.dart';
+import 'package:quax/post/author.dart';
+import 'package:quax/post/media.dart';
 import 'package:quax/profile/_follows.dart';
 import 'package:quax/profile/_media_grid.dart';
 import 'package:quax/profile/_tweets.dart';
 import 'package:quax/profile/profile.dart';
+import 'package:quax/profile/profile_arguments.dart' show ProfileScreenArguments;
 import 'package:quax/tweet/_video_controls.dart';
 import 'package:quax/tweet/tweet.dart';
 import 'package:quax/tweet/tweet_context_scope.dart';
 import 'package:quax/ui/errors.dart';
-import 'package:quax/user.dart';
+import 'package:quax/ui/user_avatar.dart';
 
 import '../fixtures.dart';
 import '../tweet/pump_tweets.dart';
@@ -38,8 +44,8 @@ Iterable<Map<String, dynamic>> subscriberPreviews(Object? node) sync* {
   }
 }
 
-UserWithExtra userOf(String screenName) =>
-    Twitter.parseProfile(fixture('UserByScreenName', screenName).body, 'https://x.com/$screenName').user;
+Author userOf(String screenName) =>
+    parseProfile(fixture('UserByScreenName', screenName).body, 'https://x.com/$screenName').author;
 
 /// Shows a profile tab under the state the profile screen gives it.
 Future<void> openTab(WidgetTester tester, WidgetBuilder tab, Map<String, Fixture> fixtures) =>
@@ -50,6 +56,16 @@ Future<void> openTab(WidgetTester tester, WidgetBuilder tab, Map<String, Fixture
             child: Builder(builder: tab)),
         arguments: const Object(),
         fixtures: fixtures);
+
+ProfileTweets postsTab(String screenName, ProfileTab tab) {
+  final author = userOf(screenName);
+  return ProfileTweets(author: author, load: const XNetwork().profilePosts(author, tab));
+}
+
+ProfileMediaGrid videosTab(String screenName) {
+  final author = userOf(screenName);
+  return ProfileMediaGrid(author: author, load: const XNetwork().profilePosts(author, ProfileTab.media), photos: false);
+}
 
 /// The space the shown tab leaves under its last post.
 double spaceUnderTab(WidgetTester tester) =>
@@ -158,7 +174,7 @@ void main() {
 
     testWidgets('Should say an unknown handle does not exist', (tester) async {
       await pumpScreen(tester, const ProfileScreen(),
-          arguments: ProfileScreenArguments.fromScreenName('ce_pseudo_nexiste_pas_quax', null),
+          arguments: const ProfileScreenArguments(XNetwork(), AccountRef(handle: 'ce_pseudo_nexiste_pas_quax')),
           fixtures: {'UserByScreenName': fixture('UserByScreenName', 'ce-pseudo-nexiste-pas-quax')});
 
       expect(find.byType(ErrorCard), findsOneWidget,
@@ -223,7 +239,7 @@ void main() {
       testWidgets('Should say when the $type list is empty', (tester) async {
         await openTab(
             tester,
-            (context) => profileFollowsScreen(context, userOf('quax-tests'), following: type == 'following'),
+            (context) => profileFollowsScreen(context, const XNetwork(), userOf('quax-tests'), following: type == 'following'),
             {operation: fixture(operation, quaxTestsId)});
 
         expect(find.text(message), findsOneWidget, reason: 'An empty list should say so rather than stay blank');
@@ -265,18 +281,18 @@ void main() {
 
   group('Profile views', () {
     testWidgets('Should show the replies tab with its threads, the next page being empty', (tester) async {
-      final chains = profileTimeline('UserRepliesTimeline', quaxTestsId);
-      await pumpChains(tester, chains);
+      final conversations = profileTimeline('UserRepliesTimeline', quaxTestsId);
+      await pumpChains(tester, conversations);
 
-      expectEveryTweetRendered(chains);
-      expect(chains.where((chain) => chain.tweets.length > 1), isNotEmpty,
+      expectEveryTweetRendered(conversations);
+      expect(conversations.where((conversation) => conversation.posts.length > 1), isNotEmpty,
           reason: 'The replies tab is where threads come from');
       expect(profileTimeline('UserRepliesTimeline', '$quaxTestsId-page2'), isEmpty,
           reason: 'The last page holds no tweet and should not fail');
     });
 
     testWidgets('Should say the media tab of an account without media is empty', (tester) async {
-      await openTab(tester, (_) => ProfileMediaGrid(user: userOf('quax-tests-2'), kind: MediaKind.videos),
+      await openTab(tester, (_) => videosTab('quax-tests-2'),
           {'UserVideoTimeline': fixture('UserVideoTimeline', quaxTests2Id)});
 
       expect(find.text('No videos'), findsOneWidget,
@@ -286,8 +302,7 @@ void main() {
     testWidgets('Should say the replies tab of an account that only quoted is empty', (tester) async {
       await openTab(
           tester,
-          (_) => ProfileTweets(
-              user: userOf('quax-tests-2'), type: 'profile', includeReplies: true, pinnedTweets: const []),
+          (_) => postsTab('quax-tests-2', ProfileTab.postsAndReplies),
           {'UserTweetsAndReplies': fixture('UserRepliesTimeline', quaxTests2Id)});
 
       expect(find.text("Couldn't find any posts by this user!"), findsOneWidget,
@@ -298,53 +313,52 @@ void main() {
       // In physical pixels, on the 2.625 screen of pumpScreen()
       tester.view.padding = const FakeViewPadding(bottom: 126);
 
-      await openTab(tester, (_) => ProfileMediaGrid(user: userOf('quax-tests'), kind: MediaKind.videos),
+      await openTab(tester, (_) => videosTab('quax-tests'),
           {'UserVideoTimeline': fixture('UserVideoTimeline', quaxTestsId)});
       expect(spaceUnderTab(tester), greaterThanOrEqualTo(48),
           reason: 'The navigation bar should not cover the last media');
 
       await openTab(
           tester,
-          (_) => ProfileTweets(
-              user: userOf('quax-tests'), type: 'profile', includeReplies: false, pinnedTweets: const []),
+          (_) => postsTab('quax-tests', ProfileTab.posts),
           {'UserOriginalsTimeline': fixture('UserOriginalsTimeline', quaxTestsId)});
       expect(spaceUnderTab(tester), greaterThanOrEqualTo(48), reason: 'The navigation bar should not cover the last post');
     });
 
     testWidgets('Should show reposts with who reposted them', (tester) async {
-      final chains = profileTimeline('UserRepostsTimeline', quaxTests2Id);
-      await pumpChains(tester, chains);
+      final conversations = profileTimeline('UserRepostsTimeline', quaxTests2Id);
+      await pumpChains(tester, conversations);
 
-      expectEveryTweetRendered(chains);
-      expect(tweetsOf(chains).where((tweet) => tweet.retweetedStatusWithCard != null), isNotEmpty,
+      expectEveryTweetRendered(conversations);
+      expect(postsOf(conversations).where((post) => post.repostOf != null), isNotEmpty,
           reason: 'This view is the only place a retweeted_status_result shows up');
       expect(find.textContaining('Moluyts reposted', findRichText: true), findsWidgets,
           reason: 'A repost should name the account that reposted it');
     });
 
     testWidgets('Should show no repost for an account that has none', (tester) async {
-      final chains = profileTimeline('UserRepostsTimeline', quaxTestsId);
-      await pumpChains(tester, chains);
+      final conversations = profileTimeline('UserRepostsTimeline', quaxTestsId);
+      await pumpChains(tester, conversations);
 
-      expect(chains, isEmpty, reason: 'An account without reposts should yield no tweet, and no failure');
+      expect(conversations, isEmpty, reason: 'An account without reposts should yield no tweet, and no failure');
     });
 
     testWidgets('Should show posts, reposts and replies of the quieter account', (tester) async {
-      final chains = profileTimeline('UserTweetsAndReplies', quaxTests2Id);
-      await pumpChains(tester, chains);
+      final conversations = profileTimeline('UserTweetsAndReplies', quaxTests2Id);
+      await pumpChains(tester, conversations);
 
-      expectEveryTweetRendered(chains);
-      expect(tweetsOf(chains), isNotEmpty, reason: 'The All view should list the posts of the account');
+      expectEveryTweetRendered(conversations);
+      expect(postsOf(conversations), isNotEmpty, reason: 'The All view should list the posts of the account');
     });
 
     testWidgets('Should show the four-video and mixed-media posts in the All view', (tester) async {
-      final chains = profileTimeline('UserTweetsAndReplies', quaxTestsId);
-      await pumpChains(tester, chains);
+      final conversations = profileTimeline('UserTweetsAndReplies', quaxTestsId);
+      await pumpChains(tester, conversations);
 
-      expectEveryTweetRendered(chains);
-      expect(mediaOf('2095920215234138129').map((media) => media.type), ['video', 'video', 'video', 'video'],
+      expectEveryTweetRendered(conversations);
+      expect(mediaOf('2095920215234138129'), [isA<Video>(), isA<Video>(), isA<Video>(), isA<Video>()],
           reason: 'The four-video post should keep its four videos in a timeline');
-      expect(mediaOf('2095920289687150903').map((media) => media.type), ['photo', 'photo', 'video', 'video'],
+      expect(mediaOf('2095920289687150903'), [isA<Photo>(), isA<Photo>(), isA<Video>(), isA<Video>()],
           reason: 'The mixed post should tell photos from videos in a timeline too');
     });
 
@@ -354,10 +368,10 @@ void main() {
           tweet['rest_id'] as String: tweet['text'] as String,
       };
       final plain = previews.entries.firstWhere((preview) => !preview.value.contains(RegExp(r'[@#$]|http')));
-      final chains = profileTimeline('UserOriginalsTimeline', osemkaId, unstable: true);
-      await pumpChains(tester, chains);
+      final conversations = profileTimeline('UserOriginalsTimeline', osemkaId, unstable: true);
+      await pumpChains(tester, conversations);
 
-      expectEveryTweetRendered(chains);
+      expectEveryTweetRendered(conversations);
       expect(previews, isNotEmpty, reason: 'The recording should hold subscriber-only previews, or this test proves nothing');
       expect(visibleText(plain.key), plain.value,
           reason: 'X only sends the beginning of a subscriber-only post, which should be shown as is');
@@ -366,7 +380,7 @@ void main() {
             reason: 'The preview $id should say why the post is cut, inside a thread too');
       }
       expect(find.text(subscribersOnly), findsNWidgets(previews.length), reason: 'Only previews should be marked');
-      expect(chains.where((chain) => chain.tweets.length > 1), isNotEmpty,
+      expect(conversations.where((conversation) => conversation.posts.length > 1), isNotEmpty,
           reason: 'Threads of the posts tab, named profile-originals-conversation, should be kept');
     });
 
@@ -390,11 +404,11 @@ void main() {
       ('Popular', '$quaxTestsId-c36f6d'),
     ]) {
       testWidgets('Should show the posts of the profile sorted by $scenario', (tester) async {
-        final chains = profileTimeline('UserOriginalsTimeline', name);
-        await pumpChains(tester, chains);
+        final conversations = profileTimeline('UserOriginalsTimeline', name);
+        await pumpChains(tester, conversations);
 
-        expectEveryTweetRendered(chains);
-        expect(tweetsOf(chains), isNotEmpty, reason: 'The profile timeline should list its posts');
+        expectEveryTweetRendered(conversations);
+        expect(postsOf(conversations), isNotEmpty, reason: 'The profile timeline should list its posts');
       });
     }
   });

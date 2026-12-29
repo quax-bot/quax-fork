@@ -53,7 +53,7 @@ class _CommunityBody extends StatefulWidget {
 }
 
 class _CommunityBodyState extends State<_CommunityBody> {
-  late final _top = TimelinePagination((cursor) => Twitter.getCommunityTweets(widget.community.id, cursor: cursor));
+  late final _top = TimelinePagination((cursor) => Twitter.getCommunityPosts(widget.community.id, cursor: cursor));
 
   @override
   void dispose() {
@@ -82,7 +82,6 @@ class _CommunityBodyState extends State<_CommunityBody> {
                 child: PaginatedTweetList(
                   feed: _top.feed,
                   loadPage: _top.loadPage,
-                  username: null,
                   firstPageErrorPrefix: (l10n) => l10n.unable_to_load_the_tweets,
                   newPageErrorPrefix: (l10n) => l10n.unable_to_load_the_next_page_of_tweets,
                   emptyMessage: L10n.of(context).no_results,

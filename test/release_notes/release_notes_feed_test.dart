@@ -2,7 +2,8 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
-import 'package:quax/client/client.dart';
+import 'package:quax/network/post_loader.dart';
+import 'package:quax/post/conversation.dart';
 import 'package:quax/release_notes/release_notes.dart';
 import 'package:quax/release_notes/release_notes_model.dart';
 import 'package:quax/release_notes/release_notes_card.dart';
@@ -17,10 +18,10 @@ ReleaseNotesModel _updatedTo4201() => ReleaseNotesModel('4.20.1')
     ReleaseNote(version: '4.20.0', notes: ['Skipped']),
   ]);
 
-Future<TweetPageResult> _noPost(String? cursor) async => (chains: <TweetChain>[], nextCursor: null);
+Future<PostPage> _noPost(String? cursor) async => PostPage.empty;
 
 Future<void> _pumpList(WidgetTester tester, ReleaseNotesModel model,
-    {required bool refreshable, TweetPageLoader loadPage = _noPost}) async {
+    {required bool refreshable, PostLoader loadPage = _noPost}) async {
   final feed = TweetFeedController();
   addTearDown(feed.dispose);
   await pumpInApp(
@@ -30,7 +31,6 @@ Future<void> _pumpList(WidgetTester tester, ReleaseNotesModel model,
         child: PaginatedTweetList(
           feed: feed,
           loadPage: loadPage,
-          username: null,
           onRefresh: refreshable ? () async {} : null,
           firstPageErrorPrefix: (l10n) => 'Unable to load',
           newPageErrorPrefix: (l10n) => 'Unable to load more',
@@ -67,7 +67,7 @@ void main() {
   });
 
   testWidgets('Should keep the notes until the refresh replaced the posts', (tester) async {
-    final refreshed = Completer<TweetPageResult>();
+    final refreshed = Completer<PostPage>();
     var loads = 0;
     await _pumpList(tester, _updatedTo4201(),
         refreshable: true, loadPage: (cursor) => loads++ == 0 ? _noPost(cursor) : refreshed.future);

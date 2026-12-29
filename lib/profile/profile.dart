@@ -1,133 +1,102 @@
+import 'dart:math';
+
 import 'package:extended_image/extended_image.dart';
 import 'package:extended_nested_scroll_view/extended_nested_scroll_view.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:quax/network/network_badge.dart';
-import 'package:quax/network/social_network.dart';
-import 'package:quax/profile/_profile_metadata.dart';
-import 'package:quax/tweet/tweet_context_scope.dart';
-import 'package:quax/ui/share_link_button.dart';
-import 'package:quax/ui/pills.dart';
-import 'package:quax/constants.dart';
-import 'package:quax/database/entities.dart';
-import 'package:quax/generated/l10n.dart';
-import 'package:quax/profile/_media_grid.dart';
-import 'package:quax/profile/_saved.dart';
-import 'package:quax/profile/_tweets.dart';
-import 'package:quax/profile/profile_skeleton.dart';
-import 'package:quax/ui/page_tab_bar.dart';
-import 'package:quax/profile/profile_model.dart';
-import 'package:quax/search/search.dart';
-import 'package:quax/tweet/_media.dart';
-import 'package:quax/ui/errors.dart';
-import 'package:quax/ui/sensitive_notice.dart';
-import 'package:quax/ui/skeleton_builder.dart';
-import 'package:quax/user.dart';
-import 'package:quax/utils/urls.dart';
-import 'package:quax/ui/link_style.dart';
-import 'package:quax/utils/rich_text.dart';
 import 'package:measure_size/measure_size.dart';
 import 'package:pref/pref.dart';
 import 'package:provider/provider.dart';
+import 'package:quax/constants.dart';
+import 'package:quax/database/entities.dart';
+import 'package:quax/generated/l10n.dart';
+import 'package:quax/network/network_badge.dart';
+import 'package:quax/network/network_search.dart';
+import 'package:quax/network/post_loader.dart';
+import 'package:quax/network/profile_tab.dart';
+import 'package:quax/network/social_network.dart';
+import 'package:quax/post/author.dart';
+import 'package:quax/post/media.dart';
+import 'package:quax/profile/_media_grid.dart';
+import 'package:quax/profile/_profile_metadata.dart';
+import 'package:quax/profile/_saved.dart';
+import 'package:quax/profile/_tweets.dart';
+import 'package:quax/profile/profile_arguments.dart';
+import 'package:quax/profile/profile_model.dart';
+import 'package:quax/profile/profile_skeleton.dart';
+import 'package:quax/search/search_arguments.dart';
+import 'package:quax/subscriptions/follow_button.dart';
 import 'package:quax/subscriptions/users_model.dart';
+import 'package:quax/tweet/_media.dart';
+import 'package:quax/tweet/tweet_context_scope.dart';
+import 'package:quax/ui/errors.dart';
+import 'package:quax/ui/page_tab_bar.dart';
+import 'package:quax/ui/pills.dart';
+import 'package:quax/ui/post_text_spans.dart';
+import 'package:quax/ui/sensitive_notice.dart';
+import 'package:quax/ui/share_link_button.dart';
+import 'package:quax/ui/skeleton_builder.dart';
+import 'package:quax/ui/user_avatar.dart';
+import 'package:quax/utils/image_urls.dart';
 
-typedef TabTitleBuilder = String Function(BuildContext context);
-
-class NavigationTab {
-  final ProfileTabs id;
-  final TabTitleBuilder titleBuilder;
-
-  NavigationTab(this.id, this.titleBuilder);
-}
-
-final List<NavigationTab> profileTabs = [
-  NavigationTab(ProfileTabs.posts, (c) => L10n.of(c).tweets),
-  NavigationTab(ProfileTabs.postsAndReplies, (c) => L10n.of(c).replies),
-  NavigationTab(ProfileTabs.photos, (c) => L10n.of(c).photos),
-  NavigationTab(ProfileTabs.media, (c) => L10n.of(c).videos),
-  NavigationTab(ProfileTabs.saved, (c) => L10n.of(c).saved),
-];
-
-class ProfileScreenArguments {
-  final String? id;
-  final String? screenName;
-  final int? tabIndex;
-
-  ProfileScreenArguments(this.id, this.screenName, this.tabIndex);
-
-  factory ProfileScreenArguments.fromId(String id, int? tabIndex) {
-    return ProfileScreenArguments(id, null, tabIndex);
-  }
-
-  factory ProfileScreenArguments.fromScreenName(String screenName, int? tabIndex) {
-    return ProfileScreenArguments(null, screenName, tabIndex);
-  }
-}
-
-int _initialTabIndex(BuildContext context, int? requestedTab) {
-  final defaultTab = ProfileTabs.values.byName(PrefService.of(context, listen: false).get(optionDefaultProfileTab));
-  return requestedTab ?? profileTabs.indexWhere((tab) => tab.id == defaultTab);
-}
+String profileTabTitle(L10n l10n, ProfileTab tab) => switch (tab) {
+  ProfileTab.posts => l10n.tweets,
+  ProfileTab.postsAndReplies => l10n.replies,
+  ProfileTab.photos => l10n.photos,
+  ProfileTab.media => l10n.videos,
+  ProfileTab.saved => l10n.saved,
+};
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final args = ModalRoute.of(context)!.settings.arguments as ProfileScreenArguments;
-
+    final arguments = ModalRoute.of(context)!.settings.arguments as ProfileScreenArguments;
     return Provider(
-        create: (context) {
-          final subscriptions = context.read<SubscriptionsModel>();
-          final id = args.id;
-          final model = ProfileModel()
-            ..observer(onState: (profile) => subscriptions.refreshSubscriptions([profile.user]));
-          // An account of Bluesky can change its handle, but keeps its id
-          networkOfActor(id) != null
-              ? model.loadProfileById(id!)
-              : model.loadProfileByScreenName(args.screenName!);
-          return model;
-        },
-        child: _ProfileScreen(id: args.id, screenName: args.screenName, tabIndex: args.tabIndex));
+      create: (context) {
+        final subscriptions = context.read<SubscriptionsModel>();
+        return ProfileModel(arguments.network, arguments.account)
+          ..observer(onState: (profile) => subscriptions.refreshSubscriptions([profile.author]))
+          ..load();
+      },
+      child: _ProfileScreen(tab: arguments.tab),
+    );
   }
 }
 
 class _ProfileScreen extends StatelessWidget {
-  final String? id;
-  final String? screenName;
-  final int? tabIndex;
+  final ProfileTab? tab;
 
-  const _ProfileScreen({required this.id, required this.screenName, required this.tabIndex});
+  const _ProfileScreen({required this.tab});
 
   @override
   Widget build(BuildContext context) {
+    final model = context.read<ProfileModel>();
+    final initialTab =
+        tab ?? ProfileTab.values.byName(PrefService.of(context, listen: false).get(optionDefaultProfileTab));
     return Scaffold(
       body: SkeletonBuilder<ProfileModel, Profile>(
-        store: context.read<ProfileModel>(),
+        store: model,
         onError: (_, error) => FullPageErrorWidget(
           error: error,
           stackTrace: null,
           prefix: (l10n) => l10n.unable_to_load_the_profile,
-          screenName: screenName,
-          onRetry: () {
-            if (id != null) {
-              return context.read<ProfileModel>().loadProfileById(id!);
-            } else {
-              return context.read<ProfileModel>().loadProfileByScreenName(screenName!);
-            }
-          },
+          profileUrl: model.url,
+          onRetry: model.load,
         ),
-        onLoading: (_) => ProfileSkeleton(tab: profileTabs[_initialTabIndex(context, tabIndex)].id),
-        onState: (_, state) => ProfileScreenBody(profile: state, defaultTabIndex: tabIndex),
+        onLoading: (_) => ProfileSkeleton(tab: initialTab, tabCount: model.network.profileTabs.length + 1),
+        onState: (_, profile) => ProfileScreenBody(network: model.network, profile: profile, initialTab: initialTab),
       ),
     );
   }
 }
 
 class ProfileScreenBody extends StatefulWidget {
+  final SocialNetwork network;
   final Profile profile;
-  final int? defaultTabIndex;
+  final ProfileTab initialTab;
 
-  const ProfileScreenBody({super.key, required this.profile, required this.defaultTabIndex});
+  const ProfileScreenBody({super.key, required this.network, required this.profile, required this.initialTab});
 
   @override
   State<StatefulWidget> createState() => _ProfileScreenBodyState();
@@ -138,6 +107,7 @@ class _ProfileScreenBodyState extends State<ProfileScreenBody> with TickerProvid
 
   final GlobalKey<NestedScrollViewState> nestedScrollViewKey = GlobalKey();
 
+  late final List<ProfileTab> _tabs = [...widget.network.profileTabs, ProfileTab.saved];
   late TabController _tabController;
 
   bool _showBackToTopButton = false;
@@ -159,8 +129,12 @@ class _ProfileScreenBodyState extends State<ProfileScreenBody> with TickerProvid
       nestedScrollViewState.innerController.addListener(_listen);
     });
 
-    final initialIndex = _initialTabIndex(context, widget.defaultTabIndex);
-    _tabController = TabController(length: profileTabs.length, vsync: this, initialIndex: initialIndex);
+    _tabController = TabController(
+      length: _tabs.length,
+      vsync: this,
+      // A network may not have the tab of the settings
+      initialIndex: max(0, _tabs.indexOf(widget.initialTab)),
+    );
   }
 
   @override
@@ -210,47 +184,54 @@ class _ProfileScreenBodyState extends State<ProfileScreenBody> with TickerProvid
     nestedScrollViewKey.currentState?.outerController.jumpTo(0);
   }
 
-  /// X sends no post of a protected account to someone who does not follow it.
   Widget _postsOrProtected(Widget posts) => widget.profile.postsHidden
       ? SingleChildScrollView(
           child: StatusCard(
               icon: Icons.lock_outline,
               title: L10n.current.protected_posts_title,
-              details: L10n.current.protected_posts_message(widget.profile.user.screenName ?? ''),
+              details: L10n.current.protected_posts_message(widget.profile.author.handle),
               actions: const [],
               level: StatusLevel.info))
       : _unlessSensitive(posts);
 
   Widget _unlessSensitive(Widget posts) => Consumer<TweetContextState>(
     child: posts,
-    builder: (context, model, child) => model.hideSensitive && (widget.profile.user.possiblySensitive ?? false)
+    builder: (context, model, child) => model.hideSensitive && widget.profile.sensitive
         ? SingleChildScrollView(child: SensitiveNotice(details: L10n.of(context).possibly_sensitive_profile))
         : child!,
   );
 
-  Widget _content(ProfileTabs tab) => switch (tab) {
-    ProfileTabs.posts => _posts(includeReplies: false),
-    ProfileTabs.postsAndReplies => _posts(includeReplies: true),
-    ProfileTabs.photos => _media(MediaKind.photos),
-    ProfileTabs.media => _media(MediaKind.videos),
-    ProfileTabs.saved => _unlessSensitive(ProfileSaved(user: widget.profile.user)),
+  Widget _content(ProfileTab tab) => switch (tab) {
+    ProfileTab.posts || ProfileTab.postsAndReplies => _postsOrProtected(
+      ProfileTweets(author: widget.profile.author, load: _loader(tab)),
+    ),
+    ProfileTab.photos || ProfileTab.media => _postsOrProtected(
+      ProfileMediaGrid(author: widget.profile.author, load: _loader(tab), photos: tab == ProfileTab.photos),
+    ),
+    ProfileTab.saved => _unlessSensitive(ProfileSaved(author: widget.profile.author)),
   };
 
-  Widget _posts({required bool includeReplies}) => _postsOrProtected(ProfileTweets(
-      user: widget.profile.user,
-      type: 'profile',
-      includeReplies: includeReplies,
-      pinnedTweets: widget.profile.pinnedTweets));
+  PostLoader _loader(ProfileTab tab) => widget.network.profilePosts(widget.profile.author, tab);
 
-  Widget _media(MediaKind kind) => _postsOrProtected(ProfileMediaGrid(user: widget.profile.user, kind: kind));
+  void _openPicture(String url) => Navigator.push(
+    context,
+    MediaViewRoute(
+      builder: (context) => TweetMediaView(
+        initialIndex: 0,
+        media: [Photo(url)],
+        username: widget.profile.author.handle,
+        tweetMedia: false,
+      ),
+    ),
+  );
 
   @override
   Widget build(BuildContext context) {
-    // TODO: This shouldn't happen before the profile is loaded
-    var user = widget.profile.user;
-    if (user.idStr == null) {
-      return Container();
-    }
+    final SocialNetwork network = widget.network;
+    final Profile profile = widget.profile;
+    final Author author = profile.author;
+    // The store starts without any profile
+    if (author.id.isEmpty) return const SizedBox.shrink();
 
     // Make the app bar height the correct aspect ratio based on the header image size (1500x500)
     var deviceSize = MediaQuery.sizeOf(context);
@@ -263,7 +244,7 @@ class _ProfileScreenBodyState extends State<ProfileScreenBody> with TickerProvid
 
     var theme = Theme.of(context);
 
-    var banner = user.profileBannerUrl;
+    var banner = profile.bannerUrl;
     var bannerImage = banner == null
         ? Container(height: bannerHeight, color: theme.colorScheme.surfaceContainerHigh)
         : Semantics(
@@ -271,31 +252,12 @@ class _ProfileScreenBodyState extends State<ProfileScreenBody> with TickerProvid
             label: L10n.of(context).profile_banner,
             child: GestureDetector(
               child: ExtendedImage.network(banner, fit: BoxFit.cover, width: deviceSize.width, height: bannerHeight),
-              onTap: () {
-                Navigator.push(
-                  context,
-                  MediaViewRoute(
-                    builder: (context) =>
-                        TweetMediaView(
-                            initialIndex: 0,
-                            media: [createMediaFromUrl(user.profileBannerUrl)],
-                            username: user.screenName ?? "Unknown",
-                            tweetMedia: false),
-                  ),
-                );
-              },
+              onTap: () => _openPicture(banner),
             ),
           );
 
     // The expanded app bar must hold the header and the tab bar; SliverAppBar adds the status bar height itself
     var appBarHeight = profileStuffTop + 16 + headerHeight + kToolbarHeight - MediaQuery.paddingOf(context).top;
-
-    final network = networkOfActor(user.idStr);
-
-    List<RichTextPart> descParts = [];
-    if (user.description != null && user.description!.isNotEmpty) {
-      descParts = buildRichText(context, user.description!, user.entities?.description, isOnX: network == null);
-    }
 
     return Scaffold(
       body: Stack(children: [
@@ -316,7 +278,7 @@ class _ProfileScreenBodyState extends State<ProfileScreenBody> with TickerProvid
                       backgroundColor: theme.colorScheme.surface,
                       flexibleSpace: FullWidthTabBar(
                         controller: _tabController,
-                        names: [for (final tab in profileTabs) tab.titleBuilder(context)],
+                        names: [for (final tab in _tabs) profileTabTitle(L10n.of(context), tab)],
                       )),
                   flexibleSpace: FlexibleSpaceBar(
                     centerTitle: true,
@@ -339,45 +301,48 @@ class _ProfileScreenBodyState extends State<ProfileScreenBody> with TickerProvid
                                       Row(
                                         children: [
                                           Flexible(
-                                            child: Text(user.name!,
+                                            child: Text(author.name,
                                                 maxLines: 1,
                                                 overflow: TextOverflow.ellipsis,
                                                 style: const TextStyle(fontSize: 25, fontWeight: FontWeight.w700, letterSpacing: -0.4)),
                                           ),
-                                          if (user.verified ?? false) const SizedBox(width: 6),
-                                          if (user.verified ?? false)
+                                          if (author.verified) const SizedBox(width: 6),
+                                          if (author.verified)
                                             Icon(Icons.verified, size: 24, color: theme.colorScheme.primary),
-                                          if (user.protected ?? false) const SizedBox(width: 6),
-                                          if (user.protected ?? false)
+                                          if (profile.isProtected) const SizedBox(width: 6),
+                                          if (profile.isProtected)
                                             Icon(Icons.lock, size: 24, color: theme.colorScheme.primary)
                                         ],
                                       ),
-                                      Container(
+                                      if (author.handle.isNotEmpty) Container(
                                         margin: const EdgeInsets.only(bottom: 8),
                                         child: Row(children: [
                                           Flexible(
-                                            child: Text('@${(user.screenName!)}',
+                                            child: Text('@${author.handle}',
                                                 overflow: TextOverflow.ellipsis,
                                                 style: TextStyle(
                                                     fontSize: 14,
                                                     color: theme.colorScheme.onSurfaceVariant)),
                                           ),
-                                          if (network != null) NetworkBadge(network),
+                                          NetworkBadge(network),
                                         ]),
                                       ),
-                                      if (user.description != null && user.description!.isNotEmpty)
+                                      if (!profile.bio.isBlank)
                                         Container(
                                               margin: const EdgeInsets.only(bottom: 8),
-                                              child: SelectableText.rich(
+                                              child: PostTextSpans(
+                                                text: profile.bio,
+                                                network: network,
+                                                builder: (_, spans) => SelectableText.rich(
                                                   minLines: 1,
                                                   maxLines: 5,
                                                   TextSpan(
-                                                      style: TextStyle(
-                                                          height: 1.4,
-                                                          color: theme.colorScheme.onSurface),
-                                                      children: displayRichText(descParts, linkStyle(context))
-                                                  ))),
-                                      ProfileMetadata(user),
+                                                    style: TextStyle(height: 1.4, color: theme.colorScheme.onSurface),
+                                                    children: spans,
+                                                  ),
+                                                ),
+                                              )),
+                                      ProfileMetadata(network: network, profile: profile),
                                     ],
                                   )),
                                 ),
@@ -389,18 +354,22 @@ class _ProfileScreenBodyState extends State<ProfileScreenBody> with TickerProvid
                           alignment: Alignment.topRight,
                           margin: EdgeInsets.fromLTRB(128, profileActionsTop, 16, 16),
                           child: Row(mainAxisAlignment: MainAxisAlignment.end, children: [
-                            if (network == null) DiscButton(
+                            if (network.search?.postsOf(author) case final posts?) DiscButton(
                               icon: Icons.search,
                               label: L10n.of(context).search,
-                              onPressed: () => Navigator.pushNamed(context, routeSearch,
-                                  arguments: SearchArguments(SearchTab.latest,
-                                      focusInputOnOpen: true, query: 'from:@${(user.screenName!)} ')),
+                              onPressed: () => openSearch(
+                                context,
+                                SearchArguments(
+                                  network,
+                                  SearchTab.latest,
+                                  focusInputOnOpen: true,
+                                  query: '$posts ',
+                                ),
+                              ),
                             ),
-                            network != null
-                                ? ShareLinkButton.to(network.profileUrl(user.screenName!))
-                                : ShareLinkButton(path: '/${user.screenName}'),
+                            ShareLinkButton(network.profileUrl(profile)),
                             const SizedBox(width: 6),
-                            Flexible(child: FollowButton(subscription: UserSubscription.fromUser(user))),
+                            Flexible(child: FollowButton(subscription: UserSubscription.of(author))),
                           ]),
                         ),
                         Container(
@@ -413,20 +382,11 @@ class _ProfileScreenBodyState extends State<ProfileScreenBody> with TickerProvid
                               button: true,
                               label: L10n.of(context).profile_picture,
                               child: GestureDetector(
-                                child: UserAvatar(uri: user.profileImageUrlHttps, size: 96),
-                                onTap: () {
-                                  Navigator.push(
-                                    context,
-                                    MediaViewRoute(
-                                      builder: (context) =>
-                                          TweetMediaView(
-                                              initialIndex: 0,
-                                              media: [createMediaFromUrl(user.profileImageUrlHttps?.replaceAll("_normal", "_400x400"))],
-                                              username: user.screenName ?? "Unknown",
-                                              tweetMedia: false),
-                                    ),
-                                  );
+                                onTap: switch (author.avatarUrl) {
+                                  final url? => () => _openPicture(avatarUrl(url, large: true)),
+                                  null => null,
                                 },
+                                child: UserAvatar(uri: author.avatarUrl, size: 96),
                               ),
                             ),
                           ),
@@ -439,7 +399,7 @@ class _ProfileScreenBodyState extends State<ProfileScreenBody> with TickerProvid
           body: TweetContextScope(
             child: TabBarView(
               controller: _tabController,
-              children: [for (final tab in profileTabs) _content(tab.id)],
+              children: _tabs.map(_content).toList(),
             ),
           ),
         ),

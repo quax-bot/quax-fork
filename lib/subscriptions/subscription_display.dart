@@ -5,11 +5,13 @@ import 'package:quax/constants.dart';
 import 'package:quax/database/entities.dart';
 import 'package:quax/generated/l10n.dart';
 import 'package:quax/lists/x_list_screen.dart';
-import 'package:quax/profile/profile.dart';
-import 'package:quax/search/search.dart';
+import 'package:quax/network/network_search.dart';
+import 'package:quax/network/networks.dart';
+import 'package:quax/profile/profile_arguments.dart';
+import 'package:quax/search/search_arguments.dart';
 import 'package:quax/subscriptions/subscription_filters.dart';
 import 'package:quax/subscriptions/subscription_kind.dart';
-import 'package:quax/user.dart';
+import 'package:quax/ui/user_avatar.dart';
 
 extension SubscriptionKindDisplay on SubscriptionKind {
   IconData get icon => switch (this) {
@@ -51,15 +53,10 @@ extension SubscriptionKindDisplay on SubscriptionKind {
 }
 
 void openSubscription(BuildContext context, Subscription subscription) => switch (subscription) {
-  UserSubscription() => Navigator.pushNamed(
+  UserSubscription(:final author) => openProfile(context, ProfileScreenArguments.of(author)),
+  SearchSubscription() => openSearch(
     context,
-    routeProfile,
-    arguments: ProfileScreenArguments(subscription.id, subscription.screenName, null),
-  ),
-  SearchSubscription() => Navigator.pushNamed(
-    context,
-    routeSearch,
-    arguments: SearchArguments(SearchTab.top, focusInputOnOpen: false, query: subscription.id),
+    SearchArguments(networkOfSubscription(subscription), SearchTab.top, query: subscription.id),
   ),
   CommunitySubscription() => openCommunity(context, subscription.id),
   ListSubscription() => Navigator.pushNamed(context, routeList, arguments: XListScreenArguments(subscription.id)),
@@ -106,7 +103,7 @@ class SubscriptionAvatar extends StatelessWidget {
 }
 
 String subscriptionHandle(L10n l10n, Subscription subscription) => switch (subscription) {
-  UserSubscription() => '@${subscription.screenName}',
+  UserSubscription() => subscription.author.shownHandle ?? '',
   SearchSubscription() => l10n.search_term,
   CommunitySubscription() => l10n.community,
   ListSubscription() => l10n.x_list,

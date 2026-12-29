@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:quax/client/client.dart';
+import 'package:quax/client/x_timeline.dart';
 import 'package:quax/saved/saved_tweet_folder_model.dart';
 
 import '../fixtures.dart';
@@ -22,7 +22,7 @@ void main() {
 
   testWidgets('Should open the folder picker on a long press of the save button of a post', (tester) async {
     final folders = _CountingFolders();
-    await pumpChains(tester, Twitter.parseTweetDetail(fixture('TweetDetail', '2095921351106146703').body).chains,
+    await pumpChains(tester, parsePostDetail(fixture('TweetDetail', '2095921351106146703').body).conversations,
         aboveApp: (app) => Provider<SavedTweetFolderModel>.value(value: folders, child: app));
 
     await tester.longPress(find.byIcon(Icons.bookmark_border).first);

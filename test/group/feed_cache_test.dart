@@ -1,38 +1,40 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:quax/client/client.dart';
+import 'package:quax/client/x_timeline.dart';
 import 'package:quax/group/feed_cache.dart';
+import 'package:quax/post/conversation.dart';
+import 'package:quax/post/post.dart';
 
 import '../fixtures.dart';
 
-List<TweetChain> _chains() =>
-    Twitter.parseSearchTimeline(fixture('SearchTimeline', 'from-flutterdev-filter-links', unstable: true).body).chains;
+List<Conversation> _conversations() =>
+    parsePostSearch(fixture('SearchTimeline', 'from-flutterdev-filter-links', unstable: true).body).conversations;
 
 void main() {
-  group('unseenChains()', () {
+  group('unseenConversations()', () {
     test('Should list once a tweet sent by two chunks', () {
-      final chains = _chains();
+      final conversations = _conversations();
 
-      final unseen = unseenChains([...chains, ...chains]);
+      final unseen = unseenConversations([...conversations, ...conversations]);
 
-      expect(unseen.map((e) => e.id), chains.map((e) => e.id), reason: 'Each tweet should be listed once');
+      expect(unseen.map((e) => e.id), conversations.map((e) => e.id), reason: 'Each tweet should be listed once');
     });
 
     test('Should list the new reply of a conversation, and its other posts where they were', () {
-      TweetChain conversation(List<String> posts) =>
-          TweetChain(id: '1', tweets: [for (final post in posts) TweetWithCard()..idStr = post], isPinned: false);
+      Conversation conversation(List<String> posts) =>
+          Conversation(id: '1', posts: [for (final post in posts) Post(id: post)]);
 
-      final unseen = unseenChains([conversation(['3']), conversation(['1', '2']), conversation(['2', '3'])]);
+      final unseen = unseenConversations([conversation(['3']), conversation(['1', '2']), conversation(['2', '3'])]);
 
-      expect(unseen.map((chain) => chain.tweets.map((post) => post.idStr)), [['3'], ['1', '2']],
+      expect(unseen.map((conversation) => conversation.posts.map((post) => post.id)), [['3'], ['1', '2']],
           reason: 'Every post of the conversation shows, once');
     });
 
     test('Should leave out the tweets already shown', () {
-      final chains = _chains();
+      final conversations = _conversations();
 
-      final unseen = unseenChains(chains, chains.take(1));
+      final unseen = unseenConversations(conversations, conversations.take(1));
 
-      expect(unseen.map((e) => e.id), chains.skip(1).map((e) => e.id),
+      expect(unseen.map((e) => e.id), conversations.skip(1).map((e) => e.id),
           reason: 'A tweet a previous page already listed should not come again at the bottom of the feed');
     });
   });

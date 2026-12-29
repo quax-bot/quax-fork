@@ -1,9 +1,10 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_triple/flutter_triple.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pref/pref.dart';
-import 'package:quax/constants.dart';
 import 'package:quax/generated/l10n.dart';
-import 'package:quax/search/search.dart';
+import 'package:quax/network/social_network.dart';
+import 'package:quax/network/trend.dart';
+import 'package:quax/search/search_arguments.dart';
 import 'package:quax/search/search_filter_labels.dart';
 import 'package:quax/search/search_filters.dart';
 import 'package:quax/search/search_filters_button.dart';
@@ -14,9 +15,9 @@ import 'package:quax/trends/_list.dart';
 import 'package:quax/trends/_settings.dart';
 import 'package:quax/trends/_tabs.dart';
 import 'package:quax/trends/network_trends_list.dart';
-import 'package:quax/ui/search_field.dart';
 import 'package:quax/ui/page_tab_bar.dart';
 import 'package:quax/ui/pills.dart';
+import 'package:quax/ui/search_field.dart';
 
 class TrendsScreen extends StatefulWidget {
   final ScrollController scrollController;
@@ -41,19 +42,10 @@ class _TrendsScreenState extends State<TrendsScreen> with AutomaticKeepAliveClie
     super.dispose();
   }
 
-  void _openResults(String query, [SearchFilters filters = SearchFilters.none]) {
-    Navigator.pushNamed(
-      context,
-      routeSearch,
-      arguments: SearchArguments(
-        SearchTab.top,
-        network: _network.state,
-        focusInputOnOpen: false,
-        query: query,
-        filters: filters,
-      ),
-    );
-  }
+  void _openResults(String query, [SearchFilters filters = SearchFilters.none]) => openSearch(
+    context,
+    SearchArguments(_network.state, null, query: query, filters: filters),
+  );
 
   /// Opens the filters with the operators typed in the bar, then the results once they are set.
   Future<void> _openFilters() async {
@@ -66,12 +58,11 @@ class _TrendsScreenState extends State<TrendsScreen> with AutomaticKeepAliveClie
 
   void _addLocation() => showModalBottomSheet(context: context, builder: (context) => const TrendsSettings());
 
-  Widget _searchBar(SearchNetwork network) => SearchField(
+  Widget _searchBar(SocialNetwork network) => SearchField(
     controller: _queryController,
     focusNode: widget.focusNode,
     onSubmitted: _openResults,
-    // The filters are those of X
-    trailing: network == SearchNetwork.x ? SearchFiltersButton(count: 0, onPressed: _openFilters) : null,
+    trailing: (network.search?.hasFilters ?? false) ? SearchFiltersButton(count: 0, onPressed: _openFilters) : null,
   );
 
   /// The places X has trends for.
@@ -92,19 +83,21 @@ class _TrendsScreenState extends State<TrendsScreen> with AutomaticKeepAliveClie
     ),
   );
 
-  Widget _page(SearchNetwork network) => Scaffold(
+  Widget _page(SocialNetwork network) => Scaffold(
     appBar: AppBar(
       automaticallyImplyLeading: false,
       titleSpacing: 12,
       title: _searchBar(network),
       actions: [SearchNetworkButton(network: network, onPicked: _network.pick)],
-      bottom: network == SearchNetwork.x ? _places() : null,
+      bottom: network.trends is TrendsByPlace ? _places() : null,
     ),
-    body: switch (network.source) {
-      null => TrendsList(scrollController: widget.scrollController),
-      final source => NetworkTrendsList(
+    body: switch (network.trends) {
+      null => null,
+      TrendsByPlace() => TrendsList(scrollController: widget.scrollController),
+      WorldTrends(:final load) => NetworkTrendsList(
         key: ValueKey(network),
-        network: source,
+        network: network,
+        load: load,
         scrollController: widget.scrollController,
       ),
     },
@@ -114,7 +107,7 @@ class _TrendsScreenState extends State<TrendsScreen> with AutomaticKeepAliveClie
   Widget build(BuildContext context) {
     super.build(context);
 
-    return ScopedBuilder<SearchNetworkModel, SearchNetwork>(
+    return ScopedBuilder<SearchNetworkModel, SocialNetwork>(
       store: _network,
       onState: (_, network) => _page(network),
     );

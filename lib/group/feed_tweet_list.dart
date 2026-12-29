@@ -5,16 +5,16 @@ import 'package:flutter_triple/flutter_triple.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pref/pref.dart';
 import 'package:provider/provider.dart';
-import 'package:quax/client/client.dart';
 import 'package:quax/constants.dart';
 import 'package:quax/group/feed_refresh_controller.dart';
 import 'package:quax/group/feed_scroll_controller.dart';
-import 'package:quax/group/feed_chunk.dart';
 import 'package:quax/group/refresh/background_refresh_error_cards.dart';
 import 'package:quax/group/refresh/background_refresh_model.dart';
 import 'package:quax/group/refresh/background_refresh_state.dart';
 import 'package:quax/group/shown_feed_model.dart';
 import 'package:quax/group/unrelated_tweets_warning.dart';
+import 'package:quax/network/feed_chunk.dart';
+import 'package:quax/post/conversation.dart';
 import 'package:quax/release_notes/release_notes_banner.dart';
 import 'package:quax/release_notes/release_notes_model.dart';
 import 'package:quax/tweet/conversation.dart';
@@ -183,7 +183,7 @@ class _FeedTweetListState extends State<FeedTweetList> {
       below: _belowKey.currentContext?.findRenderObject(),
     );
     final posts = widget.model.feed.shown;
-    if (index != null && index < posts.length) widget.onTopItemChanged?.call(posts[index].tweets.first.idStr!);
+    if (index != null && index < posts.length) widget.onTopItemChanged?.call(posts[index].posts.first.id);
   }
 
   @override
@@ -206,10 +206,10 @@ class _FeedTweetListState extends State<FeedTweetList> {
   }
 
   /// Opens the list on the post kept, or at the top when it is no longer listed.
-  void _placeAnchorOnce(List<TweetChain> posts) {
+  void _placeAnchorOnce(List<Conversation> posts) {
     if (_anchorPlaced) return;
     _anchorPlaced = true;
-    _anchor = max(0, posts.indexWhere((chain) => chain.tweets.first.idStr == widget.initialTopItem));
+    _anchor = max(0, posts.indexWhere((conversation) => conversation.posts.first.id == widget.initialTopItem));
   }
 
   Widget _scrollView(ShownFeedView view) {
@@ -272,12 +272,11 @@ class _FeedTweetListState extends State<FeedTweetList> {
     return _BottomOfFeed(view: view, onRetry: widget.model.loadMore);
   }
 
-  Widget _post(List<TweetChain> posts, int index) => Column(
+  Widget _post(List<Conversation> posts, int index) => Column(
     children: [_conversation(posts[index]), if (index < posts.length - 1) const TweetSeparator()],
   );
 
-  Widget _conversation(TweetChain chain) =>
-      _posts[chain] ??= TweetConversation(id: chain.id, tweets: chain.tweets, username: null, isPinned: chain.isPinned);
+  Widget _conversation(Conversation conversation) => _posts[conversation] ??= TweetConversation(conversation);
 }
 
 /// The loading or the error of the next page, at the bottom of the list.

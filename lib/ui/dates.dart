@@ -1,8 +1,8 @@
 import 'dart:math';
 
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:quax/generated/l10n.dart';
-import 'package:intl/intl.dart';
 import 'package:quax/ui/locale_fallback.dart';
 import 'package:timeago/timeago.dart' as timeago;
 

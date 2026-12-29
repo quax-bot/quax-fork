@@ -1,7 +1,6 @@
 import 'package:flutter_triple/flutter_triple.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:quax/ui/list_sheet.dart';
 import 'package:quax/database/entities.dart';
 import 'package:quax/generated/l10n.dart';
 import 'package:quax/group/group_model.dart';
@@ -10,6 +9,7 @@ import 'package:quax/subscriptions/group_editor.dart';
 import 'package:quax/subscriptions/subscription_display.dart';
 import 'package:quax/subscriptions/subscription_kind.dart';
 import 'package:quax/subscriptions/users_model.dart';
+import 'package:quax/ui/list_sheet.dart';
 
 enum _GroupsSheetChoice { done, newGroup }
 

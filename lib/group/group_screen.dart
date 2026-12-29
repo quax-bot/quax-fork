@@ -1,18 +1,16 @@
-import 'package:flutter_triple/flutter_triple.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:quax/bluesky/bluesky_account.dart';
-import 'package:quax/bluesky/bluesky_session.dart';
+import 'package:provider/provider.dart';
 import 'package:quax/database/entities.dart';
 import 'package:quax/group/_feed.dart';
 import 'package:quax/group/_feed_shell.dart';
+import 'package:quax/group/feed_chunks.dart';
+import 'package:quax/group/feed_chunks_changed.dart';
 import 'package:quax/group/feed_scroll_controller.dart';
 import 'package:quax/group/group_model.dart';
-import 'package:quax/group/feed_chunk.dart';
 import 'package:quax/group/refresh/shown_feed_id.dart';
 import 'package:quax/tweet/tweet_skeleton.dart';
 import 'package:quax/ui/errors.dart';
 import 'package:quax/ui/skeleton_builder.dart';
-import 'package:provider/provider.dart';
 
 class GroupScreenArguments {
   final String id;
@@ -84,9 +82,9 @@ class SubscriptionGroupScreenContent extends StatelessWidget {
         if (group.id.isEmpty) {
           return const TweetsSkeletonPage();
         }
-        return ScopedBuilder<BlueskyAccountModel, BlueskySession>(
-          store: blueskyAccount,
-          onState: (_, _) => SubscriptionGroupFeed(group: group, chunks: feedChunksOf(group)),
+        return StreamBuilder(
+          stream: FeedChunksChanged.changes,
+          builder: (_, _) => SubscriptionGroupFeed(group: group, chunks: feedChunksOf(group)),
         );
       },
     );

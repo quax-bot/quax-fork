@@ -1,9 +1,9 @@
 import 'dart:convert';
 
+import 'package:logging/logging.dart';
 import 'package:quax/client/accounts.dart';
 import 'package:quax/database/entities.dart';
-import 'package:quax/group/group_model.dart';
-import 'package:logging/logging.dart';
+import 'package:quax/group/group_icon.dart';
 import 'package:sqflite/sqflite.dart';
 import 'package:sqflite_migration_plan/migration/sql.dart';
 import 'package:sqflite_migration_plan/sqflite_migration_plan.dart';

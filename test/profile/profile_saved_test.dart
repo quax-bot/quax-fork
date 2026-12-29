@@ -4,11 +4,12 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:quax/database/repository.dart';
+import 'package:quax/post/author.dart';
 import 'package:quax/profile/_saved.dart';
 import 'package:quax/saved/saved_tweet_model.dart';
+import 'package:quax/saved/stored_post.dart';
 import 'package:quax/tweet/tweet.dart';
 import 'package:quax/tweet/tweet_context_scope.dart';
-import 'package:quax/user.dart';
 
 import '../group/open_feed.dart';
 import '../tweet/pump_tweets.dart';
@@ -21,14 +22,14 @@ void main() {
   useFreshDatabase();
 
   testWidgets('Should list the saved posts of the profile only, and drop the one no longer saved', (tester) async {
-    final posts = tweetsOf(profileTimeline('UserOriginalsTimeline', quaxTestsId)).take(2).toList();
+    final posts = postsOf(profileTimeline('UserOriginalsTimeline', quaxTestsId)).take(2).toList();
     await tester.runAsync(() async {
       final database = await Repository.writable();
       for (final (id, user, post) in [
-        (posts.first.idStr, quaxTestsId, posts.first),
-        (posts.last.idStr, 'someone else', posts.last),
+        (posts.first.id, quaxTestsId, posts.first),
+        (posts.last.id, 'someone else', posts.last),
       ]) {
-        await database.insert(tableSavedTweet, {'id': id, 'user_id': user, 'content': jsonEncode(post.toJson())});
+        await database.insert(tableSavedTweet, {'id': id, 'user_id': user, 'content': jsonEncode(storedPost(post))});
       }
     });
     await pumpInApp(
@@ -36,7 +37,7 @@ void main() {
       withAppModels(
         ChangeNotifierProvider(
           create: (_) => TweetContextState(false),
-          child: ProfileSaved(user: UserWithExtra.fromArguments(idStr: quaxTestsId, screenName: 'quax_tests')),
+          child: const ProfileSaved(author: Author(id: quaxTestsId, name: '', handle: 'quax_tests')),
         ),
       ),
       settle: false,
@@ -46,12 +47,12 @@ void main() {
     await settleFeed(tester);
 
     expect(
-      tester.widgetList<TweetTile>(find.byType(TweetTile)).map((tile) => tile.tweet.idStr),
-      [posts.first.idStr],
+      tester.widgetList<TweetTile>(find.byType(TweetTile)).map((tile) => tile.tweet.id),
+      [posts.first.id],
       reason: 'Only the saved post of this account belongs to its profile',
     );
 
-    await tester.runAsync(() => saved.deleteSavedTweet(posts.first.idStr!));
+    await tester.runAsync(() => saved.deleteSavedTweet(posts.first.id));
     await settleFeed(tester);
 
     expect(find.byType(TweetTile), findsNothing, reason: 'The post is not saved anymore');

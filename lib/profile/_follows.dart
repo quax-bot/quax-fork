@@ -1,24 +1,20 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:quax/client/client.dart';
 import 'package:quax/generated/l10n.dart';
 import 'package:quax/network/social_network.dart';
+import 'package:quax/post/author.dart';
 import 'package:quax/ui/users_screen.dart';
-import 'package:quax/user.dart';
 
-/// The accounts [user] follows, or those that follow them.
-UsersScreen profileFollowsScreen(BuildContext context, UserWithExtra user, {required bool following}) {
+/// The accounts [author] follows, or those that follow them.
+UsersScreen profileFollowsScreen(BuildContext context, SocialNetwork network, Author author, {required bool following}) {
   final l10n = L10n.of(context);
   final seenIds = <String>{};
   return UsersScreen(
     title: following ? l10n.following : l10n.followers,
     fetch: (cursor) async {
-      final type = following ? 'following' : 'followers';
-      final network = networkOfActor(user.idStr);
-      final result = network != null
-          ? await network.getFollows(user.idStr!, type, cursor: cursor)
-          : await Twitter.getProfileFollows(user.idStr!, type, cursor: cursor, count: 20);
-      final next = result.cursorBottom;
-      final fresh = result.users.where((u) => u.idStr != null && seenIds.add(u.idStr!)).toList();
+      if (cursor == null) seenIds.clear();
+      final page = await network.follows(author, following: following, cursor: cursor);
+      final next = page.nextCursor;
+      final fresh = page.items.where((account) => seenIds.add(account.id)).toList();
       final end = next == null || next.isEmpty || next == '0' || next == cursor || fresh.isEmpty;
       return (items: fresh, nextCursor: end ? null : next);
     },

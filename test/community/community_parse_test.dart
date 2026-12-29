@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:quax/client/client.dart';
+import 'package:quax/client/x_timeline.dart';
 import 'package:quax/community/community.dart';
 import 'package:quax/database/entities.dart';
 
@@ -68,14 +68,14 @@ void main() {
     });
   });
 
-  group('Twitter.parseCommunityTimeline()', () {
+  group('parseCommunityPosts()', () {
     test('Should read the posts of the community with their authors and the next page cursor', () {
-      final status = Twitter.parseCommunityTimeline(_posts().body);
+      final page = parseCommunityPosts(_posts().body);
 
-      expect(status.chains, isNotEmpty, reason: 'The Top tab of a busy community lists posts');
-      expect(status.chains.expand((chain) => chain.tweets).map((tweet) => tweet.user?.screenName),
-          everyElement(isNotNull), reason: 'Each post should have its author');
-      expect(status.cursorBottom, isNotNull, reason: 'The next page loads from the bottom cursor');
+      expect(page.conversations, isNotEmpty, reason: 'The Top tab of a busy community lists posts');
+      expect(page.conversations.expand((conversation) => conversation.posts).map((post) => post.author.handle),
+          everyElement(isNotEmpty), reason: 'Each post should have its author');
+      expect(page.nextCursor, isNotNull, reason: 'The next page loads from the bottom cursor');
     });
 
     test('Should give no posts when X sends no timeline', () {
@@ -86,42 +86,42 @@ void main() {
           'ranked_community_timeline': {'timeline': {}}
         },
       ]) {
-        final status = Twitter.parseCommunityTimeline(_withResult(result));
+        final page = parseCommunityPosts(_withResult(result));
 
-        expect(status.chains, isEmpty, reason: 'A missing timeline in $result should not throw');
-        expect(status.cursorBottom, isNull, reason: 'Without a timeline there is no next page');
+        expect(page.conversations, isEmpty, reason: 'A missing timeline in $result should not throw');
+        expect(page.nextCursor, isNull, reason: 'Without a timeline there is no next page');
       }
     });
   });
 
-  group('Twitter.parseCommunityMembers()', () {
+  group('parseCommunityMembers()', () {
     Fixture firstPage() => fixture('membersSliceTimeline_Query', 'vars-8805f9', unstable: true);
 
     test('Should read every member with what their tile shows, and the next page cursor', () {
       final recorded = firstPage();
       final found = recorded.body['data']['communityResults']['result']['members_slice']['items_results'] as List;
-      final page = Twitter.parseCommunityMembers(recorded.body);
+      final page = parseCommunityMembers(recorded.body);
 
       expect(page.items, hasLength(found.length), reason: 'Each item of the slice is a member to list');
-      expect(page.items.map((user) => user.screenName), everyElement(isNotEmpty),
+      expect(page.items.map((user) => user.handle), everyElement(isNotEmpty),
           reason: 'Tapping a member opens their profile from the handle');
-      expect(page.items.map((user) => user.name), everyElement(isNotNull), reason: 'Each tile shows the name');
-      expect(page.items.map((user) => user.profileImageUrlHttps), everyElement(startsWith('https://')),
+      expect(page.items.map((user) => user.name), everyElement(isNotEmpty), reason: 'Each tile shows the name');
+      expect(page.items.map((user) => user.avatarUrl), everyElement(startsWith('https://')),
           reason: 'Each tile shows the avatar');
       expect(page.nextCursor, isNotNull, reason: 'The next members load from the cursor of the slice');
     });
 
     test('Should list members although X sends no account creation date for them', () {
-      final members = Twitter.parseCommunityMembers(firstPage().body).items;
+      final members = parseCommunityMembers(firstPage().body).items;
 
-      expect(members.map((user) => user.createdAt), everyElement(isNull),
+      expect(members.map((user) => user.joinedAt), everyElement(isNull),
           reason: 'X sends no creation date in this list, which is what this test is about');
-      expect(() => members.map(UserSubscription.fromUser).toList(), returnsNormally,
+      expect(() => members.map(UserSubscription.of).toList(), returnsNormally,
           reason: 'The members list shows each member in a UserTile, built from a UserSubscription');
     });
 
     test('Should skip members X sends without a handle or a name', () {
-      final page = Twitter.parseCommunityMembers(_withResult({
+      final page = parseCommunityMembers(_withResult({
         'members_slice': {
           'items_results': [
             null,
@@ -139,26 +139,26 @@ void main() {
         },
       }));
 
-      expect(page.items.map((user) => user.screenName), ['kept'],
+      expect(page.items.map((user) => user.handle), ['kept'],
           reason: 'A member without a handle cannot be opened, nor shown without a name');
       expect(page.nextCursor, isNull, reason: 'Without slice_info there is no next page');
     });
 
     test('Should give no members when X sends no slice', () {
-      final page = Twitter.parseCommunityMembers(_withResult({}));
+      final page = parseCommunityMembers(_withResult({}));
 
       expect(page.items, isEmpty, reason: 'A missing slice should not throw');
       expect(page.nextCursor, isNull, reason: 'Without a slice there is no next page');
     });
   });
 
-  group('Twitter.parseCommunitiesSearch()', () {
+  group('parseCommunitySearch()', () {
     Fixture firstPage() => fixturesOf('CommunitiesSearchQuery').firstWhere((page) => page.variables['cursor'] == null);
 
     test('Should read every community found and the next page cursor', () {
       final recorded = firstPage();
       final found = recorded.body['data']['communities_search_slice']['items_results'] as List;
-      final page = Twitter.parseCommunitiesSearch(recorded.body);
+      final page = parseCommunitySearch(recorded.body);
 
       expect(page.items, hasLength(found.length), reason: 'Each search result is a community to list');
       expect(page.items.map((community) => community.name), everyElement(isNotEmpty),
@@ -169,7 +169,7 @@ void main() {
     });
 
     test('Should skip a result that is not a community', () {
-      final page = Twitter.parseCommunitiesSearch({
+      final page = parseCommunitySearch({
         'data': {
           'communities_search_slice': {
             'items_results': [

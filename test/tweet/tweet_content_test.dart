@@ -1,20 +1,27 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:quax/client/client.dart';
+import 'package:quax/client/x_timeline.dart';
+import 'package:quax/post/attachment.dart';
+import 'package:quax/post/conversation.dart';
+import 'package:quax/post/post.dart';
+import 'package:quax/post/post_text.dart';
 import 'package:quax/status.dart';
+import 'package:quax/status_arguments.dart';
 import 'package:quax/tweet/attachment_block.dart';
 import 'package:quax/tweet/_expandable_tweet_text.dart';
-import 'package:quax/tweet/_grok_card.dart';
 import 'package:quax/tweet/_media.dart';
 import 'package:quax/tweet/_photo.dart';
 import 'package:quax/tweet/_video.dart';
 import 'package:quax/tweet/_video_controls.dart';
+import 'package:quax/tweet/attachments/grok_card.dart';
+import 'package:quax/tweet/attachments/readers_note.dart';
 import 'package:quax/tweet/conversation.dart';
 import 'package:quax/tweet/unavailable_tweet.dart';
-import 'package:quax/user.dart';
+import 'package:quax/ui/user_avatar.dart';
 
 import '../fixtures.dart';
 import '../ui/fake_images.dart';
@@ -23,11 +30,11 @@ import 'pump_tweets.dart';
 
 /// Opens the post [id] as recorded in its TweetDetail fixture, checking every
 /// reply along the way.
-Future<List<TweetChain>> openPost(WidgetTester tester, String id) async {
-  final chains = Twitter.parseTweetDetail(fixture('TweetDetail', id).body).chains;
-  await pumpChains(tester, chains);
-  expectEveryTweetRendered(chains);
-  return chains;
+Future<List<Conversation>> openPost(WidgetTester tester, String id, {bool hasMediaCard = false}) async {
+  final conversations = parsePostDetail(fixture('TweetDetail', id).body).conversations;
+  await pumpChains(tester, conversations);
+  expectEveryTweetRendered(conversations, withMediaCard: {if (hasMediaCard) id});
+  return conversations;
 }
 
 void expectAuthor(String id, String name, String handle) {
@@ -38,7 +45,7 @@ void expectAuthor(String id, String name, String handle) {
 }
 
 void expectMedia(String id, List<String> types, {required double aspectRatio, required WidgetTester tester}) {
-  expect(mediaOf(id).map((media) => media.type), types, reason: 'Every media should be shown, in order, with its type');
+  expect(mediaOf(id).map(mediaTypeOf), types, reason: 'Every media should be shown, in order, with its type');
   expect(mediaAspectRatio(tester, id), moreOrLessEquals(aspectRatio),
       reason: 'The media box should take the ratio of the narrowest media');
   if (types.length > 1) {
@@ -160,7 +167,7 @@ void main() {
       expect(visibleText(id), 'Quiting again', reason: 'The quote text should be shown whole');
       expect(links(id), isEmpty, reason: 'A quote without entities should have nothing to tap');
       expect(visibleText(quoted), '4 videos', reason: 'The quoted tweet should show its own text');
-      expect(mediaOf(quoted).map((media) => media.type), ['video', 'video', 'video', 'video'],
+      expect(mediaOf(quoted).map(mediaTypeOf), ['video', 'video', 'video', 'video'],
           reason: 'The quoted tweet should keep all its videos');
     });
 
@@ -294,7 +301,7 @@ void main() {
       await openPost(tester, id);
 
       expect(visibleText(id), 'Test gif', reason: 'The media link should be removed from the text');
-      expectMedia(id, ['animated_gif'], aspectRatio: 1.0, tester: tester);
+      expectMedia(id, ['GIF'], aspectRatio: 1.0, tester: tester);
       final gif = tester.widget<TweetVideo>(find.descendant(of: tweetTile(id), matching: find.byType(TweetVideo)));
       expect(gif.alwaysPlay && gif.loop && gif.disableControls, isTrue,
           reason: 'A GIF should loop by itself with no controls, unlike a video');
@@ -317,11 +324,13 @@ void main() {
 
     testWidgets('Should leave no blank above the card of a post that only links a Grok share', (tester) async {
       final tweet = detailTweet(shortGrokShareTweet);
-      final link = tweet.entities!.urls!.single;
-      tweet.fullText = tweet.fullText!.substring(link.indices![0]);
-      link.indices = [0, link.indices![1] - link.indices![0]];
-      tweet.displayTextRange = [0, link.indices![1]];
-      await pumpChains(tester, [TweetChain(id: shortGrokShareTweet, tweets: [tweet], isPinned: false)]);
+      final onlyLink = Post(
+        id: tweet.id,
+        author: tweet.author,
+        text: PostText([tweet.text.parts.whereType<LinkPart>().single]),
+        attachments: tweet.attachments,
+      );
+      await pumpChains(tester, [Conversation.of(onlyLink)]);
 
       final texts = find.descendant(of: tweetTile(shortGrokShareTweet), matching: find.byType(ExpandableTweetText));
       final cardTexts = find.descendant(of: find.byType(GrokShareCard), matching: find.byType(ExpandableTweetText));
@@ -331,7 +340,7 @@ void main() {
 
     testWidgets('Should show an image carousel card with all its images', (tester) async {
       const id = '2082854732020760880';
-      await openPost(tester, id);
+      await openPost(tester, id, hasMediaCard: true);
 
       expect(mediaOf(id).length, 4, reason: 'The four images of the carousel should be swiped through');
       expect(find.text('uefa.com'), findsOneWidget, reason: 'The card should show the site it leads to');
@@ -378,10 +387,10 @@ void main() {
     testWidgets('Should show a thread in order, X leaving out its deleted tweet', (tester) async {
       const replies = ['This was not removed', 'The next tweet will be removed', 'This one is not removed', 'Great'];
       const ids = ['2095916387017408802', '2095916388829303123', '2095916392784572662', '2095916394722295934'];
-      final chains = await openPost(tester, '2095916385209651546');
+      final conversations = await openPost(tester, '2095916385209651546');
 
       expect(visibleText('2095916385209651546'), 'Test thread with tombstone', reason: 'The opened post should be shown');
-      expect(chains.last.tweets.map((tweet) => tweet.idStr), ids,
+      expect(conversations.last.posts.map((tweet) => tweet.id), ids,
           reason: 'The replies should form one thread, in the order they were posted');
       expect(ids.map(visibleText), replies, reason: 'Every remaining reply should show its text');
       final tops = ids.map((id) => tester.getTopLeft(tweetTile(id)).dy).toList();
@@ -393,7 +402,7 @@ void main() {
     testWidgets('Should show a deleted post opened directly as unavailable', (tester) async {
       const id = '2095934459606376826';
       await pumpScreen(tester, const StatusScreen(),
-          arguments: StatusScreenArguments(id: id, username: 'quax_tests'),
+          arguments: StatusScreenArguments(id: id, handle: 'quax_tests'),
           fixtures: {'TweetDetail': fixture('TweetDetail', id)});
 
       expect(find.byType(UnavailableTweetCard), findsOneWidget,
@@ -406,7 +415,7 @@ void main() {
   testWidgets('Should show a subscriber-only post opened directly as its preview', (tester) async {
     const id = '2105589900078641579';
     await pumpScreen(tester, const StatusScreen(),
-        arguments: StatusScreenArguments(id: id, username: 'Osemka8'),
+        arguments: StatusScreenArguments(id: id, handle: 'Osemka8'),
         fixtures: {'TweetDetail': fixture('TweetDetail', id)});
 
     expect(find.descendant(of: tweetTile(id), matching: find.byType(UnavailableTweetCard)), findsNothing,
@@ -425,8 +434,8 @@ void main() {
 
   testWidgets('Should show the community note under the tweet it is written for', (tester) async {
     const id = '2026390853309063292';
-    final chains = await openPost(tester, id);
-    final note = chains.first.tweets.first.birdwatchQuotedStatus?.text ?? '';
+    final conversations = await openPost(tester, id);
+    final note = _noteOf(conversations);
 
     expectAuthor(id, 'The Labour Party', 'UKLabour');
     expect(visibleText(id),
@@ -446,16 +455,33 @@ void main() {
 
   testWidgets('Should show a community note that holds a hashtag, with the hashtag as a link', (tester) async {
     const id = '2026390853309063292';
-    final chains = Twitter.parseTweetDetail(_withHashtagInNote(fixture('TweetDetail', id).body, 'Polls')).chains;
-    await pumpChains(tester, chains);
+    final conversations = parsePostDetail(_withHashtagInNote(fixture('TweetDetail', id).body, 'Polls')).conversations;
+    await pumpChains(tester, conversations);
 
-    expect(chains.first.tweets.first.birdwatchQuotedStatus?.text, startsWith('#Polls '),
+    expect(_noteOf(conversations), startsWith('#Polls '),
         reason: 'A note holding a hashtag, which has no url, should still be read');
     expect(find.descendant(of: tweetTile(id), matching: find.textContaining('Users added context', findRichText: true)),
         findsOneWidget, reason: 'The community note should be shown under its tweet');
-    expect(noteLinks(), contains('#Polls'), reason: 'The hashtag of the note should be tappable, as in a tweet');
+    expect(_linksOfNote(tester), contains('#Polls'), reason: 'The hashtag of the note should be tappable, as in a tweet');
   });
 }
+
+/// The parts of the community note on the screen that react to a tap.
+List<String> _linksOfNote(WidgetTester tester) {
+  final text = tester.widget<SelectableText>(
+    find.descendant(of: find.byType(ReadersNoteCard), matching: find.byType(SelectableText)),
+  );
+  final links = <String>[];
+  text.textSpan!.visitChildren((span) {
+    if (span is TextSpan && span.recognizer is TapGestureRecognizer) links.add(span.text ?? '');
+    return true;
+  });
+  return links;
+}
+
+/// The text of the community note of the first post.
+String _noteOf(List<Conversation> conversations) =>
+    conversations.first.posts.first.attachments.whereType<ReadersNote>().firstOrNull?.text.plain ?? '';
 
 /// A copy of [body] whose first community note starts with `#tag `, the way X sends a hashtag in a note.
 Map<String, dynamic> _withHashtagInNote(Map<String, dynamic> body, String tag) {

@@ -2,14 +2,12 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart' show setEquals;
 import 'package:flutter_triple/flutter_triple.dart';
-import 'package:http/http.dart' as http;
-import 'package:quax/client/client.dart';
 import 'package:quax/group/feed_cache.dart';
-import 'package:quax/group/feed_chunk.dart';
-import 'package:quax/group/feed_chunk_page.dart';
 import 'package:quax/group/shown_feed.dart';
+import 'package:quax/network/feed_chunk.dart';
+import 'package:quax/post/author.dart';
+import 'package:quax/post/conversation.dart';
 import 'package:quax/subscriptions/refreshed_profiles.dart';
-import 'package:quax/user.dart';
 
 /// What a view of a feed shows: its list, and the loading or the error at the bottom of the list.
 class ShownFeedView {
@@ -26,10 +24,7 @@ class ShownFeedView {
 /// The list of one view of a feed: built from the cache, rebuilt on demand, and going down page by page.
 class ShownFeedModel extends Store<ShownFeedView> {
   final FeedCache cache;
-  final void Function(Iterable<UserWithExtra> authors) onAuthors;
-
-  /// Sends a request of the user, for the next pages X has to answer. Null for the client of the app.
-  final Future<http.Response> Function(Uri uri)? send;
+  final void Function(Iterable<Author> authors) onAuthors;
 
   Map<String, FeedChunk> _chunks;
   StreamSubscription<String>? _storedSubscription;
@@ -39,7 +34,7 @@ class ShownFeedModel extends Store<ShownFeedView> {
   int _rebuilds = 0;
   bool _destroyed = false;
 
-  ShownFeedModel({required this.cache, required List<FeedChunk> chunks, required this.onAuthors, this.send})
+  ShownFeedModel({required this.cache, required List<FeedChunk> chunks, required this.onAuthors})
     : _chunks = {for (final chunk in chunks) chunk.hash: chunk},
       super(ShownFeedView(ShownFeed(hashes: chunks.map((chunk) => chunk.hash).toSet())));
 
@@ -112,14 +107,14 @@ class ShownFeedModel extends Store<ShownFeedView> {
     if (!_destroyed) _showFeed(feed.applyNextPage(hash, page, askedAt: askedAt));
   }
 
-  /// The page after [cursor] of [chunk]: from the cache when it holds it, otherwise from X, then stored.
-  Future<TweetStatus> _nextPage(FeedChunk chunk, String cursor) async {
+  /// The page after [cursor] of [chunk]: from the cache when it holds it, otherwise from its network, then stored.
+  Future<PostPage> _nextPage(FeedChunk chunk, String cursor) async {
     final cached = await cache.cachedPageAfter(chunk.hash, cursor);
-    if (cached != null) return TweetStatus(chains: cached.chains, cursorBottom: cached.cursor, cursorTop: null);
-    final page = await fetchChunkPage(chunk, cursor, send: send);
+    if (cached != null) return PostPage(cached.conversations, nextCursor: cached.cursor);
+    final page = await chunk.load(cursor);
     await cache.storeNextPage(chunk.hash, cursor, page);
-    onAuthors(authorsOf(page.chains));
-    if (!_destroyed && containsUnrelatedTweets(chunk, page)) _showFeed(feed, hasUnrelatedPosts: true);
+    onAuthors(authorsOf(page.conversations));
+    if (!_destroyed && chunk.hasUnrelatedPosts(page)) _showFeed(feed, hasUnrelatedPosts: true);
     return page;
   }
 

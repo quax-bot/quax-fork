@@ -4,10 +4,12 @@ import 'dart:math';
 import 'package:fake_async/fake_async.dart';
 import 'package:flutter/widgets.dart' show AppLifecycleState;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:quax/bluesky/bluesky_feed_chunk.dart';
+import 'package:quax/client/x_feed_chunk.dart';
 import 'package:quax/database/entities.dart';
-import 'package:quax/group/feed_chunk.dart';
 import 'package:quax/group/refresh/background_refresh_model.dart';
 import 'package:quax/group/refresh/shown_feed_id.dart';
+import 'package:quax/network/feed_chunk.dart';
 
 import '../helpers/recording_feed_cache.dart';
 import '../helpers/regulated_fetch.dart';
@@ -15,7 +17,7 @@ import '../subscriptions/fixtures.dart';
 import 'bluesky_fixtures.dart';
 
 final _bluesky = BlueskyFeedChunk([account('bob')], includeReplies: true);
-final _fromX = SharedSearchFeedChunk([account('alice')], includeReplies: true, includeRetweets: true);
+final _fromX = SharedSearchFeedChunk([account('alice')], (includeReplies: true, includeReposts: true));
 
 typedef _Opened = ({BackgroundRefreshModel model, ScriptedX x, RecordingFeedCache cache, List<Uri> sent});
 

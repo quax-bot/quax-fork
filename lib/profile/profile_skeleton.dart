@@ -1,26 +1,28 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:quax/network/profile_tab.dart';
 import 'package:quax/profile/media_grid/media_grid_skeleton.dart';
-import 'package:quax/profile/profile.dart';
 import 'package:quax/tweet/tweet_skeleton.dart';
 import 'package:quax/ui/skeleton.dart';
 import 'package:quax/ui/skeleton_tabs.dart';
-import 'package:quax/utils/urls.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 /// A profile that loads, opened on [tab].
 class ProfileSkeleton extends StatelessWidget {
-  final ProfileTabs tab;
+  final ProfileTab tab;
+  final int tabCount;
 
-  const ProfileSkeleton({super.key, required this.tab});
+  const ProfileSkeleton({super.key, required this.tab, required this.tabCount});
 
   @override
-  Widget build(BuildContext context) => tab == ProfileTabs.media || tab == ProfileTabs.photos
-      ? const SkeletonPage(MediaGridSkeleton(), header: _Header(), count: 1)
-      : const TweetsSkeletonPage(header: _Header());
+  Widget build(BuildContext context) => tab == ProfileTab.media || tab == ProfileTab.photos
+      ? SkeletonPage(const MediaGridSkeleton(), header: _Header(tabCount: tabCount), count: 1)
+      : TweetsSkeletonPage(header: _Header(tabCount: tabCount));
 }
 
 class _Header extends StatelessWidget {
-  const _Header();
+  final int tabCount;
+
+  const _Header({required this.tabCount});
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +34,7 @@ class _Header extends StatelessWidget {
           children: [
             Bone(height: bannerHeight, width: double.infinity),
             const Padding(padding: EdgeInsets.fromLTRB(16, 48, 16, 8), child: _About()),
-            SkeletonTabs(count: profileTabs.length),
+            SkeletonTabs(count: tabCount),
           ],
         ),
         Positioned(

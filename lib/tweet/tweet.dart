@@ -1,55 +1,57 @@
-import 'dart:ui' as ui;
 import 'dart:io' show Platform;
+import 'dart:ui' as ui;
+
 import 'package:auto_direction/auto_direction.dart';
-import 'package:flutter_triple/flutter_triple.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
-import 'package:dart_twitter_api/twitter_api.dart';
-import 'package:quax/client/client.dart';
+import 'package:flutter_triple/flutter_triple.dart';
+import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:pref/pref.dart';
+import 'package:provider/provider.dart';
+import 'package:quax/article/article_widget.dart';
 import 'package:quax/community/community_screen.dart';
 import 'package:quax/constants.dart';
 import 'package:quax/database/entities.dart';
 import 'package:quax/generated/l10n.dart';
+import 'package:quax/network/network_search.dart';
+import 'package:quax/network/networks.dart';
 import 'package:quax/network/social_network.dart';
-import 'package:quax/profile/profile.dart';
+import 'package:quax/post/attachment.dart';
+import 'package:quax/post/post.dart';
+import 'package:quax/post/post_text.dart';
+import 'package:quax/post/shown_text.dart';
+import 'package:quax/profile/profile_arguments.dart';
 import 'package:quax/saved/folder_picker.dart';
-import 'package:quax/search/search.dart';
-import 'package:quax/search/search_filters.dart';
 import 'package:quax/saved/liked_tweet_model.dart';
+import 'package:quax/saved/saved_tweet_model.dart';
+import 'package:quax/search/search_arguments.dart';
+import 'package:quax/status_arguments.dart';
+import 'package:quax/tweet/_expandable_tweet_text.dart';
 import 'package:quax/tweet/_footer_button.dart';
 import 'package:quax/tweet/_like_button.dart';
-import 'package:quax/saved/saved_tweet_model.dart';
-import 'package:quax/status.dart';
-import 'package:quax/tweet/_expandable_tweet_text.dart';
-import 'package:quax/tweet/_card.dart';
 import 'package:quax/tweet/_media.dart';
 import 'package:quax/tweet/_more_actions_sheet.dart';
+import 'package:quax/tweet/_post_author.dart';
+import 'package:quax/tweet/_post_banners.dart';
+import 'package:quax/tweet/attachment_block.dart';
+import 'package:quax/tweet/attachments/post_attachment.dart';
 import 'package:quax/tweet/tweet_action_display.dart';
 import 'package:quax/tweet/tweet_actions.dart';
 import 'package:quax/tweet/tweet_card_style.dart';
 import 'package:quax/tweet/unavailable_tweet.dart';
-import 'package:quax/article/article_widget.dart';
 import 'package:quax/ui/app_theme.dart';
 import 'package:quax/ui/errors.dart';
-import 'package:quax/ui/link_style.dart';
-import 'package:quax/utils/rich_text.dart';
+import 'package:quax/ui/locale_fallback.dart';
+import 'package:quax/ui/post_text_spans.dart';
 import 'package:quax/utils/clipboard.dart';
 import 'package:quax/utils/urls.dart';
-import 'package:quax/utils/translation.dart';
-import 'package:intl/intl.dart';
-import 'package:quax/ui/locale_fallback.dart';
-import 'package:pref/pref.dart';
-import 'package:provider/provider.dart';
-import 'package:quax/tweet/attachment_block.dart';
-import 'package:quax/tweet/_community_note.dart';
-import 'package:quax/tweet/_post_author.dart';
-import 'package:quax/tweet/_post_banners.dart';
 import 'package:share_plus/share_plus.dart';
 
 class TweetTile extends StatefulWidget {
-  final String? currentUsername;
-  final TweetWithCard tweet;
+  /// The account whose profile shows the post.
+  final String? profileId;
+  final Post tweet;
   final bool isPinned;
   final bool isQuotedTweet;
 
@@ -61,19 +63,17 @@ class TweetTile extends StatefulWidget {
   final bool tweetOpened;
   final bool large;
   final bool articleLoading;
-  final bool isBirdwatchQuote;
   final int initialMediaIndex;
 
   const TweetTile(
       {super.key,
-      this.currentUsername,
+      this.profileId,
       required this.tweet,
       this.isPinned = false,
       this.tweetOpened = false,
       this.large = false,
       this.articleLoading = false,
       this.isQuotedTweet = false,
-      this.isBirdwatchQuote = false,
       this.threadConnectTop = false,
       this.threadConnectBottom = false,
       this.initialMediaIndex = 0});
@@ -83,19 +83,14 @@ class TweetTile extends StatefulWidget {
 }
 
 class TweetTileState extends State<TweetTile> {
-  String? get currentUsername => widget.currentUsername;
-  TweetWithCard get tweet => widget.tweet;
+  Post get tweet => widget.tweet;
   bool get isPinned => widget.isPinned;
   bool get isQuotedTweet => widget.isQuotedTweet;
-  bool get isBirdwatchQuote => widget.isBirdwatchQuote;
 
   TranslationStatus _translationStatus = TranslationStatus.original;
 
-  List<RichTextPart> _originalParts = [];
-  List<RichTextPart> _displayParts = [];
-  List<RichTextPart> _translatedParts = [];
-
-  bool _isInitialized = false;
+  /// Kept in case the user swaps back and forth.
+  PostText? _translation;
 
   final GlobalKey _globalKey = GlobalKey(); // needed for "share tweet as image"
 
@@ -105,80 +100,26 @@ class TweetTileState extends State<TweetTile> {
   void didUpdateWidget(TweetTile oldWidget) {
     super.didUpdateWidget(oldWidget);
     // A list can give this tile another tweet when it reuses it
-    if (oldWidget.tweet.idStr != widget.tweet.idStr) {
+    if (oldWidget.tweet.id != widget.tweet.id) {
       _translationStatus = TranslationStatus.original;
-      _translatedParts = [];
+      _translation = null;
       _mediaIndex = widget.initialMediaIndex;
-      _originalParts = _displayParts = _tweetParts();
     }
   }
 
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
+  Future<void> onClickTranslate(PostTranslator translate, Locale locale) async {
+    if (_translation != null) return setState(() => _translationStatus = TranslationStatus.translated);
 
-    if (!_isInitialized) {
-      _originalParts = _displayParts = _tweetParts();
-      _isInitialized = true;
-    }
-  }
-
-  List<RichTextPart> _tweetParts() {
-    // An unavailable post is drawn as such, often without any text to prepare
-    if (tweet.isTombstone ?? false) {
-      return [];
-    }
-
-    // Get the text to display from the actual tweet, i.e. the retweet if there is one, otherwise we end up with "RT @" crap in our text
-    var actualTweet = tweet.retweetedStatusWithCard ?? tweet;
-    // get the longest tweet between legacy (still used most of the time) and noteText (mostly ny premium users?)
-    var tweetTextFinal = actualTweet.noteText ?? actualTweet.fullText ?? actualTweet.text!;
-    var entitiesFinal = actualTweet.noteEntities ?? actualTweet.entities;
-
-    return _richText(tweetTextFinal, entitiesFinal);
-  }
-
-  /// Leaves out the link that the card of the post already shows.
-  List<RichTextPart> _richText(String text, dynamic entities) {
-    final post = tweet.retweetedStatusWithCard ?? tweet;
-    final card = post.card;
-    return buildRichText(
-      context,
-      text,
-      entities,
-      cardUrl: card?['url'] as String?,
-      cardPreviewsLink: isLinkPreview(card?['name']),
-      isOnX: networkOfPost(post.idStr) == null,
-    );
-  }
-
-  Future<void> onClickTranslate(BuildContext context, Locale locale) async {
-    // If we've already translated this text before, use those results instead of translating again
-    if (_translatedParts.isNotEmpty) {
-      return setState(() {
-        _displayParts = _translatedParts;
+    setState(() => _translationStatus = TranslationStatus.translating);
+    try {
+      final translation = await translate(tweet, locale);
+      if (!mounted) return;
+      setState(() {
+        _translation = translation;
         _translationStatus = TranslationStatus.translated;
       });
-    }
-
-    setState(() {
-      _translationStatus = TranslationStatus.translating;
-    });
-
-    var originalText = _originalParts.map((e) => e.toString()).toList();
-    var res = await TranslationAPI.translate(locale, tweet.idStr!, originalText, tweet.lang ?? "");
-    if (res.success) {
-      if (!context.mounted) return;
-      final translatedParts = _richText(res.body['result']['text'], res.body['result']['entities']);
-
-      // We cache the translated parts in a property in case the user swaps back and forth
-      return setState(() {
-        _displayParts = translatedParts;
-        _translatedParts = translatedParts;
-        _translationStatus = TranslationStatus.translated;
-      });
-    } else {
-      return showTranslationError(res.errorMessage ?? 'An unknown error occurred while translating');
+    } catch (error) {
+      if (mounted) showTranslationError('$error');
     }
   }
 
@@ -190,25 +131,9 @@ class TweetTileState extends State<TweetTile> {
     showSnackBar(context, icon: '💥', message: message);
   }
 
-  Future<void> onClickShowOriginal() async {
-    setState(() {
-      _displayParts = _originalParts;
-      _translationStatus = TranslationStatus.original;
-    });
-  }
+  void onClickShowOriginal() => setState(() => _translationStatus = TranslationStatus.original);
 
-  bool _hasVisibleText() => _displayParts.any((part) => (part.plainText ?? part.entity!.toPlainText()).trim().isNotEmpty);
-
-  void onClickOpenTweet(TweetWithCard tweet) {
-    Navigator.pushNamed(context, routeStatus,
-        arguments: StatusScreenArguments(
-            id: tweet.idStr!, username: tweet.user!.screenName!, initialTweet: tweet));
-  }
-
-  void _openQuotes(TweetWithCard tweet) {
-    Navigator.pushNamed(context, routeSearch,
-        arguments: SearchArguments(SearchTab.top, filters: SearchFilters(quotedTweetId: tweet.idStr)));
-  }
+  void onClickOpenTweet(Post post) => openStatus(context, StatusScreenArguments.of(post));
 
   /// Shows a one-time hint teaching the long-press-to-file gesture after the first save.
   void _maybeShowFolderHint(BuildContext context) {
@@ -243,13 +168,13 @@ class TweetTileState extends State<TweetTile> {
         onPressed: onPressed,
       );
 
-  Widget _buildTranslateButton(Locale locale) {
+  Widget _buildTranslateButton(_PostData data) {
     final l10n = L10n.of(context);
     Widget translate(Color color) => _footerButton(
       Icons.translate,
       l10n.translate,
       color: color,
-      onPressed: () => onClickTranslate(context, locale),
+      onPressed: () => _translate(data),
     );
     return switch (_translationStatus) {
       TranslationStatus.original => translate(buttonsColor(context)),
@@ -264,6 +189,10 @@ class TweetTileState extends State<TweetTile> {
         onPressed: onClickShowOriginal,
       ),
     };
+  }
+
+  void _translate(_PostData data) {
+    if (data.network?.translate case final translate?) onClickTranslate(translate, data.locale);
   }
 
   TweetActionsConfig get _actionsConfig =>
@@ -312,25 +241,31 @@ class TweetTileState extends State<TweetTile> {
         _footerButton(icon, label, label: data.count(action), color: color, onPressed: _actionCallback(action, data)),
       TweetAction.like => _buildLikeButton(data),
       TweetAction.bookmark => _buildBookmarkButton(data.tweet),
-      TweetAction.translate => _buildTranslateButton(data.locale),
+      TweetAction.translate => _buildTranslateButton(data),
       _ => _footerButton(icon, label, color: color, onPressed: _actionCallback(action, data)),
     };
   }
 
   VoidCallback? _actionCallback(TweetAction action, _PostData data) => switch (action) {
         TweetAction.reply => () => onClickOpenTweet(data.tweet),
-        TweetAction.retweet => data.network != null ? null : () => _openQuotes(data.tweet),
+        TweetAction.retweet => switch ((data.network, data.network?.search?.quotesOf(data.tweet))) {
+          (final network?, final quotes?) => () => openSearch(
+            context,
+            SearchArguments(network, SearchTab.top, query: quotes),
+          ),
+          _ => null,
+        },
         TweetAction.views => null,
         TweetAction.like => () => _toggleLike(data.tweet),
         TweetAction.bookmark => () => _toggleSave(data.tweet),
         TweetAction.share => () => _showShareSheet(data),
         TweetAction.translate => () => _translationStatus == TranslationStatus.translated
             ? onClickShowOriginal()
-            : onClickTranslate(context, data.locale),
+            : _translate(data),
         TweetAction.copyLink => () => copyToClipboard(context, data.link, L10n.of(context).link_copied),
-        TweetAction.copyText => () => copyToClipboard(context, data.tweetText, L10n.of(context).text_copied),
+        TweetAction.copyText => () => copyToClipboard(context, data.text, L10n.of(context).text_copied),
         TweetAction.download => () => _downloadCurrentMedia(data.tweet),
-        TweetAction.downloadAll => () => downloadAllTweetMedia(context, data.media, data.tweet.user!.screenName!),
+        TweetAction.downloadAll => () => downloadAllTweetMedia(context, data.tweet.media, data.tweet.author.handle),
       };
 
   /// Opens the community the post was posted in. Hidden in that community, where every post would show it.
@@ -346,9 +281,9 @@ class TweetTileState extends State<TweetTile> {
     );
   }
 
-  IconData _menuIcon(TweetAction action, TweetWithCard tweet) => switch (action) {
-        TweetAction.like when context.read<LikedTweetModel>().isLiked(tweet.idStr!) => Icons.favorite,
-        TweetAction.bookmark when context.read<SavedTweetModel>().isSaved(tweet.idStr!) => Icons.bookmark,
+  IconData _menuIcon(TweetAction action, Post tweet) => switch (action) {
+        TweetAction.like when context.read<LikedTweetModel>().isLiked(tweet.id) => Icons.favorite,
+        TweetAction.bookmark when context.read<SavedTweetModel>().isSaved(tweet.id) => Icons.bookmark,
         _ => tweetActionIcon(action),
       };
 
@@ -367,7 +302,7 @@ class TweetTileState extends State<TweetTile> {
   Widget _buildLikeButton(_PostData data) {
     final likedModel = context.read<LikedTweetModel>();
     return ScopedBuilder<LikedTweetModel, List<LikedTweet>>(store: likedModel, onState: (context, _) {
-      var isLiked = likedModel.isLiked(data.tweet.idStr!);
+      var isLiked = likedModel.isLiked(data.tweet.id);
 
       return LikeButton(
         isLiked: isLiked,
@@ -378,23 +313,23 @@ class TweetTileState extends State<TweetTile> {
     });
   }
 
-  Future<void> _toggleLike(TweetWithCard tweet) async {
+  Future<void> _toggleLike(Post tweet) async {
     final likedModel = context.read<LikedTweetModel>();
-    final isLiked = likedModel.isLiked(tweet.idStr!);
+    final isLiked = likedModel.isLiked(tweet.id);
     if (isLiked) {
-      await likedModel.unlikeTweet(tweet.idStr!);
+      await likedModel.unlikeTweet(tweet.id);
     } else {
-      await likedModel.likeTweet(tweet.idStr!, tweet.user?.idStr, tweet.toJson());
+      await likedModel.likeTweet(tweet);
     }
     if (!isLiked && mounted) {
       _maybeShowLikeToast(context);
     }
   }
 
-  Widget _buildBookmarkButton(TweetWithCard tweet) {
+  Widget _buildBookmarkButton(Post tweet) {
     final model = context.read<SavedTweetModel>();
     return ScopedBuilder<SavedTweetModel, List<SavedTweet>>(store: model, onState: (context, _) {
-      var isSaved = model.isSaved(tweet.idStr!);
+      var isSaved = model.isSaved(tweet.id);
       final button = _footerButton(
         isSaved ? Icons.bookmark : Icons.bookmark_border,
         isSaved ? L10n.of(context).remove_from_saved : L10n.of(context).save,
@@ -404,21 +339,20 @@ class TweetTileState extends State<TweetTile> {
 
       return MergeSemantics(
         child: GestureDetector(
-          onLongPress: () => showSaveToFolderSheet(context,
-              tweetId: tweet.idStr!, userId: tweet.user?.idStr, content: tweet.toJson()),
+          onLongPress: () => showSaveToFolderSheet(context, tweet),
           child: button,
         ),
       );
     });
   }
 
-  Future<void> _toggleSave(TweetWithCard tweet) async {
+  Future<void> _toggleSave(Post tweet) async {
     final model = context.read<SavedTweetModel>();
-    final isSaved = model.isSaved(tweet.idStr!);
+    final isSaved = model.isSaved(tweet.id);
     if (isSaved) {
-      await model.deleteSavedTweet(tweet.idStr!);
+      await model.deleteSavedTweet(tweet.id);
     } else {
-      await model.saveTweet(tweet.idStr!, tweet.user?.idStr, tweet.toJson());
+      await model.saveTweet(tweet);
     }
     if (!mounted) {
       return;
@@ -429,9 +363,9 @@ class TweetTileState extends State<TweetTile> {
     }
   }
 
-  Future<void> _downloadCurrentMedia(TweetWithCard tweet) {
-    final media = tweet.extendedEntities!.media!;
-    return downloadTweetMedia(context, media[_mediaIndex.clamp(0, media.length - 1)], tweet.user!.screenName!);
+  Future<void> _downloadCurrentMedia(Post tweet) {
+    final media = tweet.media;
+    return downloadTweetMedia(context, media[_mediaIndex.clamp(0, media.length - 1)], tweet.author.handle);
   }
 
   void _showShareSheet(_PostData data) {
@@ -448,12 +382,12 @@ class TweetTileState extends State<TweetTile> {
               child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              if (!data.isArticle)
+              if (data.hasText)
                 createSheetButton(
                   L10n.of(context).share_tweet_content,
                   Icons.text_snippet,
                   () async {
-                    SharePlus.instance.share(ShareParams(text: data.tweetText));
+                    SharePlus.instance.share(ShareParams(text: data.text));
                     Navigator.pop(context);
                   },
                 ),
@@ -463,9 +397,9 @@ class TweetTileState extends State<TweetTile> {
                 SharePlus.instance.share(ShareParams(text: data.link));
                 Navigator.pop(context);
               }),
-              if (!data.isArticle)
+              if (data.hasText)
                 createSheetButton(L10n.of(context).share_tweet_content_and_link, Icons.add_link, () async {
-                  SharePlus.instance.share(ShareParams(text: '${data.tweetText}\n\n${data.link}'));
+                  SharePlus.instance.share(ShareParams(text: '${data.text}\n\n${data.link}'));
                   Navigator.pop(context);
                 }),
               createSheetButton(
@@ -512,43 +446,31 @@ class TweetTileState extends State<TweetTile> {
     return pngBytes;
   }
 
-  bool _hidesAuthor(TweetWithCard tweet) {
-    // If the user is on a profile, all the shown tweets are from that profile, so it makes no sense to hide it
-    final isTweetOnSameProfile = currentUsername != null && currentUsername == tweet.user?.screenName;
-    return !isTweetOnSameProfile && PrefService.of(context, listen: false).get(optionNonConfirmationBiasMode);
-  }
+  bool _isOfProfile(Post tweet) => widget.profileId != null && widget.profileId == tweet.author.id;
 
-  void _openProfile(TweetWithCard tweet) {
-    // If the tweet is by the currently-viewed profile, don't allow clicks as it doesn't make sense
-    if (currentUsername != null && tweet.user!.screenName!.endsWith(currentUsername!)) {
-      return;
-    }
-    Navigator.pushNamed(context, routeProfile,
-        arguments: ProfileScreenArguments(tweet.user!.idStr, tweet.user!.screenName, null));
+  // On a profile, all the posts are from its account, so it makes no sense to hide it
+  bool _hidesAuthor(Post tweet) =>
+      !_isOfProfile(tweet) && PrefService.of(context, listen: false).get(optionNonConfirmationBiasMode);
+
+  void _openProfile(Post tweet) {
+    if (!_isOfProfile(tweet)) openProfile(context, ProfileScreenArguments.of(tweet.author));
   }
 
   @override
   Widget build(BuildContext context) {
-    final tweet = this.tweet.retweetedStatusWithCard ?? this.tweet;
-    if (tweet.isTombstone ?? false) {
-      return UnavailableTweetCard(reason: tweet.text);
-    }
+    final tweet = this.tweet.shown;
+    if (tweet.isUnavailable) return UnavailableTweetCard(post: tweet);
 
-    final tweetText = tweet.fullText ?? tweet.text;
-    if (tweetText == null) {
-      return Text(L10n.of(context).the_tweet_did_not_contain_any_text_this_is_unexpected);
-    }
-    if (isBirdwatchQuote) {
-      return CommunityNote(text: tweetText, parts: _displayParts);
-    }
-
+    final prefs = PrefService.of(context);
+    final network = networkOf(tweet.id);
     final data = _PostData(
-        tweet: tweet,
-        tweetText: tweetText,
-        shareBaseUrl: shareBaseUrlOf(PrefService.of(context, listen: false)),
-        locale: _translationLocale(PrefService.of(context).get<String>(optionLocale)),
-        numberFormat: NumberFormat.compact(locale: formattingLocale()),
-        isArticle: tweet.article != null);
+      tweet: tweet,
+      network: network,
+      shownText: shownTextOf(tweet, _translationStatus == TranslationStatus.translated ? _translation : null),
+      link: network == null ? '' : sharedLink(prefs, network.postUrl(tweet)),
+      locale: _translationLocale(prefs.get<String>(optionLocale)),
+      numberFormat: NumberFormat.compact(locale: formattingLocale()),
+    );
     return isQuotedTweet ? _buildQuoted(data) : _buildPost(data);
   }
 
@@ -563,9 +485,9 @@ class TweetTileState extends State<TweetTile> {
         children: [
           Row(
             children: [
-              AuthorAvatar(tweet: tweet, hidden: hideAuthor, size: _quotedAvatarSize),
+              AuthorAvatar(author: tweet.author, hidden: hideAuthor, size: _quotedAvatarSize),
               const SizedBox(width: 8),
-              Expanded(child: AuthorLine(tweet: tweet, hidden: hideAuthor)),
+              Expanded(child: AuthorLine(post: tweet, hidden: hideAuthor)),
             ],
           ),
           const SizedBox(height: 4),
@@ -585,14 +507,14 @@ class TweetTileState extends State<TweetTile> {
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: () => _openProfile(tweet),
-        child: AuthorAvatar(tweet: tweet, hidden: hideAuthor, size: postAvatarSize),
+        child: AuthorAvatar(author: tweet.author, hidden: hideAuthor, size: postAvatarSize),
       ),
     );
     final header = Row(children: [
       Expanded(
         child: InkWell(
           onTap: () => _openProfile(tweet),
-          child: AuthorLine(tweet: tweet, hidden: hideAuthor, handleBelow: widget.large),
+          child: AuthorLine(post: tweet, hidden: hideAuthor, handleBelow: widget.large),
         ),
       ),
       ?_buildMoreButton(data),
@@ -621,9 +543,9 @@ class TweetTileState extends State<TweetTile> {
   }
 
   /// The lines above a post, which say why it is there.
-  List<Widget> _buildBanners(TweetWithCard tweet) => [
-    if (this.tweet.retweetedStatusWithCard != null) RepostBanner(repost: this.tweet),
-    if (!widget.threadConnectTop && tweet.inReplyToScreenName != null) ReplyBanner(reply: tweet),
+  List<Widget> _buildBanners(Post tweet) => [
+    if (this.tweet.repostOf != null) RepostBanner(repost: this.tweet),
+    if (!widget.threadConnectTop && tweet.replyTo?.handle != null) ReplyBanner(reply: tweet),
     if (isPinned) PostBanner(icon: Icons.push_pin, children: [TextSpan(text: L10n.of(context).pinned_tweet)]),
     ?_communityBadge(tweet.communityId),
   ];
@@ -631,28 +553,28 @@ class TweetTileState extends State<TweetTile> {
   /// What a post holds under the name of its author.
   List<Widget> _buildContent(_PostData data) {
     final tweet = data.tweet;
-    final note = tweet.birdwatchQuotedStatus;
     final footerBar = isQuotedTweet ? null : _buildFooterBar(data);
     return [
-      if (!data.isArticle && tweet.displayTextRange![1] != 0 && _hasVisibleText()) _buildText(data),
-      if (tweet.isSubscriberPreview) _SubscriberPreviewNotice(screenName: tweet.user?.screenName ?? ''),
-      if (data.hasMedia)
+      if (!data.isArticle && !data.shownText.isBlank) _buildText(data),
+      if (tweet.isPreview) _SubscriberPreviewNotice(screenName: tweet.author.handle),
+      if (tweet.media.isNotEmpty)
         TweetMedia(
-          sensitive: tweet.possiblySensitive,
-          media: data.media,
-          username: tweet.user!.screenName!,
+          sensitive: tweet.sensitive,
+          media: tweet.media,
+          username: tweet.author.handle,
           initialMediaIndex: widget.initialMediaIndex,
-          tweetId: tweet.idStr,
+          tweetId: tweet.id,
           onPageChanged: (index) => _mediaIndex = index,
         ),
-      // don't display a nested quoted tweet if we are already building a quoted tweet
-      if (!isQuotedTweet && (tweet.isQuoteStatus ?? false)) _Quote(tweet: tweet, currentUsername: currentUsername),
-      TweetCard(tweet: tweet, card: tweet.card),
-      if (note != null) TweetTile(tweet: note, isBirdwatchQuote: true),
+      for (final attachment in tweet.attachments)
+        // Quotes never nest
+        if (!isQuotedTweet || attachment is! Quote)
+          PostAttachment(attachment, post: tweet, profileId: widget.profileId),
       if (tweet.article case final article?)
         ArticleWidget(
           article: article,
-          username: tweet.user?.screenName ?? '',
+          network: data.network,
+          username: tweet.author.handle,
           expand: widget.tweetOpened,
           loading: widget.articleLoading,
           onTap: () => onClickOpenTweet(tweet),
@@ -669,11 +591,15 @@ class TweetTileState extends State<TweetTile> {
     child: DefaultTextStyle.merge(
       style: widget.large ? const TextStyle(fontSize: largePostTextSize, height: 1.4) : postTextStyle,
       child: AutoDirection(
-        text: data.tweetText,
-        child: ExpandableTweetText(
-          textSpans: displayRichText(_displayParts, linkStyle(context)),
-          onTap: () => !widget.tweetOpened ? onClickOpenTweet(data.tweet) : null,
-          maxLines: widget.tweetOpened || PrefService.of(context).get(alwaysShowFullTweetContents) ? null : 8,
+        text: data.shownText.plain,
+        child: PostTextSpans(
+          text: data.shownText,
+          network: data.network,
+          builder: (context, spans) => ExpandableTweetText(
+            textSpans: spans,
+            onTap: () => !widget.tweetOpened ? onClickOpenTweet(data.tweet) : null,
+            maxLines: widget.tweetOpened || PrefService.of(context).get(alwaysShowFullTweetContents) ? null : 8,
+          ),
         ),
       ),
     ),
@@ -716,29 +642,6 @@ Locale _translationLocale(String? preference) {
   return Locale(parts[0], parts.elementAtOrNull(1));
 }
 
-/// The post that [tweet] quotes, or a notice when X does not show it.
-class _Quote extends StatelessWidget {
-  final TweetWithCard tweet;
-  final String? currentUsername;
-
-  const _Quote({required this.tweet, required this.currentUsername});
-
-  @override
-  Widget build(BuildContext context) {
-    final quoted = tweet.quotedStatusWithCard;
-    if (quoted != null && !(quoted.isTombstone ?? false)) {
-      return TweetTile(tweet: quoted, currentUsername: currentUsername, isQuotedTweet: true);
-    }
-    final permalink = Uri.tryParse(tweet.quotedStatusPermalink?.expanded ?? '');
-    return UnavailableTweetCard(
-      reason: quoted?.text,
-      screenName: permalink == null ? null : parsePostLink(permalink)?.screenName,
-      id: tweet.quotedStatusIdStr,
-      margin: attachmentMargin,
-    );
-  }
-}
-
 /// Says why a post reserved to the subscribers of its author stops short
 class _SubscriberPreviewNotice extends StatelessWidget {
   final String screenName;
@@ -763,50 +666,54 @@ class _SubscriberPreviewNotice extends StatelessWidget {
 enum TranslationStatus { original, translating, translationFailed, translated }
 
 class _PostData {
-  final TweetWithCard tweet;
-  final String tweetText;
-  final String shareBaseUrl;
+  final Post tweet;
+  final SocialNetwork? network;
+
+  /// The text as it shows, translated or not.
+  final PostText shownText;
+  final String link;
   final Locale locale;
   final NumberFormat numberFormat;
-  final bool isArticle;
 
-  const _PostData(
-      {required this.tweet,
-      required this.tweetText,
-      required this.shareBaseUrl,
-      required this.locale,
-      required this.numberFormat,
-      required this.isArticle});
+  const _PostData({
+    required this.tweet,
+    required this.network,
+    required this.shownText,
+    required this.link,
+    required this.locale,
+    required this.numberFormat,
+  });
 
-  SocialNetwork? get network => networkOfPost(tweet.idStr);
+  /// The text to copy and to share.
+  String get text => tweet.text.withWholeLinks.trim();
 
-  String get link =>
-      network?.postUrl(tweet.user!.screenName!, tweet.idStr!) ??
-      '$shareBaseUrl/${tweet.user!.screenName}/status/${tweet.idStr}';
+  bool get isArticle => tweet.article != null;
 
-  List<Media> get media => tweet.extendedEntities?.media ?? const [];
-
-  bool get hasMedia => media.isNotEmpty;
+  bool get hasText => !isArticle && text.isNotEmpty;
 
   bool isAvailable(TweetAction action) => switch (action) {
-        TweetAction.retweet => tweet.retweetCount != null && tweet.quoteCount != null,
-        TweetAction.views => tweet.viewCount != null,
-        // X translates the posts, and only knows its own
-        TweetAction.translate => !isArticle && network == null,
-        TweetAction.copyText => !isArticle,
-        TweetAction.download => hasMedia,
-        TweetAction.downloadAll => media.length > 1,
-        _ => true,
-      };
+    TweetAction.retweet => _shares != null,
+    TweetAction.views => tweet.counts.views != null,
+    TweetAction.translate => !isArticle && network?.translate != null,
+    TweetAction.copyText => hasText,
+    TweetAction.download => tweet.media.isNotEmpty,
+    TweetAction.downloadAll => tweet.media.length > 1,
+    _ => true,
+  };
 
   String? count(TweetAction action) {
     final value = switch (action) {
-      TweetAction.reply => tweet.replyCount,
-      TweetAction.retweet => isAvailable(action) ? tweet.retweetCount! + tweet.quoteCount! : null,
-      TweetAction.like => tweet.favoriteCount,
-      TweetAction.views => tweet.viewCount,
+      TweetAction.reply => tweet.counts.replies,
+      TweetAction.retweet => _shares,
+      TweetAction.like => tweet.counts.likes,
+      TweetAction.views => tweet.counts.views,
       _ => null,
     };
     return value == null ? null : numberFormat.format(value);
   }
+
+  int? get _shares => switch (tweet.counts) {
+    PostCounts(reposts: null, quotes: null) => null,
+    PostCounts(:final reposts, :final quotes) => (reposts ?? 0) + (quotes ?? 0),
+  };
 }

@@ -4,11 +4,11 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_triple/flutter_triple.dart';
 import 'package:http/http.dart' as http;
 import 'package:logging/logging.dart';
-import 'package:quax/network/network_http.dart';
 import 'package:quax/bluesky/bluesky_server.dart';
 import 'package:quax/bluesky/bluesky_session.dart';
 import 'package:quax/catcher/exceptions.dart';
-import 'package:quax/network/network_json.dart';
+import 'package:quax/network/network_http.dart';
+import 'package:quax/utils/json.dart';
 
 final blueskyAccount = BlueskyAccountModel();
 

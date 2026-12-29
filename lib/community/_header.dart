@@ -3,12 +3,12 @@ import 'package:quax/client/client.dart';
 import 'package:quax/community/community.dart';
 import 'package:quax/database/entities.dart';
 import 'package:quax/generated/l10n.dart';
+import 'package:quax/subscriptions/follow_button.dart';
 import 'package:quax/ui/count_label.dart';
 import 'package:quax/ui/facepile.dart';
 import 'package:quax/ui/share_link_button.dart';
 import 'package:quax/ui/tap_area.dart';
 import 'package:quax/ui/users_screen.dart';
-import 'package:quax/user.dart';
 
 class CommunityHeader extends StatelessWidget {
   final Community community;
@@ -32,7 +32,7 @@ class CommunityHeader extends StatelessWidget {
                   style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
                 ),
               ),
-              ShareLinkButton(path: '/i/communities/${community.id}'),
+              ShareLinkButton('https://x.com/i/communities/${community.id}'),
               const SizedBox(width: 6),
               FollowButton(subscription: CommunitySubscription.fromCommunity(community)),
             ],

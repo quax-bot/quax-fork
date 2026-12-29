@@ -4,8 +4,11 @@ import 'package:dart_twitter_api/twitter_api.dart' show AbstractTwitterClient;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:quax/client/client.dart';
+import 'package:quax/client/x_network.dart';
 import 'package:quax/constants.dart';
+import 'package:quax/network/network_search.dart';
 import 'package:quax/search/search.dart';
+import 'package:quax/search/search_arguments.dart';
 
 import '../tool/mock_x/fixture_map.dart';
 import 'mock_x_client.dart';
@@ -78,7 +81,7 @@ Future<List<Route<dynamic>>> pumpSearch(WidgetTester tester, String query, Searc
       const ResultsScreen(),
       RouteSettings(
         name: routeSearch,
-        arguments: SearchArguments(tab, query: query),
+        arguments: SearchArguments(const XNetwork(), tab, query: query),
       ),
       client: client,
     );

@@ -49,10 +49,11 @@ Each feature folder contains its screen(s) and its model:
 
 | Folder | Description |
 |---|---|
-| `client/` | X API client wrappers (authenticated + unauthenticated) |
-| `bluesky/` | Reads the public API of Bluesky, without an account, into the models of X |
-| `mastodon/` | Reads the public API of Mastodon, without an account, into the models of X |
-| `network/` | What the networks other than X share: the `SocialNetwork` they implement, HTTP, the badge |
+| `post/` | What every screen shows, whatever the network: posts, authors, texts, media, attachments, articles |
+| `client/` | X: its API client (authenticated + unauthenticated), and the `x_*.dart` files that read it into the models of `post/` |
+| `bluesky/` | Reads the public API of Bluesky, without an account, into the models of `post/` |
+| `mastodon/` | Reads the public API of Mastodon, without an account, into the models of `post/` |
+| `network/` | The contract of a network (`SocialNetwork`), the list of networks, and what they share |
 | `database/` | SQLite repository, entity classes, schema migrations |
 | `home/` | Home screen with tab navigation |
 | `profile/` | User profile view |
@@ -122,9 +123,22 @@ The list on screen is a `ShownFeed` (`group/shown_feed.dart`), built from the ca
 
 With the "Keep the feed position" option, a feed opens on the tweet stored in `subscription_group.feed_position`, or at the top when the list no longer has it. `FeedTweetList` remembers the highest tweet whose top is on the screen after each scroll, and lays the list out from that tweet (`CustomScrollView.center`), the newer tweets above it only once scrolled to, so opening there costs nothing. Scrolling to the top goes through `FeedScrollController.scrollToTop()`, as `FeedTweetList` first lays the list out from its newest tweet again: `animateTo(0)` alone would stop on the remembered tweet.
 
-### Other networks (`lib/network/`)
+### Networks (`lib/network/`)
 
-Each network other than X implements `SocialNetwork`, which reads its accounts and posts into the models of X. The screens never name a network: they ask `networkOfActor(id)` or `networkOfPost(id)`, null for X. To add one: give its ids a prefix no other network has, implement `SocialNetwork`, add it to `_networks` and `SearchNetwork`, and give it a `NetworkFeedChunk`.
+X, Bluesky and Mastodon each implement `SocialNetwork`, and read what they get into the models of `lib/post/`. Three layers, each knowing only the ones before it:
+1. `lib/post/` holds immutable models, without any network in them. A `PostText` is cut into parts (plain, link, mention, hashtag), so nobody handles the indices of a network. What a post holds besides its text and media is an `Attachment`. What only X has is a `NativeAttachment`, which keeps its raw values and is drawn by `tweet/attachments/x_native_card.dart`.
+2. `lib/network/` holds the contract, and the implementations in `lib/client/x_*.dart`, `lib/bluesky/` and `lib/mastodon/`.
+3. The screens ask `networkOf(id)` for the network of an account or of a post, `resolveLink()` for what a link opens, and `searchableNetworks` for those that search. They read what a network can do from the contract, where null means that it does not have it (`search`, `trends`, `translate`, `account`), and never compare a network with another. Pages that only X has (communities, lists, filters, its accounts) call `Twitter` themselves.
+
+Ids are stored in the database, so they never change: `did:…` and `at://…` for Bluesky, `mastodon:…` for Mastodon, digits for X. A saved or cached post is written by `saved/stored_post.dart`, with a version. Posts without one were saved when QuaX only knew the JSON of X: `savedPostOfX` reads them, checked by `test/saved/posts_of_older_versions.json`. A field added to a model needs a default when it is read back.
+
+To add a network:
+- give its ids a prefix no other network has, and implement `SocialNetwork`, with a `FeedChunk` for its feeds;
+- add it to `networks` (`networks.dart`), the only list of them;
+- add its name to the ARB files, and an `intent-filter` for its links to `AndroidManifest.xml`;
+- use `NetworkHttp` for its requests, which gives the errors their cards, and `threadOf()` for its threads.
+
+A feed is made of chunks (`network/feed_chunk.dart`), each with its request, its cache and its pages. `BackgroundRefreshModel` spares the accounts of X, so it only paces `XFeedChunk`. The others load when the feed opens late and on a pull.
 
 ### Mastodon (`lib/mastodon/`)
 
@@ -132,13 +146,13 @@ Everything is read from one server, `mastodon.social`, whose numbers the ids hol
 
 ### Bluesky (`lib/bluesky/`)
 
-Bluesky accounts and posts share the models and the tables of X. Their ids tell them apart: `did:…` for an account and `at://…` for a post (`bluesky_ids.dart`), so every request that takes an id picks between `Bluesky` and `Twitter`. The Bluesky accounts of a feed make one `BlueskyFeedChunk`. It searches their latest posts, 25 accounts at a time, and has a single page. With a Bluesky account, a chunk holds up to 200 accounts and has pages like those of X (`hasPages`). A search leaves the reposts out: they only show on the profiles. As it uses no account, `BackgroundRefreshModel` loads it when the feed opens late and on a pull, and never in the loop that spares the X accounts.
+The Bluesky accounts of a feed make one `BlueskyFeedChunk`. It searches their latest posts, 25 accounts at a time, and has a single page. With a Bluesky account, a chunk holds up to 200 accounts and has pages like those of X (`hasPages`). A search leaves the reposts out: they only show on the profiles. As it uses no account, `BackgroundRefreshModel` loads it when the feed opens late and on a pull, and never in the loop that spares the X accounts.
 
 `BlueskyAccountModel` (`bluesky_account.dart`) holds the optional Bluesky account. It only unlocks the next pages of the searches, sent through the server of the account: the content never depends on what the account follows. The user logs in with an app password, which is not kept: the tokens are in the secure storage, and out of the backups. A session the server ends falls back to the first pages without an account.
 
 `tool/record/bluesky_links.json` lists the kinds of content a post can hold, one recorded example each, from the schema Bluesky publishes (`app.bsky.embed.*`, `app.bsky.feed.defs`). To support a new one, add its scenario, record it with `fvm dart run tool/record/bluesky.dart --only <name>`, then test it in `test/bluesky/bluesky_content_test.dart`. What QuaX has no page for (a feed, a list, a starter pack, a moderation service) shows as a link card.
 
-A search runs on one network at a time, `SearchNetwork` (`search/search_network.dart`), picked in the bar of the search page and of the results; the settings hold the one it starts with. The filters, the saved searches, the lists and the communities are those of X, so they hide on Bluesky. Bluesky answers the searches of posts without an account, but their first page only: never ask for the next one without `blueskyAccount`. Its trends are feeds (`BlueskyFeedScreen`), not words to search.
+A search runs on one network at a time, picked in the bar of the search page and of the results; the settings hold the one it starts with. The filters, the saved searches, the lists and the communities are those of X, so they hide on the other networks. Bluesky answers the searches of posts without an account, but their first page only: never ask for the next one without `blueskyAccount`. Its trends are feeds (`TrendFeed`), not words to search.
 
 ### Loading skeletons
 
@@ -160,13 +174,13 @@ Exported backups hold the accounts under `encryptedAccounts` (`settings/encrypte
 
 `ui/app_theme.dart` builds the light, dark and true black themes: neutral grays, plus one accent the user picks (`ui/theme_color_picker.dart`). Widgets take their colors from `Theme.of(context).colorScheme` and never check which theme is on.
 
-- Posts have no card. What a post holds (link, quote, poll) sits in one gray `AttachmentBlock` (`tweet/_card_frame.dart`), which draws nothing when it is already inside another one.
+- Posts have no card. What a post holds (link, quote, poll) sits in one gray `AttachmentBlock` (`tweet/attachment_block.dart`), which draws nothing when it is already inside another one.
 - Pages scroll behind the navigation bar of Android: the page transitions add `SystemBarFade` to every route, and scrolling content ends with the padding of `MediaQuery.paddingOf(context).bottom`.
 - Lists loading page by page go through `ui/paged_results.dart`, and first loads show a skeleton through `SkeletonBuilder`.
 
 ### Navigation
 
-Routes are defined as constants in `constants.dart` (`routeHome`, `routeProfile`, etc.) and registered in `main.dart`. Deep links from x.com URLs are parsed in `utils/urls.dart` into sealed `ProfileUriInfo` / `PostUriInfo` / `CommunityUriInfo` / `ListUriInfo` classes, then navigated in `main.dart`.
+Routes are defined as constants in `constants.dart` (`routeHome`, `routeProfile`, etc.) and registered in `main.dart`. Links are read by `resolve()` of their network into a sealed `LinkTarget` (`network/link_target.dart`), then opened by the app.
 
 ### Localization
 

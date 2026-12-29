@@ -1,9 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quax/database/repository.dart';
 import 'package:quax/main.dart';
+import 'package:quax/post/author.dart';
+import 'package:quax/post/post.dart';
+import 'package:quax/saved/saved_tweet_model.dart';
 
 import '../group/open_feed.dart';
-import 'package:quax/saved/saved_tweet_model.dart';
 
 void main() {
   useFreshDatabase();
@@ -29,7 +31,7 @@ void main() {
 
     final saved = SavedTweetModel();
     final load = saved.listSavedTweets();
-    await saved.saveTweet('new', 'dogs', {});
+    await saved.saveTweet(const Post(id: 'new', author: Author(id: 'dogs', name: 'Dogs', handle: 'dogs')));
     await load;
 
     expect(saved.state.map((post) => post.id), unorderedEquals(['before', 'new']),

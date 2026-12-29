@@ -1,120 +1,95 @@
 import 'package:flutter_triple/flutter_triple.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
-import 'package:quax/catcher/exceptions.dart';
 import 'package:quax/client/client.dart';
 import 'package:quax/community/community.dart';
 import 'package:quax/lists/x_list.dart';
-import 'package:quax/profile/media_grid/media_grid_items/media_grid_item.dart';
+import 'package:quax/network/network_search.dart';
+import 'package:quax/network/post_loader.dart';
+import 'package:quax/post/author.dart';
+import 'package:quax/post/conversation.dart';
+import 'package:quax/profile/media_grid/media_grid_item.dart';
 import 'package:quax/search/search_filters.dart';
 import 'package:quax/tweet/paginated_tweet_list.dart';
-import 'package:quax/user.dart';
 import 'package:quax/utils/paging.dart';
 
-/// The last search sent to X.
+/// The last search sent to the network.
 class SentQuery extends Store<String> {
   SentQuery(super.initialState);
 }
 
-/// Searches the posts of a network. The product is the name X gives to the tab.
-typedef PostSearch = Future<TweetStatus> Function(String query, {required String product, String? cursor});
-
-/// Holds the paging controller and loader for one tab of the tweet search
-/// (Top / Latest). The query string is mutable — [updateQuery] swaps it in and
-/// refreshes the controller so the next page request hits the new query.
-class SearchTweetsPagination {
-  final PostSearch search;
+/// The posts found for a search, whose query can change.
+class SearchPostsPagination {
+  final PostLoader Function(String query) _search;
   final TweetFeedController feed = TweetFeedController();
-  final String product;
   String _query;
+  late PostLoader _load = _loaderOf(_query);
 
-  SearchTweetsPagination({required this.product, this.search = searchPostsOfX, String initialQuery = ''}) : _query = initialQuery;
+  SearchPostsPagination(this._search, {String initialQuery = ''}) : _query = initialQuery;
 
-  Future<TweetPageResult> loadPage(String? cursor) async {
-    if (_query.isEmpty) {
-      return (chains: <TweetChain>[], nextCursor: null);
-    }
-    final result = await search(_query, product: product, cursor: cursor);
-    final error = result.error;
-    if (error != null) {
-      feed.partialError.value = PagingError(_typedSearchError(error), StackTrace.current);
-    } else if (cursor == null) {
-      feed.partialError.value = null;
-    }
-    return (chains: result.chains, nextCursor: result.cursorBottom);
-  }
+  PostLoader _loaderOf(String query) => query.isEmpty ? (_) async => PostPage.empty : _search(query);
+
+  Future<PostPage> loadPage(String? cursor) => _load(cursor);
 
   void updateQuery(String newQuery) {
     if (newQuery == _query) return;
     _query = newQuery;
+    _load = _loaderOf(newQuery);
     feed.controller.refresh();
   }
 
-  void dispose() {
-    feed.dispose();
-  }
+  void dispose() => feed.dispose();
 }
-
-typedef SearchPageFetcher<T> = Future<CursorPage<String, T>> Function(String query, String? cursor);
 
 /// A paged list of search results whose query can change, like the Media tab.
 class SearchPagination<T> {
-  late final CursorPagingController<String, T> _paging = CursorPagingController(_loadPage);
-  final SearchPageFetcher<T> _fetch;
+  late final CursorPagingController<String, T> _paging = CursorPagingController((cursor) => _load(cursor));
+  final CursorPageFetcher<String, T> Function(String query) _search;
   String _query;
+  late CursorPageFetcher<String, T> _load = _loaderOf(_query);
 
-  SearchPagination(this._fetch, {String initialQuery = ''}) : _query = initialQuery;
+  SearchPagination(this._search, {String initialQuery = ''}) : _query = initialQuery;
 
   PagingController<int, T> get pagingController => _paging.pagingController;
 
-  Future<CursorPage<String, T>> _loadPage(String? cursor) async {
-    if (_query.isEmpty) {
-      return (items: <T>[], nextCursor: null);
-    }
-    return _fetch(_query, cursor);
-  }
+  CursorPageFetcher<String, T> _loaderOf(String query) =>
+      query.isEmpty ? (_) async => (items: <T>[], nextCursor: null) : _search(query);
 
   void updateQuery(String newQuery) {
     if (newQuery == _query) return;
     _query = newQuery;
+    _load = _loaderOf(newQuery);
     _paging.pagingController.refresh();
   }
 
-  void dispose() {
-    _paging.dispose();
-  }
+  void dispose() => _paging.dispose();
 }
 
 class SearchMediaPagination extends SearchPagination<MediaGridItem> {
-  SearchMediaPagination({PostSearch search = searchPostsOfX, super.initialQuery})
-      : super((query, cursor) async =>
-            mediaPageFromStatus(await search(query, product: 'Media', cursor: cursor), cursor));
+  SearchMediaPagination(NetworkSearch search, {super.initialQuery})
+    : super((query) => search.posts(query, SearchTab.media).mediaPages);
 }
-
-/// Searches [query] as the user typed it: when X refuses to run it, the query is at fault, not QuaX.
-Future<TweetStatus> searchPostsOfX(String query, {required String product, String? cursor}) async {
-  try {
-    return await Twitter.searchTweets(query, product: product, cursor: cursor);
-  } on XApiError catch (error, stackTrace) {
-    Error.throwWithStackTrace(_typedSearchError(error), stackTrace);
-  }
-}
-
-Object _typedSearchError(XApiError error) => error.isRejectedSearch ? RejectedSearchException(error) : error;
 
 class SearchCommunitiesPagination extends SearchPagination<Community> {
   SearchCommunitiesPagination({super.initialQuery})
-      : super((query, cursor) => Twitter.searchCommunities(query, cursor: cursor));
+    : super(
+        (query) =>
+            (cursor) => Twitter.searchCommunities(query, cursor: cursor),
+      );
 }
 
 class SearchListsPagination extends SearchPagination<XList> {
-  SearchListsPagination({super.initialQuery}) : super((query, cursor) => Twitter.searchLists(query, cursor: cursor));
+  SearchListsPagination({super.initialQuery})
+    : super(
+        (query) =>
+            (cursor) => Twitter.searchLists(query, cursor: cursor),
+      );
 }
 
 /// The people found for a search.
-class SearchUsersModel extends Store<List<UserWithExtra>> {
-  final Future<List<UserWithExtra>> Function(String query) _fetch;
+class SearchUsersModel extends Store<List<Author>> {
+  final Future<List<Author>> Function(String query) _fetch;
 
-  SearchUsersModel([this._fetch = Twitter.searchUsers]) : super([]) {
+  SearchUsersModel(this._fetch) : super([]) {
     // Until the first search
     setLoading(true);
   }
@@ -138,7 +113,7 @@ class SearchUsersModel extends Store<List<UserWithExtra>> {
     await execute(() => _search(query));
   }
 
-  Future<List<UserWithExtra>> _search(String query) async {
+  Future<List<Author>> _search(String query) async {
     if (query.isEmpty) return [];
     try {
       return await _fetch(query);

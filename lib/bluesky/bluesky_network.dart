@@ -1,69 +1,120 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:quax/bluesky/bluesky_account.dart';
+import 'package:quax/bluesky/bluesky_account_row.dart';
 import 'package:quax/bluesky/bluesky_client.dart';
-import 'package:quax/bluesky/bluesky_feed_screen.dart';
+import 'package:quax/bluesky/bluesky_feed_chunk.dart';
 import 'package:quax/bluesky/bluesky_ids.dart';
-import 'package:quax/client/client.dart';
+import 'package:quax/bluesky/bluesky_trend.dart';
+import 'package:quax/database/entities.dart';
 import 'package:quax/generated/l10n.dart';
+import 'package:quax/network/account_ref.dart';
+import 'package:quax/network/feed_chunk.dart';
+import 'package:quax/network/link_target.dart';
+import 'package:quax/network/network_account.dart';
+import 'package:quax/network/network_search.dart';
+import 'package:quax/network/post_loader.dart';
+import 'package:quax/network/profile_tab.dart';
 import 'package:quax/network/social_network.dart';
-import 'package:quax/profile/profile_model.dart';
-import 'package:quax/user.dart';
+import 'package:quax/network/trend.dart';
+import 'package:quax/post/author.dart';
+import 'package:quax/post/post.dart';
+import 'package:quax/utils/paging.dart';
 
-class BlueskyNetwork implements SocialNetwork {
+class BlueskyNetwork extends SocialNetwork {
   const BlueskyNetwork();
 
   @override
-  IconData get icon => Icons.cloud;
-
-  @override
-  Color get color => const Color(0xFF1185FE);
+  String get key => 'bluesky';
 
   @override
   String nameIn(L10n l10n) => l10n.bluesky;
 
   @override
-  bool ownsActor(String actor) => isBlueskyActor(actor);
+  NetworkLook get look => (icon: Icons.cloud, color: const Color(0xFF1185FE));
 
   @override
-  bool ownsPost(String id) => isBlueskyPost(id);
+  bool owns(String id) => isBlueskyId(id);
+
+  /// An account can change its handle, but keeps its id.
+  @override
+  Future<Profile> profile(AccountRef account) => Bluesky.getProfile(account.id ?? account.handle ?? '');
 
   @override
-  Future<Profile> getProfile(String actor) => Bluesky.getProfile(actor);
+  PostLoader profilePosts(Author author, ProfileTab tab) =>
+      (cursor) => Bluesky.getPosts(author.id, tab, cursor: cursor);
 
   @override
-  Future<Follows> getFollows(String actor, String type, {String? cursor}) =>
-      Bluesky.getFollows(actor, type, cursor: cursor);
+  PostLoader thread(String id) =>
+      (_) => Bluesky.getThread(id);
 
   @override
-  Future<TweetStatus> getPosts(String actor, String type, {required bool includeReplies, String? cursor}) =>
-      Bluesky.getPosts(actor, type, includeReplies: includeReplies, cursor: cursor);
+  Future<CursorPage<String, Author>> follows(Author author, {required bool following, String? cursor}) =>
+      Bluesky.getFollows(author.id, following: following, cursor: cursor);
 
   @override
-  Future<TweetStatus> getThread(String id) => Bluesky.getThread(id);
+  NetworkSearch get search => const _BlueskySearch();
 
   @override
-  Future<TweetStatus> searchPosts(String query, {required String product, String? cursor}) =>
-      Bluesky.searchPosts(query, product: product, cursor: cursor);
+  NetworkTrends get trends => WorldTrends(() async => parseBlueskyTrends(await Bluesky.getTrends()));
 
   @override
-  Future<List<UserWithExtra>> searchUsers(String query) => Bluesky.searchUsers(query);
+  NetworkAccount get account => const _BlueskyLogin();
 
   @override
-  Future<List<NetworkTrend>> getTrends() async => [
-    for (final trend in await Bluesky.getTrends())
-      NetworkTrend(
-        name: trend.name,
-        postCount: trend.postCount,
-        // A trend has a feed of its own: few posts hold its name
-        open: (context) => Navigator.push(
-          context,
-          MaterialPageRoute(builder: (_) => BlueskyFeedScreen(name: trend.name, uri: trend.feedUri)),
-        ),
-      ),
-  ];
+  List<FeedChunk> chunksOf(List<Subscription> subscriptions, FeedOptions options) =>
+      blueskyChunksOf(subscriptions, includeReplies: options.includeReplies, hasPages: blueskyAccount.isConnected);
 
   @override
-  String profileUrl(String handle) => blueskyProfileUrl(handle);
+  String profileUrl(Profile profile) => blueskyProfileUrl(profile.author.handle);
 
   @override
-  String postUrl(String handle, String id) => blueskyPostUrl(handle, id);
+  String postUrl(Post post) => blueskyPostUrl(post.author.handle, post.id);
+
+  // https://bsky.app/profile/bsky.app, and https://bsky.app/profile/bsky.app/post/3n2ozugncr22j
+  @override
+  Future<LinkTarget?> resolve(Uri link) async {
+    if (link.host != 'bsky.app') return null;
+    return switch (link.pathSegments.where((part) => part.isNotEmpty).toList()) {
+      ['profile', final actor] => ProfileLink(isBlueskyId(actor) ? AccountRef(id: actor) : AccountRef(handle: actor)),
+      ['profile', final actor, 'post', final key, ...] => await _postLink(actor, key),
+      _ => null,
+    };
+  }
+
+  Future<PostLink?> _postLink(String actor, String key) async {
+    if (isBlueskyId(actor)) return PostLink(blueskyPostId(actor, key));
+    try {
+      final did = await Bluesky.resolveHandle(actor);
+      return did == null ? null : PostLink(blueskyPostId(did, key), handle: actor);
+    } catch (_) {
+      return null;
+    }
+  }
+}
+
+class _BlueskyLogin extends NetworkAccount {
+  const _BlueskyLogin();
+
+  @override
+  Future<void> load() => blueskyAccount.load();
+
+  @override
+  void observe(VoidCallback onChanged) => blueskyAccount.observer(onState: (_) => onChanged());
+
+  @override
+  Widget get row => const BlueskyAccountRow();
+}
+
+class _BlueskySearch extends NetworkSearch {
+  const _BlueskySearch();
+
+  @override
+  List<SearchTab> get tabs => const [SearchTab.top, SearchTab.latest, SearchTab.media, SearchTab.people];
+
+  @override
+  PostLoader posts(String query, SearchTab tab) =>
+      (cursor) => Bluesky.searchPosts(query, tab, cursor: cursor);
+
+  @override
+  Future<List<Author>> accounts(String query) => Bluesky.searchUsers(query);
 }

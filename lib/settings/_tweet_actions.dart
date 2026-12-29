@@ -1,9 +1,10 @@
-import 'package:dart_twitter_api/twitter_api.dart' show User;
 import 'package:material_ui/material_ui.dart';
 import 'package:pref/pref.dart';
-import 'package:quax/client/client.dart';
 import 'package:quax/constants.dart';
 import 'package:quax/generated/l10n.dart';
+import 'package:quax/post/author.dart';
+import 'package:quax/post/post.dart';
+import 'package:quax/post/post_text.dart';
 import 'package:quax/tweet/tweet.dart';
 import 'package:quax/tweet/tweet_action_display.dart';
 import 'package:quax/tweet/tweet_actions.dart';
@@ -125,23 +126,13 @@ const _quaxIcon = 'assets/icon.png';
 class _Preview extends StatelessWidget {
   const _Preview();
 
-  TweetWithCard _sampleTweet(BuildContext context) {
-    final text = L10n.of(context).action_bar_preview_text;
-    return TweetWithCard()
-      ..idStr = '0'
-      ..fullText = text
-      ..displayTextRange = [0, text.length]
-      ..createdAt = DateTime.now().subtract(const Duration(hours: 2))
-      ..replyCount = 48
-      ..retweetCount = 9
-      ..quoteCount = 3
-      ..favoriteCount = 1200
-      ..viewCount = 8400
-      ..user = (User()
-        ..name = 'QuaX'
-        ..screenName = 'QuaX'
-        ..profileImageUrlHttps = _quaxIcon);
-  }
+  Post _samplePost(BuildContext context) => Post(
+    id: '0',
+    author: const Author(id: '', name: 'QuaX', handle: 'QuaX', avatarUrl: _quaxIcon),
+    createdAt: DateTime.now().subtract(const Duration(hours: 2)),
+    text: PostText.plain(L10n.of(context).action_bar_preview_text),
+    counts: const PostCounts(replies: 48, reposts: 9, quotes: 3, likes: 1200, views: 8400),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -150,7 +141,7 @@ class _Preview extends StatelessWidget {
       child: Card(
         clipBehavior: Clip.antiAlias,
         margin: EdgeInsets.zero,
-        child: IgnorePointer(child: TweetTile(tweet: _sampleTweet(context))),
+        child: IgnorePointer(child: TweetTile(tweet: _samplePost(context))),
       ),
     );
   }

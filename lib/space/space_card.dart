@@ -10,7 +10,7 @@ import 'package:quax/space/space_status.dart';
 import 'package:quax/tweet/attachment_block.dart';
 import 'package:quax/ui/errors.dart';
 import 'package:quax/ui/skeleton.dart';
-import 'package:quax/user.dart';
+import 'package:quax/ui/user_avatar.dart';
 
 /// The card of a tweet that links to a space: X only sends its id, so the space is loaded here.
 class SpaceCard extends StatelessWidget {

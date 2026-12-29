@@ -1,18 +1,18 @@
 import 'dart:ui';
 
 import 'package:flutter_triple/flutter_triple.dart';
+import 'package:logging/logging.dart';
+import 'package:pref/pref.dart';
 import 'package:quax/database/entities.dart';
 import 'package:quax/database/repository.dart';
 import 'package:quax/group/feed_chunks_changed.dart';
 import 'package:quax/group/group_model.dart';
+import 'package:quax/post/author.dart';
 import 'package:quax/subscriptions/refreshed_profiles.dart';
-import 'package:quax/user.dart';
 import 'package:quax/subscriptions/subscription_kind.dart';
 import 'package:quax/subscriptions/subscription_order.dart';
 import 'package:quax/subscriptions/subscription_order_store.dart';
 import 'package:sqflite/sqflite.dart';
-import 'package:logging/logging.dart';
-import 'package:pref/pref.dart';
 
 class SubscriptionsModel extends Store<List<Subscription>> {
   static final log = Logger('SubscriptionsModel');
@@ -130,9 +130,9 @@ class SubscriptionsModel extends Store<List<Subscription>> {
     await reloadSubscriptions();
   }
 
-  /// Saves the new name and picture of the subscriptions among [users], fresh from X
-  Future<void> refreshSubscriptions(Iterable<UserWithExtra> users) async {
-    final refreshed = refreshedSubscriptions(state, users);
+  /// Saves the new name and picture of the subscriptions among [authors], fresh from their network
+  Future<void> refreshSubscriptions(Iterable<Author> authors) async {
+    final refreshed = refreshedSubscriptions(state, authors);
     if (refreshed.isEmpty) {
       return;
     }

@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:quax/client/accounts.dart';
 import 'package:quax/generated/l10n.dart';
 import 'package:quax/settings/_about.dart';
@@ -12,7 +13,6 @@ import 'package:quax/settings/_posts.dart';
 import 'package:quax/settings/_settings_block.dart';
 import 'package:quax/settings/_theme.dart';
 import 'package:quax/ui/app_theme.dart';
-import 'package:package_info_plus/package_info_plus.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});

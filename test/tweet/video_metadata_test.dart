@@ -1,17 +1,16 @@
-import 'package:dart_twitter_api/twitter_api.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:quax/client/x_media.dart';
+import 'package:quax/post/media.dart';
 import 'package:quax/tweet/_video.dart';
 
 void main() {
-  Variant variant(String url, {int? bitrate, String contentType = 'video/mp4'}) => Variant()
-    ..url = url
-    ..bitrate = bitrate
-    ..contentType = contentType;
+  MediaSource variant(String url, {int? bitrate, String contentType = 'video/mp4'}) =>
+      MediaSource(url, bitrate: bitrate, contentType: contentType);
 
-  Future<TweetVideoUrls> build(List<Variant> variants) =>
-      TweetVideoMetadata.streamUrlsBuilderFromVariants(variants)();
+  Future<TweetVideoUrls> build(List<MediaSource> sources) =>
+      TweetVideoMetadata.streamUrlsBuilderFromSources(sources)();
 
-  group('TweetVideoMetadata.streamUrlsBuilderFromVariants()', () {
+  group('TweetVideoMetadata.streamUrlsBuilderFromSources()', () {
     test('Should list the MP4 files with the highest bitrate first', () async {
       final urls = await build([
         variant('https://video.x.com/master.m3u8', contentType: 'application/x-mpegURL'),
@@ -55,7 +54,7 @@ void main() {
     test('Should give no playable URL when the tweet has no video file at all', () async {
       late final Future<TweetVideoUrls> built;
       expect(() => built = build([]), returnsNormally,
-          reason: 'TweetVideoMetadata.fromMedia passes `media.videoInfo?.variants ?? []`, so an '
+          reason: 'A video can come without any source, so an '
               'empty list is an expected input and should be handled here. Throwing takes the '
               'video widget down instead of showing a tweet with nothing to play');
       await expectLater(built, completes,
@@ -72,8 +71,16 @@ void main() {
     });
 
     test('Should give no playable URL when every variant is missing its URL', () async {
+      final media = mediaOfX({
+        'media_url_https': 'https://pbs.twimg.com/media/a.jpg',
+        'video_info': {
+          'variants': [
+            {'content_type': 'application/x-mpegURL'},
+          ],
+        },
+      });
       late final Future<TweetVideoUrls> built;
-      expect(() => built = build([variant('', contentType: 'application/x-mpegURL')..url = null]),
+      expect(() => built = TweetVideoMetadata.of(media as Video).streamUrlsBuilder(),
           returnsNormally,
           reason: 'A variant can arrive without a URL, so it should be skipped rather than read '
               'and turned into a crash');

@@ -5,13 +5,16 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:quax/client/client.dart';
+import 'package:quax/client/x_feed_chunk.dart';
+import 'package:quax/client/x_timeline.dart';
 import 'package:quax/constants.dart';
 import 'package:quax/database/entities.dart';
 import 'package:quax/database/repository.dart';
 import 'package:quax/group/_feed.dart';
 import 'package:quax/group/feed_cache.dart';
-import 'package:quax/group/feed_chunk.dart';
 import 'package:quax/group/shown_feed_model.dart';
+import 'package:quax/network/feed_chunk.dart';
+import 'package:quax/post/conversation.dart';
 import 'package:quax/tweet/conversation.dart';
 
 import '../fixture_client.dart';
@@ -22,10 +25,10 @@ import '../ui/pump_app.dart';
 import 'open_feed.dart';
 
 Future<void> _storePage(WidgetTester tester, String cursor) => tester.runAsync(() async {
-      final page = Twitter.parseSearchTimeline(
+      final page = parsePostSearch(
           fixture('SearchTimeline', 'from-flutterdev-filter-links', unstable: true).body);
       await FeedCache(Repository.writable).storeFirstPage(
-          flutterDevChunk.hash, TweetStatus(chains: page.chains, cursorBottom: cursor, cursorTop: null));
+          flutterDevChunk.hash, PostPage(page.conversations, nextCursor: cursor));
     });
 
 String? _sentCursor(Uri uri) => jsonDecode(uri.queryParameters['variables']!)['cursor'] as String?;
@@ -73,7 +76,7 @@ void main() {
     ),
   );
 
-  final otherChunk = SharedSearchFeedChunk([flutterDev], includeReplies: false, includeRetweets: true);
+  final otherChunk = SharedSearchFeedChunk([flutterDev], (includeReplies: false, includeReposts: true));
 
   testWidgets('F41 Should keep the list on screen when the chunks of the feed change', (tester) async {
     await _storePage(tester, 'stored');
@@ -82,12 +85,12 @@ void main() {
     final holder = ShownFeedHolder();
     await pumpInApp(tester, feedOf(holder, [flutterDevChunk]), settle: false, prefs: {optionMediaDisableAutoload: true});
     await settleFeed(tester);
-    final shown = tester.widgetList<TweetConversation>(find.byType(TweetConversation)).map((w) => w.id).toList();
+    final shown = tester.widgetList<TweetConversation>(find.byType(TweetConversation)).map((w) => w.conversation.id).toList();
 
     await pumpInApp(tester, feedOf(holder, [otherChunk]), settle: false, prefs: {optionMediaDisableAutoload: true});
     await settleFeed(tester);
 
-    expect(tester.widgetList<TweetConversation>(find.byType(TweetConversation)).map((w) => w.id), shown,
+    expect(tester.widgetList<TweetConversation>(find.byType(TweetConversation)).map((w) => w.conversation.id), shown,
         reason: 'The posts on screen stay until the next rebuild');
     expect(sent, isEmpty, reason: 'Changing a group asks X nothing');
   });

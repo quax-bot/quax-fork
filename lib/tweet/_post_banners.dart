@@ -1,46 +1,46 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:quax/client/client.dart';
-import 'package:quax/constants.dart';
 import 'package:quax/generated/l10n.dart';
-import 'package:quax/profile/profile.dart';
-import 'package:quax/status.dart';
+import 'package:quax/post/post.dart';
+import 'package:quax/profile/profile_arguments.dart';
+import 'package:quax/status_arguments.dart';
 import 'package:quax/tweet/tweet_card_style.dart';
 import 'package:quax/ui/dates.dart';
 
 const _badgeIconSize = 14.0;
 
 class RepostBanner extends StatelessWidget {
-  final TweetWithCard repost;
+  final Post repost;
 
   const RepostBanner({super.key, required this.repost});
 
   @override
   Widget build(BuildContext context) => PostBanner(
     icon: Icons.repeat,
-    onTap: () => Navigator.pushNamed(context, routeProfile,
-        arguments: ProfileScreenArguments.fromScreenName(repost.user!.screenName!, null)),
+    onTap: () => openProfile(context, ProfileScreenArguments.of(repost.author)),
     children: [
       TextSpan(
-          text: L10n.of(context)
-              .this_tweet_user_name_retweeted(repost.user!.name!, createRelativeDate(repost.createdAt!)))
+        text: L10n.of(context).this_tweet_user_name_retweeted(repost.author.name, switch (repost.createdAt) {
+          final date? => createRelativeDate(date),
+          null => '',
+        }),
+      ),
     ],
   );
 }
 
 class ReplyBanner extends StatelessWidget {
-  final TweetWithCard reply;
+  final Post reply;
 
   const ReplyBanner({super.key, required this.reply});
 
   void _openRepliedTweet(BuildContext context) {
-    final replyToId = reply.inReplyToStatusIdStr;
+    final replyToId = reply.replyTo?.postId;
     if (replyToId == null) {
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(L10n.of(context).sorry_the_replied_tweet_could_not_be_found)));
       return;
     }
-    Navigator.pushNamed(context, routeStatus,
-        arguments: StatusScreenArguments(id: replyToId, username: reply.inReplyToScreenName));
+    openStatus(context, StatusScreenArguments(id: replyToId, handle: reply.replyTo?.handle));
   }
 
   @override
@@ -49,7 +49,7 @@ class ReplyBanner extends StatelessWidget {
     onTap: () => _openRepliedTweet(context),
     children: [
       TextSpan(text: '${L10n.of(context).replying_to} '),
-      TextSpan(text: '@${reply.inReplyToScreenName}', style: const TextStyle(fontWeight: FontWeight.bold)),
+      TextSpan(text: '@${reply.replyTo?.handle}', style: const TextStyle(fontWeight: FontWeight.bold)),
     ],
   );
 }

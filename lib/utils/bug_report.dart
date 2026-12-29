@@ -25,8 +25,8 @@ String _xErrorsSection(Object? error) => error is XApiError && error.errors.isNo
     ? 'Errors listed by X:\n```\n${_truncate(jsonEncode(error.errors), _maxXErrorsLength)}\n```\n\n'
     : '';
 
-Uri bugReportUri(String context, Object? error, StackTrace? stackTrace, {required String version, String? screenName}) {
-  final facts = ['Version: $version', if (screenName != null) 'Profile: ${Uri.https('x.com', screenName)}'];
+Uri bugReportUri(String context, Object? error, StackTrace? stackTrace, {required String version, String? profileUrl}) {
+  final facts = ['Version: $version', if (profileUrl != null) 'Profile: $profileUrl'];
   final marker = error is ClientTransactionIdException ? '$clientTransactionIdReportMarker\n\n' : '';
   final header = '### $context\n\n${facts.join('\n')}\n\n$marker';
   final errorText = _truncate(_withoutUrlQueries('$error'), _maxErrorLength);

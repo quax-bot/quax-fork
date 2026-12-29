@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:pref/pref.dart';
 import 'package:provider/provider.dart';
-import 'package:quax/ui/home_app_bar.dart';
 import 'package:quax/constants.dart';
 import 'package:quax/generated/l10n.dart';
 import 'package:quax/group/_settings.dart';
@@ -10,6 +9,7 @@ import 'package:quax/group/feed_scroll_controller.dart';
 import 'package:quax/group/group_model.dart';
 import 'package:quax/group/shown_feed_model.dart';
 import 'package:quax/subscriptions/users_model.dart';
+import 'package:quax/ui/home_app_bar.dart';
 import 'package:quax/ui/pills.dart';
 import 'package:quax/ui/system_bar_fade.dart';
 

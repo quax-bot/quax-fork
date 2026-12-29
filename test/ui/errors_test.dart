@@ -1,5 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:http/http.dart' show ClientException;
+import 'package:quax/catcher/exceptions.dart';
 import 'package:quax/ui/errors.dart';
 
 import 'pump_app.dart';
@@ -78,5 +80,20 @@ void main() {
     expect(tester.takeException(), isNull,
         reason: 'The slot asks for the intrinsic height of the error, which the error should be able to give');
     expect(find.text('boom'), findsOneWidget, reason: 'The error should be shown in place of the list');
+  });
+
+  testWidgets('Should name the server that got too many requests, without asking for an account', (tester) async {
+    await pumpInApp(tester, FullPageErrorWidget(error: RateLimitedException(null, 'mastodon.social'), stackTrace: null, prefix: _prefix, onRetry: () {}));
+
+    expect(find.textContaining('mastodon.social'), findsOneWidget, reason: 'X has nothing to do with this error');
+    expect(find.widgetWithText(FilledButton, 'Retry'), findsOneWidget, reason: 'Another account of X would not help');
+  });
+
+  testWidgets('Should name the server that cannot be reached', (tester) async {
+    final error = ClientException('No network', Uri.parse('https://public.api.bsky.app/xrpc'));
+    await pumpInApp(tester, FullPageErrorWidget(error: error, stackTrace: null, prefix: _prefix));
+
+    expect(find.textContaining('public.api.bsky.app'), findsWidgets, reason: 'The user should know which one is down');
+    expect(find.textContaining('𝕏'), findsNothing, reason: 'X was not asked anything');
   });
 }

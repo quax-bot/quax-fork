@@ -1,44 +1,46 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:pref/pref.dart';
-import 'package:quax/client/client.dart';
 import 'package:quax/constants.dart';
 import 'package:quax/network/network_badge.dart';
-import 'package:quax/network/social_network.dart';
+import 'package:quax/network/networks.dart';
+import 'package:quax/post/author.dart';
+import 'package:quax/post/post.dart';
 import 'package:quax/ui/dates.dart';
-import 'package:quax/user.dart';
+import 'package:quax/ui/user_avatar.dart';
 
 class AuthorAvatar extends StatelessWidget {
-  final TweetWithCard tweet;
+  final Author author;
   final bool hidden;
   final double size;
 
-  const AuthorAvatar({super.key, required this.tweet, required this.hidden, required this.size});
+  const AuthorAvatar({super.key, required this.author, required this.hidden, required this.size});
 
   @override
   Widget build(BuildContext context) => hidden
       ? Icon(Icons.account_circle, size: size)
       : ClipRRect(
           borderRadius: BorderRadius.circular(64),
-          child: UserAvatar(uri: tweet.user!.profileImageUrlHttps, size: size),
+          child: UserAvatar(uri: author.avatarUrl, size: size),
         );
 }
 
 /// The name of the author, their handle and the date of the post. Only the date when the author is [hidden].
 class AuthorLine extends StatelessWidget {
-  final TweetWithCard tweet;
+  final Post post;
   final bool hidden;
   final bool handleBelow;
 
-  const AuthorLine({super.key, required this.tweet, required this.hidden, this.handleBelow = false});
+  const AuthorLine({super.key, required this.post, required this.hidden, this.handleBelow = false});
 
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
+    final author = post.author;
     final muted = TextStyle(fontSize: 13, color: colors.onSurfaceVariant);
     final name = [
       if (!hidden) ...[
-        TextSpan(text: tweet.user!.name!, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
-        if (tweet.user!.verified ?? false)
+        TextSpan(text: author.name, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
+        if (author.verified)
           WidgetSpan(
             alignment: PlaceholderAlignment.middle,
             child: Padding(
@@ -52,11 +54,12 @@ class AuthorLine extends StatelessWidget {
       style: muted,
       children: [
         // Before the handle, which is cut when the line is too short
-        if (networkOfPost(tweet.idStr) case final network? when !hidden) ...[
-          WidgetSpan(alignment: PlaceholderAlignment.middle, child: NetworkBadge(network, padding: EdgeInsets.zero)),
-          const WidgetSpan(child: SizedBox(width: 4)),
-        ],
-        TextSpan(text: hidden ? '' : '@${tweet.user!.screenName!}'),
+        if (networkOf(post.id) case final network? when !hidden && network.look != null)
+          WidgetSpan(
+            alignment: PlaceholderAlignment.middle,
+            child: NetworkBadge(network, padding: const EdgeInsetsDirectional.only(end: 4)),
+          ),
+        TextSpan(text: hidden || author.handle.isEmpty ? '' : '@${author.handle}'),
       ],
     );
     if (!handleBelow) {
@@ -72,7 +75,7 @@ class AuthorLine extends StatelessWidget {
   }
 
   Widget _withDate(BuildContext context, List<InlineSpan> spans, TextStyle style) {
-    final createdAt = tweet.createdAt;
+    final createdAt = post.createdAt;
     final date = _baselineRow([
       if (!hidden && createdAt != null) Text(' · ', style: style),
       if (createdAt != null)

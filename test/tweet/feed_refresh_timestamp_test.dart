@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:quax/client/client.dart';
 import 'package:quax/constants.dart';
+import 'package:quax/post/conversation.dart';
 import 'package:quax/tweet/paginated_tweet_list.dart';
 import 'package:quax/tweet/tweet.dart';
 import 'package:quax/ui/dates.dart';
@@ -10,7 +10,7 @@ import '../profile/pump_profile.dart';
 import 'pump_tweets.dart';
 import '../ui/pump_app.dart';
 
-List<TweetChain> _recordedPosts() => profileTimeline('UserOriginalsTimeline', quaxTestsId);
+List<Conversation> _recordedPosts() => profileTimeline('UserOriginalsTimeline', quaxTestsId);
 
 String _shownTime(WidgetTester tester, TweetTile tile) => tester
     .widget<Text>(
@@ -37,8 +37,7 @@ void main() {
       withAppModels(
         PaginatedTweetList(
           feed: feed,
-          loadPage: (cursor) async => (chains: [if (refreshed) posts.first, ...olderPosts], nextCursor: null),
-          username: null,
+          loadPage: (cursor) async => PostPage([if (refreshed) posts.first, ...olderPosts]),
           firstPageErrorPrefix: (l10n) => 'Unable to load',
           newPageErrorPrefix: (l10n) => 'Unable to load more',
           emptyMessage: 'Nothing here',
@@ -59,7 +58,7 @@ void main() {
       expect(
         _shownTime(tester, tile),
         absoluteDateFormat.format(tile.tweet.createdAt!.toLocal()),
-        reason: 'Post ${tile.tweet.idStr} should show its own time, not the one of the post shown there before',
+        reason: 'Post ${tile.tweet.id} should show its own time, not the one of the post shown there before',
       );
     }
   });

@@ -3,15 +3,16 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:quax/client/client.dart';
+import 'package:quax/client/x_timeline.dart';
 import 'package:quax/constants.dart';
 import 'package:quax/lists/_header.dart';
-import 'package:quax/profile/profile.dart';
+import 'package:quax/profile/profile_arguments.dart';
 import 'package:quax/tweet/tweet.dart';
 import 'package:quax/ui/errors.dart';
 import 'package:quax/ui/header_banner.dart';
+import 'package:quax/ui/user_avatar.dart';
+import 'package:quax/ui/user_tile.dart';
 import 'package:quax/ui/users_screen.dart';
-import 'package:quax/user.dart';
 
 import '../fixture_client.dart';
 import '../fixtures.dart';
@@ -40,7 +41,7 @@ void main() {
     expect(find.byType(ErrorCard), findsNothing, reason: 'The recorded list should load without error');
     expect(_inHeader(find.text(list.name)), findsOneWidget, reason: 'The header shows the name of the list');
     expect(
-      _inHeader(find.textContaining('@${list.owner!.screenName}', findRichText: true)),
+      _inHeader(find.textContaining('@${list.owner!.handle}', findRichText: true)),
       findsOneWidget,
       reason: 'The header shows who made the list',
     );
@@ -59,10 +60,10 @@ void main() {
 
   testWidgets('Should list the latest posts of the members, in the order X gives', (tester) async {
     await openList(tester);
-    final firstPage = Twitter.parseListTweets(fixture('ListLatestTweetsTimeline', recordedListId, unstable: true).body);
-    final sent = firstPage.chains.map((chain) => chain.tweets.first.idStr).toList();
+    final firstPage = parseListPosts(fixture('ListLatestTweetsTimeline', recordedListId, unstable: true).body);
+    final sent = firstPage.conversations.map((conversation) => conversation.posts.first.id).toList();
 
-    final shown = tester.widgetList<TweetTile>(find.byType(TweetTile)).map((tile) => tile.tweet.idStr).toList();
+    final shown = tester.widgetList<TweetTile>(find.byType(TweetTile)).map((tile) => tile.tweet.id).toList();
     expect(shown, isNotEmpty, reason: 'The list shows the posts of its members below its header');
     expect(
       sent.where(shown.contains).take(3),
@@ -75,13 +76,13 @@ void main() {
     final pushed = await openList(tester);
     final owner = recordedList.owner!;
 
-    await tester.tap(_inHeader(find.textContaining('@${owner.screenName}', findRichText: true)));
+    await tester.tap(_inHeader(find.textContaining('@${owner.handle}', findRichText: true)));
     await pumpTransition(tester);
 
     expect(pushed.single.settings.name, routeProfile, reason: 'The owner of the list opens their profile');
     expect(
-      (pushed.single.settings.arguments as ProfileScreenArguments).screenName,
-      owner.screenName,
+      (pushed.single.settings.arguments as ProfileScreenArguments).account.handle,
+      owner.handle,
       reason: 'The profile opened should be the one of the owner',
     );
   });
@@ -91,7 +92,7 @@ void main() {
     await openList(tester, client: client);
     await tester.tap(_countOf('Members'));
     await pumpTransition(tester);
-    final pages = chainPages(listPages('ListMembers'), (page) => Twitter.parseListMembers(page.body).nextCursor);
+    final pages = chainPages(listPages('ListMembers'), (page) => parseListMembers(page.body).nextCursor);
     final files = pages.map((page) => page.path).toSet();
 
     expect(find.text('Members of ${recordedList.name}'), findsOneWidget, reason: 'The member count opens the members');
@@ -137,7 +138,7 @@ void main() {
     await openList(tester, client: client);
     await tester.tap(_countOf('Followers'));
     await pumpTransition(tester);
-    final pages = chainPages(listPages('ListSubscribers'), (page) => Twitter.parseListFollowers(page.body).nextCursor);
+    final pages = chainPages(listPages('ListSubscribers'), (page) => parseListFollowers(page.body).nextCursor);
     final files = pages.map((page) => page.path).toSet();
 
     expect(

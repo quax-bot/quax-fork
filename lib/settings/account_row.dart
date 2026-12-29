@@ -5,7 +5,7 @@ import 'package:quax/generated/l10n.dart';
 import 'package:quax/ui/action_row.dart';
 import 'package:quax/ui/errors.dart';
 import 'package:quax/ui/list_sheet.dart';
-import 'package:quax/user.dart';
+import 'package:quax/ui/user_avatar.dart';
 
 enum AccountAction { appeal, viewProfile, logIn, remove }
 

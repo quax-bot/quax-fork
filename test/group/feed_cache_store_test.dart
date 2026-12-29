@@ -1,30 +1,30 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:quax/client/client.dart';
 import 'package:quax/database/repository.dart';
 import 'package:quax/group/feed_cache.dart';
+import 'package:quax/post/conversation.dart';
+import 'package:quax/post/post.dart';
 
 import 'open_feed.dart';
 
-TweetChain _chain(String id, [List<String>? posts]) => TweetChain(
+Conversation _conversation(String id, [List<String>? posts]) => Conversation(
   id: id,
-  tweets: [for (final post in posts ?? [id]) TweetWithCard()..idStr = post],
-  isPinned: false,
+  posts: [for (final post in posts ?? [id]) Post(id: post)],
 );
 
-List<TweetChain> _chains(String prefix, int count) => List.generate(count, (i) => _chain('$prefix$i'));
+List<Conversation> _conversations(String prefix, int count) => List.generate(count, (i) => _conversation('$prefix$i'));
 
-TweetStatus _page(List<TweetChain> chains, {String? cursor = 'next'}) =>
-    TweetStatus(chains: chains, cursorBottom: cursor, cursorTop: null);
+PostPage _page(List<Conversation> conversations, {String? cursor = 'next'}) =>
+    PostPage(conversations, nextCursor: cursor);
 
-List<String> _ids(List<CachedPage> pages) => pages.expand((page) => page.chains).map((chain) => chain.id).toList();
+List<String> _ids(List<CachedPage> pages) => pages.expand((page) => page.conversations).map((conversation) => conversation.id).toList();
 
 void main() {
   group('F18: a first page joins the cache of its chunk, which keeps about 100 posts', () {
-    final cached = [CachedPage(_chains('old', 20), 'page2'), CachedPage(_chains('older', 20), 'page3')];
-    List<String> idsOf(String prefix, int count) => _chains(prefix, count).map((chain) => chain.id).toList();
+    final cached = [CachedPage(_conversations('old', 20), 'page2'), CachedPage(_conversations('older', 20), 'page3')];
+    List<String> idsOf(String prefix, int count) => _conversations(prefix, count).map((conversation) => conversation.id).toList();
 
     test('Should add on top the new posts of a first page that reaches the cache', () {
-      final merged = mergeFirstPage(cached, _page([_chain('new'), ..._chains('old', 19)]));
+      final merged = mergeFirstPage(cached, _page([_conversation('new'), ..._conversations('old', 19)]));
 
       expect(_ids(merged), ['new', ...idsOf('old', 20), ...idsOf('older', 20)],
           reason: 'The new post goes above the posts already cached, each post once');
@@ -32,7 +32,7 @@ void main() {
     });
 
     test('Should replace the cache with a first page that does not reach it', () {
-      final merged = mergeFirstPage(cached, _page(_chains('new', 20), cursor: 'fresh'));
+      final merged = mergeFirstPage(cached, _page(_conversations('new', 20), cursor: 'fresh'));
 
       expect(_ids(merged), idsOf('new', 20),
           reason: 'A gap may lie between the page and the cache, so the cache starts over');
@@ -40,21 +40,21 @@ void main() {
     });
 
     test('Should add a reply to a conversation already cached', () {
-      final merged = mergeFirstPage(cached, _page([_chain('old3', ['reply']), ..._chains('old', 19)]));
+      final merged = mergeFirstPage(cached, _page([_conversation('old3', ['reply']), ..._conversations('old', 19)]));
 
-      expect(merged.first.chains.first.tweets.map((post) => post.idStr), ['reply'],
+      expect(merged.first.conversations.first.posts.map((post) => post.id), ['reply'],
           reason: 'X sent the new reply of a conversation the cache knows');
       expect(merged.last.cursor, 'page3', reason: 'The page reaches the cache, which stays below');
     });
 
     test('Should replace the cache when the page only shares a conversation with it, not a post', () {
-      final merged = mergeFirstPage(cached, _page([..._chains('new', 19), _chain('old3', ['reply'])], cursor: 'fresh'));
+      final merged = mergeFirstPage(cached, _page([..._conversations('new', 19), _conversation('old3', ['reply'])], cursor: 'fresh'));
 
       expect(merged.single.cursor, 'fresh', reason: 'Posts may lie between the reply and the cache');
     });
 
     test('Should keep the cache when the first page brings nothing new', () {
-      final merged = mergeFirstPage(cached, _page(_chains('old', 20)));
+      final merged = mergeFirstPage(cached, _page(_conversations('old', 20)));
 
       expect(merged, same(cached), reason: 'Nothing changed, so nothing should be written');
     });
@@ -66,9 +66,9 @@ void main() {
     });
 
     test('Should drop the oldest pages past 100 posts, keeping a cursor', () {
-      final full = List.generate(5, (i) => CachedPage(_chains('p$i-', 20), 'after$i'));
+      final full = List.generate(5, (i) => CachedPage(_conversations('p$i-', 20), 'after$i'));
 
-      final merged = mergeFirstPage(full, _page([_chain('new'), ..._chains('p0-', 19)]));
+      final merged = mergeFirstPage(full, _page([_conversation('new'), ..._conversations('p0-', 19)]));
 
       expect(_ids(merged), ['new', ...List.generate(4, (i) => idsOf('p$i-', 20)).expand((ids) => ids)],
           reason: 'The newest 81 posts fit within 100, the oldest page goes');
@@ -78,8 +78,8 @@ void main() {
     test('Should leave no gap between the posts kept and the next page, whatever the refreshes', () {
       for (final newPosts in [1, 3, 5, 10]) {
         // The posts are numbered from the oldest, and a page ending at post n has n for cursor
-        TweetStatus pageFrom(int newest) =>
-            _page(List.generate(20, (i) => _chain('${newest - i}')), cursor: '${newest - 19}');
+        PostPage pageFrom(int newest) =>
+            _page(List.generate(20, (i) => _conversation('${newest - i}')), cursor: '${newest - 19}');
         var newest = 1000;
         var pages = mergeFirstPage(const [], pageFrom(newest));
         for (var refresh = 0; refresh < 60; refresh++) {
@@ -94,13 +94,13 @@ void main() {
     });
 
     test('Should stay within 100 posts after many refreshes', () {
-      var pages = [CachedPage(_chains('start', 20), 'next')];
+      var pages = [CachedPage(_conversations('start', 20), 'next')];
       for (var refresh = 0; refresh < 50; refresh++) {
-        final latest = pages.first.chains.take(15);
-        pages = mergeFirstPage(pages, _page([..._chains('r$refresh-', 5), ...latest]));
+        final latest = pages.first.conversations.take(15);
+        pages = mergeFirstPage(pages, _page([..._conversations('r$refresh-', 5), ...latest]));
       }
 
-      expect(_ids(pages).length, lessThanOrEqualTo(maxCachedChainsPerChunk),
+      expect(_ids(pages).length, lessThanOrEqualTo(maxCachedConversationsPerChunk),
           reason: 'Each refresh adds posts, and the oldest should go to make room');
     });
   });
@@ -115,8 +115,8 @@ void main() {
       final announced = <String>[];
       cache.stored.listen(announced.add);
 
-      await cache.storeFirstPage('chunk', _page(_chains('a', 3)));
-      await cache.storeFirstPage('chunk', _page([_chain('b'), ..._chains('a', 3)]));
+      await cache.storeFirstPage('chunk', _page(_conversations('a', 3)));
+      await cache.storeFirstPage('chunk', _page([_conversation('b'), ..._conversations('a', 3)]));
       await pumpEventQueue();
 
       expect(_ids(await storedPages('chunk')), ['b', 'a0', 'a1', 'a2'], reason: 'The second page joined the first');
@@ -125,11 +125,11 @@ void main() {
 
     test('Should announce nothing when a first page brings nothing new', () async {
       final cache = FeedCache(Repository.writable);
-      await cache.storeFirstPage('chunk', _page(_chains('a', 3)));
+      await cache.storeFirstPage('chunk', _page(_conversations('a', 3)));
       final announced = <String>[];
       cache.stored.listen(announced.add);
 
-      await cache.storeFirstPage('chunk', _page(_chains('a', 3)));
+      await cache.storeFirstPage('chunk', _page(_conversations('a', 3)));
       await pumpEventQueue();
 
       expect(announced, isEmpty, reason: 'No post was added, so no list has to change');
@@ -143,11 +143,11 @@ void main() {
 
     test('Should add a next page below the cache, and tell its chunk', () async {
       final cache = FeedCache(Repository.writable);
-      await cache.storeFirstPage('chunk', _page(_chains('a', 2), cursor: 'page2'));
+      await cache.storeFirstPage('chunk', _page(_conversations('a', 2), cursor: 'page2'));
       final announced = <String>[];
       cache.stored.listen(announced.add);
 
-      await cache.storeNextPage('chunk', 'page2', _page(_chains('b', 2), cursor: 'page3'));
+      await cache.storeNextPage('chunk', 'page2', _page(_conversations('b', 2), cursor: 'page3'));
       await pumpEventQueue();
 
       expect(_ids(await storedPages('chunk')), ['a0', 'a1', 'b0', 'b1'], reason: 'The page goes below the cache');
@@ -157,39 +157,39 @@ void main() {
 
     test('Should mark the end of the chunk with an empty next page', () async {
       final cache = FeedCache(Repository.writable);
-      await cache.storeFirstPage('chunk', _page(_chains('a', 2), cursor: 'page2'));
+      await cache.storeFirstPage('chunk', _page(_conversations('a', 2), cursor: 'page2'));
 
-      await cache.storeNextPage('chunk', 'page2', _page(const []));
+      await cache.storeNextPage('chunk', 'page2', _page(const []).withoutDeadEnd('page2'));
 
       expect((await storedPages('chunk')).last.cursor, isNull, reason: 'X has nothing more for this chunk');
     });
 
     test('Should refuse a next page once a first page replaced the cache', () async {
       final cache = FeedCache(Repository.writable);
-      await cache.storeFirstPage('chunk', _page(_chains('a', 2), cursor: 'page2'));
-      await cache.storeFirstPage('chunk', _page(_chains('c', 2), cursor: 'fresh'));
+      await cache.storeFirstPage('chunk', _page(_conversations('a', 2), cursor: 'page2'));
+      await cache.storeFirstPage('chunk', _page(_conversations('c', 2), cursor: 'fresh'));
 
-      await cache.storeNextPage('chunk', 'page2', _page(_chains('b', 2), cursor: 'page3'));
+      await cache.storeNextPage('chunk', 'page2', _page(_conversations('b', 2), cursor: 'page3'));
 
       expect(_ids(await storedPages('chunk')), ['c0', 'c1'], reason: 'The page followed a cache that is gone, so it would leave a gap');
     });
 
     test('Should read the next page from the cache', () async {
       final cache = FeedCache(Repository.writable);
-      await cache.storeFirstPage('chunk', _page(_chains('a', 2), cursor: 'page2'));
-      await cache.storeNextPage('chunk', 'page2', _page(_chains('b', 2), cursor: 'page3'));
+      await cache.storeFirstPage('chunk', _page(_conversations('a', 2), cursor: 'page2'));
+      await cache.storeNextPage('chunk', 'page2', _page(_conversations('b', 2), cursor: 'page3'));
 
       final next = await cache.cachedPageAfter('chunk', 'page2');
       final last = await cache.cachedPageAfter('chunk', 'page3');
 
-      expect(next?.chains.map((chain) => chain.id), ['b0', 'b1'], reason: 'The page after the cursor is cached');
+      expect(next?.conversations.map((conversation) => conversation.id), ['b0', 'b1'], reason: 'The page after the cursor is cached');
       expect(last, isNull, reason: 'Past the last cached page, the next one has to come from X');
     });
 
     test('Should read the cache of several chunks at once', () async {
       final cache = FeedCache(Repository.writable);
-      await cache.storeFirstPage('one', _page(_chains('a', 2)));
-      await cache.storeFirstPage('two', _page(_chains('b', 1)));
+      await cache.storeFirstPage('one', _page(_conversations('a', 2)));
+      await cache.storeFirstPage('two', _page(_conversations('b', 1)));
 
       final pages = await cache.cachedPagesByChunk(['one', 'two', 'never']);
 

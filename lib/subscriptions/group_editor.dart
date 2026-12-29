@@ -1,11 +1,9 @@
 import 'package:flutter_triple/flutter_triple.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:quax/ui/list_sheet.dart';
 import 'package:quax/database/entities.dart';
 import 'package:quax/generated/l10n.dart';
 import 'package:quax/group/group_model.dart';
-import 'package:quax/ui/search_field.dart';
 import 'package:quax/subscriptions/group_appearance.dart';
 import 'package:quax/subscriptions/group_appearance_sheet.dart';
 import 'package:quax/subscriptions/group_editor_model.dart';
@@ -14,6 +12,8 @@ import 'package:quax/subscriptions/subscription_filters.dart';
 import 'package:quax/subscriptions/subscription_kind.dart';
 import 'package:quax/subscriptions/users_model.dart';
 import 'package:quax/ui/confirm.dart';
+import 'package:quax/ui/list_sheet.dart';
+import 'package:quax/ui/search_field.dart';
 
 /// A new group starts with [initialMembers]. Returns whether the group was saved.
 Future<bool> openGroupEditor(

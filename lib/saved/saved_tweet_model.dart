@@ -1,9 +1,12 @@
 import 'dart:convert';
 
 import 'package:flutter_triple/flutter_triple.dart';
+import 'package:logging/logging.dart';
 import 'package:quax/database/entities.dart';
 import 'package:quax/database/repository.dart';
-import 'package:logging/logging.dart';
+import 'package:quax/post/author.dart';
+import 'package:quax/post/post.dart';
+import 'package:quax/saved/stored_post.dart';
 import 'package:sqflite/sqflite.dart';
 
 class SavedTweetModel extends Store<List<SavedTweet>> {
@@ -63,11 +66,12 @@ class SavedTweetModel extends Store<List<SavedTweet>> {
     update(tweets, force: true);
   }
 
-  Future<void> saveTweet(String id, String? user, Map<String, dynamic> content, {String? folderId}) async {
+  Future<void> saveTweet(Post post, {String? folderId}) async {
+    final Post(:id, author: Author(id: user)) = post;
     log.info('Saving tweet with the ID $id');
 
     var database = await Repository.writable();
-    var encodedContent = jsonEncode(content);
+    var encodedContent = jsonEncode(storedPost(post));
 
     await database.insert(tableSavedTweet, {'id': id, 'user_id': user, 'content': encodedContent, 'folder_id': folderId},
         conflictAlgorithm: ConflictAlgorithm.replace);

@@ -4,21 +4,21 @@ import 'dart:ui' as ui;
 
 import 'package:better_player_plus/better_player_plus.dart'
     hide VisibilityDetector, VisibilityDetectorController, VisibilityInfo;
-import 'package:dart_twitter_api/twitter_api.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pref/pref.dart';
+import 'package:provider/provider.dart';
 import 'package:quax/constants.dart';
 import 'package:quax/generated/l10n.dart';
+import 'package:quax/post/media.dart';
 import 'package:quax/tweet/_video_controls.dart';
 import 'package:quax/tweet/video_controller_pool.dart';
-import 'package:quax/ui/play_symbol.dart';
-import 'package:quax/ui/sized_image.dart';
 import 'package:quax/tweet/video_player_budget.dart';
 import 'package:quax/tweet/video_quality.dart';
 import 'package:quax/tweet/video_wakelock.dart';
+import 'package:quax/ui/play_symbol.dart';
+import 'package:quax/ui/sized_image.dart';
 import 'package:quax/utils/iterables.dart';
-import 'package:provider/provider.dart';
 import 'package:visibility_detector/visibility_detector.dart';
 
 /// Disk cache so replaying a finished video, scrolling back to it, or a GIF
@@ -46,55 +46,43 @@ class TweetVideoMetadata {
 
   TweetVideoMetadata(this.aspectRatio, this.imageUrl, this.streamUrlsBuilder, {this.duration});
 
-  static Future<TweetVideoUrls> Function() streamUrlsBuilderFromVariants(List<Variant> variants) {
-    // Use the progressive MP4 variants (highest bitrate first), not X's HLS
-    // master playlist (variants[0]): the MP4 list is what powers the in-player
-    // quality picker. Fall back to variants[0] only when no MP4 exists (e.g.
+  static Future<TweetVideoUrls> Function() streamUrlsBuilderFromSources(List<MediaSource> sources) {
+    // Use the progressive MP4 files (highest bitrate first), not X's HLS
+    // master playlist (the first source): the MP4 list is what powers the
+    // in-player quality picker. Fall back to it only when no MP4 exists (e.g.
     // live broadcasts), which the player handles over HLS natively.
-    var mp4Variants = variants
-        .where((e) => e.bitrate != null)
-        .where((e) => e.url != null)
-        .where((e) => e.contentType == 'video/mp4')
-        .sorted((a, b) => -(a.bitrate!.compareTo(b.bitrate!)))
-        .toList();
-
-    var qualities =
-        mp4Variants.map((e) => TweetVideoQuality(e.url!, _qualityLabel(e.url!, e.bitrate), bitrate: e.bitrate)).toList();
-
-    var mp4Url = qualities.isNotEmpty ? qualities.first.url : null;
-    var streamUrl = mp4Url ?? variants.firstWhereOrNull((e) => e.url != null)?.url ?? '';
+    final mp4Sources = sources.where((source) => source.contentType == 'video/mp4');
+    final qualities = [
+      for (final MediaSource(:url, :bitrate) in mp4Sources.sorted((a, b) => (b.bitrate ?? 0).compareTo(a.bitrate ?? 0)))
+        if (bitrate != null) TweetVideoQuality(url, _qualityLabel(url, bitrate), bitrate: bitrate),
+    ];
+    final mp4Url = qualities.firstOrNull?.url;
 
     // Without a bitrate, an MP4 is the file sent by the author: too heavy to stream, but the best to download
-    var originalUrl = variants.firstWhereOrNull((e) => e.contentType == 'video/mp4')?.url;
-
-    return () async => TweetVideoUrls(streamUrl, mp4Url ?? originalUrl, qualities: qualities);
+    final urls = TweetVideoUrls(
+      mp4Url ?? sources.firstOrNull?.url ?? '',
+      mp4Url ?? mp4Sources.firstOrNull?.url,
+      qualities: qualities,
+    );
+    return () async => urls;
   }
 
   // Resolution tag from X's MP4 URL path (`.../1280x720/...`), else the bitrate.
-  static String _qualityLabel(String url, int? bitrate) {
+  static String _qualityLabel(String url, int bitrate) {
     var match = RegExp(r'/(\d+)x(\d+)/').firstMatch(url);
     if (match != null) {
       return '${match.group(2)}p';
     }
-    if (bitrate != null) {
-      return '${(bitrate / 1000000).toStringAsFixed(1)} Mbps';
-    }
-    return '—';
+    return '${(bitrate / 1000000).toStringAsFixed(1)} Mbps';
   }
 
-  factory TweetVideoMetadata.fromMedia(Media media) {
-    var aspectRatio = media.videoInfo?.aspectRatio == null
-        ? 1.0
-        : media.videoInfo!.aspectRatio![0] / media.videoInfo!.aspectRatio![1];
-
-    var variants = media.videoInfo?.variants ?? [];
-    var imageUrl = media.mediaUrlHttps!;
-
-    final durationMillis = media.videoInfo?.durationMillis;
-
-    return TweetVideoMetadata(aspectRatio, imageUrl, streamUrlsBuilderFromVariants(variants),
-        duration: durationMillis == null ? null : Duration(milliseconds: durationMillis));
-  }
+  TweetVideoMetadata.of(Video video)
+    : this(
+        video.aspectRatio ?? 1,
+        video.pictureUrl,
+        streamUrlsBuilderFromSources(video.sources),
+        duration: video.duration,
+      );
 }
 
 class TweetVideo extends StatefulWidget {

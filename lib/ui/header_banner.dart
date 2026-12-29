@@ -1,6 +1,7 @@
 import 'package:extended_image/extended_image.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:quax/generated/l10n.dart';
+import 'package:quax/post/media.dart';
 import 'package:quax/tweet/_media.dart';
 
 /// The app bar of a community or a list. It shows the banner. When the banner scrolls away, it shows the name.
@@ -43,7 +44,7 @@ class HeaderBanner extends StatelessWidget {
     context,
     MediaViewRoute(
       builder: (_) =>
-          TweetMediaView(initialIndex: 0, media: [createMediaFromUrl(url)], username: name, tweetMedia: false),
+          TweetMediaView(initialIndex: 0, media: [Photo(url)], username: name, tweetMedia: false),
     ),
   );
 

@@ -1,14 +1,10 @@
 import 'dart:convert';
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_triple/flutter_triple.dart';
-
-import 'package:quax/tweet/tweet_card_style.dart';
-import 'package:quax/tweet/tweet_context_scope.dart';
-import 'package:quax/ui/home_app_bar.dart';
-import 'package:quax/ui/list_sheet.dart';
-import 'package:quax/client/client.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:pref/pref.dart';
+import 'package:provider/provider.dart';
 import 'package:quax/constants.dart';
 import 'package:quax/database/entities.dart';
 import 'package:quax/generated/l10n.dart';
@@ -17,14 +13,17 @@ import 'package:quax/saved/liked_tweet_model.dart';
 import 'package:quax/saved/saved_tab_order.dart';
 import 'package:quax/saved/saved_tweet_folder_model.dart';
 import 'package:quax/saved/saved_tweet_model.dart';
+import 'package:quax/saved/stored_post.dart';
 import 'package:quax/tweet/tweet.dart';
+import 'package:quax/tweet/tweet_card_style.dart';
+import 'package:quax/tweet/tweet_context_scope.dart';
 import 'package:quax/tweet/tweet_skeleton.dart';
 import 'package:quax/ui/errors.dart';
-import 'package:pref/pref.dart';
-import 'package:provider/provider.dart';
+import 'package:quax/ui/home_app_bar.dart';
+import 'package:quax/ui/list_sheet.dart';
 import 'package:quax/ui/pills.dart';
-import 'package:quax/ui/system_bar_fade.dart';
 import 'package:quax/ui/skeleton_builder.dart';
+import 'package:quax/ui/system_bar_fade.dart';
 
 class SavedScreen extends StatefulWidget {
   final ScrollController scrollController;
@@ -334,9 +333,9 @@ class SavedTweetTile extends StatelessWidget {
       return SavedTweetTooLarge(id: id);
     }
 
-    var tweet = TweetWithCard.fromJson(jsonDecode(content));
+    final post = readStoredPost(jsonDecode(content));
 
-    return TweetTile(key: Key(tweet.idStr!), tweet: tweet);
+    return TweetTile(key: Key(post.id), tweet: post);
   }
 }
 

@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:quax/client/client.dart';
+import 'package:quax/client/x_timeline.dart';
 import 'package:quax/community/_header.dart';
 import 'package:quax/community/community_model.dart';
 import 'package:quax/constants.dart';
@@ -62,11 +63,11 @@ void main() {
 
   testWidgets('Should list the Top posts of the community, without a community badge', (tester) async {
     await openCommunity(tester);
-    final posts = Twitter.parseCommunityTimeline(recordedPosts().body);
+    final posts = parseCommunityPosts(recordedPosts().body);
 
-    final shown = tester.widgetList<TweetTile>(find.byType(TweetTile)).map((tile) => tile.tweet.idStr).toList();
+    final shown = tester.widgetList<TweetTile>(find.byType(TweetTile)).map((tile) => tile.tweet.id).toList();
     expect(shown, isNotEmpty, reason: 'The Top tab opens first and lists the posts X sent');
-    expect(shown.first, posts.chains.first.tweets.first.idStr, reason: 'The posts should keep the order X gives');
+    expect(shown.first, posts.conversations.first.posts.first.id, reason: 'The posts should keep the order X gives');
     expect(find.byIcon(Icons.groups), findsNothing,
         reason: 'Every post here belongs to this community, so the badge saying so would only repeat itself');
   });
@@ -79,12 +80,12 @@ void main() {
           'CommunityTweetsTimeline': recordedPosts(),
         }, requestedUris: uris));
     final firstPage =
-        Twitter.parseCommunityTimeline(recordedPosts().body);
+        parseCommunityPosts(recordedPosts().body);
 
     await scrollDownUntil(
         tester, find.byType(ExtendedNestedScrollView), () => sentVariable(uris, 'CommunityTweetsTimeline', 'cursor').length > 1);
 
-    expect(sentVariable(uris, 'CommunityTweetsTimeline', 'cursor'), [null, firstPage.cursorBottom],
+    expect(sentVariable(uris, 'CommunityTweetsTimeline', 'cursor'), [null, firstPage.nextCursor],
         reason: 'The first page is asked without a cursor, the next one with the bottom cursor of the first');
   });
 

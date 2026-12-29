@@ -221,8 +221,15 @@
   "@copy_post_link": {},
   "copy_post_text": "Copy post text",
   "@copy_post_text": {},
-  "could_not_contact_twitter": "Could not contact X",
-  "@could_not_contact_twitter": {},
+  "could_not_contact": "Could not contact {server}",
+  "@could_not_contact": {
+    "description": "{server} is a social network such as 𝕏, or the address of a server",
+    "placeholders": {
+      "server": {
+        "type": "String"
+      }
+    }
+  },
   "could_not_find_any_tweets_by_this_user": "Couldn't find any posts by this user!",
   "@could_not_find_any_tweets_by_this_user": {},
   "could_not_find_any_tweets_from_the_last_7_days": "Couldn't find any posts from the last 7 days!",
@@ -845,12 +852,22 @@
   "@quality_medium": {},
   "rate_limited_message": "You've made too many requests in too short a time. Try again later or add an account to increase your quota.",
   "@rate_limited_message": {},
-  "rate_limited_title": "Rate limited by 𝕏",
-  "@rate_limited_title": {},
-  "rate_limited_until_title": "Rate limited by 𝕏 until {time}",
-  "@rate_limited_until_title": {
-    "description": "Title of the rate-limit error. {time} is the time of day when the quota comes back",
+  "rate_limited_title": "Rate limited by {server}",
+  "@rate_limited_title": {
+    "description": "{server} is a social network such as 𝕏, or the address of a server.",
     "placeholders": {
+      "server": {
+        "type": "String"
+      }
+    }
+  },
+  "rate_limited_until_title": "Rate limited by {server} until {time}",
+  "@rate_limited_until_title": {
+    "description": "{server} is a social network such as 𝕏, or the address of a server. {time} is the time of day when the quota comes back",
+    "placeholders": {
+      "server": {
+        "type": "String"
+      },
       "time": {
         "type": "String"
       }
@@ -1206,8 +1223,6 @@
   "@text_scale_factor": {},
   "text_scale_factor_description": "Set the text size for the entire app",
   "@text_scale_factor_description": {},
-  "the_tweet_did_not_contain_any_text_this_is_unexpected": "The post did not contain any text. This is unexpected",
-  "@the_tweet_did_not_contain_any_text_this_is_unexpected": {},
   "theme": "Theme",
   "@theme": {},
   "theme_mode": "Theme Mode",
@@ -1228,6 +1243,7 @@
   "@this_user_does_not_have_anyone_following_them": {},
   "timed_out": "Timed out",
   "@timed_out": {},
+  "too_many_requests_message": "Too many requests were sent in a short time. Try again later.",
   "translate": "Translate",
   "@translate": {},
   "true_black": "True Black?",
@@ -1318,8 +1334,6 @@
   "@unsupported_card": {},
   "unsupported_card_title": "Unsupported card",
   "@unsupported_card_title": {},
-  "unsupported_url": "Unsupported URL",
-  "@unsupported_url": {},
   "use_absolute_timestamp": "Use absolute timestamp",
   "@use_absolute_timestamp": {},
   "use_absolute_timestamp_description": "Display absolute timestamp on posts",
@@ -1391,5 +1405,6 @@
   "you_have_not_saved_any_tweets_yet": "You haven't saved any posts yet!",
   "@you_have_not_saved_any_tweets_yet": {},
   "you_must_have_at_least_2_home_screen_pages": "You must have at least 2 home screen pages",
-  "@you_must_have_at_least_2_home_screen_pages": {}
+  "@you_must_have_at_least_2_home_screen_pages": {},
+  "@too_many_requests_message": {}
 }

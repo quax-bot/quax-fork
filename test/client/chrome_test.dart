@@ -6,7 +6,7 @@ import 'package:quax/client/chrome.dart';
 import 'package:quax/client/client_unauthenticated.dart';
 import 'package:quax/client/headers.dart';
 import 'package:quax/client/x_client_transaction_id/client_transaction.dart';
-import 'package:quax/utils/urls.dart';
+import 'package:quax/network/networks.dart';
 
 const _guestTokenPath = '/1.1/guest/activate.json';
 const _unauthenticatedRequestPath = '/graphql/UserByScreenName';
@@ -29,7 +29,7 @@ Future<Map<String, Map<String, String>>> _headersByRequest() async {
     await fetchUnauthenticated(Uri.https('api.x.com', _unauthenticatedRequestPath), log: Logger('test'));
     // Fails on the 503 of the fake X. Only the request it sent matters.
     await ClientTransaction.initialize().then((_) {}, onError: (_) {});
-    await parseUri(Uri.https('t.co', _shortUrlPath));
+    await resolveLink(Uri.https('t.co', _shortUrlPath));
   }, () => fakeX);
   return headers;
 }

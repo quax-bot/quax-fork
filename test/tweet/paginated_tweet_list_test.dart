@@ -1,9 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quax/catcher/exceptions.dart';
-import 'package:quax/client/client.dart';
+import 'package:quax/post/conversation.dart';
 import 'package:quax/tweet/paginated_tweet_list.dart';
 import 'package:quax/ui/errors.dart';
-import 'package:quax/utils/paging.dart';
 
 import '../ui/pump_app.dart';
 import 'pump_tweets.dart';
@@ -17,11 +16,7 @@ void main() {
         tester,
         withAppModels(PaginatedTweetList(
           feed: feed,
-          loadPage: (cursor) async {
-            feed.partialError.value = PagingError(RateLimitedException(), StackTrace.current);
-            return (chains: <TweetChain>[], nextCursor: null);
-          },
-          username: null,
+          loadPage: (cursor) async => PostPage(const [], error: RateLimitedException()),
           firstPageErrorPrefix: (l10n) => 'Unable to load',
           newPageErrorPrefix: (l10n) => 'Unable to load more',
           emptyMessage: 'Nothing here',
@@ -42,11 +37,7 @@ void main() {
         tester,
         withAppModels(PaginatedTweetList(
           feed: feed,
-          loadPage: (cursor) async {
-            feed.partialError.value = PagingError(RateLimitedException(), StackTrace.current);
-            return (chains: <TweetChain>[], nextCursor: null);
-          },
-          username: null,
+          loadPage: (cursor) async => PostPage(const [], error: RateLimitedException()),
           firstPageErrorPrefix: (l10n) => 'Unable to load',
           newPageErrorPrefix: (l10n) => 'Unable to load more',
           emptyMessage: 'Nothing here',

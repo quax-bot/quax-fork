@@ -1,11 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:quax/client/client.dart';
 import 'package:quax/group/feed_cache.dart';
+import 'package:quax/post/conversation.dart';
 
 /// Notes the writes of the background refresh, for tests in fakeAsync, where sqflite never answers.
 class RecordingFeedCache extends Fake implements FeedCache {
   final Map<String, RefreshTimes> times;
-  final List<({String hash, TweetStatus page})> firstPages = [];
+  final List<({String hash, PostPage page})> firstPages = [];
   final List<({String hash, DateTime at, bool hasUnrelatedPosts})> refreshed = [];
   final List<({String hash, DateTime at})> failedAttempts = [];
 
@@ -15,7 +15,7 @@ class RecordingFeedCache extends Fake implements FeedCache {
   Future<Map<String, RefreshTimes>> refreshTimes() async => times;
 
   @override
-  Future<void> storeFirstPage(String hash, TweetStatus firstPage) async =>
+  Future<void> storeFirstPage(String hash, PostPage firstPage) async =>
       firstPages.add((hash: hash, page: firstPage));
 
   @override

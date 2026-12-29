@@ -11,14 +11,15 @@ import 'package:http/http.dart' as http;
 import 'package:quax/catcher/exceptions.dart';
 import 'package:quax/client/account_endpoint_status.dart';
 import 'package:quax/client/client.dart';
+import 'package:quax/client/x_feed_chunk.dart';
 import 'package:quax/database/entities.dart';
 import 'package:quax/group/feed_cache.dart';
-import 'package:quax/group/feed_chunk.dart';
 import 'package:quax/group/feed_chunks_changed.dart';
 import 'package:quax/group/refresh/background_refresh_model.dart';
 import 'package:quax/group/refresh/background_refresh_pacer.dart';
 import 'package:quax/group/refresh/shown_feed_id.dart';
-import 'package:quax/user.dart';
+import 'package:quax/network/feed_chunk.dart';
+import 'package:quax/post/author.dart';
 
 import '../../fixtures.dart';
 import '../../helpers/recording_feed_cache.dart';
@@ -27,7 +28,7 @@ import '../../subscriptions/fixtures.dart';
 
 final _posts = jsonEncode(fixture('SearchTimeline', 'flutter-or-dart-from-flutterdev', unstable: true).body);
 
-FeedChunk _chunkOf(String name) => SharedSearchFeedChunk([account(name)], includeReplies: true, includeRetweets: true);
+FeedChunk _chunkOf(String name) => SharedSearchFeedChunk([account(name)], (includeReplies: true, includeReposts: true));
 
 final _a = _chunkOf('a');
 final _b = _chunkOf('b');
@@ -45,7 +46,7 @@ class _Loop {
   final ScriptedX x;
   final RecordingFeedCache cache;
   final ShownFeedId shown = ShownFeedId()..showHomePage('feed');
-  final List<UserWithExtra> authors = [];
+  final List<Author> authors = [];
   final accountsChanged = StreamController<void>.broadcast(sync: true);
   Map<String, List<FeedChunk>> feeds;
   // Set to answer the reads of the feeds by hand
@@ -176,7 +177,7 @@ void main() {
         );
         async.elapse(const Duration(seconds: 1));
 
-        expect(loop.cache.firstPages.single.page.chains, isNotEmpty, reason: 'The posts go to the cache of the chunk');
+        expect(loop.cache.firstPages.single.page.conversations, isNotEmpty, reason: 'The posts go to the cache of the chunk');
         expect(loop.cache.refreshed.map((refresh) => refresh.hash), [_a.hash], reason: 'X answered the chunk');
         expect(loop.authors, isNotEmpty, reason: 'The names and pictures of the subscriptions follow their posts');
         expect(
@@ -700,7 +701,7 @@ void main() {
         async.elapse(const Duration(seconds: 20));
 
         expect(
-          loop.model.state.accountErrors['alice']?.endpoint,
+          loop.model.state.accountErrors['alice']?.sentOn?.endpoint,
           communityTweetsPath,
           reason: 'F57: a search that works says nothing of the posts of a community',
         );

@@ -1,10 +1,10 @@
 import 'package:dart_twitter_api/api/trends/data/trend_location.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_triple/flutter_triple.dart';
-import 'package:quax/ui/app_theme.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 import 'package:quax/generated/l10n.dart';
 import 'package:quax/trends/trends_model.dart';
-import 'package:provider/provider.dart';
+import 'package:quax/ui/app_theme.dart';
 import 'package:quax/ui/page_tab_bar.dart';
 
 class TrendsTabBar extends StatefulWidget {

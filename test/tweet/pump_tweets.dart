@@ -1,4 +1,3 @@
-import 'package:dart_twitter_api/twitter_api.dart' show Url, Media;
 import 'package:flutter/gestures.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quax/database/entities.dart';
@@ -11,10 +10,14 @@ import 'package:provider/provider.dart';
 import 'package:quax/client/client.dart';
 import 'package:quax/group/group_model.dart';
 import 'package:quax/import_data_model.dart';
+import 'package:quax/post/conversation.dart';
+import 'package:quax/post/media.dart';
+import 'package:quax/post/post.dart';
+import 'package:quax/post/post_text.dart';
+import 'package:quax/post/shown_text.dart';
 import 'package:quax/saved/liked_tweet_model.dart';
 import 'package:quax/saved/saved_tweet_model.dart';
 import 'package:quax/subscriptions/users_model.dart';
-import 'package:quax/tweet/_card.dart';
 import 'package:quax/tweet/_expandable_tweet_text.dart';
 import 'package:quax/tweet/_media.dart';
 import 'package:quax/tweet/conversation.dart';
@@ -44,18 +47,15 @@ Widget withAppModels(Widget child, {List<Subscription> followed = const []}) => 
       child: TweetContextScope(child: child),
     );
 
-/// Renders every chain the way a timeline does, all built at once so that
+/// Renders every conversation the way a timeline does, all built at once so that
 /// tweets far down the list can be inspected too.
-Future<void> pumpChains(WidgetTester tester, List<TweetChain> chains,
+Future<void> pumpChains(WidgetTester tester, List<Conversation> conversations,
         {Locale? locale, Widget Function(Widget app)? aboveApp}) =>
     pumpInApp(
       tester,
       withAppModels(SingleChildScrollView(
         child: Column(
-          children: chains
-              .map((chain) => TweetConversation(
-                  id: chain.id, username: null, isPinned: chain.isPinned, tweets: chain.tweets))
-              .toList(),
+          children: conversations.map(TweetConversation.new).toList(),
         ),
       )),
       settle: false,
@@ -65,13 +65,13 @@ Future<void> pumpChains(WidgetTester tester, List<TweetChain> chains,
 
 /// The tile of the tweet [id]. A tweet both shown and quoted has two tiles, the
 /// first one being the tweet itself.
-Finder tweetTile(String id) => find.byWidgetPredicate((w) => w is TweetTile && w.tweet.idStr == id).first;
+Finder tweetTile(String id) => find.byWidgetPredicate((w) => w is TweetTile && w.tweet.id == id).first;
 
 /// Elements of type [T] drawn by the tile of [id] itself, not by a tweet it quotes.
 Iterable<Element> _ownElements<T extends Widget>(String id) =>
     find.descendant(of: tweetTile(id), matching: find.byType(T)).evaluate().where((element) {
       final tile = element.findAncestorWidgetOfExactType<TweetTile>();
-      return tile?.tweet.idStr == id;
+      return tile?.tweet.id == id;
     });
 
 List<InlineSpan> _textSpans(String id) {
@@ -85,13 +85,6 @@ String visibleText(String id) => TextSpan(children: _textSpans(id)).toPlainText(
 
 /// The parts of the tweet [id] that react to a tap: hashtags, mentions and links.
 List<String> links(String id) => _tappable(_textSpans(id));
-
-/// The parts of the community note shown under a tweet that react to a tap.
-List<String> noteLinks() {
-  final note = find.byWidgetPredicate((w) => w is TweetTile && w.isBirdwatchQuote);
-  final text = find.descendant(of: note, matching: find.byType(SelectableText)).evaluate().first;
-  return _tappable([(text.widget as SelectableText).textSpan!]);
-}
 
 List<String> _tappable(List<InlineSpan> spans) {
   final tappable = <String>[];
@@ -119,8 +112,8 @@ double mediaAspectRatio(WidgetTester tester, String id) => tester
         .first)
     .aspectRatio;
 
-/// Every [TweetChain] tweet, threads flattened.
-List<TweetWithCard> tweetsOf(List<TweetChain> chains) => chains.expand((chain) => chain.tweets).toList();
+/// Every post, threads flattened.
+List<Post> postsOf(List<Conversation> conversations) => conversations.expand((one) => one.posts).toList();
 
 /// Opens [screen] as a route carrying [arguments], answering its requests with
 /// [fixtures] keyed by GraphQL operation, then lets the pages load.
@@ -172,44 +165,28 @@ Future<void> pumpUntilLoaded(WidgetTester tester) async {
   }
 }
 
-bool _isShownByCard(Url url, TweetWithCard tweet) {
-  final card = tweet.card;
-  if (card == null || card['url'] != url.url) return false;
-  final text = tweet.noteText ?? tweet.fullText ?? '';
-  return RegExp('/i/(grok/share|spaces|communities)/').hasMatch(url.expandedUrl ?? '') ||
-      isLinkPreview(card['name']) && text.trimRight().endsWith(url.url!);
-}
+/// The texts a tweet should make tappable. A card shows the link to what it embeds itself.
+Iterable<String> _tappableTexts(Post post) =>
+    shownTextOf(post).parts.where((part) => part is! PlainPart).map((part) => part.text);
 
-/// The texts a tweet should make tappable, read from its entities. A card shows the link to what it embeds itself.
-List<String> _entityLinks(TweetWithCard tweet) {
-  final entities = tweet.noteEntities ?? tweet.entities;
-  return [
-    ...?entities?.hashtags?.map((hashtag) => '#${hashtag.text}'),
-    ...?entities?.userMentions?.map((mention) => '@${mention.screenName}'),
-    ...?entities?.urls
-        ?.where((url) => !_isShownByCard(url, tweet))
-        .map((url) => url.displayUrl ?? ''),
-  ];
-}
-
-/// What every tweet of a timeline should get right, whatever its content.
-void expectEveryTweetRendered(List<TweetChain> chains) {
-  for (final tweet in tweetsOf(chains).where((tweet) => tweet.isTombstone != true)) {
-    final id = tweet.idStr!;
-    final shown = tweet.retweetedStatusWithCard ?? tweet;
-    expect(find.descendant(of: tweetTile(id), matching: find.textContaining('@${shown.user?.screenName}')), findsWidgets,
+/// What every tweet of a timeline should get right, whatever its content. The cards of the tweets [withMediaCard] show
+/// media of their own.
+void expectEveryTweetRendered(List<Conversation> conversations, {Set<String> withMediaCard = const {}}) {
+  for (final post in postsOf(conversations).where((post) => !post.isUnavailable)) {
+    final id = post.id;
+    final shown = post.shown;
+    expect(find.descendant(of: tweetTile(id), matching: find.textContaining('@${shown.author.handle}')), findsWidgets,
         reason: 'Tweet $id should show the handle of its author');
     expect(visibleText(id), isNot(matches(RegExp('&(amp|lt|gt);'))),
         reason: 'Tweet $id should read with its HTML entities unescaped');
     expect(visibleText(id), isNot(contains('https://t.co/')),
         reason: 'Tweet $id should show links by their display URL, and drop the media link');
-    expect(links(id), containsAll(_entityLinks(shown)),
+    expect(links(id), containsAll(_tappableTexts(shown)),
         reason: 'Every hashtag, mention and link of tweet $id should be tappable');
-    if (shown.card == null) {
-      expect(mediaOf(id).length, shown.extendedEntities?.media?.length ?? 0,
-          reason: 'Tweet $id should show all its media');
+    if (!withMediaCard.contains(id)) {
+      expect(mediaOf(id).length, shown.media.length, reason: 'Tweet $id should show all its media');
     }
-    if (tweet.retweetedStatusWithCard != null) {
+    if (post.repostOf != null) {
       expect(find.descendant(of: tweetTile(id), matching: find.textContaining('reposted', findRichText: true)),
           findsOneWidget,
           reason: 'Repost $id should say who reposted it');

@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quax/catcher/exceptions.dart';
-import 'package:quax/client/client.dart';
+import 'package:quax/client/x_timeline.dart';
 
 import '../fixtures.dart';
 
@@ -13,15 +13,15 @@ void main() {
     test('Should keep the tweets X sent along with an error, and the error with them', () {
       final body = _tweetsWithAnError();
 
-      final status = Twitter.parseSearchTimeline(body);
+      final status = parsePostSearch(body);
 
-      expect(status.chains, isNotEmpty, reason: 'The tweets X sent should still be shown');
-      expect(status.error?.message, 'Dependency: Unspecified', reason: 'The error should come along to be shown too');
+      expect(status.conversations, isNotEmpty, reason: 'The tweets X sent should still be shown');
+      expect((status.error as XApiError?)?.message, 'Dependency: Unspecified', reason: 'The error should come along to be shown too');
     });
 
     test('Should not carry any error when X listed none', () {
       final status =
-          Twitter.parseSearchTimeline(fixture('SearchTimeline', 'from-flutterdev-filter-links', unstable: true).body);
+          parsePostSearch(fixture('SearchTimeline', 'from-flutterdev-filter-links', unstable: true).body);
 
       expect(status.error, isNull, reason: 'A plain answer of X has nothing to warn about');
     });

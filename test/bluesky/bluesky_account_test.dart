@@ -8,12 +8,13 @@ import 'package:material_ui/material_ui.dart';
 import 'package:quax/bluesky/bluesky_account.dart';
 import 'package:quax/bluesky/bluesky_account_row.dart';
 import 'package:quax/bluesky/bluesky_client.dart';
+import 'package:quax/bluesky/bluesky_feed_chunk.dart';
+import 'package:quax/group/feed_chunks.dart';
 import 'package:quax/network/network_http.dart';
+import 'package:quax/network/network_search.dart';
 import 'package:quax/bluesky/bluesky_server.dart';
 import 'package:quax/database/entities.dart';
-import 'package:quax/group/feed_chunk.dart';
-import 'package:quax/group/feed_chunk_page.dart';
-import 'package:quax/group/group_model.dart';
+import 'package:quax/group/group_icon.dart';
 
 import '../ui/pump_app.dart';
 import 'bluesky_fixtures.dart';
@@ -123,12 +124,12 @@ void main() {
 
   test('Should load the next page of a search with an account', () async {
     await blueskyAccount.logIn('bob', _appPassword);
-    final page = await Bluesky.searchPosts('flutter', product: 'Latest');
-    await Bluesky.searchPosts('flutter', product: 'Latest', cursor: page.cursorBottom);
+    final page = await Bluesky.searchPosts('flutter', SearchTab.latest);
+    await Bluesky.searchPosts('flutter', SearchTab.latest, cursor: page.nextCursor);
 
     final searches = server.to(blueskySearchMethod);
-    expect(page.cursorBottom, blueskyFixture('search_posts')['cursor'], reason: 'The next page needs it');
-    expect(searches.last.url.queryParameters['cursor'], page.cursorBottom, reason: 'The next page starts there');
+    expect(page.nextCursor, blueskyFixture('search_posts')['cursor'], reason: 'The next page needs it');
+    expect(searches.last.url.queryParameters['cursor'], page.nextCursor, reason: 'The next page starts there');
     expect(searches.last.url.origin, _ownServer, reason: 'The server of the account hands the search over');
     expect(searches.last.headers['atproto-proxy'], contains('api.bsky.app'), reason: 'It has to know to whom');
   });
@@ -137,10 +138,10 @@ void main() {
     await blueskyAccount.logIn('bob', _appPassword);
     server.expireAccessToken();
 
-    final pages = await Future.wait([for (var i = 0; i < 3; i++) Bluesky.searchPosts('flutter', product: 'Top')]);
+    final pages = await Future.wait([for (var i = 0; i < 3; i++) Bluesky.searchPosts('flutter', SearchTab.top)]);
 
     expect(server.to('refreshSession'), hasLength(1), reason: 'A refresh token works once');
-    expect(pages.map((page) => page.chains.length), everyElement(greaterThan(0)), reason: 'Each search is sent again');
+    expect(pages.map((page) => page.conversations.length), everyElement(greaterThan(0)), reason: 'Each search is sent again');
   });
 
   test('Should go on without the account once its session ended', () async {
@@ -149,10 +150,10 @@ void main() {
       ..expireAccessToken()
       ..refusesRefresh = true;
 
-    final page = await Bluesky.searchPosts('flutter', product: 'Top');
+    final page = await Bluesky.searchPosts('flutter', SearchTab.top);
 
-    expect(page.chains, isNotEmpty, reason: 'The first page needs no account');
-    expect(page.cursorBottom, isNull, reason: 'The next one does');
+    expect(page.conversations, isNotEmpty, reason: 'The first page needs no account');
+    expect(page.nextCursor, isNull, reason: 'The next one does');
     expect(blueskyAccount.state.isExpired, isTrue, reason: 'The page of the accounts offers to log in again');
   });
 
@@ -166,7 +167,7 @@ void main() {
         reason: 'A search takes up to 200 accounts');
     expect(after.map((chunk) => chunk.hash), isNot(contains(before.single.hash)),
         reason: 'The cache of the feed without pages ends too early');
-    expect((await fetchChunkPage(after.first, null)).cursorBottom, isNotNull, reason: 'The feed goes on');
+    expect((await after.first.load(null)).nextCursor, isNotNull, reason: 'The feed goes on');
   });
 
   test('Should not send the password elsewhere than over HTTPS', () async {

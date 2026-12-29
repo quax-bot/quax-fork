@@ -4,7 +4,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:quax/client/client.dart';
+import 'package:quax/client/x_timeline.dart';
+import 'package:quax/post/post.dart';
 import 'package:quax/tweet/_media.dart';
 import 'package:quax/tweet/tweet.dart';
 import 'package:quax/utils/downloads.dart';
@@ -17,8 +18,8 @@ import 'pump_tweets.dart';
 const _photosAndVideos = '2095920289687150903';
 const _onePhoto = '2095918690092884214';
 
-TweetWithCard _post(String id) => tweetsOf(Twitter.parseTweetDetail(fixture('TweetDetail', id).body).chains)
-    .firstWhere((tweet) => tweet.idStr == id);
+Post _post(String id) => postsOf(parsePostDetail(fixture('TweetDetail', id).body).conversations)
+    .firstWhere((tweet) => tweet.id == id);
 
 Future<void> _openMoreMenu(WidgetTester tester, String id) async {
   await pumpInApp(
@@ -38,7 +39,7 @@ Future<void> _openViewer(WidgetTester tester, String id) {
   final post = _post(id);
   return pumpInApp(
     tester,
-    TweetMediaView(initialIndex: 0, media: post.extendedEntities!.media!, username: post.user!.screenName!),
+    TweetMediaView(initialIndex: 0, media: post.media, username: post.author.handle),
     settle: false,
   );
 }
@@ -75,7 +76,7 @@ void main() {
   group('mediaDownloads()', () {
     test('Should give the original photos and the best video of every media, in order', () async {
       final post = _post(_photosAndVideos);
-      final downloads = await mediaDownloads(post.extendedEntities!.media!, 'quax_tests');
+      final downloads = await mediaDownloads(post.media, 'quax_tests');
 
       expect(downloads.length, 4, reason: 'Each photo and video of the post should be downloaded');
       expect(

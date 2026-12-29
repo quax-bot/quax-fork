@@ -3,12 +3,13 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pref/pref.dart';
-import 'package:quax/client/client.dart';
+import 'package:quax/client/x_timeline.dart';
 import 'package:quax/constants.dart';
 import 'package:quax/database/repository.dart';
 import 'package:quax/group/feed_cache.dart';
 import 'package:quax/group/_feed.dart';
 import 'package:quax/group/feed_scroll_controller.dart';
+import 'package:quax/post/conversation.dart';
 import 'package:quax/tweet/conversation.dart';
 import 'package:quax/tweet/tweet.dart';
 
@@ -18,14 +19,14 @@ import '../ui/fake_images.dart';
 import '../subscriptions/fixtures.dart' show useTallScreen;
 import 'open_feed.dart';
 
-final _stored = Twitter.parseSearchTimeline(
+final _stored = parsePostSearch(
         fixture('SearchTimeline', 'from-flutterdev-filter-links', unstable: true).body)
-    .chains;
+    .conversations;
 
 Future<void> _storeFeed(WidgetTester tester, {String? position}) => tester.runAsync(() async {
       final repository = await Repository.writable();
       await FeedCache(Repository.writable)
-          .storeFirstPage(flutterDevChunk.hash, TweetStatus(chains: _stored, cursorBottom: 'stored', cursorTop: null));
+          .storeFirstPage(flutterDevChunk.hash, PostPage(_stored, nextCursor: 'stored'));
       if (position != null) {
         await storeFeedPosition(repository, '-1', position);
       }
@@ -34,13 +35,13 @@ Future<void> _storeFeed(WidgetTester tester, {String? position}) => tester.runAs
 Future<String?> _position(WidgetTester tester) =>
     tester.runAsync<String?>(() async => readFeedPosition(await Repository.readOnly(), '-1'));
 
-Finder _tweet(TweetChain chain) => find.byWidgetPredicate((w) => w is TweetConversation && w.id == chain.id);
+Finder _tweet(Conversation conversation) => find.byWidgetPredicate((w) => w is TweetConversation && w.conversation.id == conversation.id);
 
 /// Returns the first tweet whose top is visible. If there is none, returns the tweet that covers the top of the screen.
 String _topTweet(WidgetTester tester) {
   final shown = tester
       .widgetList<TweetConversation>(find.byType(TweetConversation))
-      .map((tweet) => (id: tweet.tweets.first.idStr!, rect: tester.getRect(find.byWidget(tweet))))
+      .map((tweet) => (id: tweet.conversation.posts.first.id, rect: tester.getRect(find.byWidget(tweet))))
       .where((tweet) => tweet.rect.bottom > tester.getRect(find.byType(CustomScrollView)).top);
   final screen = tester.getRect(find.byType(CustomScrollView));
   final starting = shown.where((tweet) => tweet.rect.top >= screen.top && tweet.rect.top < screen.bottom);
@@ -53,12 +54,12 @@ void main() {
 
   testWidgets('Should open the feed on the tweet it showed at its top, without loading new tweets', (tester) async {
     final position = _stored[5];
-    await _storeFeed(tester, position: position.tweets.first.idStr);
+    await _storeFeed(tester, position: position.posts.first.id);
     final sent = <Uri>[];
 
     await openFeed(tester, FixtureTwitterClient({}, requestedUris: sent), keepPosition: true);
 
-    expect(_topTweet(tester), position.tweets.first.idStr, reason: 'The feed should reopen where it was left');
+    expect(_topTweet(tester), position.posts.first.id, reason: 'The feed should reopen where it was left');
     expect(sent, isEmpty, reason: 'New tweets should only load when the user pulls down');
   });
 
@@ -73,7 +74,7 @@ void main() {
     await tester.drag(tweets.first, Offset(0, 50 - tester.getRect(tweets.at(1)).bottom));
     await settleFeed(tester);
 
-    expect(await _position(tester), _stored[2].tweets.first.idStr,
+    expect(await _position(tester), _stored[2].posts.first.id,
         reason: 'The feed should reopen on the first tweet seen whole, not on the one cut by the top of the screen');
   });
 
@@ -103,8 +104,8 @@ void main() {
 
     final shownAtTop = tester.state<TweetTileState>(
         find.descendant(of: _tweet(_stored.first), matching: find.byType(TweetTile)).first);
-    expect(_topTweet(tester), _stored.first.tweets.first.idStr, reason: 'Scrolling to the top should not stop on the tweet opened on');
-    expect(_stored.first.tweets.map((e) => e.idStr), contains(shownAtTop.tweet.idStr),
+    expect(_topTweet(tester), _stored.first.posts.first.id, reason: 'Scrolling to the top should not stop on the tweet opened on');
+    expect(_stored.first.posts.map((e) => e.id), contains(shownAtTop.tweet.id),
         reason: 'The card at the top should show the newest tweet, not the one the feed opened on');
   });
 }

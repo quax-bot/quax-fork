@@ -1,21 +1,24 @@
-import 'package:quax/client/client.dart';
+import 'package:quax/network/post_loader.dart';
+import 'package:quax/post/conversation.dart';
 import 'package:quax/tweet/paginated_tweet_list.dart';
 
 /// The posts of a timeline, such as the one of a community or a list, loaded page by page.
 class TimelinePagination {
   final TweetFeedController feed = TweetFeedController();
-  final Future<TweetStatus> Function(String? cursor) _load;
+  final PostLoader _load;
 
   TimelinePagination(this._load);
 
-  Future<TweetPageResult> loadPage(String? cursor) async {
-    final result = await _load(cursor);
-    // X can send a post again on a later page, alone or inside a thread
+  Future<PostPage> loadPage(String? cursor) async {
+    final page = await _load(cursor);
+    // A network can send a post again on a later page, alone or inside a thread
     final shown = cursor == null
-        ? const <String?>{}
-        : feed.items.expand((chain) => chain.tweets).map((t) => t.idStr).toSet();
-    final unseen = result.chains.where((chain) => !chain.tweets.every((tweet) => shown.contains(tweet.idStr)));
-    return (chains: unseen.toList(), nextCursor: result.cursorBottom);
+        ? const <String>{}
+        : feed.items.expand((conversation) => conversation.posts).map((post) => post.id).toSet();
+    final unseen = page.conversations.where(
+      (conversation) => !conversation.posts.every((post) => shown.contains(post.id)),
+    );
+    return PostPage(unseen.toList(), nextCursor: page.nextCursor, error: page.error);
   }
 
   void dispose() => feed.dispose();

@@ -1,7 +1,7 @@
 import 'package:flutter_triple/flutter_triple.dart';
+import 'package:logging/logging.dart';
 import 'package:quax/database/entities.dart';
 import 'package:quax/database/repository.dart';
-import 'package:logging/logging.dart';
 import 'package:uuid/uuid.dart';
 
 class SavedTweetFolderModel extends Store<List<SavedTweetFolder>> {

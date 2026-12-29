@@ -1,19 +1,20 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:quax/client/x_card.dart';
 import 'package:quax/constants.dart';
-import 'package:quax/profile/profile.dart';
-import 'package:quax/tweet/_carousel_card.dart';
+import 'package:quax/post/attachment.dart';
+import 'package:quax/profile/profile_arguments.dart';
 import 'package:quax/tweet/_expandable_tweet_text.dart';
-import 'package:quax/tweet/_grok_avatar.dart';
-import 'package:quax/tweet/_grok_card.dart';
+import 'package:quax/tweet/attachments/grok_avatar.dart';
+import 'package:quax/tweet/attachments/grok_card.dart';
 import 'package:quax/ui/locale_fallback.dart';
 
 import '../ui/pump_app.dart';
 import 'card_fixtures.dart';
 
 void main() {
-  final grok = unifiedOf(detailTweet(grokShareTweet).card!);
-  final carousel = unifiedOf(detailTweet(carouselTweet).card!);
+  final grok = unifiedOf(rawCard(grokShareTweet));
+  final carousel = unifiedOf(rawCard(carouselTweet));
 
   group('GrokShare', () {
     test('Should read the question, the answer and the picture of Grok from the card', () {
@@ -30,7 +31,7 @@ void main() {
     });
 
     test('Should fall back to @grok when the card does not name the account', () {
-      final card = withUnified(detailTweet(grokShareTweet).card!, (unified) {
+      final card = withUnified(rawCard(grokShareTweet), (unified) {
         unified['component_objects']['details_1']['data'].remove('grok_user');
       });
       final share = GrokShare.fromUnifiedCard(unifiedOf(card))!;
@@ -40,10 +41,10 @@ void main() {
     });
 
     test('Should give nothing when the conversation or its link is missing', () {
-      final withoutPreview = withUnified(detailTweet(grokShareTweet).card!, (unified) {
+      final withoutPreview = withUnified(rawCard(grokShareTweet), (unified) {
         unified['component_objects']['details_1']['data'].remove('conversation_preview');
       });
-      final withoutDestination = withUnified(detailTweet(grokShareTweet).card!, (unified) {
+      final withoutDestination = withUnified(rawCard(grokShareTweet), (unified) {
         unified.remove('destination_objects');
       });
 
@@ -54,23 +55,23 @@ void main() {
     });
   });
 
-  group('ImageCarouselCard', () {
+  group('Image carousel card', () {
     test('Should read the page, its title and its images', () {
-      final card = ImageCarouselCard.fromUnifiedCard(carousel, 'UEFA')!;
+      final card = cardOfX(rawCard(carouselTweet), (link) => link) as LinkPreview;
 
-      expect(card.uri, carousel['destination_objects']['browser_1']['data']['url_data']['url'],
+      expect(card.url, carousel['destination_objects']['browser_1']['data']['url_data']['url'],
           reason: 'The card should lead to the page');
       expect(card.title, contains('Tap to read'), reason: 'The title of the page should be kept');
-      expect(card.subtitle, 'uefa.com', reason: 'The site should be kept as the subtitle');
+      expect(card.site, 'uefa.com', reason: 'The site should be kept');
       expect(card.media.length, 4, reason: 'Every image listed by the card should be kept');
     });
 
     test('Should give nothing when the title is missing', () {
-      final card = withUnified(detailTweet(carouselTweet).card!, (unified) {
+      final card = withUnified(rawCard(carouselTweet), (unified) {
         unified['component_objects']['details_1']['data'].remove('title');
       });
 
-      expect(ImageCarouselCard.fromUnifiedCard(unifiedOf(card), 'UEFA'), isNull,
+      expect(cardOfX(card, (link) => link), isA<NativeAttachment>(),
           reason: 'A card that cannot be titled falls back to the unsupported card');
     });
   });
@@ -89,7 +90,7 @@ void main() {
       await tester.tap(find.byType(GrokAvatar));
       await tester.pump();
 
-      expect((opened as ProfileScreenArguments?)?.screenName, 'grok',
+      expect((opened as ProfileScreenArguments?)?.account.handle, 'grok',
           reason: 'Tapping the picture should open the profile of Grok');
     });
   });

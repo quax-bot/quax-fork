@@ -1,0 +1,1946 @@
+{
+ "note": {
+  "created_at": "2026-12-03T20:37:25.000Z",
+  "id_str": "2128589446190608854",
+  "text": "We've got a lot of contributions to share with you in this episode, so let's boogie 🪩 \n\nFrom Material and Cupertino package decoupling and Flutter GPU compute shaders to DevTools accessibility checks, satellite desktop windows, and custom build extensions, this October 2026",
+  "source": null,
+  "truncated": null,
+  "in_reply_to_status_id_str": null,
+  "in_reply_to_user_id_str": null,
+  "in_reply_to_screen_name": null,
+  "user": {
+   "id_str": "420730316",
+   "name": "Flutter",
+   "screen_name": "FlutterDev",
+   "location": null,
+   "derived": null,
+   "url": "https://t.co/bVj6OdO8sL",
+   "entities": {
+    "url": {
+     "urls": [
+      {
+       "display_url": "flutter.dev",
+       "expanded_url": "https://flutter.dev",
+       "indices": [
+        0,
+        23
+       ],
+       "url": "https://t.co/bVj6OdO8sL"
+      }
+     ]
+    },
+    "description": {
+     "urls": null
+    }
+   },
+   "description": "Google’s UI toolkit to build apps for mobile, web, & desktop from a single codebase",
+   "protected": false,
+   "verified": true,
+   "status": null,
+   "followers_count": 278919,
+   "friends_count": 65,
+   "listed_count": null,
+   "favorites_count": 3228,
+   "statuses_count": 4055,
+   "created_at": "2011-11-25T01:07:12.000Z",
+   "profile_banner_url": "https://pbs.twimg.com/profile_banners/420730316/1794415319",
+   "profile_image_url_https": "https://pbs.twimg.com/profile_images/1187814172307800064/MhnwJbxw_normal.jpg",
+   "default_profile": null,
+   "default_profile_image": false,
+   "withheld_in_countries": null,
+   "withheld_scope": null,
+   "potentiallySensitive": false
+  },
+  "coordinates": null,
+  "place": null,
+  "quoted_status_id_str": null,
+  "is_quote_status": false,
+  "quoted_status": null,
+  "retweeted_status": null,
+  "quote_count": 2,
+  "reply_count": 2,
+  "retweet_count": 4,
+  "favorite_count": 52,
+  "entities": {
+   "hashtags": null,
+   "media": null,
+   "urls": null,
+   "user_mentions": null,
+   "symbols": null,
+   "polls": null
+  },
+  "extended_entities": null,
+  "favorited": false,
+  "retweeted": false,
+  "possibly_sensitive": null,
+  "possibly_sensitive_appealable": null,
+  "current_user_retweet": null,
+  "lang": "en",
+  "quoted_status_permalink": null,
+  "full_text": "We've got a lot of contributions to share with you in this episode, so let's boogie 🪩 \n\nFrom Material and Cupertino package decoupling and Flutter GPU compute shaders to DevTools accessibility checks, satellite desktop windows, and custom build extensions, this October 2026",
+  "display_text_range": [
+   0,
+   274
+  ],
+  "ext_edit_control": null,
+  "card": null,
+  "conversationIdStr": "2128589446190608854",
+  "quotedStatusWithCard": null,
+  "retweetedStatusWithCard": null,
+  "isTombstone": null,
+  "article": null,
+  "viewCount": 11728,
+  "noteText": "We've got a lot of contributions to share with you in this episode, so let's boogie 🪩 \n\nFrom Material and Cupertino package decoupling and Flutter GPU compute shaders to DevTools accessibility checks, satellite desktop windows, and custom build extensions, this October 2026 recap showcases how Google and the global Flutter community are advancing the framework together ↓\n https://t.co/mDF6daJOSH",
+  "noteEntities": {
+   "hashtags": [],
+   "media": null,
+   "urls": [
+    {
+     "display_url": "goo.gle/49rYlfI",
+     "expanded_url": "https://goo.gle/49rYlfI",
+     "indices": [
+      375,
+      398
+     ],
+     "url": "https://t.co/mDF6daJOSH"
+    }
+   ],
+   "user_mentions": [],
+   "symbols": [],
+   "polls": null
+  },
+  "isSubscriberPreview": false,
+  "communityId": null
+ },
+ "video": {
+  "created_at": "2026-12-18T23:58:09.000Z",
+  "id_str": "2134075779906752996",
+  "text": "💯 https://t.co/fwBL9LeCnE",
+  "source": null,
+  "truncated": null,
+  "in_reply_to_status_id_str": null,
+  "in_reply_to_user_id_str": null,
+  "in_reply_to_screen_name": null,
+  "user": {
+   "id_str": "53817066",
+   "name": "SUPREMOS 🤍🐘",
+   "screen_name": "DONJAZZY",
+   "location": "MAVIN HQ",
+   "derived": null,
+   "url": "https://t.co/EvTlJw95Gn",
+   "entities": {
+    "url": {
+     "urls": [
+      {
+       "display_url": "cupidszn.lnk.to/mythera",
+       "expanded_url": "https://cupidszn.lnk.to/mythera",
+       "indices": [
+        0,
+        23
+       ],
+       "url": "https://t.co/EvTlJw95Gn"
+      }
+     ]
+    },
+    "description": {
+     "urls": null
+    }
+   },
+   "description": "SHOSHIN",
+   "protected": false,
+   "verified": false,
+   "status": null,
+   "followers_count": 7944440,
+   "friends_count": 66993,
+   "listed_count": null,
+   "favorites_count": 6204,
+   "statuses_count": 75045,
+   "created_at": "2009-07-05T02:26:44.000Z",
+   "profile_banner_url": "https://pbs.twimg.com/profile_banners/53817066/1753572056",
+   "profile_image_url_https": "https://pbs.twimg.com/profile_images/1949248550790955008/8Ryc7iN__normal.jpg",
+   "default_profile": null,
+   "default_profile_image": false,
+   "withheld_in_countries": null,
+   "withheld_scope": null,
+   "potentiallySensitive": false
+  },
+  "coordinates": null,
+  "place": null,
+  "quoted_status_id_str": null,
+  "is_quote_status": false,
+  "quoted_status": null,
+  "retweeted_status": null,
+  "quote_count": 277,
+  "reply_count": 1129,
+  "retweet_count": 3922,
+  "favorite_count": 21239,
+  "entities": {
+   "hashtags": null,
+   "media": [
+    {
+     "display_url": "pic.x.com/fwBL9LeCnE",
+     "expanded_url": "https://x.com/DONJAZZY/status/2134075779906752996/video/1",
+     "id_str": "2134075762856652800",
+     "indices": [
+      2,
+      25
+     ],
+     "media_url": null,
+     "media_url_https": "https://pbs.twimg.com/amplify_video_thumb/2134075762856652800/img/ZWphrsAVjdIYdwob.jpg",
+     "sizes": {
+      "thumb": {
+       "w": 150,
+       "h": 150,
+       "resize": "crop"
+      },
+      "medium": {
+       "w": 320,
+       "h": 568,
+       "resize": "fit"
+      },
+      "small": {
+       "w": 320,
+       "h": 568,
+       "resize": "fit"
+      },
+      "large": {
+       "w": 320,
+       "h": 568,
+       "resize": "fit"
+      }
+     },
+     "source_status_id_str": null,
+     "type": "video",
+     "url": "https://t.co/fwBL9LeCnE",
+     "video_info": {
+      "aspect_ratio": [
+       40,
+       71
+      ],
+      "duration_millis": 59367,
+      "variants": [
+       {
+        "bitrate": null,
+        "content_type": "application/x-mpegURL",
+        "url": "https://video.twimg.com/amplify_video/2134075762856652800/pl/9S7VvuCX_TTlnzaK.m3u8?tag=29&v=81d"
+       },
+       {
+        "bitrate": 632000,
+        "content_type": "video/mp4",
+        "url": "https://video.twimg.com/amplify_video/2134075762856652800/vid/avc1/320x568/11-MIcQK41TsvRgX.mp4?tag=29"
+       }
+      ]
+     },
+     "additional_media_info": {
+      "title": null,
+      "description": null,
+      "embeddable": null,
+      "monetizable": false
+     }
+    }
+   ],
+   "urls": null,
+   "user_mentions": null,
+   "symbols": null,
+   "polls": null
+  },
+  "extended_entities": {
+   "hashtags": null,
+   "media": [
+    {
+     "display_url": "pic.x.com/fwBL9LeCnE",
+     "expanded_url": "https://x.com/DONJAZZY/status/2134075779906752996/video/1",
+     "id_str": "2134075762856652800",
+     "indices": [
+      2,
+      25
+     ],
+     "media_url": null,
+     "media_url_https": "https://pbs.twimg.com/amplify_video_thumb/2134075762856652800/img/ZWphrsAVjdIYdwob.jpg",
+     "sizes": {
+      "thumb": {
+       "w": 150,
+       "h": 150,
+       "resize": "crop"
+      },
+      "medium": {
+       "w": 320,
+       "h": 568,
+       "resize": "fit"
+      },
+      "small": {
+       "w": 320,
+       "h": 568,
+       "resize": "fit"
+      },
+      "large": {
+       "w": 320,
+       "h": 568,
+       "resize": "fit"
+      }
+     },
+     "source_status_id_str": null,
+     "type": "video",
+     "url": "https://t.co/fwBL9LeCnE",
+     "video_info": {
+      "aspect_ratio": [
+       40,
+       71
+      ],
+      "duration_millis": 59367,
+      "variants": [
+       {
+        "bitrate": null,
+        "content_type": "application/x-mpegURL",
+        "url": "https://video.twimg.com/amplify_video/2134075762856652800/pl/9S7VvuCX_TTlnzaK.m3u8?tag=29&v=81d"
+       },
+       {
+        "bitrate": 632000,
+        "content_type": "video/mp4",
+        "url": "https://video.twimg.com/amplify_video/2134075762856652800/vid/avc1/320x568/11-MIcQK41TsvRgX.mp4?tag=29"
+       }
+      ]
+     },
+     "additional_media_info": {
+      "title": null,
+      "description": null,
+      "embeddable": null,
+      "monetizable": false
+     }
+    }
+   ],
+   "urls": null,
+   "user_mentions": null,
+   "symbols": null,
+   "polls": null
+  },
+  "favorited": false,
+  "retweeted": false,
+  "possibly_sensitive": false,
+  "possibly_sensitive_appealable": null,
+  "current_user_retweet": null,
+  "lang": "qme",
+  "quoted_status_permalink": null,
+  "full_text": "💯 https://t.co/fwBL9LeCnE",
+  "display_text_range": [
+   0,
+   1
+  ],
+  "ext_edit_control": null,
+  "card": null,
+  "conversationIdStr": "2134075779906752996",
+  "quotedStatusWithCard": null,
+  "retweetedStatusWithCard": null,
+  "isTombstone": null,
+  "article": null,
+  "viewCount": 625450,
+  "noteText": null,
+  "noteEntities": null,
+  "isSubscriberPreview": false,
+  "communityId": null
+ },
+ "gif": {
+  "created_at": "2026-11-29T01:26:27.000Z",
+  "id_str": "2126850242398032222",
+  "text": "Me and functional programming: https://t.co/ega8pm2uK3",
+  "source": null,
+  "truncated": null,
+  "in_reply_to_status_id_str": null,
+  "in_reply_to_user_id_str": null,
+  "in_reply_to_screen_name": null,
+  "user": {
+   "id_str": "1176310083095076865",
+   "name": "Hubert Ryan",
+   "screen_name": "hubertbertine",
+   "location": "YHWY",
+   "derived": null,
+   "url": null,
+   "entities": {
+    "url": null,
+    "description": {
+     "urls": null
+    }
+   },
+   "description": "Creations: @tapedin @cloudskeey @six6cry",
+   "protected": false,
+   "verified": false,
+   "status": null,
+   "followers_count": 194,
+   "friends_count": 136,
+   "listed_count": null,
+   "favorites_count": 11503,
+   "statuses_count": 5255,
+   "created_at": "2019-09-24T01:39:20.000Z",
+   "profile_banner_url": "https://pbs.twimg.com/profile_banners/1176310083095076865/1797081200",
+   "profile_image_url_https": "https://pbs.twimg.com/profile_images/2131739172616511489/sIRjSKO3_normal.jpg",
+   "default_profile": null,
+   "default_profile_image": false,
+   "withheld_in_countries": null,
+   "withheld_scope": null,
+   "potentiallySensitive": false
+  },
+  "coordinates": null,
+  "place": null,
+  "quoted_status_id_str": null,
+  "is_quote_status": false,
+  "quoted_status": null,
+  "retweeted_status": null,
+  "quote_count": 0,
+  "reply_count": 0,
+  "retweet_count": 0,
+  "favorite_count": 2,
+  "entities": {
+   "hashtags": null,
+   "media": [
+    {
+     "display_url": "pic.x.com/ega8pm2uK3",
+     "expanded_url": "https://x.com/hubertbertine/status/2126850242398032222/photo/1",
+     "id_str": "2126850234131103744",
+     "indices": [
+      31,
+      54
+     ],
+     "media_url": null,
+     "media_url_https": "https://pbs.twimg.com/tweet_video_thumb/HYQXBPfXQAAuqJp.jpg",
+     "sizes": {
+      "thumb": {
+       "w": 150,
+       "h": 150,
+       "resize": "crop"
+      },
+      "medium": {
+       "w": 360,
+       "h": 480,
+       "resize": "fit"
+      },
+      "small": {
+       "w": 360,
+       "h": 480,
+       "resize": "fit"
+      },
+      "large": {
+       "w": 360,
+       "h": 480,
+       "resize": "fit"
+      }
+     },
+     "source_status_id_str": null,
+     "type": "animated_gif",
+     "url": "https://t.co/ega8pm2uK3",
+     "video_info": {
+      "aspect_ratio": [
+       3,
+       4
+      ],
+      "duration_millis": null,
+      "variants": [
+       {
+        "bitrate": 0,
+        "content_type": "video/mp4",
+        "url": "https://video.twimg.com/tweet_video/HYQXBPfXQAAuqJp.mp4"
+       }
+      ]
+     },
+     "additional_media_info": null
+    }
+   ],
+   "urls": null,
+   "user_mentions": null,
+   "symbols": null,
+   "polls": null
+  },
+  "extended_entities": {
+   "hashtags": null,
+   "media": [
+    {
+     "display_url": "pic.x.com/ega8pm2uK3",
+     "expanded_url": "https://x.com/hubertbertine/status/2126850242398032222/photo/1",
+     "id_str": "2126850234131103744",
+     "indices": [
+      31,
+      54
+     ],
+     "media_url": null,
+     "media_url_https": "https://pbs.twimg.com/tweet_video_thumb/HYQXBPfXQAAuqJp.jpg",
+     "sizes": {
+      "thumb": {
+       "w": 150,
+       "h": 150,
+       "resize": "crop"
+      },
+      "medium": {
+       "w": 360,
+       "h": 480,
+       "resize": "fit"
+      },
+      "small": {
+       "w": 360,
+       "h": 480,
+       "resize": "fit"
+      },
+      "large": {
+       "w": 360,
+       "h": 480,
+       "resize": "fit"
+      }
+     },
+     "source_status_id_str": null,
+     "type": "animated_gif",
+     "url": "https://t.co/ega8pm2uK3",
+     "video_info": {
+      "aspect_ratio": [
+       3,
+       4
+      ],
+      "duration_millis": null,
+      "variants": [
+       {
+        "bitrate": 0,
+        "content_type": "video/mp4",
+        "url": "https://video.twimg.com/tweet_video/HYQXBPfXQAAuqJp.mp4"
+       }
+      ]
+     },
+     "additional_media_info": null
+    }
+   ],
+   "urls": null,
+   "user_mentions": null,
+   "symbols": null,
+   "polls": null
+  },
+  "favorited": false,
+  "retweeted": false,
+  "possibly_sensitive": false,
+  "possibly_sensitive_appealable": null,
+  "current_user_retweet": null,
+  "lang": "en",
+  "quoted_status_permalink": null,
+  "full_text": "Me and functional programming: https://t.co/ega8pm2uK3",
+  "display_text_range": [
+   0,
+   30
+  ],
+  "ext_edit_control": null,
+  "card": null,
+  "conversationIdStr": "2126850242398032222",
+  "quotedStatusWithCard": null,
+  "retweetedStatusWithCard": null,
+  "isTombstone": null,
+  "article": null,
+  "viewCount": 233,
+  "noteText": null,
+  "noteEntities": null,
+  "isSubscriberPreview": false,
+  "communityId": "1472249315724771329"
+ },
+ "photo": {
+  "created_at": "2026-12-19T16:53:53.000Z",
+  "id_str": "2134331394927313305",
+  "text": "https://t.co/irrDLVbol9",
+  "source": null,
+  "truncated": null,
+  "in_reply_to_status_id_str": "2134331108443455803",
+  "in_reply_to_user_id_str": "1955809909976784897",
+  "in_reply_to_screen_name": "irxqn7",
+  "user": {
+   "id_str": "1955809909976784897",
+   "name": "RAAD",
+   "screen_name": "irxqn7",
+   "location": null,
+   "derived": null,
+   "url": null,
+   "entities": {
+    "url": null,
+    "description": {
+     "urls": null
+    }
+   },
+   "description": "اعرف حجمك",
+   "protected": false,
+   "verified": false,
+   "status": null,
+   "followers_count": 2311,
+   "friends_count": 31,
+   "listed_count": null,
+   "favorites_count": 64,
+   "statuses_count": 6,
+   "created_at": "2025-08-14T01:53:33.000Z",
+   "profile_banner_url": null,
+   "profile_image_url_https": "https://pbs.twimg.com/profile_images/2116944197840244738/wrREgp5t_normal.jpg",
+   "default_profile": null,
+   "default_profile_image": false,
+   "withheld_in_countries": null,
+   "withheld_scope": null,
+   "potentiallySensitive": false
+  },
+  "coordinates": null,
+  "place": null,
+  "quoted_status_id_str": null,
+  "is_quote_status": false,
+  "quoted_status": null,
+  "retweeted_status": null,
+  "quote_count": 0,
+  "reply_count": 10,
+  "retweet_count": 0,
+  "favorite_count": 15,
+  "entities": {
+   "hashtags": null,
+   "media": [
+    {
+     "display_url": "pic.x.com/irrDLVbol9",
+     "expanded_url": "https://x.com/irxqn7/status/2134331394927313305/photo/1",
+     "id_str": "2134331387536719872",
+     "indices": [
+      0,
+      23
+     ],
+     "media_url": null,
+     "media_url_https": "https://pbs.twimg.com/media/HZ6rFrsXwAAijrV.jpg",
+     "sizes": {
+      "thumb": {
+       "w": 150,
+       "h": 150,
+       "resize": "crop"
+      },
+      "medium": {
+       "w": 1200,
+       "h": 1086,
+       "resize": "fit"
+      },
+      "small": {
+       "w": 680,
+       "h": 615,
+       "resize": "fit"
+      },
+      "large": {
+       "w": 2048,
+       "h": 1853,
+       "resize": "fit"
+      }
+     },
+     "source_status_id_str": null,
+     "type": "photo",
+     "url": "https://t.co/irrDLVbol9",
+     "video_info": null,
+     "additional_media_info": null
+    }
+   ],
+   "urls": null,
+   "user_mentions": null,
+   "symbols": null,
+   "polls": null
+  },
+  "extended_entities": {
+   "hashtags": null,
+   "media": [
+    {
+     "display_url": "pic.x.com/irrDLVbol9",
+     "expanded_url": "https://x.com/irxqn7/status/2134331394927313305/photo/1",
+     "id_str": "2134331387536719872",
+     "indices": [
+      0,
+      23
+     ],
+     "media_url": null,
+     "media_url_https": "https://pbs.twimg.com/media/HZ6rFrsXwAAijrV.jpg",
+     "sizes": {
+      "thumb": {
+       "w": 150,
+       "h": 150,
+       "resize": "crop"
+      },
+      "medium": {
+       "w": 1200,
+       "h": 1086,
+       "resize": "fit"
+      },
+      "small": {
+       "w": 680,
+       "h": 615,
+       "resize": "fit"
+      },
+      "large": {
+       "w": 2048,
+       "h": 1853,
+       "resize": "fit"
+      }
+     },
+     "source_status_id_str": null,
+     "type": "photo",
+     "url": "https://t.co/irrDLVbol9",
+     "video_info": null,
+     "additional_media_info": null
+    }
+   ],
+   "urls": null,
+   "user_mentions": null,
+   "symbols": null,
+   "polls": null
+  },
+  "favorited": false,
+  "retweeted": false,
+  "possibly_sensitive": false,
+  "possibly_sensitive_appealable": null,
+  "current_user_retweet": null,
+  "lang": "zxx",
+  "quoted_status_permalink": null,
+  "full_text": "https://t.co/irrDLVbol9",
+  "display_text_range": [
+   0,
+   0
+  ],
+  "ext_edit_control": null,
+  "card": null,
+  "conversationIdStr": "2134331108443455803",
+  "quotedStatusWithCard": null,
+  "retweetedStatusWithCard": null,
+  "isTombstone": null,
+  "article": null,
+  "viewCount": 8065,
+  "noteText": null,
+  "noteEntities": null,
+  "isSubscriberPreview": false,
+  "communityId": null
+ },
+ "quote": {
+  "created_at": "2021-12-13T17:00:01.000Z",
+  "id_str": "1470438368924295168",
+  "text": "📝 Know a great tech writer? We have a job opening!",
+  "source": null,
+  "truncated": null,
+  "in_reply_to_status_id_str": null,
+  "in_reply_to_user_id_str": null,
+  "in_reply_to_screen_name": null,
+  "user": {
+   "id_str": "376585411",
+   "name": "Dart Language",
+   "screen_name": "dart_lang",
+   "location": null,
+   "derived": null,
+   "url": "https://t.co/R18jZYXgD4",
+   "entities": {
+    "url": {
+     "urls": [
+      {
+       "display_url": "dart.dev",
+       "expanded_url": "http://dart.dev",
+       "indices": [
+        0,
+        23
+       ],
+       "url": "https://t.co/R18jZYXgD4"
+      }
+     ]
+    },
+    "description": {
+     "urls": null
+    }
+   },
+   "description": "An approachable, portable, and productive language for high-quality apps on any platform",
+   "protected": false,
+   "verified": false,
+   "status": null,
+   "followers_count": 87483,
+   "friends_count": 48,
+   "listed_count": null,
+   "favorites_count": 229,
+   "statuses_count": 1800,
+   "created_at": "2011-09-20T04:21:29.000Z",
+   "profile_banner_url": "https://pbs.twimg.com/profile_banners/376585411/1707434265",
+   "profile_image_url_https": "https://pbs.twimg.com/profile_images/993555605078994945/Yr-pWI4G_normal.jpg",
+   "default_profile": null,
+   "default_profile_image": false,
+   "withheld_in_countries": null,
+   "withheld_scope": null,
+   "potentiallySensitive": false
+  },
+  "coordinates": null,
+  "place": null,
+  "quoted_status_id_str": "1468711021137121281",
+  "is_quote_status": true,
+  "quoted_status": {
+   "created_at": null,
+   "id_str": "",
+   "text": "This post is from an account that no longer exists.",
+   "source": null,
+   "truncated": null,
+   "in_reply_to_status_id_str": null,
+   "in_reply_to_user_id_str": null,
+   "in_reply_to_screen_name": null,
+   "user": null,
+   "coordinates": null,
+   "place": null,
+   "quoted_status_id_str": null,
+   "is_quote_status": null,
+   "quoted_status": null,
+   "retweeted_status": null,
+   "quote_count": null,
+   "reply_count": null,
+   "retweet_count": null,
+   "favorite_count": null,
+   "entities": null,
+   "extended_entities": null,
+   "favorited": null,
+   "retweeted": null,
+   "possibly_sensitive": null,
+   "possibly_sensitive_appealable": null,
+   "current_user_retweet": null,
+   "lang": null,
+   "quoted_status_permalink": null,
+   "full_text": null,
+   "display_text_range": null,
+   "ext_edit_control": null,
+   "card": null,
+   "conversationIdStr": null,
+   "quotedStatusWithCard": null,
+   "retweetedStatusWithCard": null,
+   "isTombstone": true,
+   "article": null,
+   "viewCount": null,
+   "noteText": null,
+   "noteEntities": null,
+   "isSubscriberPreview": false,
+   "communityId": null
+  },
+  "retweeted_status": null,
+  "quote_count": 0,
+  "reply_count": 6,
+  "retweet_count": 20,
+  "favorite_count": 45,
+  "entities": {
+   "hashtags": null,
+   "media": null,
+   "urls": null,
+   "user_mentions": null,
+   "symbols": null,
+   "polls": null
+  },
+  "extended_entities": null,
+  "favorited": false,
+  "retweeted": false,
+  "possibly_sensitive": null,
+  "possibly_sensitive_appealable": null,
+  "current_user_retweet": null,
+  "lang": "en",
+  "quoted_status_permalink": {
+   "url": "https://t.co/VXU2j6tbMS",
+   "expanded": "https://t.co/VXU2j6tbMS",
+   "display": "t.co/VXU2j6tbMS"
+  },
+  "full_text": "📝 Know a great tech writer? We have a job opening!",
+  "display_text_range": [
+   0,
+   50
+  ],
+  "ext_edit_control": null,
+  "card": null,
+  "conversationIdStr": "1470438368924295168",
+  "quotedStatusWithCard": {
+   "created_at": null,
+   "id_str": "",
+   "text": "This post is from an account that no longer exists.",
+   "source": null,
+   "truncated": null,
+   "in_reply_to_status_id_str": null,
+   "in_reply_to_user_id_str": null,
+   "in_reply_to_screen_name": null,
+   "user": null,
+   "coordinates": null,
+   "place": null,
+   "quoted_status_id_str": null,
+   "is_quote_status": null,
+   "quoted_status": null,
+   "retweeted_status": null,
+   "quote_count": null,
+   "reply_count": null,
+   "retweet_count": null,
+   "favorite_count": null,
+   "entities": null,
+   "extended_entities": null,
+   "favorited": null,
+   "retweeted": null,
+   "possibly_sensitive": null,
+   "possibly_sensitive_appealable": null,
+   "current_user_retweet": null,
+   "lang": null,
+   "quoted_status_permalink": null,
+   "full_text": null,
+   "display_text_range": null,
+   "ext_edit_control": null,
+   "card": null,
+   "conversationIdStr": null,
+   "quotedStatusWithCard": null,
+   "retweetedStatusWithCard": null,
+   "isTombstone": true,
+   "article": null,
+   "viewCount": null,
+   "noteText": null,
+   "noteEntities": null,
+   "isSubscriberPreview": false,
+   "communityId": null
+  },
+  "retweetedStatusWithCard": null,
+  "isTombstone": null,
+  "article": null,
+  "viewCount": null,
+  "noteText": null,
+  "noteEntities": null,
+  "isSubscriberPreview": false,
+  "communityId": null
+ },
+ "lost_quote": {
+  "created_at": "2026-09-04T17:58:40.000Z",
+  "id_str": "2095934584533680451",
+  "text": "Quoting a deleted tweet",
+  "source": null,
+  "truncated": null,
+  "in_reply_to_status_id_str": null,
+  "in_reply_to_user_id_str": null,
+  "in_reply_to_screen_name": null,
+  "user": {
+   "id_str": "2095914123905118211",
+   "name": "Moluyts",
+   "screen_name": "quax_tests_2",
+   "location": null,
+   "derived": null,
+   "url": null,
+   "entities": {
+    "url": null,
+    "description": {
+     "urls": null
+    }
+   },
+   "description": "",
+   "protected": false,
+   "verified": false,
+   "status": null,
+   "followers_count": 0,
+   "friends_count": 0,
+   "listed_count": null,
+   "favorites_count": 0,
+   "statuses_count": 17,
+   "created_at": "2026-09-04T16:37:22.000Z",
+   "profile_banner_url": null,
+   "profile_image_url_https": "https://abs.twimg.com/sticky/default_profile_images/default_profile_normal.png",
+   "default_profile": null,
+   "default_profile_image": true,
+   "withheld_in_countries": null,
+   "withheld_scope": null,
+   "potentiallySensitive": false
+  },
+  "coordinates": null,
+  "place": null,
+  "quoted_status_id_str": "2095934459606376826",
+  "is_quote_status": true,
+  "quoted_status": null,
+  "retweeted_status": null,
+  "quote_count": 0,
+  "reply_count": 0,
+  "retweet_count": 0,
+  "favorite_count": 0,
+  "entities": {
+   "hashtags": null,
+   "media": null,
+   "urls": null,
+   "user_mentions": null,
+   "symbols": null,
+   "polls": null
+  },
+  "extended_entities": null,
+  "favorited": false,
+  "retweeted": false,
+  "possibly_sensitive": null,
+  "possibly_sensitive_appealable": null,
+  "current_user_retweet": null,
+  "lang": "en",
+  "quoted_status_permalink": {
+   "url": "https://t.co/f0nw0iCb6h",
+   "expanded": "https://twitter.com/quax_tests/status/2095934459606376826",
+   "display": "x.com/quax_tests/sta…"
+  },
+  "full_text": "Quoting a deleted tweet",
+  "display_text_range": [
+   0,
+   23
+  ],
+  "ext_edit_control": null,
+  "card": null,
+  "conversationIdStr": "2095934584533680451",
+  "quotedStatusWithCard": null,
+  "retweetedStatusWithCard": null,
+  "isTombstone": null,
+  "article": null,
+  "viewCount": 71,
+  "noteText": null,
+  "noteEntities": null,
+  "isSubscriberPreview": false,
+  "communityId": null
+ },
+ "repost": {
+  "created_at": "2026-09-04T16:51:47.000Z",
+  "id_str": "2095917755316817939",
+  "text": "RT @quax_tests: Test thread",
+  "source": null,
+  "truncated": null,
+  "in_reply_to_status_id_str": null,
+  "in_reply_to_user_id_str": null,
+  "in_reply_to_screen_name": null,
+  "user": {
+   "id_str": "2095914123905118211",
+   "name": "Moluyts",
+   "screen_name": "quax_tests_2",
+   "location": null,
+   "derived": null,
+   "url": null,
+   "entities": {
+    "url": null,
+    "description": {
+     "urls": null
+    }
+   },
+   "description": "",
+   "protected": false,
+   "verified": false,
+   "status": null,
+   "followers_count": 0,
+   "friends_count": 0,
+   "listed_count": null,
+   "favorites_count": 0,
+   "statuses_count": 17,
+   "created_at": "2026-09-04T16:37:22.000Z",
+   "profile_banner_url": null,
+   "profile_image_url_https": "https://abs.twimg.com/sticky/default_profile_images/default_profile_normal.png",
+   "default_profile": null,
+   "default_profile_image": true,
+   "withheld_in_countries": null,
+   "withheld_scope": null,
+   "potentiallySensitive": false
+  },
+  "coordinates": null,
+  "place": null,
+  "quoted_status_id_str": null,
+  "is_quote_status": false,
+  "quoted_status": null,
+  "retweeted_status": {
+   "created_at": "2026-09-04T16:44:44.000Z",
+   "id_str": "2095915980287349182",
+   "text": "Test thread",
+   "source": null,
+   "truncated": null,
+   "in_reply_to_status_id_str": null,
+   "in_reply_to_user_id_str": null,
+   "in_reply_to_screen_name": null,
+   "user": {
+    "id_str": "2095909295913103360",
+    "name": "QuaX Tests",
+    "screen_name": "quax_tests",
+    "location": "India",
+    "derived": null,
+    "url": null,
+    "entities": {
+     "url": null,
+     "description": {
+      "urls": [
+       {
+        "display_url": "github.com/Teskann/QuaX",
+        "expanded_url": "http://github.com/Teskann/QuaX",
+        "indices": [
+         92,
+         115
+        ],
+        "url": "https://t.co/XbzZfYVJIK"
+       },
+       {
+        "display_url": "flutter.dev",
+        "expanded_url": "https://flutter.dev",
+        "indices": [
+         118,
+         141
+        ],
+        "url": "https://t.co/Akx2T6uckh"
+       }
+      ]
+     }
+    },
+    "description": "🧪 Throwaway account · QuaX parsing fixtures 🇫🇷\n  Nothing real, every post is a test case.\n  https://t.co/XbzZfYVJIK · https://t.co/Akx2T6uckh\n  Ping @jack",
+    "protected": false,
+    "verified": false,
+    "status": null,
+    "followers_count": 0,
+    "friends_count": 0,
+    "listed_count": null,
+    "favorites_count": 0,
+    "statuses_count": 46,
+    "created_at": "2026-09-04T16:19:42.000Z",
+    "profile_banner_url": "https://pbs.twimg.com/profile_banners/2095909295913103360/1788542164",
+    "profile_image_url_https": "https://pbs.twimg.com/profile_images/2095923817080295424/YjqaAMdO_normal.jpg",
+    "default_profile": null,
+    "default_profile_image": false,
+    "withheld_in_countries": null,
+    "withheld_scope": null,
+    "potentiallySensitive": false
+   },
+   "coordinates": null,
+   "place": null,
+   "quoted_status_id_str": null,
+   "is_quote_status": false,
+   "quoted_status": null,
+   "retweeted_status": null,
+   "quote_count": 0,
+   "reply_count": 1,
+   "retweet_count": 1,
+   "favorite_count": 0,
+   "entities": {
+    "hashtags": null,
+    "media": null,
+    "urls": null,
+    "user_mentions": null,
+    "symbols": null,
+    "polls": null
+   },
+   "extended_entities": null,
+   "favorited": false,
+   "retweeted": false,
+   "possibly_sensitive": null,
+   "possibly_sensitive_appealable": null,
+   "current_user_retweet": null,
+   "lang": "en",
+   "quoted_status_permalink": null,
+   "full_text": "Test thread",
+   "display_text_range": [
+    0,
+    11
+   ],
+   "ext_edit_control": null,
+   "card": null,
+   "conversationIdStr": "2095915980287349182",
+   "quotedStatusWithCard": null,
+   "retweetedStatusWithCard": null,
+   "isTombstone": null,
+   "article": null,
+   "viewCount": 32,
+   "noteText": null,
+   "noteEntities": null,
+   "isSubscriberPreview": false,
+   "communityId": null
+  },
+  "quote_count": 0,
+  "reply_count": 0,
+  "retweet_count": 1,
+  "favorite_count": 0,
+  "entities": {
+   "hashtags": null,
+   "media": null,
+   "urls": null,
+   "user_mentions": [
+    {
+     "id_str": "2095909295913103360",
+     "indices": [
+      3,
+      14
+     ],
+     "name": "QuaX Tests",
+     "screen_name": "quax_tests"
+    }
+   ],
+   "symbols": null,
+   "polls": null
+  },
+  "extended_entities": null,
+  "favorited": false,
+  "retweeted": false,
+  "possibly_sensitive": null,
+  "possibly_sensitive_appealable": null,
+  "current_user_retweet": null,
+  "lang": "en",
+  "quoted_status_permalink": null,
+  "full_text": "RT @quax_tests: Test thread",
+  "display_text_range": [
+   0,
+   27
+  ],
+  "ext_edit_control": null,
+  "card": null,
+  "conversationIdStr": "2095917755316817939",
+  "quotedStatusWithCard": null,
+  "retweetedStatusWithCard": {
+   "created_at": "2026-09-04T16:44:44.000Z",
+   "id_str": "2095915980287349182",
+   "text": "Test thread",
+   "source": null,
+   "truncated": null,
+   "in_reply_to_status_id_str": null,
+   "in_reply_to_user_id_str": null,
+   "in_reply_to_screen_name": null,
+   "user": {
+    "id_str": "2095909295913103360",
+    "name": "QuaX Tests",
+    "screen_name": "quax_tests",
+    "location": "India",
+    "derived": null,
+    "url": null,
+    "entities": {
+     "url": null,
+     "description": {
+      "urls": [
+       {
+        "display_url": "github.com/Teskann/QuaX",
+        "expanded_url": "http://github.com/Teskann/QuaX",
+        "indices": [
+         92,
+         115
+        ],
+        "url": "https://t.co/XbzZfYVJIK"
+       },
+       {
+        "display_url": "flutter.dev",
+        "expanded_url": "https://flutter.dev",
+        "indices": [
+         118,
+         141
+        ],
+        "url": "https://t.co/Akx2T6uckh"
+       }
+      ]
+     }
+    },
+    "description": "🧪 Throwaway account · QuaX parsing fixtures 🇫🇷\n  Nothing real, every post is a test case.\n  https://t.co/XbzZfYVJIK · https://t.co/Akx2T6uckh\n  Ping @jack",
+    "protected": false,
+    "verified": false,
+    "status": null,
+    "followers_count": 0,
+    "friends_count": 0,
+    "listed_count": null,
+    "favorites_count": 0,
+    "statuses_count": 46,
+    "created_at": "2026-09-04T16:19:42.000Z",
+    "profile_banner_url": "https://pbs.twimg.com/profile_banners/2095909295913103360/1788542164",
+    "profile_image_url_https": "https://pbs.twimg.com/profile_images/2095923817080295424/YjqaAMdO_normal.jpg",
+    "default_profile": null,
+    "default_profile_image": false,
+    "withheld_in_countries": null,
+    "withheld_scope": null,
+    "potentiallySensitive": false
+   },
+   "coordinates": null,
+   "place": null,
+   "quoted_status_id_str": null,
+   "is_quote_status": false,
+   "quoted_status": null,
+   "retweeted_status": null,
+   "quote_count": 0,
+   "reply_count": 1,
+   "retweet_count": 1,
+   "favorite_count": 0,
+   "entities": {
+    "hashtags": null,
+    "media": null,
+    "urls": null,
+    "user_mentions": null,
+    "symbols": null,
+    "polls": null
+   },
+   "extended_entities": null,
+   "favorited": false,
+   "retweeted": false,
+   "possibly_sensitive": null,
+   "possibly_sensitive_appealable": null,
+   "current_user_retweet": null,
+   "lang": "en",
+   "quoted_status_permalink": null,
+   "full_text": "Test thread",
+   "display_text_range": [
+    0,
+    11
+   ],
+   "ext_edit_control": null,
+   "card": null,
+   "conversationIdStr": "2095915980287349182",
+   "quotedStatusWithCard": null,
+   "retweetedStatusWithCard": null,
+   "isTombstone": null,
+   "article": null,
+   "viewCount": 32,
+   "noteText": null,
+   "noteEntities": null,
+   "isSubscriberPreview": false,
+   "communityId": null
+  },
+  "isTombstone": null,
+  "article": null,
+  "viewCount": null,
+  "noteText": null,
+  "noteEntities": null,
+  "isSubscriberPreview": false,
+  "communityId": null
+ },
+ "reply": {
+  "created_at": "2026-12-17T07:45:56.000Z",
+  "id_str": "2133468722526601412",
+  "text": "Chart vs BTC here…",
+  "source": null,
+  "truncated": null,
+  "in_reply_to_status_id_str": "2133467956138959281",
+  "in_reply_to_user_id_str": null,
+  "in_reply_to_screen_name": null,
+  "user": {
+   "id_str": "3864149734",
+   "name": "Osemka",
+   "screen_name": "Osemka8",
+   "location": null,
+   "derived": null,
+   "url": null,
+   "entities": {
+    "url": null,
+    "description": {
+     "urls": null
+    }
+   },
+   "description": "Logic over indicators | 🇸🇮",
+   "protected": false,
+   "verified": false,
+   "status": null,
+   "followers_count": 21349,
+   "friends_count": 36,
+   "listed_count": null,
+   "favorites_count": 66756,
+   "statuses_count": 42314,
+   "created_at": "2015-10-04T18:38:49.000Z",
+   "profile_banner_url": "https://pbs.twimg.com/profile_banners/3864149734/1732394190",
+   "profile_image_url_https": "https://pbs.twimg.com/profile_images/1861752372638171136/0VkHHpXF_normal.jpg",
+   "default_profile": null,
+   "default_profile_image": false,
+   "withheld_in_countries": null,
+   "withheld_scope": null,
+   "potentiallySensitive": false
+  },
+  "coordinates": null,
+  "place": null,
+  "quoted_status_id_str": null,
+  "is_quote_status": null,
+  "quoted_status": null,
+  "retweeted_status": null,
+  "quote_count": 0,
+  "reply_count": 0,
+  "retweet_count": 0,
+  "favorite_count": 2,
+  "entities": {
+   "hashtags": null,
+   "media": null,
+   "urls": null,
+   "user_mentions": null,
+   "symbols": null,
+   "polls": null
+  },
+  "extended_entities": null,
+  "favorited": null,
+  "retweeted": null,
+  "possibly_sensitive": null,
+  "possibly_sensitive_appealable": null,
+  "current_user_retweet": null,
+  "lang": null,
+  "quoted_status_permalink": null,
+  "full_text": "Chart vs BTC here…",
+  "display_text_range": [
+   0,
+   18
+  ],
+  "ext_edit_control": null,
+  "card": null,
+  "conversationIdStr": "2133468722526601412",
+  "quotedStatusWithCard": null,
+  "retweetedStatusWithCard": null,
+  "isTombstone": null,
+  "article": null,
+  "viewCount": 140,
+  "noteText": null,
+  "noteEntities": null,
+  "isSubscriberPreview": true,
+  "communityId": null
+ },
+ "article": {
+  "created_at": "2026-12-14T10:27:38.000Z",
+  "id_str": "2132422252201386374",
+  "text": "https://t.co/a1VfNWCpkz",
+  "source": null,
+  "truncated": null,
+  "in_reply_to_status_id_str": null,
+  "in_reply_to_user_id_str": null,
+  "in_reply_to_screen_name": null,
+  "user": {
+   "id_str": "14347537",
+   "name": "Jason Lee",
+   "screen_name": "huacnlee",
+   "location": null,
+   "derived": null,
+   "url": "https://t.co/jIZZtxJAZb",
+   "entities": {
+    "url": {
+     "urls": [
+      {
+       "display_url": "nsh.dev",
+       "expanded_url": "https://nsh.dev",
+       "indices": [
+        0,
+        23
+       ],
+       "url": "https://t.co/jIZZtxJAZb"
+      }
+     ]
+    },
+    "description": {
+     "urls": null
+    }
+   },
+   "description": "",
+   "protected": false,
+   "verified": false,
+   "status": null,
+   "followers_count": 14711,
+   "friends_count": 230,
+   "listed_count": null,
+   "favorites_count": 2130,
+   "statuses_count": 18592,
+   "created_at": "2008-04-10T01:53:46.000Z",
+   "profile_banner_url": "https://pbs.twimg.com/profile_banners/14347537/1645710077",
+   "profile_image_url_https": "https://pbs.twimg.com/profile_images/667255338094096385/lf5mPRKS_normal.png",
+   "default_profile": null,
+   "default_profile_image": false,
+   "withheld_in_countries": null,
+   "withheld_scope": null,
+   "potentiallySensitive": false
+  },
+  "coordinates": null,
+  "place": null,
+  "quoted_status_id_str": null,
+  "is_quote_status": false,
+  "quoted_status": null,
+  "retweeted_status": null,
+  "quote_count": 5,
+  "reply_count": 7,
+  "retweet_count": 16,
+  "favorite_count": 167,
+  "entities": {
+   "hashtags": null,
+   "media": null,
+   "urls": [
+    {
+     "display_url": "x.com/i/article/2132…",
+     "expanded_url": "https://x.com/i/article/2132413200247439360",
+     "indices": [
+      0,
+      23
+     ],
+     "url": "https://t.co/a1VfNWCpkz"
+    }
+   ],
+   "user_mentions": null,
+   "symbols": null,
+   "polls": null
+  },
+  "extended_entities": null,
+  "favorited": false,
+  "retweeted": false,
+  "possibly_sensitive": false,
+  "possibly_sensitive_appealable": null,
+  "current_user_retweet": null,
+  "lang": "zxx",
+  "quoted_status_permalink": null,
+  "full_text": "https://t.co/a1VfNWCpkz",
+  "display_text_range": [
+   0,
+   23
+  ],
+  "ext_edit_control": null,
+  "card": null,
+  "conversationIdStr": "2132422252201386374",
+  "quotedStatusWithCard": null,
+  "retweetedStatusWithCard": null,
+  "isTombstone": null,
+  "article": {
+   "title": "GPUI Kit 1.0 is out!",
+   "previewText": "Two and a half years, 3,486 commits, 316 contributors, 37 releases. 141 apps built on GPUI Kit in App Stories, 932 projects on GitHub depending on it, and 22,400 stars.\n \nYear by year:\nCommits: 542 in",
+   "coverMediaUrl": "https://pbs.twimg.com/media/HZfiZ_EaoAA24lr.jpg"
+  },
+  "viewCount": 27110,
+  "noteText": null,
+  "noteEntities": null,
+  "isSubscriberPreview": false,
+  "communityId": null
+ },
+ "community": {
+  "created_at": "2026-12-01T19:14:27.000Z",
+  "id_str": "2127843788236505395",
+  "text": "Does anyone know any open source version of ROTATO for app mockup",
+  "source": null,
+  "truncated": null,
+  "in_reply_to_status_id_str": null,
+  "in_reply_to_user_id_str": null,
+  "in_reply_to_screen_name": null,
+  "user": {
+   "id_str": "1613811076897951746",
+   "name": "Josh",
+   "screen_name": "micro_learning3",
+   "location": null,
+   "derived": null,
+   "url": null,
+   "entities": {
+    "url": null,
+    "description": {
+     "urls": null
+    }
+   },
+   "description": "A brighter future. Ace it",
+   "protected": false,
+   "verified": false,
+   "status": null,
+   "followers_count": 92,
+   "friends_count": 92,
+   "listed_count": null,
+   "favorites_count": 3763,
+   "statuses_count": 3232,
+   "created_at": "2023-01-13T08:13:26.000Z",
+   "profile_banner_url": "https://pbs.twimg.com/profile_banners/1613811076897951746/1682638739",
+   "profile_image_url_https": "https://pbs.twimg.com/profile_images/1903060194768146432/T-RqlwrA_normal.jpg",
+   "default_profile": null,
+   "default_profile_image": false,
+   "withheld_in_countries": null,
+   "withheld_scope": null,
+   "potentiallySensitive": false
+  },
+  "coordinates": null,
+  "place": null,
+  "quoted_status_id_str": null,
+  "is_quote_status": false,
+  "quoted_status": null,
+  "retweeted_status": null,
+  "quote_count": 0,
+  "reply_count": 0,
+  "retweet_count": 0,
+  "favorite_count": 1,
+  "entities": {
+   "hashtags": null,
+   "media": null,
+   "urls": null,
+   "user_mentions": null,
+   "symbols": null,
+   "polls": null
+  },
+  "extended_entities": null,
+  "favorited": false,
+  "retweeted": false,
+  "possibly_sensitive": null,
+  "possibly_sensitive_appealable": null,
+  "current_user_retweet": null,
+  "lang": "en",
+  "quoted_status_permalink": null,
+  "full_text": "Does anyone know any open source version of ROTATO for app mockup",
+  "display_text_range": [
+   0,
+   65
+  ],
+  "ext_edit_control": null,
+  "card": null,
+  "conversationIdStr": "2127843788236505395",
+  "quotedStatusWithCard": null,
+  "retweetedStatusWithCard": null,
+  "isTombstone": null,
+  "article": null,
+  "viewCount": 142,
+  "noteText": null,
+  "noteEntities": null,
+  "isSubscriberPreview": false,
+  "communityId": "1472249315724771329"
+ },
+ "subscriber_preview": {
+  "created_at": "2026-12-19T15:42:39.000Z",
+  "id_str": "2134313468304019592",
+  "text": "…",
+  "source": null,
+  "truncated": null,
+  "in_reply_to_status_id_str": null,
+  "in_reply_to_user_id_str": null,
+  "in_reply_to_screen_name": null,
+  "user": {
+   "id_str": "3864149734",
+   "name": "Osemka",
+   "screen_name": "Osemka8",
+   "location": null,
+   "derived": null,
+   "url": null,
+   "entities": {
+    "url": null,
+    "description": {
+     "urls": null
+    }
+   },
+   "description": "Logic over indicators | 🇸🇮",
+   "protected": false,
+   "verified": false,
+   "status": null,
+   "followers_count": 21349,
+   "friends_count": 36,
+   "listed_count": null,
+   "favorites_count": 66756,
+   "statuses_count": 42314,
+   "created_at": "2015-10-04T18:38:49.000Z",
+   "profile_banner_url": "https://pbs.twimg.com/profile_banners/3864149734/1732394190",
+   "profile_image_url_https": "https://pbs.twimg.com/profile_images/1861752372638171136/0VkHHpXF_normal.jpg",
+   "default_profile": null,
+   "default_profile_image": false,
+   "withheld_in_countries": null,
+   "withheld_scope": null,
+   "potentiallySensitive": false
+  },
+  "coordinates": null,
+  "place": null,
+  "quoted_status_id_str": null,
+  "is_quote_status": null,
+  "quoted_status": null,
+  "retweeted_status": null,
+  "quote_count": 0,
+  "reply_count": 0,
+  "retweet_count": 0,
+  "favorite_count": 5,
+  "entities": {
+   "hashtags": null,
+   "media": null,
+   "urls": null,
+   "user_mentions": null,
+   "symbols": null,
+   "polls": null
+  },
+  "extended_entities": null,
+  "favorited": null,
+  "retweeted": null,
+  "possibly_sensitive": null,
+  "possibly_sensitive_appealable": null,
+  "current_user_retweet": null,
+  "lang": null,
+  "quoted_status_permalink": null,
+  "full_text": "…",
+  "display_text_range": [
+   0,
+   1
+  ],
+  "ext_edit_control": null,
+  "card": null,
+  "conversationIdStr": "2134313468304019592",
+  "quotedStatusWithCard": null,
+  "retweetedStatusWithCard": null,
+  "isTombstone": null,
+  "article": null,
+  "viewCount": 98,
+  "noteText": null,
+  "noteEntities": null,
+  "isSubscriberPreview": true,
+  "communityId": null
+ },
+ "poll": {
+  "created_at": "2026-09-04T16:52:58.000Z",
+  "id_str": "2095918053468848131",
+  "text": "What is your favorite color ?",
+  "source": null,
+  "truncated": null,
+  "in_reply_to_status_id_str": null,
+  "in_reply_to_user_id_str": null,
+  "in_reply_to_screen_name": null,
+  "user": {
+   "id_str": "2095909295913103360",
+   "name": "QuaX Tests",
+   "screen_name": "quax_tests",
+   "location": "India",
+   "derived": null,
+   "url": null,
+   "entities": {
+    "url": null,
+    "description": {
+     "urls": [
+      {
+       "display_url": "github.com/Teskann/QuaX",
+       "expanded_url": "http://github.com/Teskann/QuaX",
+       "indices": [
+        92,
+        115
+       ],
+       "url": "https://t.co/XbzZfYVJIK"
+      },
+      {
+       "display_url": "flutter.dev",
+       "expanded_url": "https://flutter.dev",
+       "indices": [
+        118,
+        141
+       ],
+       "url": "https://t.co/Akx2T6uckh"
+      }
+     ]
+    }
+   },
+   "description": "🧪 Throwaway account · QuaX parsing fixtures 🇫🇷\n  Nothing real, every post is a test case.\n  https://t.co/XbzZfYVJIK · https://t.co/Akx2T6uckh\n  Ping @jack",
+   "protected": false,
+   "verified": false,
+   "status": null,
+   "followers_count": 1,
+   "friends_count": 0,
+   "listed_count": null,
+   "favorites_count": 0,
+   "statuses_count": 46,
+   "created_at": "2026-09-04T16:19:42.000Z",
+   "profile_banner_url": "https://pbs.twimg.com/profile_banners/2095909295913103360/1788542164",
+   "profile_image_url_https": "https://pbs.twimg.com/profile_images/2095923817080295424/YjqaAMdO_normal.jpg",
+   "default_profile": null,
+   "default_profile_image": false,
+   "withheld_in_countries": null,
+   "withheld_scope": null,
+   "potentiallySensitive": false
+  },
+  "coordinates": null,
+  "place": null,
+  "quoted_status_id_str": null,
+  "is_quote_status": false,
+  "quoted_status": null,
+  "retweeted_status": null,
+  "quote_count": 0,
+  "reply_count": 0,
+  "retweet_count": 1,
+  "favorite_count": 0,
+  "entities": {
+   "hashtags": null,
+   "media": null,
+   "urls": null,
+   "user_mentions": null,
+   "symbols": null,
+   "polls": null
+  },
+  "extended_entities": null,
+  "favorited": false,
+  "retweeted": false,
+  "possibly_sensitive": null,
+  "possibly_sensitive_appealable": null,
+  "current_user_retweet": null,
+  "lang": "en",
+  "quoted_status_permalink": null,
+  "full_text": "What is your favorite color ?",
+  "display_text_range": [
+   0,
+   29
+  ],
+  "ext_edit_control": null,
+  "card": {
+   "binding_values": {
+    "choice1_label": {
+     "string_value": "Red",
+     "type": "STRING"
+    },
+    "choice2_label": {
+     "string_value": "Blue",
+     "type": "STRING"
+    },
+    "end_datetime_utc": {
+     "string_value": "2026-09-05T16:52:58Z",
+     "type": "STRING"
+    },
+    "counts_are_final": {
+     "boolean_value": true,
+     "type": "BOOLEAN"
+    },
+    "choice2_count": {
+     "string_value": "0",
+     "type": "STRING"
+    },
+    "choice1_count": {
+     "string_value": "1",
+     "type": "STRING"
+    },
+    "last_updated_datetime_utc": {
+     "string_value": "2026-09-05T16:53:00Z",
+     "type": "STRING"
+    },
+    "duration_minutes": {
+     "string_value": "1440",
+     "type": "STRING"
+    },
+    "api": {
+     "string_value": "capi://passthrough/1",
+     "type": "STRING"
+    },
+    "card_url": {
+     "scribe_key": "card_url",
+     "string_value": "https://twitter.com",
+     "type": "STRING"
+    }
+   },
+   "card_platform": {
+    "platform": {
+     "audience": {
+      "name": "production"
+     },
+     "device": {
+      "name": "Swift",
+      "version": "12"
+     }
+    }
+   },
+   "name": "poll2choice_text_only",
+   "url": "card://2095918052713906177",
+   "user_refs_results": []
+  },
+  "conversationIdStr": "2095918053468848131",
+  "quotedStatusWithCard": null,
+  "retweetedStatusWithCard": null,
+  "isTombstone": null,
+  "article": null,
+  "viewCount": 27,
+  "noteText": null,
+  "noteEntities": null,
+  "isSubscriberPreview": false,
+  "communityId": null
+ },
+ "link": {
+  "created_at": "2025-06-23T16:30:01.000Z",
+  "id_str": "1937186390476829150",
+  "text": "We'll be at Fluttercon June 25-26 for keynotes, workshops, and fun with the incredible Flutter community. → https://t.co/fvoGAUJ00c\n\nSee you there! 👋",
+  "source": null,
+  "truncated": null,
+  "in_reply_to_status_id_str": "1937186386420891841",
+  "in_reply_to_user_id_str": "420730316",
+  "in_reply_to_screen_name": "FlutterDev",
+  "user": {
+   "id_str": "420730316",
+   "name": "Flutter",
+   "screen_name": "FlutterDev",
+   "location": null,
+   "derived": null,
+   "url": "https://t.co/bVj6OdO8sL",
+   "entities": {
+    "url": {
+     "urls": [
+      {
+       "display_url": "flutter.dev",
+       "expanded_url": "https://flutter.dev",
+       "indices": [
+        0,
+        23
+       ],
+       "url": "https://t.co/bVj6OdO8sL"
+      }
+     ]
+    },
+    "description": {
+     "urls": null
+    }
+   },
+   "description": "Google’s UI toolkit to build apps for mobile, web, & desktop from a single codebase",
+   "protected": false,
+   "verified": true,
+   "status": null,
+   "followers_count": 278919,
+   "friends_count": 65,
+   "listed_count": null,
+   "favorites_count": 3228,
+   "statuses_count": 4055,
+   "created_at": "2011-11-25T01:07:12.000Z",
+   "profile_banner_url": "https://pbs.twimg.com/profile_banners/420730316/1794415319",
+   "profile_image_url_https": "https://pbs.twimg.com/profile_images/1187814172307800064/MhnwJbxw_normal.jpg",
+   "default_profile": null,
+   "default_profile_image": false,
+   "withheld_in_countries": null,
+   "withheld_scope": null,
+   "potentiallySensitive": false
+  },
+  "coordinates": null,
+  "place": null,
+  "quoted_status_id_str": null,
+  "is_quote_status": false,
+  "quoted_status": null,
+  "retweeted_status": null,
+  "quote_count": 2,
+  "reply_count": 0,
+  "retweet_count": 4,
+  "favorite_count": 46,
+  "entities": {
+   "hashtags": null,
+   "media": null,
+   "urls": [
+    {
+     "display_url": "goo.gle/3SSyhlT",
+     "expanded_url": "https://goo.gle/3SSyhlT",
+     "indices": [
+      108,
+      131
+     ],
+     "url": "https://t.co/fvoGAUJ00c"
+    }
+   ],
+   "user_mentions": null,
+   "symbols": null,
+   "polls": null
+  },
+  "extended_entities": null,
+  "favorited": false,
+  "retweeted": false,
+  "possibly_sensitive": false,
+  "possibly_sensitive_appealable": null,
+  "current_user_retweet": null,
+  "lang": "en",
+  "quoted_status_permalink": null,
+  "full_text": "We'll be at Fluttercon June 25-26 for keynotes, workshops, and fun with the incredible Flutter community. → https://t.co/fvoGAUJ00c\n\nSee you there! 👋",
+  "display_text_range": [
+   0,
+   149
+  ],
+  "ext_edit_control": null,
+  "card": {
+   "binding_values": {
+    "description": {
+     "string_value": "flutterCon is the premier developer conference for flutter developers.",
+     "type": "STRING"
+    },
+    "domain": {
+     "string_value": "www.flutterconusa.dev",
+     "type": "STRING"
+    },
+    "vanity_url": {
+     "scribe_key": "vanity_url",
+     "string_value": "flutterconusa.dev",
+     "type": "STRING"
+    },
+    "title": {
+     "string_value": "flutterCon",
+     "type": "STRING"
+    },
+    "card_url": {
+     "scribe_key": "card_url",
+     "string_value": "https://t.co/fvoGAUJ00c",
+     "type": "STRING"
+    }
+   },
+   "card_platform": {
+    "platform": {
+     "audience": {
+      "name": "production"
+     },
+     "device": {
+      "name": "Swift",
+      "version": "12"
+     }
+    }
+   },
+   "name": "summary_large_image",
+   "url": "https://t.co/fvoGAUJ00c",
+   "user_refs_results": []
+  },
+  "conversationIdStr": "1937186386420891841",
+  "quotedStatusWithCard": null,
+  "retweetedStatusWithCard": null,
+  "isTombstone": null,
+  "article": null,
+  "viewCount": 6223,
+  "noteText": null,
+  "noteEntities": null,
+  "isSubscriberPreview": false,
+  "communityId": null
+ }
+}

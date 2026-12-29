@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:quax/group/group_icon.dart';
 import 'package:quax/database/entities.dart';
-import 'package:quax/group/group_model.dart' show defaultGroupIcon;
 
 void main() {
   final tweet = SavedTweet(id: '1', user: 'dogs', content: '{}', folderId: 'reading', savedAt: DateTime.utc(2026, 9, 4, 13, 37, 5));

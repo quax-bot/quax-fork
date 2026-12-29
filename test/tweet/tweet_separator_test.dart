@@ -1,8 +1,10 @@
-import 'package:dart_twitter_api/twitter_api.dart' show User;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:quax/client/client.dart';
+import 'package:quax/post/author.dart';
+import 'package:quax/post/conversation.dart';
+import 'package:quax/post/post.dart';
+import 'package:quax/post/post_text.dart';
 import 'package:quax/tweet/conversation.dart';
 import 'package:quax/tweet/tweet_card_style.dart';
 import 'package:quax/ui/paged_results.dart';
@@ -10,17 +12,12 @@ import 'package:quax/ui/paged_results.dart';
 import '../ui/pump_app.dart';
 import 'pump_tweets.dart';
 
-TweetWithCard _post(String id) => TweetWithCard()
-  ..idStr = id
-  ..fullText = 'Post $id'
-  ..displayTextRange = [0, 6]
-  ..replyCount = 0
-  ..retweetCount = 0
-  ..quoteCount = 0
-  ..favoriteCount = 0
-  ..user = (User()
-    ..name = 'QuaX'
-    ..screenName = 'quax');
+Post _post(String id) => Post(
+  id: id,
+  author: const Author(id: '1', name: 'QuaX', handle: 'quax'),
+  text: PostText.plain('Post $id'),
+  counts: const PostCounts(replies: 0, reposts: 0, quotes: 0, likes: 0),
+);
 
 final _line = find.descendant(of: find.byType(TweetSeparator), matching: find.byType(Divider));
 
@@ -31,7 +28,7 @@ Future<void> _pumpPosts(
   tester,
   withAppModels(
     SingleChildScrollView(
-      child: TweetConversation(id: '1', username: null, isPinned: false, tweets: ids.map(_post).toList()),
+      child: TweetConversation(Conversation(id: '1', posts: ids.map(_post).toList())),
     ),
   ),
   settle: false,

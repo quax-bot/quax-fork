@@ -4,8 +4,8 @@ import 'package:quax/generated/l10n.dart';
 import 'package:quax/onboarding/_entrance.dart';
 import 'package:quax/onboarding/_on_device_animation.dart';
 import 'package:quax/onboarding/_page.dart';
-import 'package:quax/onboarding/onboarding_model.dart';
 import 'package:quax/onboarding/_theme_picker.dart';
+import 'package:quax/onboarding/onboarding_model.dart';
 import 'package:quax/ui/action_row.dart';
 import 'package:quax/ui/errors.dart';
 

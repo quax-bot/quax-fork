@@ -31,6 +31,16 @@ class MockXClient extends AbstractTwitterClient {
       throw UnsupportedError('The mock only answers GET requests');
 }
 
+/// Answers each request with what [_answer] gives.
+class ScriptedXClient extends MockXClient {
+  ScriptedXClient(this._answer) : super(FixtureMap(const []));
+
+  final Future<Response> Function(Uri uri) _answer;
+
+  @override
+  Future<Response> get(Uri uri, {Map<String, String>? headers, Duration? timeout}) => _answer(uri);
+}
+
 /// The recorded files the mock answered with, in order, among [files].
 List<String> answeredFixtures(MockXClient client, Set<String> files) =>
     client.answers.map((answer) => answer.fixture).nonNulls.where(files.contains).toList();

@@ -3,7 +3,10 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:quax/client/x_network.dart';
+import 'package:quax/network/network_search.dart';
 import 'package:quax/search/search.dart';
+import 'package:quax/search/search_arguments.dart';
 import 'package:quax/tweet/conversation.dart';
 
 import '../fixtures.dart';
@@ -15,7 +18,7 @@ Future<List<Uri>> _openTop(WidgetTester tester) async {
   await pumpScreen(
     tester,
     const ResultsScreen(),
-    arguments: SearchArguments(SearchTab.top, query: 'dart'),
+    arguments: SearchArguments(const XNetwork(), SearchTab.top, query: 'dart'),
     fixtures: {'SearchTimeline': fixture('SearchTimeline', 'from-flutterdev-filter-links', unstable: true)},
     requestedUris: uris,
   );

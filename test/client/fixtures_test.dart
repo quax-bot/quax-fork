@@ -1,37 +1,27 @@
 import 'dart:convert';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:quax/client/x_profile.dart';
+import 'package:quax/client/x_timeline.dart';
 import 'package:quax/generated/l10n.dart';
-import 'package:quax/client/client.dart';
-import 'package:quax/profile/profile_model.dart';
+import 'package:quax/post/author.dart';
+import 'package:quax/post/conversation.dart';
+import 'package:quax/post/post.dart';
 
 import '../fixtures.dart';
 
-int _counter = 0;
-
-TweetStatus profileTimeline(Fixture fixture) => Twitter.createUnconversationedChains(
-      fixture.body,
-      'tweet',
-      const [],
-      false,
-      true,
-      true,
-      () => _counter,
-      () => _counter++,
-    );
-
 /// Every tweet in a timeline, threads flattened.
-List<TweetWithCard> allTweets(TweetStatus status) =>
-    status.chains.expand((chain) => chain.tweets).toList();
+List<Post> allTweets(PostPage status) =>
+    status.conversations.expand((conversation) => conversation.posts).toList();
 
 /// The check that matters most across every fixture: X stopped sending a
 /// `legacy` block on users, and the code used to skip the author silently when
 /// it was missing. A tweet without an author renders blank, without an error.
-void expectEveryTweetHasAnAuthor(List<TweetWithCard> tweets, Fixture fixture) {
+void expectEveryTweetHasAnAuthor(List<Post> tweets, Fixture fixture) {
   final orphans = tweets
-      .where((tweet) => tweet.isTombstone != true)
-      .where((tweet) => tweet.user?.screenName == null)
-      .map((tweet) => tweet.idStr ?? '?')
+      .where((tweet) => !tweet.isUnavailable)
+      .where((tweet) => tweet.author.handle.isEmpty)
+      .map((tweet) => tweet.id)
       .toList();
   expect(orphans, isEmpty,
       reason: 'Every tweet should carry its author. ${orphans.length} of ${tweets.length} '
@@ -53,7 +43,7 @@ void main() {
         Profile? profile;
         TwitterError? error;
         try {
-          profile = Twitter.parseProfile(fixture.body, fixture.sourceUrl);
+          profile = parseProfile(fixture.body, fixture.sourceUrl);
         } on TwitterError catch (thrown) {
           error = thrown;
         }
@@ -67,21 +57,21 @@ void main() {
           return;
         }
 
-        final user = profile.user;
-        expect(user.idStr, isNotEmpty,
+        final author = profile.author;
+        expect(author.id, isNotEmpty,
             reason: 'The profile should keep its numeric id, which every later request needs');
-        expect(user.screenName, isNotEmpty,
+        expect(author.handle, isNotEmpty,
             reason: 'The profile should keep its handle, which titles the screen');
-        expect(user.name, isNotNull,
+        expect(author.name, isNotEmpty,
             reason: 'The profile should keep its display name');
-        expect(user.createdAt, isNotNull,
+        expect(author.joinedAt, isNotNull,
             reason: 'The join date should parse from the X date format');
-        expect(user.profileImageUrlHttps, isNotNull,
+        expect(author.avatarUrl, isNotNull,
             reason: 'The avatar URL should be read, now that it moved out of the legacy block');
-        expect(user.followersCount, isNotNull,
+        expect(profile.followers, isNotNull,
             reason: 'The follower count should be read from relationship_counts');
-        expect(user.statusesCount, isNotNull,
-            reason: 'The tweet count should be read from tweet_counts');
+        expect(profile.following, isNotNull,
+            reason: 'The count of followed accounts should be read from relationship_counts');
       });
     }
   });
@@ -89,35 +79,35 @@ void main() {
   group('Unavailable posts', () {
     test('Should keep a deleted post opened directly as an unavailable post', () {
       final fixture = fixturesOf('TweetDetail').firstWhere((f) => f.path.endsWith('2095934459606376826.json'));
-      final chains = Twitter.parseTweetDetail(fixture.body).chains;
+      final conversations = parsePostDetail(fixture.body).conversations;
 
-      expect(chains.map((chain) => chain.id), ['2095934459606376826'],
+      expect(conversations.map((one) => one.id), ['2095934459606376826'],
           reason: 'X sends an empty entry for the opened post, which should still be listed, '
               'otherwise the screen says the user has no posts');
-      expect(chains.single.tweets.single.isTombstone, isTrue,
+      expect(conversations.single.posts.single.isUnavailable, isTrue,
           reason: 'The empty entry should show as an unavailable post');
     });
   });
 
   group('Next replies', () {
     test('Should not ask for more replies when X ends the conversation at the bottom', () {
-      final status = Twitter.parseTweetDetail(fixture('TweetDetail', '2095915984624275852').body);
+      final status = parsePostDetail(fixture('TweetDetail', '2095915984624275852').body);
 
-      expect(status.cursorBottom, isNull,
+      expect(status.nextCursor, isNull,
           reason: 'X still sends a Bottom cursor under a short thread, which the website never follows');
     });
 
     test('Should ask for more replies when X leaves the bottom of the conversation open', () {
-      final status = Twitter.parseTweetDetail(fixture('TweetDetail', '2026390853309063292').body);
+      final status = parsePostDetail(fixture('TweetDetail', '2026390853309063292').body);
 
-      expect(status.cursorBottom, isNotNull, reason: 'A post with many replies goes on, as the website loads its page 2');
+      expect(status.nextCursor, isNotNull, reason: 'A post with many replies goes on, as the website loads its page 2');
     });
   });
 
   group('TweetDetail', () {
     for (final fixture in fixturesOf('TweetDetail')) {
       test(fixture.scenario, () {
-        final tweets = allTweets(Twitter.parseTweetDetail(fixture.body));
+        final tweets = allTweets(parsePostDetail(fixture.body));
         expect(tweets, isNotEmpty,
             reason: 'Opening a tweet should yield at least the tweet itself');
         expectEveryTweetHasAnAuthor(tweets, fixture);
@@ -129,8 +119,7 @@ void main() {
     group(operation, () {
       for (final fixture in fixturesOf(operation)) {
         test(fixture.scenario, () {
-          final status = profileTimeline(fixture);
-          final tweets = allTweets(status);
+          final tweets = allTweets(parseUserPosts(fixture.body, withPinned: true));
           final hasTweets = jsonEncode(fixture.body).contains('"__typename":"Tweet"');
 
           expect(tweets.isNotEmpty, hasTweets,
@@ -147,7 +136,7 @@ void main() {
       test(fixture.scenario, () {
         // The People tab answers under another root, and the parser returns an
         // empty status rather than throwing. That is the behaviour under test.
-        expectEveryTweetHasAnAuthor(allTweets(Twitter.parseSearchTimeline(fixture.body)), fixture);
+        expectEveryTweetHasAnAuthor(allTweets(parsePostSearch(fixture.body)), fixture);
       });
     }
   });
@@ -156,13 +145,11 @@ void main() {
     group(operation, () {
       for (final fixture in fixturesOf(operation)) {
         test(fixture.scenario, () {
-          final page = Twitter.parseFollows(fixture.body);
-          expect(page.users, isNotNull,
-              reason: 'A follow list should come back as a list, even an empty one');
+          final page = parseFollows(fixture.body);
+          final recorded = '"itemType":"TimelineUser"'.allMatches(jsonEncode(fixture.body)).length;
 
-          final anonymous = page.users!.where((user) => user.screenName == null).length;
-          expect(anonymous, 0,
-              reason: 'Each account in the list should keep its handle. '
+          expect(page.items, hasLength(recorded),
+              reason: 'Each account in the list should be read with its handle. '
                   'They used to be dropped whole when the legacy block went missing.');
         });
       }

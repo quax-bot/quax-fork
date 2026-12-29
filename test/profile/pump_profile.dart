@@ -1,26 +1,19 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:quax/client/client.dart';
+import 'package:quax/client/x_network.dart';
+import 'package:quax/client/x_timeline.dart';
+import 'package:quax/network/account_ref.dart';
+import 'package:quax/post/conversation.dart';
 import 'package:quax/profile/profile.dart';
+import 'package:quax/profile/profile_arguments.dart';
 
 import '../fixtures.dart';
 import '../tweet/pump_tweets.dart';
 
 const quaxTestsId = '2095909295913103360';
 
-int _counter = 0;
-
 /// A profile view as the app parses it.
-List<TweetChain> profileTimeline(String operation, String name, {bool unstable = false}) =>
-    Twitter.createUnconversationedChains(
-      fixture(operation, name, unstable: unstable).body,
-      'tweet',
-      const [],
-      false,
-      true,
-      true,
-      () => _counter,
-      () => _counter++,
-    ).chains;
+List<Conversation> profileTimeline(String operation, String name, {bool unstable = false}) =>
+    parseUserPosts(fixture(operation, name, unstable: unstable).body, withPinned: true).conversations;
 
 /// Opens a profile on its posts tab. The header sizes itself from measured
 /// parts and overflows by a pixel with the test font: layout is not what these
@@ -31,7 +24,7 @@ Future<void> openProfile(WidgetTester tester, String fixtureName, String screenN
     () => pumpScreen(
       tester,
       const ProfileScreen(),
-      arguments: ProfileScreenArguments.fromScreenName(screenName, null),
+      arguments: ProfileScreenArguments(const XNetwork(), AccountRef(handle: screenName)),
       fixtures: {
         'UserByScreenName': profile ?? fixture('UserByScreenName', fixtureName, unstable: unstable),
         'UserOriginalsTimeline': fixture('UserOriginalsTimeline', timeline, unstable: unstable),

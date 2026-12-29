@@ -46,7 +46,7 @@ class _XListBody extends StatefulWidget {
 }
 
 class _XListBodyState extends State<_XListBody> {
-  late final _tweets = TimelinePagination((cursor) => Twitter.getListTweets(widget.loaded.list.id, cursor: cursor));
+  late final _tweets = TimelinePagination((cursor) => Twitter.getListPosts(widget.loaded.list.id, cursor: cursor));
 
   @override
   void initState() {
@@ -76,7 +76,6 @@ class _XListBodyState extends State<_XListBody> {
         child: PaginatedTweetList(
           feed: _tweets.feed,
           loadPage: _tweets.loadPage,
-          username: null,
           firstPageErrorPrefix: (l10n) => l10n.unable_to_load_the_tweets,
           newPageErrorPrefix: (l10n) => l10n.unable_to_load_the_next_page_of_tweets,
           emptyMessage: L10n.of(context).no_results,

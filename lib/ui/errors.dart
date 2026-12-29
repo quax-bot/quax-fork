@@ -1,20 +1,19 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart' show RenderParagraph;
 import 'package:flutter/services.dart';
+import 'package:http/http.dart' show ClientException;
 import 'package:intl/intl.dart';
-import 'package:quax/ui/app_theme.dart';
-import 'package:quax/ui/locale_fallback.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:provider/provider.dart';
 import 'package:quax/catcher/exceptions.dart';
-
 import 'package:quax/client/accounts.dart';
-import 'package:quax/client/client.dart';
 import 'package:quax/client/appeal_webview.dart';
 import 'package:quax/client/login_webview.dart';
+import 'package:quax/client/x_links.dart';
+import 'package:quax/client/x_profile.dart';
 import 'package:quax/constants.dart';
 import 'package:quax/database/entities.dart';
 import 'package:quax/generated/l10n.dart';
@@ -22,6 +21,8 @@ import 'package:quax/group/group_model.dart';
 import 'package:quax/home/home_model.dart';
 import 'package:quax/settings/_account.dart';
 import 'package:quax/subscriptions/users_model.dart';
+import 'package:quax/ui/app_theme.dart';
+import 'package:quax/ui/locale_fallback.dart';
 import 'package:quax/utils/bug_report.dart';
 import 'package:quax/utils/suspension_report.dart';
 import 'package:quax/utils/toast.dart';
@@ -120,8 +121,8 @@ class FullPageErrorWidget extends StatelessWidget {
   final Function? onRetry;
   final String? retryText;
 
-  /// Profile the error is about, mentioned in bug reports
-  final String? screenName;
+  /// The page on the web of the profile the error is about, mentioned in bug reports
+  final String? profileUrl;
 
   const FullPageErrorWidget(
       {super.key,
@@ -130,7 +131,7 @@ class FullPageErrorWidget extends StatelessWidget {
       required this.prefix,
       this.onRetry,
       this.retryText,
-      this.screenName});
+      this.profileUrl});
 
   @override
   Widget build(BuildContext context) {
@@ -141,7 +142,7 @@ class FullPageErrorWidget extends StatelessWidget {
           prefix: prefix,
           onRetry: onRetry,
           retryText: retryText,
-          screenName: screenName),
+          profileUrl: profileUrl),
     );
     // Outside a scroll view, the error stands for a whole screen and must avoid the system bars itself. Inside one,
     // it sits below content that already does, such as a collapsing app bar, which leaves the padding in place
@@ -149,15 +150,15 @@ class FullPageErrorWidget extends StatelessWidget {
   }
 }
 
-/// Opens a GitHub issue prefilled with the error, the [screenName] of the profile it is about and the app version
+/// Opens a GitHub issue prefilled with the error, the [profileUrl] of the profile it is about and the app version
 Future<void> reportBug(BuildContext context,
-    {required ErrorPrefix prefix, required Object? error, required StackTrace? stackTrace, String? screenName}) async {
+    {required ErrorPrefix prefix, required Object? error, required StackTrace? stackTrace, String? profileUrl}) async {
   // In English whatever the language of the app, so that every report can be read
   final l10n = L10n.of(context);
   final englishPrefix = Intl.withLocale('en', () => prefix(l10n));
   final version = (await PackageInfo.fromPlatform()).version;
   if (!context.mounted) return;
-  final uri = bugReportUri(englishPrefix, error, stackTrace, version: version, screenName: screenName);
+  final uri = bugReportUri(englishPrefix, error, stackTrace, version: version, profileUrl: profileUrl);
   await openUri(context, uri.toString());
 }
 
@@ -195,8 +196,8 @@ class ErrorCard extends StatelessWidget {
   final Function? onRetry;
   final String? retryText;
 
-  /// Profile the error is about, mentioned in bug reports
-  final String? screenName;
+  /// The page on the web of the profile the error is about, mentioned in bug reports
+  final String? profileUrl;
 
   /// Who or what the error is about, such as an account, shown below the details.
   final String? about;
@@ -208,7 +209,7 @@ class ErrorCard extends StatelessWidget {
       required this.prefix,
       this.onRetry,
       this.retryText,
-      this.screenName,
+      this.profileUrl,
       this.about});
 
   _CardContent _content(L10n l10n) {
@@ -216,7 +217,7 @@ class ErrorCard extends StatelessWidget {
     return switch (error) {
       SocketException(:final message) => (
           icon: Icons.wifi_off,
-          title: l10n.could_not_contact_twitter,
+          title: l10n.could_not_contact(_unreachedServer(l10n, error)),
           details: l10n.please_check_your_internet_connection_error_message(message),
           primary: _PrimaryAction.retry,
         ),
@@ -238,11 +239,17 @@ class ErrorCard extends StatelessWidget {
           details: l10n.account_suspended_message,
           primary: _PrimaryAction.appeal,
         ),
-      RateLimitedException(:final availableAt) => (
+      RateLimitedException(:final availableAt, :final server) => (
           icon: Icons.hourglass_empty,
-          title: availableAt == null ? l10n.rate_limited_title : l10n.rate_limited_until_title(_time(availableAt)),
-          details: l10n.rate_limited_message,
-          primary: _PrimaryAction.addAccount,
+          title: _rateLimitTitle(l10n, server ?? l10n.x, availableAt),
+          details: server == null ? l10n.rate_limited_message : l10n.too_many_requests_message,
+          primary: server == null ? _PrimaryAction.addAccount : _PrimaryAction.retry,
+        ),
+      NotFoundException(:final server?) => (
+          icon: Icons.search_off,
+          title: l10n.not_found_title,
+          details: server,
+          primary: _PrimaryAction.retry,
         ),
       NotFoundException() => (
           icon: Icons.search_off,
@@ -284,7 +291,16 @@ class ErrorCard extends StatelessWidget {
     };
   }
 
-  String _time(DateTime dateTime) => DateFormat.jm(formattingLocale()).format(dateTime.toLocal());
+  static String _rateLimitTitle(L10n l10n, String server, DateTime? availableAt) => availableAt == null
+      ? l10n.rate_limited_title(server)
+      : l10n.rate_limited_until_title(server, _time(availableAt));
+
+  static String _unreachedServer(L10n l10n, Object error) => switch (error) {
+    ClientException(uri: Uri(:final host)) when !isXHost(host) => host,
+    _ => l10n.x,
+  };
+
+  static String _time(DateTime dateTime) => DateFormat.jm(formattingLocale()).format(dateTime.toLocal());
 
   @override
   Widget build(BuildContext context) {
@@ -312,7 +328,7 @@ class ErrorCard extends StatelessWidget {
     return switch (action) {
       _PrimaryAction.report => FilledButton(
           onPressed: () =>
-              reportBug(context, prefix: prefix, error: error, stackTrace: stackTrace, screenName: screenName),
+              reportBug(context, prefix: prefix, error: error, stackTrace: stackTrace, profileUrl: profileUrl),
           child: Text(l10n.report),
         ),
       _PrimaryAction.addAccount => FilledButton(

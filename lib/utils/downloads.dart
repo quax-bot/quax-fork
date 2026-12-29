@@ -1,15 +1,14 @@
 import 'dart:io';
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_file_dialog/flutter_file_dialog.dart';
-
+import 'package:http/http.dart' as http;
+import 'package:material_ui/material_ui.dart';
+import 'package:path/path.dart' as p;
+import 'package:pref/pref.dart';
 import 'package:quax/constants.dart';
 import 'package:quax/generated/l10n.dart';
 import 'package:quax/ui/errors.dart';
-import 'package:http/http.dart' as http;
-import 'package:path/path.dart' as p;
-import 'package:pref/pref.dart';
 
 Future<void> downloadUriToPickedFile(BuildContext context, Uri uri, String fileName,
     {required BasePrefService prefs, required Function() onStart, required Function() onSuccess}) async {

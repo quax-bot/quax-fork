@@ -1,5 +1,6 @@
-import 'package:quax/group/feed_chunk.dart';
+import 'package:quax/group/feed_chunks.dart';
 import 'package:quax/group/group_model.dart';
+import 'package:quax/network/feed_chunk.dart';
 import 'package:sqflite/sqflite.dart';
 
 /// The chunks of every feed, by the id of its group.

@@ -2,9 +2,11 @@ import 'package:flutter_triple/flutter_triple.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pref/pref.dart';
 import 'package:provider/provider.dart';
+import 'package:quax/client/x_network.dart';
 import 'package:quax/constants.dart';
 import 'package:quax/generated/l10n.dart';
-import 'package:quax/profile/profile.dart';
+import 'package:quax/network/account_ref.dart';
+import 'package:quax/profile/profile_arguments.dart';
 import 'package:quax/space/space.dart';
 import 'package:quax/space/space_model.dart';
 import 'package:quax/space/space_placeholder.dart';
@@ -13,7 +15,7 @@ import 'package:quax/space/space_status.dart';
 import 'package:quax/ui/errors.dart';
 import 'package:quax/ui/skeleton.dart';
 import 'package:quax/ui/skeleton_builder.dart';
-import 'package:quax/user.dart';
+import 'package:quax/ui/user_avatar.dart';
 import 'package:quax/utils/urls.dart';
 import 'package:share_plus/share_plus.dart';
 
@@ -78,14 +80,15 @@ class _SpaceAppBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = L10n.of(context);
-    final link = '${shareBaseUrlOf(PrefService.of(context))}/i/spaces/$id';
+    final url = 'https://x.com/i/spaces/$id';
+    final link = sharedLink(PrefService.of(context), url);
     final space = this.space;
     return AppBar(
       actions: [
         if (space != null && space.canDownload) _DownloadButton(space: space),
         IconButton(
           icon: Icon(Icons.open_in_browser, semanticLabel: l10n.open_in_browser),
-          onPressed: () => openInDefaultBrowser('https://x.com/i/spaces/$id'),
+          onPressed: () => openInDefaultBrowser(url),
         ),
         IconButton(
           icon: Icon(Icons.ios_share, semanticLabel: l10n.share),
@@ -227,10 +230,9 @@ class _Participant extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
     return InkWell(
       borderRadius: BorderRadius.circular(12),
-      onTap: () => Navigator.pushNamed(
+      onTap: () => openProfile(
         context,
-        routeProfile,
-        arguments: ProfileScreenArguments.fromScreenName(user.screenName, null),
+        ProfileScreenArguments(const XNetwork(), AccountRef(handle: user.screenName)),
       ),
       child: SizedBox(
         width: 80,

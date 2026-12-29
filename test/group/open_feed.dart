@@ -3,10 +3,10 @@ import 'dart:io';
 import 'package:dart_twitter_api/twitter_api.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quax/client/client.dart';
+import 'package:quax/client/x_feed_chunk.dart';
 import 'package:quax/constants.dart';
 import 'package:quax/database/entities.dart';
 import 'package:quax/database/repository.dart';
-import 'package:quax/group/feed_chunk.dart';
 import 'package:quax/group/_feed.dart';
 import 'package:quax/group/feed_scroll_controller.dart';
 import 'package:provider/provider.dart';
@@ -24,7 +24,7 @@ final flutterDev = UserSubscription(
     createdAt: DateTime(2024),
     inFeed: true);
 
-final flutterDevChunk = SharedSearchFeedChunk([flutterDev], includeReplies: true, includeRetweets: true);
+final flutterDevChunk = SharedSearchFeedChunk([flutterDev], (includeReplies: true, includeReposts: true));
 
 /// Opens the main feed, made of [flutterDevChunk], with videos turned off.
 Future<void> openFeed(WidgetTester tester, AbstractTwitterClient client,

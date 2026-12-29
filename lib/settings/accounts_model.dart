@@ -5,7 +5,7 @@ import 'package:quax/client/accounts.dart';
 import 'package:quax/client/client.dart';
 import 'package:quax/client/login_webview.dart';
 import 'package:quax/database/entities.dart';
-import 'package:quax/profile/profile_model.dart';
+import 'package:quax/post/author.dart';
 
 // An account that X gives no profile for would otherwise be asked for at each opening of the page
 final _askedProfiles = <String>{};
@@ -40,8 +40,8 @@ class AccountsModel extends Store<List<Account>> {
       if (_destroyed) return;
       if (!_askedProfiles.add(account.id)) continue;
       try {
-        final user = (await _profileOf(account.screenName!)).user;
-        await updateAccount(account.withProfile(name: user.name, pictureUrl: user.profileImageUrlHttps));
+        final author = (await _profileOf(account.screenName!)).author;
+        await updateAccount(account.withProfile(name: author.name, pictureUrl: author.avatarUrl));
       } catch (error) {
         _log.warning('Could not fetch the profile of an account', error);
       }

@@ -1,8 +1,8 @@
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
-import 'package:quax/network/network_json.dart';
 import 'package:quax/catcher/exceptions.dart';
+import 'package:quax/utils/json.dart';
 
 /// Sends the requests to the networks other than X, and reads their answers.
 class NetworkHttp {
@@ -29,11 +29,10 @@ class NetworkHttp {
   }
 
   static Object _errorOf(http.Response response) {
-    if (response.statusCode == 429) {
-      return RateLimitedException(_resetOf(response.headers));
-    }
+    final server = response.request?.url.host;
+    if (response.statusCode == 429) return RateLimitedException(_resetOf(response.headers), server);
     final isMissing = response.statusCode == 404 || response.body.contains('"NotFound"');
-    return isMissing ? NotFoundException() : HttpException(response);
+    return isMissing ? NotFoundException(server) : HttpException(response);
   }
 
   /// Bluesky counts in seconds, and Mastodon sends a date.

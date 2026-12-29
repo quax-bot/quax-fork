@@ -1,7 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:quax/constants.dart';
-import 'package:quax/user.dart';
+import 'package:quax/subscriptions/follow_button.dart';
+import 'package:quax/ui/user_tile.dart';
 
 import '../group/open_feed.dart';
 import '../ui/pump_app.dart';

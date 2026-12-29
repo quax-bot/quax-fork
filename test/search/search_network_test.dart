@@ -4,15 +4,20 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pref/pref.dart';
 import 'package:quax/bluesky/bluesky_client.dart';
-import 'package:quax/bluesky/bluesky_feed_screen.dart';
-import 'package:quax/bluesky/bluesky_ids.dart';
+import 'package:quax/bluesky/bluesky_network.dart';
 import 'package:quax/client/client.dart';
+import 'package:quax/client/x_network.dart';
 import 'package:quax/constants.dart';
+import 'package:quax/mastodon/mastodon_network.dart';
+import 'package:quax/network/network_search.dart';
+import 'package:quax/network/social_network.dart';
 import 'package:quax/search/search.dart';
+import 'package:quax/search/search_arguments.dart';
 import 'package:quax/search/search_filters_button.dart';
 import 'package:quax/search/search_network.dart';
-import 'package:quax/user.dart';
+import 'package:quax/subscriptions/follow_button.dart';
 import 'package:quax/trends/_tabs.dart';
+import 'package:quax/trends/trend_feed_screen.dart';
 import 'package:quax/tweet/conversation.dart';
 
 import '../bluesky/bluesky_fixtures.dart';
@@ -59,7 +64,7 @@ Future<void> _openSearchPage(WidgetTester tester, {String network = 'x'}) async 
 Future<void> _openResults(WidgetTester tester, SearchTab tab, {String query = 'flutter'}) => pumpScreen(
   tester,
   const ResultsScreen(),
-  arguments: SearchArguments(tab, query: query),
+  arguments: SearchArguments(const XNetwork(), tab, query: query),
   fixtures: _fixtures,
 );
 
@@ -71,7 +76,7 @@ Future<void> _pick(WidgetTester tester, String network) async {
   await pumpUntilLoaded(tester);
 }
 
-SearchNetwork _shown(WidgetTester tester) =>
+SocialNetwork _shown(WidgetTester tester) =>
     tester.widget<SearchNetworkButton>(find.byType(SearchNetworkButton).last).network;
 
 Iterable<String> _tabs(WidgetTester tester) =>
@@ -84,7 +89,7 @@ void main() {
     testWidgets('Should search X unless the user picks another network', (tester) async {
       await _openSearchPage(tester);
 
-      expect(_shown(tester), SearchNetwork.x, reason: 'X is the network of the app');
+      expect(_shown(tester), isA<XNetwork>(), reason: 'X is the network of the app');
       expect(find.byType(TrendsTabBar), findsOneWidget, reason: 'The places of the trends are those of X');
       expect(find.byType(SearchFiltersButton), findsOneWidget, reason: 'The filters are those of X');
     });
@@ -93,7 +98,7 @@ void main() {
       _answerBluesky();
       await _openSearchPage(tester, network: 'bluesky');
 
-      expect(_shown(tester), SearchNetwork.bluesky, reason: 'The user prefers Bluesky');
+      expect(_shown(tester), isA<BlueskyNetwork>(), reason: 'The user prefers Bluesky');
     });
 
     testWidgets('Should follow the network of the settings when it changes', (tester) async {
@@ -107,7 +112,7 @@ void main() {
       await tester.pump();
       await pumpUntilLoaded(tester);
 
-      expect(_shown(tester), SearchNetwork.bluesky, reason: 'The setting should apply without a restart');
+      expect(_shown(tester), isA<BlueskyNetwork>(), reason: 'The setting should apply without a restart');
     });
 
     testWidgets('Should show the trends of the network picked', (tester) async {
@@ -130,7 +135,7 @@ void main() {
       await pumpTransition(tester);
       await pumpUntilLoaded(tester);
 
-      expect(_shown(tester), SearchNetwork.mastodon, reason: 'The search stays on the network of the trend');
+      expect(_shown(tester), isA<MastodonNetwork>(), reason: 'The search stays on the network of the trend');
       expect(find.byType(TweetConversation), findsWidgets, reason: 'Its posts should show');
       expect(sent.last.path, '/api/v1/timelines/tag/$tag', reason: 'The posts are those of the hashtag');
     });
@@ -143,7 +148,7 @@ void main() {
       await pumpTransition(tester);
       await pumpUntilLoaded(tester);
 
-      expect(find.byType(BlueskyFeedScreen), findsOneWidget, reason: 'The trend should open');
+      expect(find.byType(TrendFeedScreen), findsOneWidget, reason: 'The trend should open');
       expect(find.byType(TweetConversation), findsWidgets, reason: 'Its posts should show');
       expect(sent.last.queryParameters['feed'], endsWith('/${trend['topic']}'), reason: 'A trend has its own feed');
     });
@@ -156,7 +161,7 @@ void main() {
       await pumpTransition(tester);
       await pumpUntilLoaded(tester);
 
-      expect(_shown(tester), SearchNetwork.bluesky, reason: 'The results should be those of the network picked');
+      expect(_shown(tester), isA<BlueskyNetwork>(), reason: 'The results should be those of the network picked');
       expect(sent.searches.last.queryParameters, containsPair('query', 'flutter'), reason: 'Bluesky should get the words');
       expect(sent.searches.last.queryParameters, containsPair('sort', 'top'), reason: 'The first tab shows the top posts');
       expect(find.byType(TweetConversation), findsWidgets, reason: 'The posts found should show');
@@ -209,14 +214,14 @@ void main() {
 
   test('Should ask Bluesky for the posts with media in the Media tab', () async {
     final sent = _answerBluesky();
-    final found = await Bluesky.searchPosts('flutter', product: 'Media');
+    final found = await Bluesky.searchPosts('flutter', SearchTab.media);
 
     expect(sent.searches.single.host, 'api.bsky.app', reason: 'public.api.bsky.app refuses the searches of posts');
     expect(sent.searches.single.queryParameters, containsPair('hasMedia', 'true'), reason: 'The tab only shows media');
-    expect(found.cursorBottom, isNull, reason: 'Bluesky refuses the next pages without an account');
+    expect(found.nextCursor, isNull, reason: 'Bluesky refuses the next pages without an account');
     expect(
-      found.chains.map((chain) => chain.id),
-      everyElement(predicate<String>(isBlueskyPost)),
+      found.conversations.map((conversation) => conversation.id),
+      everyElement(predicate<String>(const BlueskyNetwork().owns)),
       reason: 'The posts should open on Bluesky',
     );
   });
