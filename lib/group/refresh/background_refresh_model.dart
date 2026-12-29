@@ -1,97 +1,88 @@
 import 'dart:async';
-import 'dart:math';
 
 import 'package:flutter/widgets.dart' show AppLifecycleState;
 import 'package:flutter_triple/flutter_triple.dart';
 import 'package:logging/logging.dart';
-import 'package:quax/catcher/exceptions.dart';
-import 'package:quax/client/account_endpoint_status.dart';
-import 'package:quax/client/account_selector.dart';
-import 'package:quax/client/client.dart';
-import 'package:quax/client/regulated_fetch.dart';
-import 'package:quax/client/request_regulator.dart';
-import 'package:quax/client/x_feed_chunk.dart';
-import 'package:quax/database/entities.dart';
 import 'package:quax/group/feed_cache.dart';
 import 'package:quax/group/feed_chunks_changed.dart';
-import 'package:quax/group/refresh/background_refresh_pacer.dart';
-import 'package:quax/group/refresh/background_refresh_scheduler.dart';
 import 'package:quax/group/refresh/background_refresh_state.dart';
-import 'package:quax/group/refresh/refresh_errors.dart';
 import 'package:quax/group/refresh/shown_feed_id.dart';
 import 'package:quax/network/feed_chunk.dart';
+import 'package:quax/network/networks.dart';
+import 'package:quax/network/refresh/feed_refresher.dart';
+import 'package:quax/network/refresh/refresh_errors.dart';
+import 'package:quax/network/social_network.dart';
 import 'package:quax/post/author.dart';
 import 'package:quax/post/conversation.dart';
 import 'package:quax/subscriptions/refreshed_profiles.dart';
-import 'package:quax/utils/iterables.dart';
+import 'package:quax/utils/app_clock.dart';
 
-/// The loop sends nothing once the screen was not touched for this long.
-const idleAfter = Duration(minutes: 2);
+/// Makes the refresher of a network.
+typedef RefresherMaker = FeedRefresher Function(SocialNetwork network, FeedRefreshHost host);
 
-/// Refreshes the shown feed, one chunk of X at a time: when the user pulls it, when it opens late, and, for a feed of
-/// several chunks, in a slow loop while the user reads it. Tells what failed.
-class BackgroundRefreshModel extends Store<BackgroundRefreshState> {
+/// Keeps the shown feed up to date: tells the refresher of each network when to look at its chunks, stores what they
+/// get, and tells the screens what failed.
+class BackgroundRefreshModel extends Store<BackgroundRefreshState> implements FeedRefreshHost {
   static final _log = Logger('BackgroundRefreshModel');
 
   final FeedCache cache;
-  final RegulatedFetch fetch;
-  final List<Account> Function() accounts;
-  final Stream<void> accountsChanged;
-  final Future<Map<String, List<FeedChunk>>> Function() feeds;
+  final Future<ChunksByFeed> Function() feeds;
   final ShownFeedId shownFeed;
   final void Function(Iterable<Author> authors) onAuthors;
-  final Random random;
+  final DateTime Function() _clock;
+  late final Map<SocialNetwork, FeedRefresher> _refreshers;
 
-  /// The searches on their way, by chunk, telling whether X answered.
-  final Map<String, Future<bool>> _searches = {};
+  @override
+  final Map<String, Future<bool>> requests = {};
 
-  /// The chunks whose search the user waits for, which then hears of a rate limit too.
-  final Set<String> _awaitedByUser = {};
+  @override
+  final RefreshErrors errors = RefreshErrors();
+
+  @override
+  Map<String, RefreshTimes> times = {};
+
   final Set<String> _retrying = {};
-  final RefreshErrors _errors = RefreshErrors();
-  Object? _guestError;
-
-  final List<StreamSubscription<void>> _subscriptions = [];
+  StreamSubscription<void>? _feedsChanged;
   Disposer? _stopObservingShownFeed;
-  Map<String, List<FeedChunk>> _byFeed = {};
   Map<String, FeedChunk> _chunksByHash = {};
-
-  /// The chunks of X. Those of the other networks have no account to spare, so they load along with the feed, never in
-  /// the loop.
-  List<RefreshChunk> _chunks = [];
-  Map<String, RefreshTimes> _times = {};
   bool _loaded = false;
   int _reloads = 0;
   Future<void>? _reloading;
-  bool _running = false;
-  // The last touch of the screen: the loop sends nothing once the user left the app on screen alone
-  DateTime? _lastActivity;
-  // The loop waits for a minute after a search of a gesture, whatever the account
-  DateTime? _loopOpensAt;
-  Timer? _timer;
-  // The login of each account, by account key, to tell a new login from a deletion
-  Map<String, String> _logins = {};
-  // Without account, one search is tried as a guest each time the app shows
-  bool _guestSearchDue = false;
+  bool _onScreen = false;
 
   BackgroundRefreshModel({
     required this.cache,
-    required this.fetch,
-    required this.accounts,
-    required this.accountsChanged,
     required this.feeds,
     required this.shownFeed,
     required this.onAuthors,
-    required this.random,
-  }) : super(const BackgroundRefreshState());
+    RefresherMaker refresherOf = _ownRefresher,
+    this._clock = appTime,
+  }) : super(const BackgroundRefreshState()) {
+    _refreshers = {for (final network in networks) network: refresherOf(network, this)};
+  }
+
+  static FeedRefresher _ownRefresher(SocialNetwork network, FeedRefreshHost host) => network.refresherFor(host);
+
+  @override
+  bool get isRunning => _onScreen && _loaded;
+
+  @override
+  DateTime now() => _clock();
+
+  @override
+  String? get shownFeedId => shownFeed.id;
+
+  /// How many accounts of the user the feeds load with.
+  int get accountCount => _refreshers.values.fold(0, (count, refresher) => count + refresher.accountCount);
+
+  /// Whether an account of the user loads some of [chunks].
+  bool needsAccount(Iterable<FeedChunk> chunks) =>
+      chunks.any((chunk) => _refreshers[chunk.network]?.needsAccount ?? false);
 
   /// Follows the chunks of the feeds and the shown feed, and runs while [lifecycleState] says the app is on screen.
   Future<void> start(AppLifecycleState? lifecycleState) async {
-    _logins = _loginsOf(accounts());
-    _subscriptions
-      ..add(FeedChunksChanged.changes.listen((_) => _reloadChunks()))
-      ..add(accountsChanged.listen((_) => _onAccountsChanged()))
-      ..add(fetch.successes.listen(_onSuccess));
+    _tellAll((refresher) => refresher.start());
+    _feedsChanged = FeedChunksChanged.changes.listen((_) => _reloadChunks());
     // The shown feed changes while the screens build, when they cannot be told anything
     _stopObservingShownFeed = shownFeed.observer(onState: (_) => scheduleMicrotask(_onFeedShown));
     lifecycleChanged(lifecycleState);
@@ -100,128 +91,76 @@ class BackgroundRefreshModel extends Store<BackgroundRefreshState> {
 
   @override
   Future<void> destroy() async {
-    _running = false;
-    _timer?.cancel();
-    for (final subscription in _subscriptions) {
-      await subscription.cancel();
-    }
+    _onScreen = false;
+    _tellAll((refresher) => refresher.destroy());
+    await _feedsChanged?.cancel();
     await _stopObservingShownFeed?.call();
     await super.destroy();
   }
 
+  void _tellAll(void Function(FeedRefresher refresher) tell) => _refreshers.values.forEach(tell);
+
   /// Runs while the app is visible, even without the focus.
   void lifecycleChanged(AppLifecycleState? state) {
-    final running = state == AppLifecycleState.resumed || state == AppLifecycleState.inactive;
-    if (running == _running) return;
-    _running = running;
-    if (running) {
-      _guestSearchDue = true;
-      _lastActivity = _now();
-      _onFeedShown();
-    } else {
-      _timer?.cancel();
-    }
+    final onScreen = state == AppLifecycleState.resumed || state == AppLifecycleState.inactive;
+    if (onScreen == _onScreen) return;
+    _onScreen = onScreen;
+    if (!onScreen) return _tellAll((refresher) => refresher.appHidden());
+    _tellAll((refresher) => refresher.appShown());
+    _onFeedShown();
   }
 
-  /// Notes that the user touched the screen, which wakes the loop up when it slept.
-  void userActive() {
-    _lastActivity = _now();
-    if (!(_timer?.isActive ?? false)) _scheduleLoop();
-  }
-
-  bool _isIdle(DateTime now) => _lastActivity == null || now.difference(_lastActivity!) >= idleAfter;
+  /// Notes that the user touched the screen.
+  void userActive() => _tellAll((refresher) => refresher.userActive());
 
   Future<void> _reloadChunks() => _reloading = _readChunks();
 
   Future<void> _readChunks() async {
     final reload = ++_reloads;
-    final Map<String, List<FeedChunk>> byFeed;
-    final Map<String, RefreshTimes> times;
+    final ChunksByFeed byFeed;
+    final Map<String, RefreshTimes> stored;
     try {
       byFeed = await feeds();
-      times = await cache.refreshTimes();
+      stored = await cache.refreshTimes();
     } catch (error, stackTrace) {
       return _log.severe('Could not read the chunks of the feeds', error, stackTrace);
     }
     // A reload started later already holds newer chunks
     if (reload != _reloads) return;
-    _byFeed = byFeed;
     _chunksByHash = chunksByHash(byFeed);
-    _chunks = refreshChunksOf(byFeed);
     // The times known here may be newer than the ones written
-    _times = {...times, ..._times}..removeWhere((hash, _) => !_chunksByHash.containsKey(hash));
-    _errors.keepChunks(_chunksByHash.keys.toSet());
-    if (_loaded) return _planAgain();
+    times = {...stored, ...times}..removeWhere((hash, _) => !_chunksByHash.containsKey(hash));
+    errors.keepChunks(_chunksByHash.keys.toSet());
+    for (final MapEntry(key: network, value: refresher) in _refreshers.entries) {
+      refresher.feedsRead(byFeed.map((feed, chunks) => MapEntry(feed, _chunksOf(network, chunks))));
+    }
+    // An edit of the feed on screen waits for the next pull or the next opening
+    if (_loaded) return publish();
     _loaded = true;
-    _loopOpensAt = _minuteAfterLastSearch();
     _onFeedShown();
   }
 
-  bool _isOffX(String hash) => switch (_chunksByHash[hash]) {
-    null || XFeedChunk() => false,
-    _ => true,
-  };
+  List<FeedChunk> _chunksOf(SocialNetwork network, Iterable<FeedChunk> chunks) =>
+      chunks.where((chunk) => chunk.network == network).toList();
 
-  /// When the loop may start in an app launched again: closing it does not reset the pace of its searches.
-  DateTime? _minuteAfterLastSearch() {
-    final now = _now();
-    final asked = _chunks.map((chunk) => _times[chunk.hash]?.attemptedAt).nonNulls;
-    final past = asked.where((time) => !time.isAfter(now));
-    return past.sorted((a, b) => b.compareTo(a)).firstOrNull?.add(normalRhythmFloor);
-  }
-
-  /// Refreshes the feed that just showed when it is late. An edit of the feed waits for the loop instead.
   void _onFeedShown() {
     if (!_loaded) return;
-    _refreshIfLate();
-    _refreshOffXIfLate();
-    _planAgain();
+    if (_onScreen) _tellAll((refresher) => refresher.feedShown());
+    publish();
   }
 
-  void _planAgain() {
-    _searchAsGuestOnce();
-    _scheduleLoop();
-    _publish();
-  }
-
-  Iterable<RefreshChunk> get _shownChunks => _chunks.where((chunk) => chunk.feeds.contains(shownFeed.id));
-
-  /// Refreshes one chunk of the shown feed, unless one was asked lately or X refuses every account. A feed of one chunk
-  /// waits for the user to pull it, once it loaded.
-  void _refreshIfLate() {
-    final shown = _shownChunks.toList();
-    if (!_running || accounts().isEmpty || !shown.any(_canLoad)) return;
-    if (shown.length == 1 && _times[shown.single.hash]?.refreshedAt != null) return;
-    if (shown.any((chunk) => _searches.containsKey(chunk.hash) || !isLate(_times[chunk.hash], _now()))) return;
-    unawaited(_searchForUser(chunksByPriority(shown, _times, _now()).first.hash));
-  }
-
-  void _refreshOffXIfLate() {
-    if (!_running) return;
-    final hashes = (_byFeed[shownFeed.id] ?? const []).map((chunk) => chunk.hash).where(_isOffX);
-    for (final hash in hashes.toList()) {
-      if (!_searches.containsKey(hash) && isLate(_times[hash], _now())) unawaited(_loadOffX(_chunksByHash[hash]!));
-    }
-  }
-
-  /// Refreshes the feed made of [hashes] on a pull of the user: its accounts of the other networks, and the chunk of X that
-  /// needs it most. Returns once the posts are in the cache, telling whether something answered.
+  /// Refreshes the feed made of [hashes] on a pull of the user, on all its networks. Returns once the posts are in the
+  /// cache, telling whether something answered.
   Future<bool> refreshFeed(Set<String> hashes) async {
     // The feed was just edited, or the app just started
     if (!hashes.every(_chunksByHash.containsKey)) await _latestReload();
+    final pulled = hashes.map((hash) => _chunksByHash[hash]).nonNulls.toList();
     final answers = await Future.wait([
-      _refreshFromX(hashes),
-      for (final hash in hashes.where(_isOffX)) _searches[hash] ?? _loadOffX(_chunksByHash[hash]!),
+      for (final MapEntry(key: network, value: refresher) in _refreshers.entries)
+        if (_chunksOf(network, pulled) case final chunks when chunks.isNotEmpty)
+          refresher.pull({for (final chunk in chunks) chunk.hash: chunk}),
     ]);
     return answers.contains(true);
-  }
-
-  /// Refreshes one chunk of X among [hashes]. A search of the feed already on its way is not sent twice.
-  Future<bool> _refreshFromX(Set<String> hashes) async {
-    final chunks = _chunks.where((chunk) => hashes.contains(chunk.hash));
-    final onItsWay = chunks.firstWhereOrNull((chunk) => _searches.containsKey(chunk.hash));
-    final hash = (onItsWay ?? chunksByPriority(chunks, _times, _now()).firstOrNull)?.hash;
-    return hash != null && await _awaitForUser(hash, () => _searches[hash] ?? _searchForUser(hash));
   }
 
   /// Waits for the chunks to be read, again if the feeds changed meanwhile.
@@ -232,288 +171,61 @@ class BackgroundRefreshModel extends Store<BackgroundRefreshState> {
     }
   }
 
-  /// Sends the request of [failure] again, with its account. Another chunk of the shown feed stands in for one no feed
-  /// is made of anymore.
-  Future<void> retry(RefreshFailure failure) => switch (failure.sentOn) {
-    final sentOn? => _retryOnX(failure, sentOn),
-    null => _retryOffX(failure),
-  };
-
-  Future<void> _retryOffX(RefreshFailure failure) async {
-    final chunk = _chunksByHash[failure.hash];
-    if (chunk == null) return _dropError(failure);
-    await _showRetrying(failure, () => _searches[failure.hash] ?? _loadOffX(chunk));
-  }
-
-  Future<void> _retryOnX(RefreshFailure failure, AccountEndpoint sentOn) async {
-    final account = accounts().firstWhereOrNull((saved) => accountKey(saved) == sentOn.account);
-    final sameType = _shownChunks.where((chunk) => chunk.endpoint == sentOn.endpoint);
-    final hash = _chunksByHash.containsKey(failure.hash)
-        ? failure.hash
-        : chunksByPriority(sameType, _times, _now()).firstOrNull?.hash;
-    if (account == null || hash == null) return _dropError(failure);
-    await _showRetrying(
-      failure,
-      () => _awaitForUser(hash, () => _searches[hash] ?? _search(account, _xChunk(hash), RequestOrigin.gesture)),
-    );
-  }
-
-  void _dropError(RefreshFailure failure) {
-    _errors.remove(failure);
-    _publish();
-  }
-
-  Future<void> _showRetrying(RefreshFailure failure, Future<bool> Function() retry) async {
+  /// Sends the request of [failure] again, or drops its error when nothing is left to ask.
+  Future<void> retry(RefreshFailure failure) async {
+    final request = _refreshers.values.map((refresher) => refresher.retry(failure)).nonNulls.firstOrNull;
+    if (request == null) {
+      errors.remove(failure);
+      return publish();
+    }
     _retrying.add(failure.hash);
-    _publish();
-    await retry();
+    publish();
+    await request;
     _retrying.remove(failure.hash);
-    _publish();
+    publish();
   }
 
-  XFeedChunk _xChunk(String hash) => _chunksByHash[hash]! as XFeedChunk;
-
-  Future<bool> _awaitForUser(String hash, Future<bool> Function() search) {
-    _awaitedByUser.add(hash);
-    return search().whenComplete(() => _awaitedByUser.remove(hash));
-  }
-
-  Future<bool> _searchForUser(String hash) {
-    final chunk = _xChunk(hash);
-    final account = _accountFor(chunk.endpoint);
-    return account == null ? _searchAsGuest(chunk) : _search(account, chunk, RequestOrigin.gesture);
-  }
-
-  /// The account to search with on a gesture: like any request of the user, one X refused only when no other is left.
-  Account? _accountFor(String endpoint) {
-    AccountEndpoint of(Account account) => AccountEndpoint(account: accountKey(account), endpoint: endpoint);
-    final picked = AccountSelector(
-      accounts(),
-      hasCredit: (account) => fetch.status.hasCredit(of(account), _now()),
-      isRefused: (account) => fetch.status.isRefused(of(account), loginId: account.id),
-    ).pick(tried: const {});
-    // Without credit left, the search tells when to try again
-    return picked ?? accounts().firstOrNull;
-  }
-
-  void _searchAsGuestOnce() {
-    final hash = _shownChunks.firstOrNull?.hash;
-    if (!_running || !_guestSearchDue || accounts().isNotEmpty || hash == null) return;
-    _guestSearchDue = false;
-    if (!_searches.containsKey(hash)) unawaited(_searchAsGuest(_xChunk(hash)));
-  }
-
-  /// Searches [chunk] as a guest, and tells when it fails that an account is needed.
-  Future<bool> _searchAsGuest(XFeedChunk chunk) => _track(chunk, () async {
-    try {
-      await _noteAnswer(chunk, await _firstPageOfX(chunk, fetch.get));
-      _guestError = null;
-      return true;
-    } catch (_) {
-      // An account added meanwhile makes the guest search pointless
-      if (accounts().isEmpty) _guestError = NoAccountAvailableException();
-      return false;
-    }
-  });
-
-  /// Searches [chunk] with [account], and tells whether X answered.
-  Future<bool> _search(Account account, XFeedChunk chunk, RequestOrigin origin) => _track(chunk, () async {
-    var sent = fetch.lastSent;
-    var reachedX = false;
-    if (origin == RequestOrigin.gesture) _loopOpensAt = _now().add(normalRhythmFloor);
-    try {
-      final page = await _firstPageOfX(chunk, (uri) async {
-        final response = await fetch.sendAs(account, uri, origin, onSent: (number) => sent = number);
-        reachedX = true;
-        return response;
-      });
-      await _noteAnswer(chunk, page);
-      return true;
-    } on AccountGoneException {
-      return false;
-    } catch (error) {
-      final accountEndpoint = AccountEndpoint(account: accountKey(account), endpoint: chunk.endpoint);
-      // X may have got a request that timed out
-      final attempted =
-          reachedX ||
-          error is TimeoutException ||
-          error is AccountSuspendedException ||
-          error is SessionRejectedException;
-      if (attempted) _noteAttempt(chunk, error);
-      _noteError(chunk, accountEndpoint, error, loginId: account.id, sent: sent);
-      return false;
-    }
-  });
-
-  /// Loads the first page of [chunk] from its network, and tells whether it answered.
-  Future<bool> _loadOffX(FeedChunk chunk) => _track(chunk, () async {
-    try {
-      await _noteAnswer(chunk, _unlessFailed(await chunk.load(null)));
-      return true;
-    } catch (error) {
-      _noteAttempt(chunk, error);
-      _errors.add((error: error, hash: chunk.hash, sentOn: null, sent: fetch.lastSent));
-      return false;
-    }
-  });
-
-  /// Runs [search], the only one of [chunk] until it ends.
-  Future<bool> _track(FeedChunk chunk, Future<bool> Function() search) {
-    final running = search();
-    _searches[chunk.hash] = running;
-    // The search took its turn before its first await: the loop now waits after it
-    _scheduleLoop();
+  @override
+  Future<bool> run(FeedChunk chunk, Future<bool> Function() request) {
+    final running = request();
+    requests[chunk.hash] = running;
     return running.whenComplete(() {
-      _searches.remove(chunk.hash);
-      _publish();
-      _scheduleLoop();
+      requests.remove(chunk.hash);
+      publish();
     });
   }
 
-  Future<PostPage> _firstPageOfX(XFeedChunk chunk, XFetch send) async =>
-      _unlessFailed(await chunk.loadWith((uri) => send(uri).then(checkStatusCode), null));
-
-  /// The [page], unless its network only sent an error.
-  PostPage _unlessFailed(PostPage page) =>
-      page.conversations.isEmpty && page.error != null ? throw page.error! : page;
-
-  /// Notes the answer to [chunk] in memory at once, then in the cache.
-  Future<void> _noteAnswer(FeedChunk chunk, PostPage page) async {
-    final now = _now();
-    _times[chunk.hash] = (refreshedAt: now, attemptedAt: now);
-    _errors.chunkAnswered(chunk.hash);
+  @override
+  Future<void> noteAnswer(FeedChunk chunk, PostPage page) async {
+    // In memory at once, then in the cache
+    final answeredAt = now();
+    times[chunk.hash] = (refreshedAt: answeredAt, attemptedAt: answeredAt);
+    errors.chunkAnswered(chunk.hash);
     onAuthors(authorsOf(page.conversations));
     await cache.storeFirstPage(chunk.hash, page);
-    await cache.recordRefreshed(chunk.hash, now, hasUnrelatedPosts: chunk.hasUnrelatedPosts(page));
+    await cache.recordRefreshed(chunk.hash, answeredAt, hasUnrelatedPosts: chunk.hasUnrelatedPosts(page));
   }
 
-  /// Notes that its network did not answer [chunk], which then goes behind the others, unless it only asked to wait.
-  void _noteAttempt(FeedChunk chunk, Object error) {
-    if (_isRateLimit(error)) return;
-    final now = _now();
-    _times[chunk.hash] = (refreshedAt: _times[chunk.hash]?.refreshedAt, attemptedAt: now);
-    unawaited(cache.recordFailedAttempt(chunk.hash, now));
+  @override
+  void noteAttempt(FeedChunk chunk, Object error) {
+    if (isRateLimit(error)) return;
+    final attemptedAt = now();
+    times[chunk.hash] = (refreshedAt: times[chunk.hash]?.refreshedAt, attemptedAt: attemptedAt);
+    unawaited(cache.recordFailedAttempt(chunk.hash, attemptedAt));
   }
 
-  void _noteError(
-    FeedChunk chunk,
-    AccountEndpoint accountEndpoint,
-    Object error, {
-    required String loginId,
-    required int sent,
-  }) {
-    // The loop just waits for the end of the window
-    if (_isRateLimit(error) && !_awaitedByUser.contains(chunk.hash)) return;
-    // The error of a login the user replaced since would bring back a card just dropped
-    if (_logins[accountEndpoint.account] != loginId) return;
-    _errors.add((error: error, hash: chunk.hash, sentOn: accountEndpoint, sent: sent));
-  }
-
-  /// Takes an added account into the rotation, and forgets what was known of an account deleted or logged in again.
-  void _onAccountsChanged() {
-    final logins = _loginsOf(accounts());
-    for (final key in _logins.keys.where((key) => logins[key] != _logins[key])) {
-      if (logins.containsKey(key)) {
-        _errors.accountLoggedInAgain(key);
-      } else {
-        fetch.status.forget(key);
-        _errors.accountDeleted(key);
-      }
-    }
-    _logins = logins;
-    if (logins.isNotEmpty) _guestError = null;
-    _onFeedShown();
-  }
-
-  void _onSuccess(RequestSucceeded success) {
-    _errors.accountSucceeded(success.accountEndpoint, success.sent);
-    _publish();
-  }
-
-  /// Plans the next request of the loop, unless the user would be idle by then: the next touch plans it again.
-  void _scheduleLoop() {
-    _timer?.cancel();
-    if (!_running || !_loaded) return;
-    final plan = planNextRefresh(_refreshState(), random);
-    if (plan == null || _isIdle(plan.start)) return;
-    final wait = plan.start.difference(_now());
-    _timer = Timer(wait.isNegative ? Duration.zero : wait, () => _sendPlanned(plan));
-  }
-
-  RefreshState _refreshState() => RefreshState(
-    chunks: _chunks,
-    times: _times,
-    chunksInFlight: _searches.keys.toSet(),
-    shownFeed: shownFeed.id,
-    accounts: accounts(),
-    endpointStatus: fetch.status,
-    regulator: fetch.regulator,
-    opensAt: _loopOpensAt,
-    now: _now(),
-  );
-
-  /// Sends the planned request, unless its account can no longer send or a request of the user took its turn.
-  void _sendPlanned(PlannedRefresh plan) {
-    final now = _now();
-    final account = accounts().firstWhereOrNull((saved) => saved.id == plan.account.id);
-    final accountEndpoint = AccountEndpoint(account: accountKey(plan.account), endpoint: plan.chunk.endpoint);
-    final canSend =
-        !_isIdle(now) &&
-        account != null &&
-        !fetch.status.isRefused(accountEndpoint, loginId: account.id) &&
-        backgroundMayUseCredit(fetch.status.limitOf(accountEndpoint, now)) &&
-        !fetch.regulator.earliestStart(accountEndpoint, RequestOrigin.background, now).isAfter(now);
-    if (!canSend) return _scheduleLoop();
-    unawaited(_search(account, _xChunk(plan.chunk.hash), RequestOrigin.background));
-  }
-
-  void _publish() {
-    final toLoad = {
-      ..._chunksByHash.keys.where(_isOffX),
-      ..._chunks.where((chunk) => _searches.containsKey(chunk.hash) || _canLoad(chunk)).map((chunk) => chunk.hash),
-    }.where((hash) => _times[hash]?.refreshedAt == null);
+  @override
+  void publish() {
+    bool isToLoad(MapEntry<String, FeedChunk> chunk) =>
+        times[chunk.key]?.refreshedAt == null && (_refreshers[chunk.value.network]?.canLoad(chunk.key) ?? false);
     update(
       BackgroundRefreshState(
-        accountErrors: _errors.byAccount,
-        chunkErrors: _errors.byChunk,
+        accountErrors: errors.byAccount,
+        chunkErrors: errors.byChunk,
         retrying: Set.of(_retrying),
-        guestError: _guestError,
-        toLoad: _loaded ? toLoad.toSet() : null,
+        missingAccount: _refreshers.values.map((refresher) => refresher.missingAccount).nonNulls.firstOrNull,
+        toLoad: _loaded ? _chunksByHash.entries.where(isToLoad).map((chunk) => chunk.key).toSet() : null,
       ),
     );
   }
-
-  /// Whether an account can still load [chunk]: one X did not refuse on its endpoint.
-  bool _canLoad(RefreshChunk chunk) => accounts().any(
-    (account) => !fetch.status.isRefused(
-      AccountEndpoint(account: accountKey(account), endpoint: chunk.endpoint),
-      loginId: account.id,
-    ),
-  );
-
-  DateTime _now() => fetch.now();
-}
-
-bool _isRateLimit(Object error) =>
-    error is RateLimitedException || (error is HttpException && error.statusCode == 429);
-
-Map<String, String> _loginsOf(List<Account> accounts) => {
-  for (final account in accounts) accountKey(account): account.id,
-};
-
-/// Each chunk of [byFeed] by its hash, once.
-Map<String, FeedChunk> chunksByHash(Map<String, List<FeedChunk>> byFeed) => {
-  for (final chunk in byFeed.values.expand((chunks) => chunks)) chunk.hash: chunk,
-};
-
-/// The chunks of X in [byFeed], each once with all the feeds made of it.
-List<RefreshChunk> refreshChunksOf(Map<String, List<FeedChunk>> byFeed) {
-  // The hash of a chunk is computed at each read
-  final hashesByFeed = byFeed.map((feed, chunks) => MapEntry(feed, chunks.map((chunk) => chunk.hash).toSet()));
-  Set<String> feedsOf(String hash) =>
-      hashesByFeed.entries.where((feed) => feed.value.contains(hash)).map((feed) => feed.key).toSet();
-  return [
-    for (final MapEntry(key: hash, value: chunk) in chunksByHash(byFeed).entries)
-      if (chunk is XFeedChunk) RefreshChunk(hash, chunk.endpoint, feedsOf(hash)),
-  ];
 }

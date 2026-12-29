@@ -1,6 +1,6 @@
 import 'dart:math';
 
-import 'package:quax/client/account_endpoint_status.dart';
+import 'package:quax/network/account_endpoint.dart';
 import 'package:quax/utils/random_delay.dart';
 
 enum RequestOrigin {

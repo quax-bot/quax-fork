@@ -9,20 +9,22 @@ import 'package:flutter/widgets.dart' show AppLifecycleState;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:quax/catcher/exceptions.dart';
-import 'package:quax/client/account_endpoint_status.dart';
 import 'package:quax/client/client.dart';
+import 'package:quax/client/refresh/x_feed_refresher.dart';
 import 'package:quax/client/x_feed_chunk.dart';
 import 'package:quax/database/entities.dart';
-import 'package:quax/group/feed_cache.dart';
 import 'package:quax/group/feed_chunks_changed.dart';
 import 'package:quax/group/refresh/background_refresh_model.dart';
-import 'package:quax/group/refresh/background_refresh_pacer.dart';
+import 'package:quax/client/refresh/x_refresh_pacer.dart';
 import 'package:quax/group/refresh/shown_feed_id.dart';
+import 'package:quax/network/account_endpoint.dart';
 import 'package:quax/network/feed_chunk.dart';
+import 'package:quax/network/refresh/feed_refresher.dart';
 import 'package:quax/post/author.dart';
 
 import '../../fixtures.dart';
 import '../../helpers/recording_feed_cache.dart';
+import '../../helpers/refreshers.dart';
 import '../../helpers/regulated_fetch.dart';
 import '../../subscriptions/fixtures.dart';
 
@@ -53,13 +55,11 @@ class _Loop {
   Future<Map<String, List<FeedChunk>>> Function()? readFeeds;
   late final BackgroundRefreshModel model = BackgroundRefreshModel(
     cache: cache,
-    fetch: x.fetch,
-    accounts: () => x.accounts,
-    accountsChanged: accountsChanged.stream,
     feeds: () => readFeeds?.call() ?? Future.value(feeds),
     shownFeed: shown,
     onAuthors: authors.addAll,
-    random: Random(1),
+    clock: clock.now,
+    refresherOf: refreshersOn(x, accountsChanged: accountsChanged.stream),
   );
 
   _Loop(this.x, this.cache, this.feeds);
@@ -519,7 +519,7 @@ void main() {
         async.elapse(const Duration(minutes: 5));
         expect(loop.x.sent, hasLength(1), reason: 'One guest search only, when the app shows');
         expect(
-          loop.model.state.guestError,
+          loop.model.state.missingAccount,
           isA<NoAccountAvailableException>(),
           reason: 'The feed shows the card that asks for an account',
         );
@@ -539,7 +539,7 @@ void main() {
         async.elapse(const Duration(seconds: 5));
 
         expect(loop.cache.firstPages.map((page) => page.hash), [_a.hash], reason: 'The first chunk of the feed loads');
-        expect(loop.model.state.guestError, isNull, reason: 'Nothing failed');
+        expect(loop.model.state.missingAccount, isNull, reason: 'Nothing failed');
       });
     });
   });
@@ -633,7 +633,7 @@ void main() {
         async.elapse(const Duration(seconds: 5));
 
         expect(loop.x.sent, hasLength(1), reason: 'F35: one guest search once the feed shows, not one per change');
-        expect(loop.model.state.guestError, isA<NoAccountAvailableException>(), reason: 'X refused the guest');
+        expect(loop.model.state.missingAccount, isA<NoAccountAvailableException>(), reason: 'X refused the guest');
       });
     });
 
@@ -648,7 +648,7 @@ void main() {
 
         loop.setAccounts([testAccount('alice')]);
 
-        expect(loop.model.state.guestError, isNull, reason: 'An account is there now');
+        expect(loop.model.state.missingAccount, isNull, reason: 'An account is there now');
       });
     });
 
@@ -732,7 +732,7 @@ void main() {
         );
         async.elapse(const Duration(seconds: 5));
 
-        expect(loop.model.state.guestError, isA<NoAccountAvailableException>(), reason: 'F35: X sent no posts');
+        expect(loop.model.state.missingAccount, isA<NoAccountAvailableException>(), reason: 'F35: X sent no posts');
       });
     });
 
@@ -842,7 +842,7 @@ void main() {
         loop.setAccounts([testAccount('alice')]);
         async.elapse(const Duration(seconds: 5));
 
-        expect(loop.model.state.guestError, isNull, reason: 'An account was added meanwhile, so no card asks for one');
+        expect(loop.model.state.missingAccount, isNull, reason: 'An account was added meanwhile, so no card asks for one');
       });
     });
   });

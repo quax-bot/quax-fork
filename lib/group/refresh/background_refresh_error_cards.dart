@@ -2,17 +2,16 @@ import 'package:flutter_triple/flutter_triple.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:quax/catcher/exceptions.dart';
-import 'package:quax/client/x_feed_chunk.dart';
 import 'package:quax/group/refresh/background_refresh_model.dart';
 import 'package:quax/group/refresh/background_refresh_state.dart';
-import 'package:quax/group/refresh/refresh_errors.dart';
+import 'package:quax/network/refresh/refresh_errors.dart';
 import 'package:quax/network/feed_chunk.dart';
 import 'package:quax/ui/errors.dart';
 import 'package:quax/utils/iterables.dart';
 
 /// The errors of the background refresh for a feed made of [chunks]: one card per account, or one for all of them
-/// when they all failed the same way, then one
-/// per chunk of X, and one for the other chunks that failed the same way. Without account, the card that asks for one.
+/// when they all failed the same way, then one per chunk an account asked for, and one for the other chunks that failed
+/// the same way. Without account, the card that asks for one.
 class BackgroundRefreshErrorCards extends StatelessWidget {
   final List<FeedChunk> chunks;
 
@@ -29,9 +28,9 @@ class BackgroundRefreshErrorCards extends StatelessWidget {
       onState: (context, state) => Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          if (state.guestError case final error? when needsXAccount(chunks))
+          if (state.missingAccount case final error? when refresh.needsAccount(chunks))
             ErrorCard(error: error, stackTrace: null, prefix: (l10n) => l10n.unable_to_load_the_tweets_for_the_feed),
-          if (needsXAccount(chunks)) ..._accountCards(state, refresh),
+          if (refresh.needsAccount(chunks)) ..._accountCards(state, refresh),
           ..._chunkCards(state, refresh),
         ],
       ),
@@ -46,7 +45,7 @@ class BackgroundRefreshErrorCards extends StatelessWidget {
       return [_card(failures.first, state, refresh)];
     }
     // With one account, there is no doubt about which one failed
-    final nameAccounts = refresh.accounts().length > 1;
+    final nameAccounts = refresh.accountCount > 1;
     String? nameOf(RefreshFailure failure) =>
         nameAccounts && !_namesItsAccount(failure.error) ? '@${failure.sentOn?.account}' : null;
     return [for (final failure in failures) _card(failure, state, refresh, about: nameOf(failure))];
@@ -86,9 +85,6 @@ class BackgroundRefreshErrorCards extends StatelessWidget {
       );
 }
 
-/// Whether an account of X loads some of [chunks], so that its errors matter to them.
-bool needsXAccount(List<FeedChunk> chunks) => chunks.any((chunk) => chunk is XFeedChunk);
-
 /// Whether the card of [error] already says which account it is about.
 bool _namesItsAccount(Object error) => error is AccountSuspendedException || error is SessionRejectedException;
 
@@ -101,7 +97,8 @@ bool _sameError(Object a, Object b) =>
 
 typedef _FailedChunk = ({String label, RefreshFailure failure});
 
-/// The chunks that failed the same way together. Those of X stay apart, as a tap must send it one request only.
+/// The chunks that failed the same way together. Those an account asked for
+/// stay apart, as a tap must send one request only with it.
 List<List<_FailedChunk>> _groupedByError(List<_FailedChunk> failed) => failed.fold([], (groups, one) {
   bool isLike(_FailedChunk other) =>
       one.failure.sentOn == null &&

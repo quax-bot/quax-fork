@@ -1,12 +1,10 @@
 import 'dart:async';
 import 'dart:io';
-import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:quax/catcher/exceptions.dart';
-import 'package:quax/client/account_endpoint_status.dart';
 import 'package:quax/client/client.dart';
 import 'package:quax/client/x_timeline.dart';
 import 'package:quax/constants.dart';
@@ -19,6 +17,7 @@ import 'package:quax/group/refresh/background_refresh_state.dart';
 import 'package:quax/group/refresh/shown_feed_id.dart';
 import 'package:quax/group/shown_feed_model.dart';
 import 'package:quax/group/unrelated_tweets_warning.dart';
+import 'package:quax/network/account_endpoint.dart';
 import 'package:quax/post/conversation.dart';
 import 'package:quax/release_notes/release_notes.dart';
 import 'package:quax/release_notes/release_notes_card.dart';
@@ -29,6 +28,7 @@ import 'package:quax/ui/errors.dart';
 
 import '../fixtures.dart';
 import '../helpers/recording_feed_cache.dart';
+import '../helpers/refreshers.dart';
 import '../helpers/regulated_fetch.dart';
 import '../tweet/pump_tweets.dart';
 import '../ui/fake_images.dart';
@@ -70,13 +70,10 @@ class _Cache extends Fake implements FeedCache {
 /// The refresh of the app, telling the screens [state].
 BackgroundRefreshModel _refresh(BackgroundRefreshState state) => BackgroundRefreshModel(
   cache: RecordingFeedCache(),
-  fetch: ScriptedX().fetch,
-  accounts: () => const [],
-  accountsChanged: const Stream.empty(),
   feeds: () async => const {},
   shownFeed: ShownFeedId(),
   onAuthors: (_) {},
-  random: Random(1),
+  refresherOf: refreshersOn(ScriptedX(accounts: const [])),
 )..update(state);
 
 /// The refresh of the app, whose pulls [pull] answers.
@@ -86,13 +83,10 @@ class _PulledRefresh extends BackgroundRefreshModel {
   _PulledRefresh(this.pull)
     : super(
         cache: RecordingFeedCache(),
-        fetch: ScriptedX().fetch,
-        accounts: () => const [],
-        accountsChanged: const Stream.empty(),
         feeds: () async => const {},
         shownFeed: ShownFeedId(),
         onAuthors: (_) {},
-        random: Random(1),
+        refresherOf: refreshersOn(ScriptedX(accounts: const [])),
       );
 
   @override
@@ -490,7 +484,7 @@ void main() {
     await _show(
       tester,
       _Cache(_cached(_posts)),
-      refresh: BackgroundRefreshState(toLoad: const {}, guestError: NoAccountAvailableException()),
+      refresh: BackgroundRefreshState(toLoad: const {}, missingAccount: NoAccountAvailableException()),
     );
 
     expect(find.byType(ErrorCard, skipOffstage: false), findsOneWidget,

@@ -23,6 +23,9 @@ class PostPage {
 
   static const empty = PostPage([]);
 
+  /// This page, unless the network only sent an error.
+  PostPage orThrow() => conversations.isEmpty && error != null ? throw error! : this;
+
   /// This page, got at [cursor], without the next one when it leads nowhere: when this one is empty, or when the cursor
   /// does not move.
   PostPage withoutDeadEnd(String? cursor) =>

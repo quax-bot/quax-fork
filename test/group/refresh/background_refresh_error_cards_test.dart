@@ -1,11 +1,9 @@
 import 'dart:async';
 import 'dart:io';
-import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:quax/catcher/exceptions.dart';
-import 'package:quax/client/account_endpoint_status.dart';
 import 'package:quax/client/client.dart';
 import 'package:quax/client/x_feed_chunk.dart';
 import 'package:quax/database/entities.dart';
@@ -13,7 +11,8 @@ import 'package:quax/generated/l10n.dart';
 import 'package:quax/group/refresh/background_refresh_error_cards.dart';
 import 'package:quax/group/refresh/background_refresh_model.dart';
 import 'package:quax/group/refresh/background_refresh_state.dart';
-import 'package:quax/group/refresh/refresh_errors.dart';
+import 'package:quax/network/account_endpoint.dart';
+import 'package:quax/network/refresh/refresh_errors.dart';
 import 'package:quax/group/refresh/shown_feed_id.dart';
 import 'package:quax/network/feed_chunk.dart';
 import 'package:quax/network/networks.dart';
@@ -21,6 +20,7 @@ import 'package:quax/network/social_network.dart';
 import 'package:quax/ui/errors.dart';
 
 import '../../helpers/recording_feed_cache.dart';
+import '../../helpers/refreshers.dart';
 import '../../helpers/regulated_fetch.dart';
 import '../../subscriptions/fixtures.dart';
 import '../../ui/pump_app.dart';
@@ -57,13 +57,10 @@ Future<void> _pump(
 }) {
   final refresh = BackgroundRefreshModel(
     cache: RecordingFeedCache(),
-    fetch: ScriptedX().fetch,
-    accounts: () => accounts.map(testAccount).toList(),
-    accountsChanged: const Stream.empty(),
     feeds: () async => const {},
     shownFeed: ShownFeedId(),
     onAuthors: (_) {},
-    random: Random(1),
+    refresherOf: refreshersOn(ScriptedX(), accounts: () => accounts.map(testAccount).toList()),
   )..update(state);
   return pumpInApp(
     tester,

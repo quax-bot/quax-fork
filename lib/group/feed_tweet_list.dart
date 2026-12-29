@@ -314,19 +314,19 @@ class _EmptyFeed extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final refresh = context.read<BackgroundRefreshModel?>();
-    if (refresh == null) return _content(context, const BackgroundRefreshState());
+    if (refresh == null) return _content(context, const BackgroundRefreshState(), needsAccount: false);
     return ScopedBuilder<BackgroundRefreshModel, BackgroundRefreshState>(
       // The builder keeps its content until the store changes, even for other chunks
       key: ValueKey(view.feed.hashes.join()),
       store: refresh,
-      onState: (context, state) => _content(context, state),
+      onState: (context, state) => _content(context, state, needsAccount: refresh.needsAccount(chunks)),
     );
   }
 
-  Widget _content(BuildContext context, BackgroundRefreshState refresh) {
+  Widget _content(BuildContext context, BackgroundRefreshState refresh, {required bool needsAccount}) {
     final hashes = view.feed.hashes;
-    final accountFailed = refresh.guestError != null || refresh.accountErrors.isNotEmpty;
-    final failed = accountFailed && needsXAccount(chunks) || hashes.any(refresh.chunkErrors.containsKey);
+    final accountFailed = refresh.missingAccount != null || refresh.accountErrors.isNotEmpty;
+    final failed = accountFailed && needsAccount || hashes.any(refresh.chunkErrors.containsKey);
     final loading = refresh.toLoad?.any(hashes.contains) ?? true;
     return CustomScrollView(
       physics: const AlwaysScrollableScrollPhysics(),

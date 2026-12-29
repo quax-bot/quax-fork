@@ -3,6 +3,7 @@ import 'package:quax/client/account_selector.dart';
 import 'package:http/http.dart' as http;
 import 'package:quax/client/account_endpoint_status.dart';
 import 'package:quax/database/entities.dart';
+import 'package:quax/network/account_endpoint.dart';
 
 void main() {
   final now = DateTime(2026, 9, 4, 12);

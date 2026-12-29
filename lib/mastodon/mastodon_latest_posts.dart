@@ -20,7 +20,12 @@ class MastodonLatestPosts {
     final key = '$id:$includeReplies:$includeReposts';
     if (_known[key] case (:final int count, :final page) when (await _countsWith(id))[id] == count) return page;
     final statuses = await _slots.run(
-      () => Mastodon.getLatestStatuses(id, includeReplies: includeReplies, includeReposts: includeReposts),
+      () => Mastodon.getLatestStatuses(
+        id,
+        includeReplies: includeReplies,
+        includeReposts: includeReposts,
+        forFeed: true,
+      ),
     );
     final page = parseMastodonPage(statuses.toList());
     _known[key] = (count: statuses.firstOrNull?['account']?['statuses_count'] as int?, page: page);

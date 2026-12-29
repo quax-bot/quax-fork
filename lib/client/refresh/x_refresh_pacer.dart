@@ -1,5 +1,5 @@
-import 'package:quax/client/account_endpoint_status.dart';
 import 'package:quax/client/request_regulator.dart';
+import 'package:quax/network/rate_limit.dart';
 
 /// The shortest wait between two background requests of an account: X suspends accounts that search much more often.
 const normalRhythmFloor = Duration(minutes: 1);

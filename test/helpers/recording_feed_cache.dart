@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quax/group/feed_cache.dart';
+import 'package:quax/network/refresh/feed_refresher.dart';
 import 'package:quax/post/conversation.dart';
 
 /// Notes the writes of the background refresh, for tests in fakeAsync, where sqflite never answers.

@@ -1,5 +1,6 @@
 import 'package:quax/client/client.dart';
 import 'package:quax/client/x_feed_query.dart';
+import 'package:quax/client/x_network.dart';
 import 'package:quax/database/entities.dart';
 import 'package:quax/network/feed_chunk.dart';
 import 'package:quax/network/social_network.dart';
@@ -8,6 +9,9 @@ import 'package:quax/post/conversation.dart';
 /// A chunk X loads with one request. X counts it on an account, so the refresh can pick which one sends it.
 sealed class XFeedChunk extends FeedChunk {
   const XFeedChunk();
+
+  @override
+  SocialNetwork get network => const XNetwork();
 
   /// The endpoint its pages are asked for on. X counts its quota.
   String get endpoint;

@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quax/client/account_status.dart';
-import 'package:quax/client/account_endpoint_status.dart';
+import 'package:quax/network/account_endpoint.dart';
 
 void main() {
   setUp(AccountStatusTracker.forget);

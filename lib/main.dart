@@ -2,7 +2,6 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
-import 'dart:math' show Random;
 import 'dart:math' show max;
 
 import 'package:app_links/app_links.dart';
@@ -15,7 +14,6 @@ import 'package:pref/pref.dart';
 import 'package:provider/provider.dart';
 import 'package:pub_semver/pub_semver.dart';
 import 'package:quax/client/accounts.dart';
-import 'package:quax/client/regulated_fetch.dart';
 import 'package:quax/community/community_screen.dart';
 import 'package:quax/constants.dart';
 import 'package:quax/database/repository.dart';
@@ -208,13 +206,9 @@ BackgroundRefreshModel _backgroundRefresh(
 ) {
   return BackgroundRefreshModel(
     cache: feedCache,
-    fetch: RegulatedFetch.instance,
-    accounts: () => mockXServer.isEmpty ? knownAccounts : [mockAccount],
-    accountsChanged: accountsChanged,
     feeds: () async => readFeedChunks(await Repository.readOnly()),
     shownFeed: shownFeedId,
     onAuthors: (authors) => unawaited(subscriptionsModel.refreshSubscriptions(authors)),
-    random: Random(),
   );
 }
 

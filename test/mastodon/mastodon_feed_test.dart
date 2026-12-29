@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:quax/catcher/exceptions.dart';
 import 'package:quax/database/entities.dart';
 import 'package:quax/group/feed_chunks.dart';
 import 'package:quax/group/group_icon.dart';
@@ -48,6 +49,8 @@ void main() {
   late _Server server;
   setUp(() {
     MastodonLatestPosts.forget();
+    Mastodon.forgetQuota();
+    addTearDown(Mastodon.forgetQuota);
     server = _Server()..sent;
   });
 
@@ -67,6 +70,19 @@ void main() {
         reason: 'The server gives 40 accounts at a time');
     expect(server.sent.where((uri) => uri.path.endsWith('/statuses')).map((uri) => uri.pathSegments[3]), ['3'],
         reason: 'The others have nothing new');
+  });
+
+  test('Should stop before the server refuses, and leave requests to the pages the user opens', () async {
+    final sent = answerAsMastodon(
+      (uri) => server._answer(uri),
+      headers: {'x-ratelimit-remaining': '40', 'x-ratelimit-reset': DateTime.now().add(const Duration(minutes: 5)).toUtc().toIso8601String()},
+    );
+    final [first, second] = feedChunksOf(_groupOf(2));
+    await first.load(null);
+
+    await expectLater(second.load(null), throwsA(isA<RateLimitedException>()), reason: 'The feeds used their part');
+    await Mastodon.getThread('mastodon:post:3').then((_) {}, onError: (_) {});
+    expect(sent.map((uri) => uri.path), contains('/api/v1/statuses/3'), reason: 'A post the user opens still loads');
   });
 
   test('Should follow the filters of the feed, and load the next pages', () async {

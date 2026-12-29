@@ -1,6 +1,7 @@
 import 'package:quax/database/entities.dart';
 import 'package:quax/mastodon/mastodon_client.dart';
 import 'package:quax/mastodon/mastodon_latest_posts.dart';
+import 'package:quax/mastodon/mastodon_network.dart';
 import 'package:quax/mastodon/mastodon_parser.dart';
 import 'package:quax/network/feed_chunk.dart';
 import 'package:quax/network/social_network.dart';
@@ -12,6 +13,9 @@ class MastodonFeedChunk extends FeedChunk {
   final FeedOptions options;
 
   const MastodonFeedChunk(this.account, this.options);
+
+  @override
+  SocialNetwork get network => const MastodonNetwork();
 
   @override
   String get key => '${account.id}:${options.includeReplies}:${options.includeReposts}';

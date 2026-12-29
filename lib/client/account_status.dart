@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:quax/client/account_endpoint_status.dart';
+import 'package:quax/network/account_endpoint.dart';
 
 enum AccountStatus { suspended, sessionExpired }
 

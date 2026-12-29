@@ -8,6 +8,8 @@ import 'package:quax/network/network_account.dart';
 import 'package:quax/network/network_search.dart';
 import 'package:quax/network/post_loader.dart';
 import 'package:quax/network/profile_tab.dart';
+import 'package:quax/network/refresh/direct_refresher.dart';
+import 'package:quax/network/refresh/feed_refresher.dart';
 import 'package:quax/network/trend.dart';
 import 'package:quax/post/author.dart';
 import 'package:quax/post/post.dart';
@@ -84,6 +86,9 @@ abstract class SocialNetwork {
   /// The chunks that load [subscriptions], which are all of this network. They come from the oldest to the newest, so
   /// that a new one only changes the last chunk.
   List<FeedChunk> chunksOf(List<Subscription> subscriptions, FeedOptions options);
+
+  /// Refreshes the chunks of the network for [host]. By default, all those of a feed at once.
+  FeedRefresher refresherFor(FeedRefreshHost host) => DirectRefresher(host);
 
   /// The page of [profile] on the web.
   String profileUrl(Profile profile);

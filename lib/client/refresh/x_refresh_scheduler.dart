@@ -3,12 +3,10 @@ import 'dart:math';
 import 'package:quax/client/account_endpoint_status.dart';
 import 'package:quax/client/request_regulator.dart';
 import 'package:quax/database/entities.dart';
-import 'package:quax/group/feed_cache.dart';
-import 'package:quax/group/refresh/background_refresh_pacer.dart';
+import 'package:quax/client/refresh/x_refresh_pacer.dart';
+import 'package:quax/network/account_endpoint.dart';
+import 'package:quax/network/refresh/feed_refresher.dart';
 import 'package:quax/utils/iterables.dart';
-
-/// A chunk not refreshed nor tried for this long is late.
-const lateAfter = Duration(minutes: 10);
 
 /// A chunk the background refresh keeps up to date, and the feeds made of it.
 class RefreshChunk {
@@ -21,14 +19,6 @@ class RefreshChunk {
 
 /// The next request of the background refresh: which chunk, with which account, from when.
 typedef PlannedRefresh = ({RefreshChunk chunk, Account account, DateTime start});
-
-/// Whether a chunk with [times] should be refreshed now. A chunk that just failed waits like one just refreshed.
-bool isLate(RefreshTimes? times, DateTime now) {
-  return times == null || !_isRecent(times.attemptedAt, now);
-}
-
-/// Whether [time] is less than [lateAfter] ago. A time in the future comes from a clock set back.
-bool _isRecent(DateTime time, DateTime now) => !_isFuture(time, now) && now.difference(time) < lateAfter;
 
 bool _isFuture(DateTime time, DateTime now) => time.isAfter(now);
 

@@ -2,7 +2,6 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
 
-import 'package:clock/clock.dart';
 import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:http/http.dart' as http;
 import 'package:logging/logging.dart';
@@ -16,34 +15,13 @@ import 'package:quax/client/client_unauthenticated.dart';
 import 'package:quax/client/request_regulator.dart';
 import 'package:quax/constants.dart';
 import 'package:quax/database/entities.dart';
+import 'package:quax/network/account_endpoint.dart';
+import 'package:quax/utils/app_clock.dart';
 import 'package:quax/utils/iterables.dart';
 
 typedef SendToX = Future<http.Response> Function(Uri uri, {Map<String, String>? headers, Account? account});
 
 const Duration requestTimeout = Duration(seconds: 30);
-
-/// The time of the app, which never goes back.
-DateTime appTime() => _appClock.now();
-
-final _appClock = AppClock();
-
-/// A clock that starts at the time of the phone and never goes back, even when the phone is set back.
-class AppClock {
-  final Stopwatch _awake;
-  final DateTime _start = clock.now();
-  Duration _asleep = Duration.zero;
-
-  AppClock({Stopwatch? stopwatch}) : _awake = (stopwatch ?? clock.stopwatch())..start();
-
-  DateTime now() {
-    final awakeTime = _start.add(_awake.elapsed + _asleep);
-    final phoneTime = clock.now();
-    if (!phoneTime.isAfter(awakeTime)) return awakeTime;
-    // The stopwatch stands still while the phone sleeps
-    _asleep += phoneTime.difference(awakeTime);
-    return phoneTime;
-  }
-}
 
 /// Sends the requests of `Twitter` to X, at a human pace, with an account that has credits left.
 class RegulatedFetch {

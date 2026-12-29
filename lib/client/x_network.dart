@@ -1,8 +1,14 @@
+import 'dart:math';
+
+import 'package:quax/client/accounts.dart';
 import 'package:quax/client/client.dart';
+import 'package:quax/client/refresh/x_feed_refresher.dart';
+import 'package:quax/client/regulated_fetch.dart';
 import 'package:quax/client/x_feed_chunk.dart';
 import 'package:quax/client/x_links.dart';
 import 'package:quax/client/x_search.dart';
 import 'package:quax/client/x_translation.dart';
+import 'package:quax/constants.dart';
 import 'package:quax/database/entities.dart';
 import 'package:quax/generated/l10n.dart';
 import 'package:quax/network/account_ref.dart';
@@ -11,6 +17,7 @@ import 'package:quax/network/link_target.dart';
 import 'package:quax/network/network_search.dart';
 import 'package:quax/network/post_loader.dart';
 import 'package:quax/network/profile_tab.dart';
+import 'package:quax/network/refresh/feed_refresher.dart';
 import 'package:quax/network/social_network.dart';
 import 'package:quax/network/trend.dart';
 import 'package:quax/post/author.dart';
@@ -78,6 +85,15 @@ class XNetwork extends SocialNetwork {
   @override
   List<FeedChunk> chunksOf(List<Subscription> subscriptions, FeedOptions options) =>
       xFeedChunksOf(subscriptions, options);
+
+  @override
+  FeedRefresher refresherFor(FeedRefreshHost host) => XFeedRefresher(
+    host,
+    fetch: RegulatedFetch.instance,
+    accounts: () => mockXServer.isEmpty ? knownAccounts : [mockAccount],
+    accountsChanged: accountsChanged,
+    random: Random(),
+  );
 
   @override
   String profileUrl(Profile profile) => '$_site/${profile.author.handle}';

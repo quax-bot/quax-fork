@@ -102,7 +102,7 @@ When requests fail because of the `x-client-transaction-id` header (e.g. `Couldn
 - a feed of one chunk has no loop once it loaded: only a pull refreshes it;
 - after a pull, an opening, a launch or an edit of the feed, the loop waits its minute: do not send a search on each of these events.
 
-`BackgroundRefreshModel` (`group/refresh/background_refresh_model.dart`) applies them to the feed on screen (`ShownFeedId`). It only writes to the cache, and publishes the errors (`RefreshErrors`), which `BackgroundRefreshErrorCards` shows above the posts without moving them. An error belongs to the account, except a 404, which belongs to the chunk (`isChunkError()`): X answers `ProductDisabled` to every search of a suspended account. An account X refused is not used by the loop anymore, until a request of the user works or it logs in again.
+`XFeedRefresher` (`client/refresh/x_feed_refresher.dart`) applies them to the feed on screen (`ShownFeedId`). `BackgroundRefreshModel` writes what it gets to the cache, and publishes the errors (`RefreshErrors`), which `BackgroundRefreshErrorCards` shows above the posts without moving them. An error belongs to the account, except a 404, which belongs to the chunk (`isChunkError()`): X answers `ProductDisabled` to every search of a suspended account. An account X refused is not used by the loop anymore, until a request of the user works or it logs in again.
 
 **Rate limit (`429`)** is **per-endpoint** (X rate-limits per endpoint, not per account). `AccountEndpointStatus` (`account_endpoint_status.dart`) tracks it **in memory**, by account and endpoint, from the `x-rate-limit-*` headers of **every** response, and counts down one credit when a request leaves, so that requests sent together never exceed the quota. An unknown quota counts as available. The reset time is read against the `date` header, as the clock of the phone may be wrong. It also records the accounts X refused: a 401 on every endpoint, a 403 on its own. `RateLimitedException` carries the earliest reset time, shown in the error card.
 
@@ -138,15 +138,21 @@ To add a network:
 - add its name to the ARB files, and an `intent-filter` for its links to `AndroidManifest.xml`;
 - use `NetworkHttp` for its requests, which gives the errors their cards, and `threadOf()` for its threads.
 
-A feed is made of chunks (`network/feed_chunk.dart`), each with its request, its cache and its pages. `BackgroundRefreshModel` spares the accounts of X, so it only paces `XFeedChunk`. The others load when the feed opens late and on a pull.
+A feed is made of chunks (`network/feed_chunk.dart`), each with its request, its cache and its pages. Each network declares how it refreshes its own in `refresherFor()`, with a `FeedRefresher` (`network/refresh/`):
+- `DirectRefresher`, the default, loads all the chunks of a feed at once when it opens late and on a pull. It suits the networks read without an account;
+- `XFeedRefresher` paces the searches to spare the accounts. A network that suspends accounts too needs one of its own.
+
+`BackgroundRefreshModel` (`group/refresh/background_refresh_model.dart`) knows no network: it tells the refreshers when the app or a feed shows, when the user pulls or touches the screen, and keeps what they share (`FeedRefreshHost`): the times, the requests on their way, the cache and the errors.
+
+A server that tells how many requests it still takes gets a `ServerQuota` (`network/server_quota.dart`), which stops before the server refuses, and can leave some requests to the pages the user opens.
 
 ### Mastodon (`lib/mastodon/`)
 
-Everything is read from one server, `mastodon.social`, whose numbers the ids hold (`mastodon:…`, `mastodon:post:…`). It knows the accounts of the other servers that someone follows there, with those of Threads and Pixelfed, whose own servers often refuse requests without an account. Mastodon has no search by account, so each account of a feed is a `MastodonFeedChunk`, and `ShownFeed` merges them. `MastodonLatestPosts` first asks for the number of posts of the accounts, 40 at a time, and loads again only those who posted since. The server allows 300 requests per 5 minutes. Without an account, it only searches posts by hashtag. `python3 tool/record/mastodon.py` records the fixtures.
+Everything is read from one server, `mastodon.social`, whose numbers the ids hold (`mastodon:…`, `mastodon:post:…`). It knows the accounts of the other servers that someone follows there, with those of Threads and Pixelfed, whose own servers often refuse requests without an account. Mastodon has no search by account, so each account of a feed is a `MastodonFeedChunk`, and `ShownFeed` merges them. `MastodonLatestPosts` first asks for the number of posts of the accounts, 40 at a time, and loads again only those who posted since. The server allows 300 requests per 5 minutes: `ServerQuota` counts them, and the feeds leave the last 40 to the user. Without an account, it only searches posts by hashtag. `python3 tool/record/mastodon.py` records the fixtures.
 
 ### Bluesky (`lib/bluesky/`)
 
-The Bluesky accounts of a feed make one `BlueskyFeedChunk`. It searches their latest posts, 25 accounts at a time, and has a single page. With a Bluesky account, a chunk holds up to 200 accounts and has pages like those of X (`hasPages`). A search leaves the reposts out: they only show on the profiles. As it uses no account, `BackgroundRefreshModel` loads it when the feed opens late and on a pull, and never in the loop that spares the X accounts.
+The Bluesky accounts of a feed make one `BlueskyFeedChunk`. It searches their latest posts, 25 accounts at a time, and has a single page. With a Bluesky account, a chunk holds up to 200 accounts and has pages like those of X (`hasPages`). A search leaves the reposts out: they only show on the profiles. As it uses no account, it loads when the feed opens late and on a pull, never in a loop.
 
 `BlueskyAccountModel` (`bluesky_account.dart`) holds the optional Bluesky account. It only unlocks the next pages of the searches, sent through the server of the account: the content never depends on what the account follows. The user logs in with an app password, which is not kept: the tokens are in the secure storage, and out of the backups. A session the server ends falls back to the first pages without an account.
 

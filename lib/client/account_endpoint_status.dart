@@ -1,8 +1,8 @@
-import 'dart:io' show HttpDate, HttpException;
-
 import 'package:http/http.dart' as http;
 import 'package:quax/constants.dart';
 import 'package:quax/database/entities.dart';
+import 'package:quax/network/account_endpoint.dart';
+import 'package:quax/network/rate_limit.dart';
 import 'package:quax/utils/iterables.dart';
 
 /// Names [account] by its screen name, or by its id when it has none.
@@ -12,54 +12,6 @@ String accountKey(Account account) =>
 
 const guestKey = 'guest';
 
-class RateLimit {
-  final int remaining;
-
-  final DateTime resetAt;
-
-  /// The reset time sent by X, which names the window.
-  final int? window;
-
-  const RateLimit(this.remaining, this.resetAt, {this.window});
-
-  /// Reads the quota and the end of its window from the headers of X.
-  static RateLimit? fromHeaders(Map<String, String> headers, DateTime now) {
-    final remaining = int.tryParse(headers['x-rate-limit-remaining'] ?? '');
-    final reset = int.tryParse(headers['x-rate-limit-reset'] ?? '');
-    if (remaining == null || reset == null) {
-      return null;
-    }
-    final resetOnX = DateTime.fromMillisecondsSinceEpoch(reset * 1000);
-    final sentAt = _tryParseHttpDate(headers['date']);
-    // The clock of the phone can be wrong, so the end is counted from the date of X
-    final resetAt = sentAt == null ? resetOnX : now.add(resetOnX.difference(sentAt));
-    return RateLimit(remaining, resetAt, window: reset);
-  }
-}
-
-DateTime? _tryParseHttpDate(String? date) {
-  try {
-    return date == null ? null : HttpDate.parse(date);
-  } on FormatException {
-    return null;
-  } on HttpException {
-    return null;
-  }
-}
-
-class AccountEndpoint {
-  final String account;
-  final String endpoint;
-
-  const AccountEndpoint({required this.account, required this.endpoint});
-
-  @override
-  bool operator ==(Object other) => other is AccountEndpoint && other.account == account && other.endpoint == endpoint;
-
-  @override
-  int get hashCode => Object.hash(account, endpoint);
-}
-
 /// Keeps the quota left and the accounts X refused, for each account and endpoint.
 class AccountEndpointStatus {
   final Map<AccountEndpoint, RateLimit> _limits = {};
@@ -68,7 +20,7 @@ class AccountEndpointStatus {
 
   RateLimit? limitOf(AccountEndpoint accountEndpoint, DateTime now) {
     final limit = _limits[accountEndpoint];
-    return limit != null && limit.resetAt.isAfter(now) ? limit : null;
+    return limit == null || limit.isOver(now) ? null : limit;
   }
 
   bool hasCredit(AccountEndpoint accountEndpoint, DateTime now) => (limitOf(accountEndpoint, now)?.remaining ?? 1) > 0;
@@ -76,7 +28,7 @@ class AccountEndpointStatus {
   void consume(AccountEndpoint accountEndpoint, DateTime now) {
     final limit = limitOf(accountEndpoint, now);
     if (limit != null) {
-      _limits[accountEndpoint] = RateLimit(limit.remaining - 1, limit.resetAt, window: limit.window);
+      _limits[accountEndpoint] = limit.spent;
     }
   }
 
@@ -127,15 +79,8 @@ class AccountEndpointStatus {
       .sorted((a, b) => a.compareTo(b))
       .firstOrNull;
 
-  /// Keeps the lowest count of the current window.
-  void _recordQuota(AccountEndpoint accountEndpoint, RateLimit limit, DateTime now) {
-    final known = limitOf(accountEndpoint, now);
-    if (known == null) {
-      _limits[accountEndpoint] = limit;
-    } else if (known.window != null && known.window == limit.window && limit.remaining < known.remaining) {
-      _limits[accountEndpoint] = limit;
-    }
-  }
+  void _recordQuota(AccountEndpoint accountEndpoint, RateLimit limit, DateTime now) =>
+      _limits[accountEndpoint] = limit.lowestWith(limitOf(accountEndpoint, now));
 
   void _recordRateLimited(AccountEndpoint accountEndpoint, RateLimit? limit, DateTime now) {
     final known = limitOf(accountEndpoint, now);

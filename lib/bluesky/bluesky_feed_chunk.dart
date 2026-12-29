@@ -1,6 +1,8 @@
 import 'package:quax/bluesky/bluesky_client.dart';
+import 'package:quax/bluesky/bluesky_network.dart';
 import 'package:quax/database/entities.dart';
 import 'package:quax/network/feed_chunk.dart';
+import 'package:quax/network/social_network.dart';
 import 'package:quax/post/conversation.dart';
 import 'package:quax/utils/iterables.dart';
 
@@ -11,6 +13,9 @@ class BlueskyFeedChunk extends FeedChunk {
   final bool hasPages;
 
   const BlueskyFeedChunk(this.accounts, {required this.includeReplies, this.hasPages = false});
+
+  @override
+  SocialNetwork get network => const BlueskyNetwork();
 
   List<String> get ids => accounts.map((account) => account.id).toList();
 

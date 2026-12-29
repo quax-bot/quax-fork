@@ -6,12 +6,13 @@ import 'package:fake_async/fake_async.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:quax/catcher/exceptions.dart';
-import 'package:quax/client/account_endpoint_status.dart';
 import 'package:quax/client/client.dart';
 import 'package:quax/client/regulated_fetch.dart';
 import 'package:quax/client/request_regulator.dart';
 import 'package:quax/client/x_feed_chunk.dart';
 import 'package:quax/database/entities.dart';
+import 'package:quax/network/account_endpoint.dart';
+import 'package:quax/utils/app_clock.dart';
 
 import '../helpers/regulated_fetch.dart';
 

@@ -1,17 +1,21 @@
-import 'dart:async';
 import 'dart:math';
 
+import 'package:clock/clock.dart';
 import 'package:fake_async/fake_async.dart';
 import 'package:flutter/widgets.dart' show AppLifecycleState;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quax/bluesky/bluesky_feed_chunk.dart';
+import 'package:quax/client/refresh/x_feed_refresher.dart';
 import 'package:quax/client/x_feed_chunk.dart';
 import 'package:quax/database/entities.dart';
 import 'package:quax/group/refresh/background_refresh_model.dart';
 import 'package:quax/group/refresh/shown_feed_id.dart';
 import 'package:quax/network/feed_chunk.dart';
+import 'package:quax/network/networks.dart';
+import 'package:quax/network/refresh/direct_refresher.dart';
 
 import '../helpers/recording_feed_cache.dart';
+import '../helpers/refreshers.dart';
 import '../helpers/regulated_fetch.dart';
 import '../subscriptions/fixtures.dart';
 import 'bluesky_fixtures.dart';
@@ -28,13 +32,11 @@ _Opened _open(FakeAsync async, List<FeedChunk> chunks, {List<Account>? accounts,
   final cache = RecordingFeedCache();
   final model = BackgroundRefreshModel(
     cache: cache,
-    fetch: x.fetch,
-    accounts: () => x.accounts,
-    accountsChanged: const Stream.empty(),
     feeds: () async => {followingFeedId: chunks},
     shownFeed: ShownFeedId()..showHomePage('feed'),
     onAuthors: (_) {},
-    random: Random(1),
+    clock: clock.now,
+    refresherOf: refreshersOn(x),
   );
   addTearDown(model.destroy);
   model.start(AppLifecycleState.resumed);
@@ -49,7 +51,7 @@ void main() {
     expect(feed.sent.searches, hasLength(1), reason: 'Bluesky needs no account');
     expect(feed.x.sent, isEmpty, reason: 'X has nothing to answer in this feed');
     expect(feed.model.state.toLoad, isEmpty, reason: 'The posts are there, so the skeleton should go');
-    expect(feed.model.state.guestError, isNull, reason: 'No account of X is needed');
+    expect(feed.model.state.missingAccount, isNull, reason: 'No account of X is needed');
   }));
 
   test('Should load Bluesky again on a pull, even when X fails', () => fakeAsync((async) {
@@ -75,6 +77,23 @@ void main() {
     expect(feed.x.sent.every((request) => request.uri.host.contains('x.com')), isTrue,
         reason: 'An X account should never be sent to Bluesky');
   }));
+
+  test('Should refresh each network its own way', () {
+    final host = BackgroundRefreshModel(
+      cache: RecordingFeedCache(),
+      feeds: () async => const {},
+      shownFeed: ShownFeedId(),
+      onAuthors: (_) {},
+    );
+
+    expect(
+      {for (final network in networks) network.key: network.refresherFor(host).runtimeType},
+      {'x': XFeedRefresher, 'bluesky': DirectRefresher, 'mastodon': DirectRefresher},
+      reason: 'Only X suspends the accounts that ask too often',
+    );
+    expect(host.needsAccount([_bluesky]), isFalse, reason: 'The errors of the X accounts do not matter to Bluesky');
+    expect(host.needsAccount([_bluesky, _fromX]), isTrue, reason: 'An account of X loads a part of this feed');
+  });
 
   test('Should tell when Bluesky fails, and load again on a retry', () => fakeAsync((async) {
     final feed = _open(async, [_bluesky], accounts: [], down: true);

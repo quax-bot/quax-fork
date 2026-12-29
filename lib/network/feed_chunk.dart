@@ -1,9 +1,12 @@
 import 'package:crypto/crypto.dart';
+import 'package:quax/network/social_network.dart';
 import 'package:quax/post/conversation.dart';
 
 /// A part of a feed. It loads on its own and has its own cache.
 abstract class FeedChunk {
   const FeedChunk();
+
+  SocialNetwork get network;
 
   /// What the chunk asks for. The same key finds the same posts.
   String get key;

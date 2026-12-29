@@ -6,6 +6,7 @@ import 'dart:math';
 import 'package:quax/database/repository.dart';
 import 'package:quax/group/feed_chunks.dart';
 import 'package:quax/group/group_model.dart';
+import 'package:quax/network/refresh/feed_refresher.dart';
 import 'package:quax/post/conversation.dart';
 import 'package:quax/post/post.dart';
 import 'package:quax/saved/stored_post.dart';
@@ -141,9 +142,6 @@ List<CachedPage> _trimToMaxPosts(List<CachedPage> pages) {
   final keptCount = postsUpToEachPage.where((posts) => posts <= maxCachedConversationsPerChunk).length;
   return pages.take(max(keptCount, 1)).toList();
 }
-
-/// When its network last answered a chunk, and when it was last asked for. A chunk without times was never asked for.
-typedef RefreshTimes = ({DateTime? refreshedAt, DateTime attemptedAt});
 
 /// Reads and writes the cached pages and the refresh times of the feed chunks. Each write is a transaction.
 class FeedCache {

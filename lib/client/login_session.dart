@@ -3,12 +3,12 @@ import 'dart:io' show Cookie;
 
 import 'package:flutter/foundation.dart';
 import 'package:quax/catcher/exceptions.dart';
-import 'package:quax/client/account_endpoint_status.dart';
 import 'package:quax/client/account_status.dart';
 import 'package:quax/client/client.dart';
 import 'package:quax/client/x_profile.dart';
 import 'package:quax/constants.dart';
 import 'package:quax/database/entities.dart';
+import 'package:quax/network/account_endpoint.dart';
 import 'package:quax/post/author.dart';
 
 const _sessionCookies = {"guest_id", "gt", "att", "auth_token", "ct0"};
