@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:quax/client/x_search.dart';
 import 'package:quax/client/x_timeline.dart';
 import 'package:quax/post/attachment.dart';
 import 'package:quax/post/media.dart';
@@ -70,7 +71,7 @@ void main() {
     expect(queries, isNotEmpty, reason: 'The filtered searches should be recorded');
     for (final raw in queries) {
       expect(
-        SearchQuery.parse(raw, 'fr').compose('fr'),
+        SearchQuery.parse(raw, 'fr', xFilters).compose('fr'),
         raw,
         reason: 'The app should send X the very query the website sent for $raw',
       );

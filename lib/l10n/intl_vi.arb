@@ -815,9 +815,9 @@
   "@search_network": {},
   "search_on_x": "Tìm “{query}” trên X",
   "@search_on_x": {},
-  "search_rejected_message": "𝕏 không chấp nhận một số tổ hợp từ khóa và bộ lọc. Hãy thử lại với một tìm kiếm khác.",
+  "search_rejected_message": "{server} không chấp nhận một số tổ hợp từ khóa và bộ lọc. Hãy thử lại với một tìm kiếm khác.",
   "@search_rejected_message": {},
-  "search_rejected_title": "𝕏 đã từ chối tìm kiếm này",
+  "search_rejected_title": "{server} đã từ chối tìm kiếm này",
   "@search_rejected_title": {},
   "search_tab_communities": "Cộng đồng",
   "@search_tab_communities": {},
@@ -962,6 +962,7 @@
   "timed_out": "Hết thời gian",
   "@timed_out": {},
   "too_many_requests_message": "Đã gửi quá nhiều yêu cầu trong thời gian ngắn. Hãy thử lại sau.",
+  "@too_many_requests_message": {},
   "translate": "Dịch",
   "@translate": {},
   "true_black": "Tối đen ",
@@ -1103,6 +1104,5 @@
   "you_have_not_saved_any_tweets_yet": "Bạn đã không lưu bài viết nào cả!",
   "@you_have_not_saved_any_tweets_yet": {},
   "you_must_have_at_least_2_home_screen_pages": "Bạn phải để 2 trang trên màn hình chính",
-  "@you_must_have_at_least_2_home_screen_pages": {},
-  "@too_many_requests_message": {}
+  "@you_must_have_at_least_2_home_screen_pages": {}
 }

@@ -144,12 +144,15 @@ class XApiError implements Exception {
   String toString() => 'X returned an error: $message';
 }
 
-/// A search typed by the user that X refused to run. Not a bug of QuaX, so it is not offered for reporting.
+/// A search typed by the user that its network refused to run. Not a bug of QuaX, so it is not offered for reporting.
 class RejectedSearchException with SyntheticException implements Exception {
-  final XApiError cause;
+  final Object cause;
 
-  RejectedSearchException(this.cause);
+  /// The address of the server that refused. Null for X.
+  final String? server;
+
+  RejectedSearchException(this.cause, [this.server]);
 
   @override
-  String toString() => 'Search rejected by X: ${cause.message}';
+  String toString() => 'Search rejected by ${server ?? 'X'}: $cause';
 }

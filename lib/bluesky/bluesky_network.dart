@@ -4,6 +4,7 @@ import 'package:quax/bluesky/bluesky_account_row.dart';
 import 'package:quax/bluesky/bluesky_client.dart';
 import 'package:quax/bluesky/bluesky_feed_chunk.dart';
 import 'package:quax/bluesky/bluesky_ids.dart';
+import 'package:quax/bluesky/bluesky_search.dart';
 import 'package:quax/bluesky/bluesky_trend.dart';
 import 'package:quax/database/entities.dart';
 import 'package:quax/generated/l10n.dart';
@@ -18,6 +19,7 @@ import 'package:quax/network/social_network.dart';
 import 'package:quax/network/trend.dart';
 import 'package:quax/post/author.dart';
 import 'package:quax/post/post.dart';
+import 'package:quax/search/supported_filters.dart';
 import 'package:quax/utils/paging.dart';
 
 class BlueskyNetwork extends SocialNetwork {
@@ -110,6 +112,9 @@ class _BlueskySearch extends NetworkSearch {
 
   @override
   List<SearchTab> get tabs => const [SearchTab.top, SearchTab.latest, SearchTab.media, SearchTab.people];
+
+  @override
+  SupportedFilters get filters => blueskyFilters;
 
   @override
   String postsOf(Author author) => 'from:${author.handle}';

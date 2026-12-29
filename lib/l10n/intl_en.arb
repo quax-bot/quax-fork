@@ -1055,13 +1055,23 @@
   },
   "search_on_x": "Search “{query}” on X",
   "@search_on_x": {},
-  "search_rejected_message": "𝕏 doesn't accept some combinations of words and filters. Try again with another search.",
+  "search_rejected_message": "{server} doesn't accept some combinations of words and filters. Try again with another search.",
   "@search_rejected_message": {
-    "description": "Body of the card titled search_rejected_title: the search itself is at fault, not QuaX"
+    "description": "Body of the card titled search_rejected_title: the search itself is at fault, not QuaX. {server} is a social network such as 𝕏, or the address of a server.",
+    "placeholders": {
+      "server": {
+        "type": "String"
+      }
+    }
   },
-  "search_rejected_title": "𝕏 rejected this search",
+  "search_rejected_title": "{server} rejected this search",
   "@search_rejected_title": {
-    "description": "Title of the card shown in place of search results when 𝕏 refused to run the search the user typed, e.g. some filters alone on the Top tab"
+    "description": "Title of the card shown in place of search results when 𝕏 refused to run the search the user typed, e.g. some filters alone on the Top tab. {server} is a social network such as 𝕏, or the address of a server.",
+    "placeholders": {
+      "server": {
+        "type": "String"
+      }
+    }
   },
   "search_tab_communities": "Communities",
   "@search_tab_communities": {},
@@ -1244,6 +1254,7 @@
   "timed_out": "Timed out",
   "@timed_out": {},
   "too_many_requests_message": "Too many requests were sent in a short time. Try again later.",
+  "@too_many_requests_message": {},
   "translate": "Translate",
   "@translate": {},
   "true_black": "True Black?",
@@ -1405,6 +1416,5 @@
   "you_have_not_saved_any_tweets_yet": "You haven't saved any posts yet!",
   "@you_have_not_saved_any_tweets_yet": {},
   "you_must_have_at_least_2_home_screen_pages": "You must have at least 2 home screen pages",
-  "@you_must_have_at_least_2_home_screen_pages": {},
-  "@too_many_requests_message": {}
+  "@you_must_have_at_least_2_home_screen_pages": {}
 }

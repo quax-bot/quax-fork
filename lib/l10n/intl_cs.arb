@@ -815,9 +815,9 @@
   "@search_network": {},
   "search_on_x": "Hledat „{query}“ na X",
   "@search_on_x": {},
-  "search_rejected_message": "𝕏 nepřijímá některé kombinace slov a filtrů. Zkuste to znovu s jiným hledáním.",
+  "search_rejected_message": "{server} nepřijímá některé kombinace slov a filtrů. Zkuste to znovu s jiným hledáním.",
   "@search_rejected_message": {},
-  "search_rejected_title": "𝕏 toto hledání odmítl",
+  "search_rejected_title": "{server} toto hledání odmítl",
   "@search_rejected_title": {},
   "search_tab_communities": "Komunity",
   "@search_tab_communities": {},
@@ -962,6 +962,7 @@
   "timed_out": "Vypršel čas",
   "@timed_out": {},
   "too_many_requests_message": "Příliš mnoho požadavků za krátkou dobu. Zkuste to znovu později.",
+  "@too_many_requests_message": {},
   "translate": "Přeložit",
   "@translate": {},
   "true_black": "Pravá černá?",
@@ -1103,6 +1104,5 @@
   "you_have_not_saved_any_tweets_yet": "Zatím jste si neuložili žádné tweety!",
   "@you_have_not_saved_any_tweets_yet": {},
   "you_must_have_at_least_2_home_screen_pages": "Musíte mít alespoň 2 stránky domovské obrazovky",
-  "@you_must_have_at_least_2_home_screen_pages": {},
-  "@too_many_requests_message": {}
+  "@you_must_have_at_least_2_home_screen_pages": {}
 }

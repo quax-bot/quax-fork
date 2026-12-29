@@ -4,7 +4,7 @@ import 'package:quax/generated/l10n.dart';
 import 'package:quax/search/search_filters.dart';
 import 'package:quax/ui/locale_fallback.dart';
 
-/// The languages X can filter on, by the code `lang:` takes.
+/// The languages to filter on, by the code `lang:` takes on X.
 const searchLanguages = [
   'am', 'ar', 'bg', 'bn', 'ca', 'cs', 'cy', 'da', 'de', 'el', 'en', 'es', 'et', 'eu', 'fa', 'fi', 'fr', 'ga', //
   'gl', 'gu', 'he', 'hi', 'hr', 'hu', 'hy', 'id', 'is', 'it', 'ja', 'ka', 'km', 'kn', 'ko', 'lo', 'lt', 'lv', //

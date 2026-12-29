@@ -815,9 +815,9 @@
   "@search_network": {},
   "search_on_x": "„{query}“ auf X suchen",
   "@search_on_x": {},
-  "search_rejected_message": "𝕏 akzeptiert manche Kombinationen aus Wörtern und Filtern nicht. Versuche es mit einer anderen Suche.",
+  "search_rejected_message": "{server} akzeptiert manche Kombinationen aus Wörtern und Filtern nicht. Versuche es mit einer anderen Suche.",
   "@search_rejected_message": {},
-  "search_rejected_title": "𝕏 hat diese Suche abgelehnt",
+  "search_rejected_title": "{server} hat diese Suche abgelehnt",
   "@search_rejected_title": {},
   "search_tab_communities": "Communitys",
   "@search_tab_communities": {},
@@ -962,6 +962,7 @@
   "timed_out": "Zeit abgelaufen",
   "@timed_out": {},
   "too_many_requests_message": "Zu viele Anfragen in kurzer Zeit. Versuche es später noch einmal.",
+  "@too_many_requests_message": {},
   "translate": "Übersetzen",
   "@translate": {},
   "true_black": "Reines Schwarz?",
@@ -1103,6 +1104,5 @@
   "you_have_not_saved_any_tweets_yet": "Du hast noch keine Tweets gespeichert!",
   "@you_have_not_saved_any_tweets_yet": {},
   "you_must_have_at_least_2_home_screen_pages": "Du musst mindestens 2 Tabs auf der Startseite haben",
-  "@you_must_have_at_least_2_home_screen_pages": {},
-  "@too_many_requests_message": {}
+  "@you_must_have_at_least_2_home_screen_pages": {}
 }

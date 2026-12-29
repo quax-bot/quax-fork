@@ -1,11 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:quax/client/x_search.dart';
 import 'package:quax/search/search_filters.dart';
 import 'package:quax/search/search_model.dart';
 import 'package:quax/search/search_query.dart';
 
 const _appLanguage = 'fr';
 
-SearchFilters _parsedFilters(String raw) => SearchQuery.parse(raw, _appLanguage).filters;
+SearchFilters _parsedFilters(String raw) => SearchQuery.parse(raw, _appLanguage, xFilters).filters;
 
 void main() {
   group('compose', () {
@@ -68,7 +69,7 @@ void main() {
 
   group('parse', () {
     test('Should move the operators out of the bar and keep the words', () {
-      final query = SearchQuery.parse('élections from:journal_ex lang:de -filter:replies', _appLanguage);
+      final query = SearchQuery.parse('élections from:journal_ex lang:de -filter:replies', _appLanguage, xFilters);
 
       expect(query.text, 'élections', reason: 'Only the words should stay in the bar');
       expect(query.filters.fromAccounts, ['journal_ex'], reason: 'from: should fill the accounts');
@@ -108,14 +109,14 @@ void main() {
     test('Should leave in the bar what the filters page cannot show', () {
       const raw =
           'flutter #dart @FlutterDev near:Paris -from:spam (a OR from:b) min_faves:many since:2025-13-01 lang:FR';
-      final query = SearchQuery.parse(raw, _appLanguage);
+      final query = SearchQuery.parse(raw, _appLanguage, xFilters);
 
       expect(query.text, raw, reason: 'An unknown or malformed operator must reach X as the user typed it');
       expect(query.filters.active, isEmpty, reason: 'Nothing should be moved to the filters');
     });
 
     test('Should keep a quoted phrase in the bar, as a trend of several words sends it', () {
-      final query = SearchQuery.parse('"Champions League" (goal OR but) -replay from:UEFA', _appLanguage);
+      final query = SearchQuery.parse('"Champions League" (goal OR but) -replay from:UEFA', _appLanguage, xFilters);
 
       expect(query.text, '"Champions League"', reason: 'A phrase is what the user searches for, not a filter');
       expect(query.filters.anyWords, ['goal', 'but'], reason: 'A group of words should still be a filter');
@@ -136,7 +137,7 @@ void main() {
       ];
       for (final raw in queries) {
         expect(
-          SearchQuery.parse(raw, _appLanguage).compose(_appLanguage),
+          SearchQuery.parse(raw, _appLanguage, xFilters).compose(_appLanguage),
           raw,
           reason: 'Opening a saved search must not change what is sent to X',
         );
@@ -201,7 +202,7 @@ void main() {
 
     test('Should read back every filter it wrote', () {
       final raw = SearchQuery('news', all).compose('fr');
-      final read = SearchQuery.parse(raw, 'fr');
+      final read = SearchQuery.parse(raw, 'fr', xFilters);
 
       expect(read.text, 'news', reason: 'Only the words should stay in the bar');
       expect(read.filters.toOperators('fr'), all.toOperators('fr'), reason: 'Every filter should survive the trip');
@@ -231,7 +232,7 @@ void main() {
         'min_faves:-1',
         'until:2025-1-1',
       ]) {
-        expect(SearchQuery.parse(raw, 'fr').text, raw, reason: '$raw has no place in the filters page');
+        expect(SearchQuery.parse(raw, 'fr', xFilters).text, raw, reason: '$raw has no place in the filters page');
       }
     });
 
@@ -253,7 +254,7 @@ void main() {
   });
 
   test('Should leave a single hashtag or mention in the bar, as X searches it like a word', () {
-    final query = SearchQuery.parse('#Flutter @FlutterDev', 'fr');
+    final query = SearchQuery.parse('#Flutter @FlutterDev', 'fr', xFilters);
 
     expect(query.text, '#Flutter @FlutterDev', reason: 'A single hashtag or mention is what the user searches for');
     expect(query.filters.active, isEmpty, reason: 'Only a group of them is a filter');
@@ -280,7 +281,7 @@ void main() {
     });
 
     test('Should read the quotes group back as a filter', () {
-      final query = SearchQuery.parse(quotesOperator, _appLanguage);
+      final query = SearchQuery.parse(quotesOperator, _appLanguage, xFilters);
 
       expect(query.text, isEmpty, reason: 'The quotes group should leave the bar empty');
       expect(query.filters.quotedTweetId, tweetId, reason: 'The quoted post should be read from the group');
@@ -289,7 +290,7 @@ void main() {
     test('Should leave a group of other urls in the bar', () {
       const raw = '(quoted_tweet_id:$tweetId OR url:"status/$tweetId/photo")';
 
-      expect(SearchQuery.parse(raw, _appLanguage).text, raw, reason: 'Only the exact quotes group is the filter');
+      expect(SearchQuery.parse(raw, _appLanguage, xFilters).text, raw, reason: 'Only the exact quotes group is the filter');
     });
 
     test('Should show the quotes as a chip that can be removed', () {

@@ -815,9 +815,9 @@
   "@search_network": {},
   "search_on_x": "‘{query}’ zoeken op X",
   "@search_on_x": {},
-  "search_rejected_message": "𝕏 accepteert sommige combinaties van woorden en filters niet. Probeer het opnieuw met een andere zoekopdracht.",
+  "search_rejected_message": "{server} accepteert sommige combinaties van woorden en filters niet. Probeer het opnieuw met een andere zoekopdracht.",
   "@search_rejected_message": {},
-  "search_rejected_title": "𝕏 heeft deze zoekopdracht geweigerd",
+  "search_rejected_title": "{server} heeft deze zoekopdracht geweigerd",
   "@search_rejected_title": {},
   "search_tab_communities": "Community's",
   "@search_tab_communities": {},
@@ -962,6 +962,7 @@
   "timed_out": "Wachttijd versterken",
   "@timed_out": {},
   "too_many_requests_message": "Er zijn in korte tijd te veel verzoeken verstuurd. Probeer het later opnieuw.",
+  "@too_many_requests_message": {},
   "translate": "Vertalen",
   "@translate": {},
   "true_black": "Echt zwart?",
@@ -1103,6 +1104,5 @@
   "you_have_not_saved_any_tweets_yet": "Je hebt nog geen berichten opgeslagen!",
   "@you_have_not_saved_any_tweets_yet": {},
   "you_must_have_at_least_2_home_screen_pages": "Je moet minimaal 2 startschermpagina's hebben",
-  "@you_must_have_at_least_2_home_screen_pages": {},
-  "@too_many_requests_message": {}
+  "@you_must_have_at_least_2_home_screen_pages": {}
 }

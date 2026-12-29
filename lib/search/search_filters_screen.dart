@@ -5,16 +5,20 @@ import 'package:quax/search/search_filter_fields.dart';
 import 'package:quax/search/search_filter_labels.dart';
 import 'package:quax/search/search_filters.dart';
 import 'package:quax/search/search_model.dart';
+import 'package:quax/search/supported_filters.dart';
 
-/// Edits the filters of a search, and gives them back when the results are asked for.
+/// Edits the filters of a search among those [supported], and gives them back when the results are asked for.
 class SearchFiltersScreen extends StatefulWidget {
   final SearchFilters initial;
+  final SupportedFilters supported;
 
-  const SearchFiltersScreen({super.key, required this.initial});
+  const SearchFiltersScreen({super.key, required this.initial, required this.supported});
 
-  static Future<SearchFilters?> open(BuildContext context, SearchFilters initial) => Navigator.push(
-      context,
-      MaterialPageRoute(fullscreenDialog: true, builder: (_) => SearchFiltersScreen(initial: initial)));
+  static Future<SearchFilters?> open(BuildContext context, SearchFilters initial, SupportedFilters supported) =>
+      Navigator.push(
+          context,
+          MaterialPageRoute(
+              fullscreenDialog: true, builder: (_) => SearchFiltersScreen(initial: initial, supported: supported)));
 
   @override
   State<SearchFiltersScreen> createState() => _SearchFiltersScreenState();
@@ -51,7 +55,8 @@ class _SearchFiltersScreenState extends State<SearchFiltersScreen> {
             Expanded(
               child: ScopedBuilder<SearchFiltersModel, SearchFilters>(
                 store: _draft,
-                onState: (_, filters) => _FilterSections(filters: filters, onChanged: _draft.set),
+                onState: (_, filters) =>
+                    _FilterSections(filters: filters, supported: widget.supported, onChanged: _draft.set),
               ),
             ),
             Padding(
@@ -71,52 +76,64 @@ class _SearchFiltersScreenState extends State<SearchFiltersScreen> {
 
 class _FilterSections extends StatelessWidget {
   final SearchFilters filters;
+  final SupportedFilters supported;
   final ValueChanged<SearchFilters> onChanged;
 
-  const _FilterSections({required this.filters, required this.onChanged});
+  const _FilterSections({required this.filters, required this.supported, required this.onChanged});
+
+  bool _has(SearchFilterKind kind) => supported.kinds.contains(kind);
+
+  /// The section that edits [kinds]. Null when the network has none of them.
+  Widget? _section(L10n l10n, String title, Set<SearchFilterKind> kinds, List<Widget> children) {
+    if (!kinds.any(_has)) return null;
+    final labels = filters.active
+        .where((filter) => kinds.contains(filter.kind))
+        .map((filter) => activeFilterLabel(l10n, filter));
+    return _Section(
+      title: title,
+      summary: labels.isEmpty ? l10n.search_filters_no_filter : labels.join(', '),
+      children: children,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     final l10n = L10n.of(context);
-    final active = filters.active;
-    String summary(bool Function(ActiveFilter) inSection) {
-      final labels = active.where(inSection).map((filter) => activeFilterLabel(l10n, filter));
-      return labels.isEmpty ? l10n.search_filters_no_filter : labels.join(', ');
-    }
-
     return ListView(
       children: [
-        _Section(
-          title: l10n.language,
-          summary: _languageSummary(context),
-          initiallyExpanded: true,
-          children: [_LanguageFilter(filters: filters, onChanged: onChanged)],
-        ),
-        _Section(
-          title: l10n.search_filters_words,
-          summary: summary((f) => f is AnyWordsFilter || f is NoneWordFilter || f is HashtagFilter),
-          children: _wordFields(l10n),
-        ),
-        _Section(
-          title: l10n.search_filters_accounts,
-          summary: summary((f) => f is FromFilter || f is ToFilter || f is MentionFilter),
-          children: _accountFields(l10n),
-        ),
-        _Section(
-          title: l10n.search_filters_content,
-          summary: summary((f) => f is RepliesFilter || f is LinksFilter || f is MediaTypeFilter || f is RepostsFilter),
-          children: [_ContentFilters(filters: filters, onChanged: onChanged)],
-        ),
-        _Section(
-          title: l10n.search_filters_engagement,
-          summary: summary((f) => f is MinRepliesFilter || f is MinFavesFilter || f is MinRetweetsFilter),
-          children: [_engagementFields(l10n)],
-        ),
-        _Section(
-          title: l10n.search_filters_period,
-          summary: summary((f) => f is SinceFilter || f is UntilFilter),
-          children: [_periodFields(l10n)],
-        ),
+        if (_has(SearchFilterKind.language))
+          _Section(
+            title: l10n.language,
+            summary: _languageSummary(context),
+            initiallyExpanded: true,
+            children: [_LanguageFilter(filters: filters, onChanged: onChanged)],
+          ),
+        ?_section(l10n, l10n.search_filters_words, const {
+          SearchFilterKind.anyWords,
+          SearchFilterKind.noneWords,
+          SearchFilterKind.hashtags,
+        }, _wordFields(l10n)),
+        ?_section(l10n, l10n.search_filters_accounts, const {
+          SearchFilterKind.from,
+          SearchFilterKind.to,
+          SearchFilterKind.mentions,
+        }, _accountFields(l10n)),
+        ?_section(l10n, l10n.search_filters_content, const {
+          SearchFilterKind.replies,
+          SearchFilterKind.links,
+          SearchFilterKind.images,
+          SearchFilterKind.videos,
+          SearchFilterKind.reposts,
+        }, [_ContentFilters(filters: filters, has: _has, onChanged: onChanged)]),
+        ?_section(l10n, l10n.search_filters_engagement, const {
+          SearchFilterKind.minReplies,
+          SearchFilterKind.minFaves,
+          SearchFilterKind.minRetweets,
+        }, [_engagementFields(l10n)]),
+        ?_section(l10n, l10n.search_filters_period, const {
+          SearchFilterKind.since,
+          SearchFilterKind.until,
+        }, [_periodFields(l10n)]),
       ],
     );
   }
@@ -131,31 +148,40 @@ class _FilterSections extends StatelessWidget {
   }
 
   List<Widget> _wordFields(L10n l10n) => [
-        FilterTextField(
+        if (_has(SearchFilterKind.anyWords))
+          FilterTextField(
             label: l10n.search_filters_any_words,
             value: filters.anyWords.join(' '),
             onChanged: (text) => onChanged(filters.copyWith(anyWords: splitWords(text)))),
-        FilterTextField(
+        if (_has(SearchFilterKind.noneWords))
+          FilterTextField(
             label: l10n.search_filters_none_words,
             value: filters.noneWords.join(' '),
             onChanged: (text) => onChanged(filters.copyWith(noneWords: splitWords(text, prefix: '-')))),
-        FilterTextField(
+        if (_has(SearchFilterKind.hashtags))
+          FilterTextField(
             label: l10n.search_filters_hashtags,
             value: filters.hashtags.join(' '),
             onChanged: (text) => onChanged(filters.copyWith(hashtags: splitWords(text, prefix: '#')))),
       ];
 
   List<Widget> _accountFields(L10n l10n) => [
-        AccountsField(
+        if (_has(SearchFilterKind.from))
+          AccountsField(
             label: l10n.search_filters_from_accounts,
+            readHandle: supported.readHandle,
             accounts: filters.fromAccounts,
             onChanged: (accounts) => onChanged(filters.copyWith(fromAccounts: accounts))),
-        AccountsField(
+        if (_has(SearchFilterKind.to))
+          AccountsField(
             label: l10n.search_filters_to_accounts,
+            readHandle: supported.readHandle,
             accounts: filters.toAccounts,
             onChanged: (accounts) => onChanged(filters.copyWith(toAccounts: accounts))),
-        AccountsField(
+        if (_has(SearchFilterKind.mentions))
+          AccountsField(
             label: l10n.search_filters_mentions,
+            readHandle: supported.readHandle,
             accounts: filters.mentions,
             onChanged: (accounts) => onChanged(filters.copyWith(mentions: accounts))),
       ];
@@ -171,19 +197,24 @@ class _FilterSections extends StatelessWidget {
         );
 
     return Row(spacing: 8, children: [
-      count(l10n.replies, filters.minReplies, (value) => filters.copyWith(minReplies: () => value)),
-      count(l10n.search_filters_likes, filters.minFaves, (value) => filters.copyWith(minFaves: () => value)),
-      count(l10n.reposts, filters.minRetweets, (value) => filters.copyWith(minRetweets: () => value)),
+      if (_has(SearchFilterKind.minReplies))
+        count(l10n.replies, filters.minReplies, (value) => filters.copyWith(minReplies: () => value)),
+      if (_has(SearchFilterKind.minFaves))
+        count(l10n.search_filters_likes, filters.minFaves, (value) => filters.copyWith(minFaves: () => value)),
+      if (_has(SearchFilterKind.minRetweets))
+        count(l10n.reposts, filters.minRetweets, (value) => filters.copyWith(minRetweets: () => value)),
     ]);
   }
 
   Widget _periodFields(L10n l10n) => Row(spacing: 8, children: [
-        Expanded(
+        if (_has(SearchFilterKind.since))
+          Expanded(
             child: FilterDateField(
                 label: l10n.search_filters_since,
                 value: filters.since,
                 onChanged: (date) => onChanged(filters.copyWith(since: () => date)))),
-        Expanded(
+        if (_has(SearchFilterKind.until))
+          Expanded(
             child: FilterDateField(
                 label: l10n.search_filters_until,
                 value: filters.until,
@@ -269,9 +300,10 @@ extension on Iterable<DropdownMenuEntry<String>> {
 
 class _ContentFilters extends StatelessWidget {
   final SearchFilters filters;
+  final bool Function(SearchFilterKind kind) has;
   final ValueChanged<SearchFilters> onChanged;
 
-  const _ContentFilters({required this.filters, required this.onChanged});
+  const _ContentFilters({required this.filters, required this.has, required this.onChanged});
 
   Widget _labelled(BuildContext context, String label, Widget child) => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -296,30 +328,36 @@ class _ContentFilters extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = L10n.of(context);
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, spacing: 16, children: [
-      _labelled(context, l10n.replies,
-          _contentButton(l10n, filters.replies, (value) => onChanged(filters.copyWith(replies: value)))),
-      _labelled(context, l10n.search_filters_links,
-          _contentButton(l10n, filters.links, (value) => onChanged(filters.copyWith(links: value)))),
-      _labelled(
-        context,
-        l10n.media,
-        SegmentedButton<MediaFilter>(
-          showSelectedIcon: false,
-          segments: [
-            ButtonSegment(value: MediaFilter.all, label: Text(l10n.all)),
-            ButtonSegment(value: MediaFilter.images, label: Text(l10n.search_filters_images)),
-            ButtonSegment(value: MediaFilter.videos, label: Text(l10n.videos)),
-          ],
-          selected: {filters.media},
-          onSelectionChanged: (selected) => onChanged(filters.copyWith(media: selected.first)),
+      if (has(SearchFilterKind.replies))
+        _labelled(context, l10n.replies,
+            _contentButton(l10n, filters.replies, (value) => onChanged(filters.copyWith(replies: value)))),
+      if (has(SearchFilterKind.links))
+        _labelled(context, l10n.search_filters_links,
+            _contentButton(l10n, filters.links, (value) => onChanged(filters.copyWith(links: value)))),
+      if (has(SearchFilterKind.images) || has(SearchFilterKind.videos))
+        _labelled(
+          context,
+          l10n.media,
+          SegmentedButton<MediaFilter>(
+            showSelectedIcon: false,
+            segments: [
+              ButtonSegment(value: MediaFilter.all, label: Text(l10n.all)),
+              if (has(SearchFilterKind.images))
+                ButtonSegment(value: MediaFilter.images, label: Text(l10n.search_filters_images)),
+              if (has(SearchFilterKind.videos))
+                ButtonSegment(value: MediaFilter.videos, label: Text(l10n.videos)),
+            ],
+            selected: {filters.media},
+            onSelectionChanged: (selected) => onChanged(filters.copyWith(media: selected.first)),
+          ),
         ),
-      ),
-      SwitchListTile(
-        contentPadding: EdgeInsets.zero,
-        title: Text(l10n.include_retweets),
-        value: filters.reposts,
-        onChanged: (value) => onChanged(filters.copyWith(reposts: value)),
-      ),
+      if (has(SearchFilterKind.reposts))
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          title: Text(l10n.include_retweets),
+          value: filters.reposts,
+          onChanged: (value) => onChanged(filters.copyWith(reposts: value)),
+        ),
     ]);
   }
 }

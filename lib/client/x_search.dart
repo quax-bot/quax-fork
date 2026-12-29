@@ -6,6 +6,13 @@ import 'package:quax/post/author.dart';
 import 'package:quax/post/conversation.dart';
 import 'package:quax/post/post.dart';
 import 'package:quax/search/search_filters.dart';
+import 'package:quax/search/supported_filters.dart';
+
+const xFilters = SupportedFilters({...SearchFilterKind.values}, readHandle: _readHandle);
+
+final _handlePattern = RegExp(r'^@?(\w{1,50})$');
+
+String? _readHandle(String text) => _handlePattern.firstMatch(text)?.group(1);
 
 class XSearch extends NetworkSearch {
   const XSearch();
@@ -14,7 +21,10 @@ class XSearch extends NetworkSearch {
   List<SearchTab> get tabs => SearchTab.values;
 
   @override
-  bool get hasFilters => true;
+  SupportedFilters get filters => xFilters;
+
+  @override
+  bool get canFollow => true;
 
   @override
   String quotesOf(Post post) => '(${quotesTerms(post.id).join(' OR ')})';

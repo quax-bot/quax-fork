@@ -1,6 +1,8 @@
 import 'package:logging/logging.dart';
 import 'package:quax/bluesky/bluesky_account.dart';
 import 'package:quax/bluesky/bluesky_parser.dart';
+import 'package:quax/bluesky/bluesky_search.dart';
+import 'package:quax/catcher/exceptions.dart';
 import 'package:quax/network/network_http.dart';
 import 'package:quax/network/network_search.dart';
 import 'package:quax/network/profile_tab.dart';
@@ -54,14 +56,15 @@ class Bluesky {
     return cursor == null ? {...await _get(blueskySearchMethod, asked)} : const {};
   }
 
-  static Future<PostPage> searchPosts(String query, SearchTab tab, {String? cursor}) async => _pageOf(
-    await _search({
-      'query': query,
-      'sort': tab == SearchTab.latest ? 'recent' : 'top',
-      'allTime': tab == SearchTab.latest ? 'true' : null,
-      'hasMedia': tab == SearchTab.media ? 'true' : null,
-    }, cursor: cursor),
-  );
+  static Future<PostPage> searchPosts(String query, SearchTab tab, {String? cursor}) async {
+    try {
+      return await _pageOf(await _search(blueskySearchParameters(query, tab), cursor: cursor));
+    } on HttpException catch (error, stackTrace) {
+      // Bluesky refuses a search made of excluded words or dates only
+      if (error.statusCode != 400) rethrow;
+      Error.throwWithStackTrace(RejectedSearchException(error, _host), stackTrace);
+    }
+  }
 
   static Future<PostPage> _pageOf(Json body) async => parseBlueskySearch(
     body,

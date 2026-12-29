@@ -815,9 +815,9 @@
   "@search_network": {},
   "search_on_x": "Serĉi “{query}” ĉe X",
   "@search_on_x": {},
-  "search_rejected_message": "𝕏 ne akceptas iujn kombinaĵojn de vortoj kaj filtriloj. Reprovu per alia serĉo.",
+  "search_rejected_message": "{server} ne akceptas iujn kombinaĵojn de vortoj kaj filtriloj. Reprovu per alia serĉo.",
   "@search_rejected_message": {},
-  "search_rejected_title": "𝕏 rifuzis ĉi tiun serĉon",
+  "search_rejected_title": "{server} rifuzis ĉi tiun serĉon",
   "@search_rejected_title": {},
   "search_tab_communities": "Komunumoj",
   "@search_tab_communities": {},
@@ -962,6 +962,7 @@
   "timed_out": "Tempolimiĝis",
   "@timed_out": {},
   "too_many_requests_message": "Tro da petoj en mallonga tempo. Reprovu poste.",
+  "@too_many_requests_message": {},
   "translate": "Traduki",
   "@translate": {},
   "true_black": "Nigro vera?",
@@ -1103,6 +1104,5 @@
   "you_have_not_saved_any_tweets_yet": "Vi ne konservis iujn ajn pepojn ankoraŭ!",
   "@you_have_not_saved_any_tweets_yet": {},
   "you_must_have_at_least_2_home_screen_pages": "Vi devas havi malpleje 2 paĝojn de hejmekrano",
-  "@you_must_have_at_least_2_home_screen_pages": {},
-  "@too_many_requests_message": {}
+  "@you_must_have_at_least_2_home_screen_pages": {}
 }

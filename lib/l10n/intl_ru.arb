@@ -815,9 +815,9 @@
   "@search_network": {},
   "search_on_x": "Искать «{query}» в X",
   "@search_on_x": {},
-  "search_rejected_message": "𝕏 не принимает некоторые сочетания слов и фильтров. Попробуйте другой поиск.",
+  "search_rejected_message": "{server} не принимает некоторые сочетания слов и фильтров. Попробуйте другой поиск.",
   "@search_rejected_message": {},
-  "search_rejected_title": "𝕏 отклонил этот поиск",
+  "search_rejected_title": "{server} отклонил этот поиск",
   "@search_rejected_title": {},
   "search_tab_communities": "Сообщества",
   "@search_tab_communities": {},
@@ -962,6 +962,7 @@
   "timed_out": "Время вышло",
   "@timed_out": {},
   "too_many_requests_message": "Слишком много запросов за короткое время. Повторите попытку позже.",
+  "@too_many_requests_message": {},
   "translate": "Перевести",
   "@translate": {},
   "true_black": "Настоящий чёрный (AMOLED)?",
@@ -1103,6 +1104,5 @@
   "you_have_not_saved_any_tweets_yet": "Вы ещё не сохранили ни одного твита!",
   "@you_have_not_saved_any_tweets_yet": {},
   "you_must_have_at_least_2_home_screen_pages": "Вы должны установить как минимум две страницы для главного экрана",
-  "@you_must_have_at_least_2_home_screen_pages": {},
-  "@too_many_requests_message": {}
+  "@you_must_have_at_least_2_home_screen_pages": {}
 }

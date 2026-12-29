@@ -815,9 +815,9 @@
   "@search_network": {},
   "search_on_x": "ابحث عن «{query}» على X",
   "@search_on_x": {},
-  "search_rejected_message": "لا يقبل 𝕏 بعض تركيبات الكلمات والفلاتر. حاول مرة أخرى ببحث آخر.",
+  "search_rejected_message": "لا يقبل {server} بعض تركيبات الكلمات والفلاتر. حاول مرة أخرى ببحث آخر.",
   "@search_rejected_message": {},
-  "search_rejected_title": "رفض 𝕏 هذا البحث",
+  "search_rejected_title": "رفض {server} هذا البحث",
   "@search_rejected_title": {},
   "search_tab_communities": "المجتمعات",
   "@search_tab_communities": {},
@@ -962,6 +962,7 @@
   "timed_out": "انتهت المهلة",
   "@timed_out": {},
   "too_many_requests_message": "أُرسلت طلبات كثيرة في وقت قصير. حاول مرة أخرى لاحقًا.",
+  "@too_many_requests_message": {},
   "translate": "ترجمة",
   "@translate": {},
   "true_black": "أسود حقيقي؟",
@@ -1103,6 +1104,5 @@
   "you_have_not_saved_any_tweets_yet": "لم تحفظ أي تغريدة حتى الآن!",
   "@you_have_not_saved_any_tweets_yet": {},
   "you_must_have_at_least_2_home_screen_pages": "يجب أن يكون لديك على الأقل 2 صفحات الشاشة الرئيسية",
-  "@you_must_have_at_least_2_home_screen_pages": {},
-  "@too_many_requests_message": {}
+  "@you_must_have_at_least_2_home_screen_pages": {}
 }

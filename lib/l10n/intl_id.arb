@@ -815,9 +815,9 @@
   "@search_network": {},
   "search_on_x": "Cari “{query}” di X",
   "@search_on_x": {},
-  "search_rejected_message": "𝕏 tidak menerima beberapa kombinasi kata dan filter. Coba lagi dengan pencarian lain.",
+  "search_rejected_message": "{server} tidak menerima beberapa kombinasi kata dan filter. Coba lagi dengan pencarian lain.",
   "@search_rejected_message": {},
-  "search_rejected_title": "𝕏 menolak pencarian ini",
+  "search_rejected_title": "{server} menolak pencarian ini",
   "@search_rejected_title": {},
   "search_tab_communities": "Komunitas",
   "@search_tab_communities": {},
@@ -962,6 +962,7 @@
   "timed_out": "Waktu habis",
   "@timed_out": {},
   "too_many_requests_message": "Terlalu banyak permintaan dalam waktu singkat. Coba lagi nanti.",
+  "@too_many_requests_message": {},
   "translate": "Terjemahkan",
   "@translate": {},
   "true_black": "Hitam Pekat?",
@@ -1103,6 +1104,5 @@
   "you_have_not_saved_any_tweets_yet": "Anda belum menyimpan cuitan apa pun!",
   "@you_have_not_saved_any_tweets_yet": {},
   "you_must_have_at_least_2_home_screen_pages": "Anda harus paling tidak memiliki dua halaman beranda",
-  "@you_must_have_at_least_2_home_screen_pages": {},
-  "@too_many_requests_message": {}
+  "@you_must_have_at_least_2_home_screen_pages": {}
 }

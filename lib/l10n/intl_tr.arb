@@ -815,9 +815,9 @@
   "@search_network": {},
   "search_on_x": "X’te “{query}” ara",
   "@search_on_x": {},
-  "search_rejected_message": "𝕏 bazı kelime ve filtre birleşimlerini kabul etmiyor. Başka bir aramayla tekrar deneyin.",
+  "search_rejected_message": "{server} bazı kelime ve filtre birleşimlerini kabul etmiyor. Başka bir aramayla tekrar deneyin.",
   "@search_rejected_message": {},
-  "search_rejected_title": "𝕏 bu aramayı reddetti",
+  "search_rejected_title": "{server} bu aramayı reddetti",
   "@search_rejected_title": {},
   "search_tab_communities": "Topluluklar",
   "@search_tab_communities": {},
@@ -962,6 +962,7 @@
   "timed_out": "Zaman aşımına uğradı",
   "@timed_out": {},
   "too_many_requests_message": "Kısa sürede çok fazla istek gönderildi. Daha sonra tekrar deneyin.",
+  "@too_many_requests_message": {},
   "translate": "Çevir",
   "@translate": {},
   "true_black": "Gerçek siyah olsun mu?",
@@ -1103,6 +1104,5 @@
   "you_have_not_saved_any_tweets_yet": "Henüz tweet kaydetmediniz!",
   "@you_have_not_saved_any_tweets_yet": {},
   "you_must_have_at_least_2_home_screen_pages": "En az 2 ana ekran sayfanız olmalıdır",
-  "@you_must_have_at_least_2_home_screen_pages": {},
-  "@too_many_requests_message": {}
+  "@you_must_have_at_least_2_home_screen_pages": {}
 }

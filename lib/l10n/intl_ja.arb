@@ -815,9 +815,9 @@
   "@search_network": {},
   "search_on_x": "Xで「{query}」を検索",
   "@search_on_x": {},
-  "search_rejected_message": "𝕏 は一部の語句とフィルターの組み合わせを受け付けません。別の検索でもう一度お試しください。",
+  "search_rejected_message": "{server} は一部の語句とフィルターの組み合わせを受け付けません。別の検索でもう一度お試しください。",
   "@search_rejected_message": {},
-  "search_rejected_title": "𝕏 がこの検索を拒否しました",
+  "search_rejected_title": "{server} がこの検索を拒否しました",
   "@search_rejected_title": {},
   "search_tab_communities": "コミュニティ",
   "@search_tab_communities": {},
@@ -962,6 +962,7 @@
   "timed_out": "タイムアウト",
   "@timed_out": {},
   "too_many_requests_message": "短時間に送信したリクエストが多すぎます。しばらくしてからもう一度お試しください。",
+  "@too_many_requests_message": {},
   "translate": "翻訳",
   "@translate": {},
   "true_black": "トゥルーブラック？",
@@ -1103,6 +1104,5 @@
   "you_have_not_saved_any_tweets_yet": "まだツイートを保存していません！",
   "@you_have_not_saved_any_tweets_yet": {},
   "you_must_have_at_least_2_home_screen_pages": "ホーム画面にはページが少なくとも2つ必要です",
-  "@you_must_have_at_least_2_home_screen_pages": {},
-  "@too_many_requests_message": {}
+  "@you_must_have_at_least_2_home_screen_pages": {}
 }

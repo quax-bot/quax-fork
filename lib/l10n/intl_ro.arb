@@ -815,9 +815,9 @@
   "@search_network": {},
   "search_on_x": "Caută „{query}” pe X",
   "@search_on_x": {},
-  "search_rejected_message": "𝕏 nu acceptă unele combinații de cuvinte și filtre. Încearcă din nou cu altă căutare.",
+  "search_rejected_message": "{server} nu acceptă unele combinații de cuvinte și filtre. Încearcă din nou cu altă căutare.",
   "@search_rejected_message": {},
-  "search_rejected_title": "𝕏 a respins această căutare",
+  "search_rejected_title": "{server} a respins această căutare",
   "@search_rejected_title": {},
   "search_tab_communities": "Comunități",
   "@search_tab_communities": {},
@@ -962,6 +962,7 @@
   "timed_out": "Timp de așteptare depășit",
   "@timed_out": {},
   "too_many_requests_message": "Prea multe cereri într-un timp scurt. Încercați din nou mai târziu.",
+  "@too_many_requests_message": {},
   "translate": "Tradu",
   "@translate": {},
   "true_black": "Negru adevărat?",
@@ -1103,6 +1104,5 @@
   "you_have_not_saved_any_tweets_yet": "Nu ați salvat încă nicio postare!",
   "@you_have_not_saved_any_tweets_yet": {},
   "you_must_have_at_least_2_home_screen_pages": "Trebuie să aveți cel puțin 2 pagini de ecran de start",
-  "@you_must_have_at_least_2_home_screen_pages": {},
-  "@too_many_requests_message": {}
+  "@you_must_have_at_least_2_home_screen_pages": {}
 }

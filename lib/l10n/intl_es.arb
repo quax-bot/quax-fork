@@ -815,9 +815,9 @@
   "@search_network": {},
   "search_on_x": "Buscar «{query}» en X",
   "@search_on_x": {},
-  "search_rejected_message": "𝕏 no acepta algunas combinaciones de palabras y filtros. Vuelve a intentarlo con otra búsqueda.",
+  "search_rejected_message": "{server} no acepta algunas combinaciones de palabras y filtros. Vuelve a intentarlo con otra búsqueda.",
   "@search_rejected_message": {},
-  "search_rejected_title": "𝕏 ha rechazado esta búsqueda",
+  "search_rejected_title": "{server} ha rechazado esta búsqueda",
   "@search_rejected_title": {},
   "search_tab_communities": "Comunidades",
   "@search_tab_communities": {},
@@ -962,6 +962,7 @@
   "timed_out": "Tiempo de espera agotado",
   "@timed_out": {},
   "too_many_requests_message": "Se han enviado demasiadas solicitudes en poco tiempo. Inténtelo de nuevo más tarde.",
+  "@too_many_requests_message": {},
   "translate": "Traducir",
   "@translate": {},
   "true_black": "¿Negro real?",
@@ -1103,6 +1104,5 @@
   "you_have_not_saved_any_tweets_yet": "Todavía no se has guardado ningún tuit.",
   "@you_have_not_saved_any_tweets_yet": {},
   "you_must_have_at_least_2_home_screen_pages": "Debes tener al menos 2 páginas en la pantalla de inicio",
-  "@you_must_have_at_least_2_home_screen_pages": {},
-  "@too_many_requests_message": {}
+  "@you_must_have_at_least_2_home_screen_pages": {}
 }

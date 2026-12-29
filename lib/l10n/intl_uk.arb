@@ -815,9 +815,9 @@
   "@search_network": {},
   "search_on_x": "Шукати «{query}» в X",
   "@search_on_x": {},
-  "search_rejected_message": "𝕏 не приймає деякі поєднання слів і фільтрів. Спробуйте інший пошук.",
+  "search_rejected_message": "{server} не приймає деякі поєднання слів і фільтрів. Спробуйте інший пошук.",
   "@search_rejected_message": {},
-  "search_rejected_title": "𝕏 відхилив цей пошук",
+  "search_rejected_title": "{server} відхилив цей пошук",
   "@search_rejected_title": {},
   "search_tab_communities": "Спільноти",
   "@search_tab_communities": {},
@@ -962,6 +962,7 @@
   "timed_out": "Час очікування вичерпано",
   "@timed_out": {},
   "too_many_requests_message": "Забагато запитів за короткий час. Спробуйте ще раз пізніше.",
+  "@too_many_requests_message": {},
   "translate": "Перекласти",
   "@translate": {},
   "true_black": "Справжній чорний?",
@@ -1103,6 +1104,5 @@
   "you_have_not_saved_any_tweets_yet": "Ви ще не зберегли жодного твіту!",
   "@you_have_not_saved_any_tweets_yet": {},
   "you_must_have_at_least_2_home_screen_pages": "Потрібно мати щонайменше 2 сторінки головного екрана",
-  "@you_must_have_at_least_2_home_screen_pages": {},
-  "@too_many_requests_message": {}
+  "@you_must_have_at_least_2_home_screen_pages": {}
 }

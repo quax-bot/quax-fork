@@ -815,9 +815,9 @@
   "@search_network": {},
   "search_on_x": "Pesquisar «{query}» no X",
   "@search_on_x": {},
-  "search_rejected_message": "O 𝕏 não aceita algumas combinações de palavras e filtros. Tente novamente com outra pesquisa.",
+  "search_rejected_message": "O {server} não aceita algumas combinações de palavras e filtros. Tente novamente com outra pesquisa.",
   "@search_rejected_message": {},
-  "search_rejected_title": "O 𝕏 recusou esta pesquisa",
+  "search_rejected_title": "O {server} recusou esta pesquisa",
   "@search_rejected_title": {},
   "search_tab_communities": "Comunidades",
   "@search_tab_communities": {},
@@ -962,6 +962,7 @@
   "timed_out": "Tempo esgotado",
   "@timed_out": {},
   "too_many_requests_message": "Demasiados pedidos em pouco tempo. Tente novamente mais tarde.",
+  "@too_many_requests_message": {},
   "translate": "Traduzir",
   "@translate": {},
   "true_black": "Preto Verdadeiro?",
@@ -1103,6 +1104,5 @@
   "you_have_not_saved_any_tweets_yet": "Ainda não salvou nenhum tweet!",
   "@you_have_not_saved_any_tweets_yet": {},
   "you_must_have_at_least_2_home_screen_pages": "Deve ter pelo menos 2 páginas de ecrã inicial",
-  "@you_must_have_at_least_2_home_screen_pages": {},
-  "@too_many_requests_message": {}
+  "@you_must_have_at_least_2_home_screen_pages": {}
 }

@@ -815,9 +815,9 @@
   "@search_network": {},
   "search_on_x": "X पर “{query}” खोजें",
   "@search_on_x": {},
-  "search_rejected_message": "𝕏 शब्दों और फ़िल्टरों के कुछ संयोजन स्वीकार नहीं करता। किसी दूसरी खोज के साथ फिर से कोशिश करें।",
+  "search_rejected_message": "{server} शब्दों और फ़िल्टरों के कुछ संयोजन स्वीकार नहीं करता। किसी दूसरी खोज के साथ फिर से कोशिश करें।",
   "@search_rejected_message": {},
-  "search_rejected_title": "𝕏 ने यह खोज अस्वीकार कर दी",
+  "search_rejected_title": "{server} ने यह खोज अस्वीकार कर दी",
   "@search_rejected_title": {},
   "search_tab_communities": "कम्युनिटी",
   "@search_tab_communities": {},
@@ -962,6 +962,7 @@
   "timed_out": "समय समाप्त",
   "@timed_out": {},
   "too_many_requests_message": "कम समय में बहुत अधिक अनुरोध भेजे गए। बाद में फिर से कोशिश करें।",
+  "@too_many_requests_message": {},
   "translate": "अनुवाद करें",
   "@translate": {},
   "true_black": "ट्रू ब्लैक?",
@@ -1103,6 +1104,5 @@
   "you_have_not_saved_any_tweets_yet": "आपने अभी तक कोई पोस्ट सहेजी नहीं है!",
   "@you_have_not_saved_any_tweets_yet": {},
   "you_must_have_at_least_2_home_screen_pages": "आपके पास कम से कम 2 होम स्क्रीन पृष्ठ होने चाहिए",
-  "@you_must_have_at_least_2_home_screen_pages": {},
-  "@too_many_requests_message": {}
+  "@you_must_have_at_least_2_home_screen_pages": {}
 }

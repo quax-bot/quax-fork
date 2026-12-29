@@ -815,9 +815,9 @@
   "@search_network": {},
   "search_on_x": "X에서 “{query}” 검색",
   "@search_on_x": {},
-  "search_rejected_message": "𝕏는 일부 단어와 필터 조합을 허용하지 않습니다. 다른 검색어로 다시 시도하세요.",
+  "search_rejected_message": "{server}은(는) 일부 단어와 필터 조합을 허용하지 않습니다. 다른 검색어로 다시 시도하세요.",
   "@search_rejected_message": {},
-  "search_rejected_title": "𝕏에서 이 검색을 거부했습니다",
+  "search_rejected_title": "{server}에서 이 검색을 거부했습니다",
   "@search_rejected_title": {},
   "search_tab_communities": "커뮤니티",
   "@search_tab_communities": {},
@@ -962,6 +962,7 @@
   "timed_out": "시간 초과",
   "@timed_out": {},
   "too_many_requests_message": "짧은 시간에 너무 많은 요청을 보냈습니다. 나중에 다시 시도하세요.",
+  "@too_many_requests_message": {},
   "translate": "번역",
   "@translate": {},
   "true_black": "완전한 검정?",
@@ -1103,6 +1104,5 @@
   "you_have_not_saved_any_tweets_yet": "아무 트윗도 저장하지 않았습니다!",
   "@you_have_not_saved_any_tweets_yet": {},
   "you_must_have_at_least_2_home_screen_pages": "홈 화면 페이지가 최소 2개 있어야 합니다",
-  "@you_must_have_at_least_2_home_screen_pages": {},
-  "@too_many_requests_message": {}
+  "@you_must_have_at_least_2_home_screen_pages": {}
 }

@@ -257,10 +257,10 @@ class ErrorCard extends StatelessWidget {
           details: l10n.not_found_message,
           primary: _PrimaryAction.retry,
         ),
-      RejectedSearchException() => (
+      RejectedSearchException(:final server) => (
           icon: Icons.search_off,
-          title: l10n.search_rejected_title,
-          details: l10n.search_rejected_message,
+          title: l10n.search_rejected_title(server ?? l10n.x),
+          details: l10n.search_rejected_message(server ?? l10n.x),
           primary: null,
         ),
       XApiError(:final message) => (

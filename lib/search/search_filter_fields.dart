@@ -18,8 +18,6 @@ InputDecorationThemeData filterFieldTheme(BuildContext context) => Theme.of(cont
   suffixIconConstraints: const BoxConstraints(minWidth: 48, maxHeight: 48),
 );
 
-final _accountPattern = RegExp(r'^@?(\w{1,50})$');
-
 /// A text field bound to [value], which keeps what is typed even when [value] reads it differently.
 class FilterTextField extends StatefulWidget {
   final String label;
@@ -66,9 +64,11 @@ class _FilterTextFieldState extends State<FilterTextField> {
 class AccountsField extends StatefulWidget {
   final String label;
   final List<String> accounts;
+  final String? Function(String text) readHandle;
   final ValueChanged<List<String>> onChanged;
 
-  const AccountsField({super.key, required this.label, required this.accounts, required this.onChanged});
+  const AccountsField(
+      {super.key, required this.label, required this.accounts, required this.readHandle, required this.onChanged});
 
   @override
   State<AccountsField> createState() => _AccountsFieldState();
@@ -86,7 +86,7 @@ class _AccountsFieldState extends State<AccountsField> {
   }
 
   void _add(String text) {
-    final account = _accountPattern.firstMatch(text.trim())?.group(1);
+    final account = widget.readHandle(text.trim());
     if (account == null) {
       return;
     }

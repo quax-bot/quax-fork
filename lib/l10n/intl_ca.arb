@@ -815,9 +815,9 @@
   "@search_network": {},
   "search_on_x": "Cerca «{query}» a X",
   "@search_on_x": {},
-  "search_rejected_message": "𝕏 no accepta algunes combinacions de paraules i filtres. Torneu-ho a provar amb una altra cerca.",
+  "search_rejected_message": "{server} no accepta algunes combinacions de paraules i filtres. Torneu-ho a provar amb una altra cerca.",
   "@search_rejected_message": {},
-  "search_rejected_title": "𝕏 ha rebutjat aquesta cerca",
+  "search_rejected_title": "{server} ha rebutjat aquesta cerca",
   "@search_rejected_title": {},
   "search_tab_communities": "Comunitats",
   "@search_tab_communities": {},
@@ -962,6 +962,7 @@
   "timed_out": "Temps excedit",
   "@timed_out": {},
   "too_many_requests_message": "S'han enviat massa peticions en poc temps. Torneu-ho a provar més tard.",
+  "@too_many_requests_message": {},
   "translate": "Tradueix",
   "@translate": {},
   "true_black": "Veritablement Fosc?",
@@ -1103,6 +1104,5 @@
   "you_have_not_saved_any_tweets_yet": "Encara no has desat cap tweet!",
   "@you_have_not_saved_any_tweets_yet": {},
   "you_must_have_at_least_2_home_screen_pages": "Heu de tenir almenys 2 pàgines de pantalla d'inici",
-  "@you_must_have_at_least_2_home_screen_pages": {},
-  "@too_many_requests_message": {}
+  "@you_must_have_at_least_2_home_screen_pages": {}
 }

@@ -1,6 +1,8 @@
 import 'package:quax/network/post_loader.dart';
 import 'package:quax/post/author.dart';
 import 'package:quax/post/post.dart';
+import 'package:quax/search/search_query.dart';
+import 'package:quax/search/supported_filters.dart';
 
 /// The tabs of the search results, in the order they are shown.
 enum SearchTab {
@@ -25,8 +27,11 @@ abstract class NetworkSearch {
   /// Those of [SearchTab] it can fill, one at least. A search opens on the first one.
   List<SearchTab> get tabs;
 
-  /// Whether a query can hold the filters QuaX knows. A search that can is worth following too.
-  bool get hasFilters => false;
+  /// The filters its searches of posts can hold.
+  SupportedFilters get filters => SupportedFilters.none;
+
+  /// Whether a search can be followed like an account.
+  bool get canFollow => false;
 
   /// The search that finds the quotes of [post]. Null when the network has none.
   String? quotesOf(Post post) => null;
@@ -34,6 +39,7 @@ abstract class NetworkSearch {
   /// The search that finds the posts of [author]. Null when the network has none.
   String? postsOf(Author author) => null;
 
+  /// The posts found for [query], whose filters are written by [SearchQuery.compose].
   PostLoader posts(String query, SearchTab tab);
 
   Future<List<Author>> accounts(String query);

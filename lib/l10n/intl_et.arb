@@ -815,9 +815,9 @@
   "@search_network": {},
   "search_on_x": "Otsi X-ist „{query}“",
   "@search_on_x": {},
-  "search_rejected_message": "𝕏 ei luba mõningaid sõnade ja filtrite kombinatsioone. Proovi uuesti mõne teise otsinguga.",
+  "search_rejected_message": "{server} ei luba mõningaid sõnade ja filtrite kombinatsioone. Proovi uuesti mõne teise otsinguga.",
   "@search_rejected_message": {},
-  "search_rejected_title": "𝕏 lükkas selle otsingu tagasi",
+  "search_rejected_title": "{server} lükkas selle otsingu tagasi",
   "@search_rejected_title": {},
   "search_tab_communities": "Kogukonnad",
   "@search_tab_communities": {},
@@ -962,6 +962,7 @@
   "timed_out": "Päring aegus",
   "@timed_out": {},
   "too_many_requests_message": "Lühikese aja jooksul saadeti liiga palju päringuid. Proovi hiljem uuesti.",
+  "@too_many_requests_message": {},
   "translate": "Tõlgi",
   "@translate": {},
   "true_black": "Missugune must teema?",
@@ -1103,6 +1104,5 @@
   "you_have_not_saved_any_tweets_yet": "Sa pole veel ühtegi säutsu salvestanud!",
   "@you_have_not_saved_any_tweets_yet": {},
   "you_must_have_at_least_2_home_screen_pages": "Sul peaks olema vähemalt 2 kodulehte",
-  "@you_must_have_at_least_2_home_screen_pages": {},
-  "@too_many_requests_message": {}
+  "@you_must_have_at_least_2_home_screen_pages": {}
 }

@@ -23,6 +23,7 @@ import 'package:quax/search/search_media_grid.dart';
 import 'package:quax/search/search_model.dart';
 import 'package:quax/search/search_network.dart';
 import 'package:quax/search/search_query.dart';
+import 'package:quax/search/supported_filters.dart';
 import 'package:quax/subscriptions/follow_button.dart';
 import 'package:quax/tweet/paginated_tweet_list.dart';
 import 'package:quax/tweet/tweet_context_scope.dart';
@@ -124,7 +125,7 @@ class _ResultsScreenState extends State<_ResultsScreen> with SingleTickerProvide
 
     final parsed = _parse(widget.query ?? '');
     final opened = SearchQuery(parsed.text, widget.filters.merge(parsed.filters));
-    final initialQuery = _hasFilters ? opened.compose(_appLanguage) : opened.text;
+    final initialQuery = _written(opened);
     _filters = SearchFiltersModel(opened.filters);
     _topTweets = _pagination(SearchTab.top, initialQuery);
     _latestTweets = _pagination(SearchTab.latest, initialQuery);
@@ -133,8 +134,7 @@ class _ResultsScreenState extends State<_ResultsScreen> with SingleTickerProvide
     _lists = SearchListsPagination(initialQuery: opened.text);
     _searchUsersModel = SearchUsersModel(_search.accounts);
 
-    // The space at the end keeps the next words apart from an operator
-    _queryController.text = _hasFilters ? opened.text : widget.query ?? '';
+    _queryController.text = opened.text;
     _sentQuery = SentQuery(initialQuery);
     _queryController.addListener(_onQueryChanged);
     _tabController.addListener(_loadPeopleIfShown);
@@ -164,16 +164,19 @@ class _ResultsScreenState extends State<_ResultsScreen> with SingleTickerProvide
   SearchPostsPagination _pagination(SearchTab tab, String query) =>
       SearchPostsPagination((query) => _search.posts(query, tab), initialQuery: query);
 
-  bool get _hasFilters => _search.hasFilters;
+  SupportedFilters get _supported => _search.filters;
 
-  /// Reads the filters typed in [text]. A network without filters gets the text as typed.
-  SearchQuery _parse(String text) => _hasFilters ? SearchQuery.parse(text, _appLanguage) : SearchQuery(text.trim());
+  /// Reads the filters typed in [text].
+  SearchQuery _parse(String text) => SearchQuery.parse(text, _appLanguage, _supported);
+
+  /// [query] with the filters the network has.
+  String _written(SearchQuery query) =>
+      SearchQuery(query.text, _supported.keptOf(query.filters)).compose(_appLanguage);
 
   /// What is sent to the network: the bar text, with the operators typed in it, and the filters.
   String _effectiveQuery() {
-    if (!_hasFilters) return _queryController.text.trim();
     final typed = _parse(_queryController.text);
-    return SearchQuery(typed.text, _filters.state.merge(typed.filters)).compose(_appLanguage);
+    return _written(SearchQuery(typed.text, _filters.state.merge(typed.filters)));
   }
 
   void _onQueryChanged() {
@@ -216,14 +219,14 @@ class _ResultsScreenState extends State<_ResultsScreen> with SingleTickerProvide
 
   Future<void> _openFilters() async {
     _moveTypedFilters();
-    final edited = await SearchFiltersScreen.open(context, _filters.state);
+    final edited = await SearchFiltersScreen.open(context, _supported.keptOf(_filters.state), _supported);
     if (edited != null) {
-      _filters.set(edited);
+      _filters.set(_supported.ignoredOf(_filters.state).merge(edited));
       _dispatchQuery();
     }
   }
 
-  /// Shows the same words on [network]. The filters are kept for when the user comes back to a network that has them.
+  /// Shows the same words on [network]. The filters it does not have are kept for when the user comes back.
   void _openOn(SocialNetwork network) {
     if (network == widget.network) return;
     final typed = _parse(_queryController.text);
@@ -243,7 +246,7 @@ class _ResultsScreenState extends State<_ResultsScreen> with SingleTickerProvide
   Widget _filtersButton() {
     return ScopedBuilder<SearchFiltersModel, SearchFilters>(
       store: _filters,
-      onState: (_, filters) => SearchFiltersButton(count: filters.active.length, onPressed: _openFilters),
+      onState: (_, filters) => SearchFiltersButton(count: _supported.keptOf(filters).active.length, onPressed: _openFilters),
     );
   }
 
@@ -261,15 +264,18 @@ class _ResultsScreenState extends State<_ResultsScreen> with SingleTickerProvide
   /// Shows [child] only on the tabs whose results the filters apply to.
   Widget _whenFilterable(Widget child) => ListenableBuilder(
         listenable: _tabController,
-        builder: (context, _) => _hasFilters && _tabs[_tabController.index].filterable ? child : const SizedBox.shrink(),
+        builder: (context, _) => _tabs[_tabController.index].filterable ? child : const SizedBox.shrink(),
       );
 
   Widget _filterChips() {
     return ScopedBuilder<SearchFiltersModel, SearchFilters>(
       store: _filters,
-      onState: (_, filters) => filters.active.isEmpty
-          ? const SizedBox.shrink()
-          : SearchFilterChips(filters: filters, onRemoved: _removeFilter, onTap: _openFilters),
+      onState: (_, filters) {
+        final shown = _supported.keptOf(filters);
+        return shown.active.isEmpty
+            ? const SizedBox.shrink()
+            : SearchFilterChips(filters: shown, onRemoved: _removeFilter, onTap: _openFilters);
+      },
     );
   }
 
@@ -326,10 +332,10 @@ class _ResultsScreenState extends State<_ResultsScreen> with SingleTickerProvide
           focusNode: _focusNode,
           onSubmitted: (_) => _moveTypedFilters(),
           onBack: () => Navigator.pop(context),
-          trailing: _whenFilterable(_filtersButton()),
+          trailing: _supported.kinds.isEmpty ? null : _whenFilterable(_filtersButton()),
         ),
         actions: [
-          _whenFilterable(Padding(padding: const EdgeInsetsDirectional.only(end: 8), child: _followButton())),
+          if (_search.canFollow) _whenFilterable(Padding(padding: const EdgeInsetsDirectional.only(end: 8), child: _followButton())),
           SearchNetworkButton(network: widget.network, onPicked: _openOn),
         ],
         bottom: FullWidthTabBar(controller: _tabController, names: _tabs.map(_tabName).toList()),

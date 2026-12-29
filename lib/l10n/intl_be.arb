@@ -815,9 +815,9 @@
   "@search_network": {},
   "search_on_x": "Шукаць «{query}» у X",
   "@search_on_x": {},
-  "search_rejected_message": "𝕏 не прымае некаторыя спалучэнні слоў і фільтраў. Паспрабуйце іншы пошук.",
+  "search_rejected_message": "{server} не прымае некаторыя спалучэнні слоў і фільтраў. Паспрабуйце іншы пошук.",
   "@search_rejected_message": {},
-  "search_rejected_title": "𝕏 адхіліў гэты пошук",
+  "search_rejected_title": "{server} адхіліў гэты пошук",
   "@search_rejected_title": {},
   "search_tab_communities": "Супольнасці",
   "@search_tab_communities": {},
@@ -962,6 +962,7 @@
   "timed_out": "Час выйшаў",
   "@timed_out": {},
   "too_many_requests_message": "Занадта шмат запытаў за кароткі час. Паспрабуйце зноў пазней.",
+  "@too_many_requests_message": {},
   "translate": "Перакласці",
   "@translate": {},
   "true_black": "Сапраўдны чорны (AMOLED)?",
@@ -1103,6 +1104,5 @@
   "you_have_not_saved_any_tweets_yet": "Вы яшчэ не захавалі ніводнага твіту!",
   "@you_have_not_saved_any_tweets_yet": {},
   "you_must_have_at_least_2_home_screen_pages": "Вы павінны ўсталяваць як мінімум дзве старонкі для галоўнага экрана",
-  "@you_must_have_at_least_2_home_screen_pages": {},
-  "@too_many_requests_message": {}
+  "@you_must_have_at_least_2_home_screen_pages": {}
 }

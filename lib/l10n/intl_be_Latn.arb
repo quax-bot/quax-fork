@@ -815,9 +815,9 @@
   "@search_network": {},
   "search_on_x": "Šukać «{query}» u X",
   "@search_on_x": {},
-  "search_rejected_message": "𝕏 nie prymaje niekatoryja spalučenni sloŭ i filtraŭ. Pasprabujcie inšy pošuk.",
+  "search_rejected_message": "{server} nie prymaje niekatoryja spalučenni sloŭ i filtraŭ. Pasprabujcie inšy pošuk.",
   "@search_rejected_message": {},
-  "search_rejected_title": "𝕏 adchiliŭ hety pošuk",
+  "search_rejected_title": "{server} adchiliŭ hety pošuk",
   "@search_rejected_title": {},
   "search_tab_communities": "Supolnasci",
   "@search_tab_communities": {},
@@ -962,6 +962,7 @@
   "timed_out": "Čas čakańnia vypraciu",
   "@timed_out": {},
   "too_many_requests_message": "Zanadta šmat zapytaŭ za karotki čas. Pasprabujcie znoŭ paźniej.",
+  "@too_many_requests_message": {},
   "translate": "Pierakłaści",
   "@translate": {},
   "true_black": "Sapraŭdny čorny?",
@@ -1103,6 +1104,5 @@
   "you_have_not_saved_any_tweets_yet": "Vy jašče nie zachavali nivodnaha tvitu!",
   "@you_have_not_saved_any_tweets_yet": {},
   "you_must_have_at_least_2_home_screen_pages": "U vas pavinna być jak mienš 2 staronki hałoŭnaha ekrana",
-  "@you_must_have_at_least_2_home_screen_pages": {},
-  "@too_many_requests_message": {}
+  "@you_must_have_at_least_2_home_screen_pages": {}
 }

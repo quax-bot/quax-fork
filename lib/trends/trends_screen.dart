@@ -11,6 +11,7 @@ import 'package:quax/search/search_filters_button.dart';
 import 'package:quax/search/search_filters_screen.dart';
 import 'package:quax/search/search_network.dart';
 import 'package:quax/search/search_query.dart';
+import 'package:quax/search/supported_filters.dart';
 import 'package:quax/trends/_list.dart';
 import 'package:quax/trends/_settings.dart';
 import 'package:quax/trends/_tabs.dart';
@@ -49,8 +50,9 @@ class _TrendsScreenState extends State<TrendsScreen> with AutomaticKeepAliveClie
 
   /// Opens the filters with the operators typed in the bar, then the results once they are set.
   Future<void> _openFilters() async {
-    final typed = SearchQuery.parse(_queryController.text, appSearchLanguage());
-    final filters = await SearchFiltersScreen.open(context, typed.filters);
+    final supported = _network.state.search?.filters ?? SupportedFilters.none;
+    final typed = SearchQuery.parse(_queryController.text, appSearchLanguage(), supported);
+    final filters = await SearchFiltersScreen.open(context, typed.filters, supported);
     if (filters != null && mounted) {
       _openResults(typed.text, filters);
     }
@@ -62,7 +64,7 @@ class _TrendsScreenState extends State<TrendsScreen> with AutomaticKeepAliveClie
     controller: _queryController,
     focusNode: widget.focusNode,
     onSubmitted: _openResults,
-    trailing: (network.search?.hasFilters ?? false) ? SearchFiltersButton(count: 0, onPressed: _openFilters) : null,
+    trailing: (network.search?.filters.kinds.isNotEmpty ?? false) ? SearchFiltersButton(count: 0, onPressed: _openFilters) : null,
   );
 
   /// The places X has trends for.

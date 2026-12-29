@@ -815,9 +815,9 @@
   "@search_network": {},
   "search_on_x": "Søk etter «{query}» på X",
   "@search_on_x": {},
-  "search_rejected_message": "𝕏 godtar ikke enkelte kombinasjoner av ord og filtre. Prøv igjen med et annet søk.",
+  "search_rejected_message": "{server} godtar ikke enkelte kombinasjoner av ord og filtre. Prøv igjen med et annet søk.",
   "@search_rejected_message": {},
-  "search_rejected_title": "𝕏 avviste dette søket",
+  "search_rejected_title": "{server} avviste dette søket",
   "@search_rejected_title": {},
   "search_tab_communities": "Fellesskap",
   "@search_tab_communities": {},
@@ -962,6 +962,7 @@
   "timed_out": "Tidsavbrudd",
   "@timed_out": {},
   "too_many_requests_message": "For mange forespørsler på kort tid. Prøv igjen senere.",
+  "@too_many_requests_message": {},
   "translate": "Oversett",
   "@translate": {},
   "true_black": "Helt svart?",
@@ -1103,6 +1104,5 @@
   "you_have_not_saved_any_tweets_yet": "Du har ikke lagret noen tweets ennå!",
   "@you_have_not_saved_any_tweets_yet": {},
   "you_must_have_at_least_2_home_screen_pages": "Du må ha minst 2 startsider",
-  "@you_must_have_at_least_2_home_screen_pages": {},
-  "@too_many_requests_message": {}
+  "@you_must_have_at_least_2_home_screen_pages": {}
 }

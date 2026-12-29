@@ -815,9 +815,9 @@
   "@search_network": {},
   "search_on_x": "Bilatu «{query}» X-en",
   "@search_on_x": {},
-  "search_rejected_message": "𝕏-ek ez ditu onartzen hitz eta iragazkien zenbait konbinazio. Saiatu berriro beste bilaketa batekin.",
+  "search_rejected_message": "{server}-ek ez ditu onartzen hitz eta iragazkien zenbait konbinazio. Saiatu berriro beste bilaketa batekin.",
   "@search_rejected_message": {},
-  "search_rejected_title": "𝕏-ek bilaketa hau baztertu du",
+  "search_rejected_title": "{server}-ek bilaketa hau baztertu du",
   "@search_rejected_title": {},
   "search_tab_communities": "Komunitateak",
   "@search_tab_communities": {},
@@ -962,6 +962,7 @@
   "timed_out": "Denbora agortuta",
   "@timed_out": {},
   "too_many_requests_message": "Eskaera gehiegi bidali dira denbora gutxian. Saiatu berriro geroago.",
+  "@too_many_requests_message": {},
   "translate": "Itzuli",
   "@translate": {},
   "true_black": "Benetako beltza?",
@@ -1103,6 +1104,5 @@
   "you_have_not_saved_any_tweets_yet": "Oraindik ez duzu txiorik gorde!",
   "@you_have_not_saved_any_tweets_yet": {},
   "you_must_have_at_least_2_home_screen_pages": "Hasierako 2 orrialde izan behar ditu gutxienez",
-  "@you_must_have_at_least_2_home_screen_pages": {},
-  "@too_many_requests_message": {}
+  "@you_must_have_at_least_2_home_screen_pages": {}
 }

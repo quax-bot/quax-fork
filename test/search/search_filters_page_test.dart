@@ -1,8 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:quax/bluesky/bluesky_search.dart';
+import 'package:quax/client/x_search.dart';
 import 'package:quax/search/search_filter_fields.dart';
 import 'package:quax/search/search_filters.dart';
 import 'package:quax/search/search_filters_screen.dart';
+import 'package:quax/search/supported_filters.dart';
 
 import '../ui/pump_app.dart';
 
@@ -12,7 +15,7 @@ class _Page {
   bool closed = false;
 }
 
-Future<_Page> _openPage(WidgetTester tester, [SearchFilters initial = SearchFilters.none]) async {
+Future<_Page> _openPage(WidgetTester tester, [SearchFilters initial = SearchFilters.none, SupportedFilters supported = xFilters]) async {
   final page = _Page();
   tester.view
     ..physicalSize = const Size(1080, 2400)
@@ -23,7 +26,7 @@ Future<_Page> _openPage(WidgetTester tester, [SearchFilters initial = SearchFilt
     Builder(
       builder: (context) => TextButton(
         onPressed: () async {
-          page.result = await SearchFiltersScreen.open(context, initial);
+          page.result = await SearchFiltersScreen.open(context, initial, supported);
           page.closed = true;
         },
         child: const Text('Open the filters'),
@@ -74,6 +77,31 @@ Finder _summary(String section, String summary) => find.descendant(
 );
 
 void main() {
+  testWidgets('Should only offer the filters of the network', (tester) async {
+    final page = await _openPage(tester, SearchFilters.none, blueskyFilters);
+
+    expect(find.text('Minimum engagement'), findsNothing, reason: 'Bluesky cannot filter on the likes');
+    await _tap(tester, find.text('Accounts'));
+    expect(find.text('In reply to'), findsNothing, reason: 'Bluesky cannot filter on whom a reply answers');
+    await _tap(tester, find.text('Content'));
+    expect(find.text('Links'), findsNothing, reason: 'Bluesky cannot filter on the links');
+    expect(find.text('Images'), findsNothing, reason: 'Bluesky cannot tell the images from the other media');
+
+    await _tap(tester, find.text('Videos'));
+    final filters = await _showResults(tester, page);
+    expect(filters.media, MediaFilter.videos, reason: 'Bluesky can filter on the videos');
+  });
+
+  testWidgets('Should take the handles of the network', (tester) async {
+    final page = await _openPage(tester, SearchFilters.none, blueskyFilters);
+    await _tap(tester, find.text('Accounts'));
+    await tester.enterText(_accountsInput('From these accounts'), '@bsky.app ');
+    await tester.pumpAndSettle();
+
+    final filters = await _showResults(tester, page);
+    expect(filters.fromAccounts, ['bsky.app'], reason: 'The handles of Bluesky have dots');
+  });
+
   // A tap that hits nothing would otherwise pass unnoticed
   setUpAll(() => WidgetController.hitTestWarningShouldBeFatal = true);
 

@@ -9,6 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:quax/client/client.dart';
 import 'package:quax/client/x_network.dart';
+import 'package:quax/client/x_search.dart';
 import 'package:quax/client/x_timeline.dart';
 import 'package:quax/group/_feed_shell.dart';
 import 'package:quax/group/feed_scroll_controller.dart';
@@ -194,7 +195,7 @@ Map<String, Future<void> Function(WidgetTester tester)> _screens() => {
       },
       'the search filters': (tester) => pumpInApp(
           tester,
-          SearchFiltersScreen(
+          SearchFiltersScreen(supported: xFilters, 
               initial: SearchFilters(
                   language: LanguageChoice.other,
                   fromAccounts: const ['FlutterDev'],

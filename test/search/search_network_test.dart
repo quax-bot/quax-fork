@@ -92,7 +92,7 @@ void main() {
 
       expect(_shown(tester), isA<XNetwork>(), reason: 'X is the network of the app');
       expect(find.byType(TrendsTabBar), findsOneWidget, reason: 'The places of the trends are those of X');
-      expect(find.byType(SearchFiltersButton), findsOneWidget, reason: 'The filters are those of X');
+      expect(find.byType(SearchFiltersButton), findsOneWidget, reason: 'X has filters');
     });
 
     testWidgets('Should start with the network of the settings', (tester) async {
@@ -124,7 +124,7 @@ void main() {
       final names = (blueskyFixture('trends')['trends'] as List).map((trend) => trend['displayName'] as String);
       expect(find.text(names.first), findsOneWidget, reason: 'The trends of Bluesky should replace those of X');
       expect(find.byType(TrendsTabBar), findsNothing, reason: 'Bluesky has the same trends everywhere');
-      expect(find.byType(SearchFiltersButton), findsNothing, reason: 'Bluesky does not know the filters of X');
+      expect(find.byType(SearchFiltersButton), findsOneWidget, reason: 'Bluesky has filters too');
     });
 
     testWidgets('Should search a trend of Mastodon, which is a hashtag', (tester) async {
@@ -181,8 +181,9 @@ void main() {
         fixtures: _fixtures,
       );
 
-      expect(sent.searches.single.queryParameters, containsPair('query', 'from:bsky.app'), reason: 'Bluesky reads this operator');
-      expect(tester.widget<TextField>(find.byType(TextField)).controller?.text, 'from:bsky.app ', reason: 'The words typed next should not join the handle');
+      expect(sent.searches.single.queryParameters, containsPair('authors', 'bsky.app'), reason: 'Only the posts of the account should come');
+      expect(find.widgetWithText(InputChip, 'From @bsky.app'), findsOneWidget, reason: 'The account should show as a filter');
+      expect(tester.widget<TextField>(find.byType(TextField)).controller?.text, isEmpty, reason: 'The bar should be free for the words');
     });
 
     testWidgets('Should keep the words and the tab when the network changes', (tester) async {
@@ -200,7 +201,7 @@ void main() {
       await _pick(tester, 'Bluesky');
 
       expect(_tabs(tester), ['Top', 'Latest', 'Media', 'People'], reason: 'Bluesky has no search of lists');
-      expect(find.byType(SearchFiltersButton), findsNothing, reason: 'Bluesky does not know the filters of X');
+      expect(find.byType(SearchFiltersButton), findsOneWidget, reason: 'Bluesky has filters too');
       expect(find.byType(FollowButton), findsNothing, reason: 'Only the searches of X can be followed');
     });
 
@@ -217,6 +218,54 @@ void main() {
         1,
         reason: 'A look at Bluesky should not lose the filters',
       );
+    });
+
+    testWidgets('Should keep the filters both networks have', (tester) async {
+      final sent = _answerBluesky();
+      await _openResults(tester, SearchTab.latest, query: 'flutter -dart -filter:replies min_faves:10 from:FlutterDev');
+      await _pick(tester, 'Bluesky');
+
+      final asked = sent.searches.single.queryParameters;
+      expect(asked['query'], 'flutter -dart', reason: 'Bluesky reads the excluded words in the search');
+      expect(asked['excludeReplies'], 'true', reason: 'Bluesky can leave the replies out');
+      expect(asked, isNot(contains('authors')), reason: 'No account of Bluesky has such a handle');
+      expect(
+        tester.widget<SearchFiltersButton>(find.byType(SearchFiltersButton)).count,
+        2,
+        reason: 'Only the filters applied should count',
+      );
+      expect(find.byType(InputChip), findsNWidgets(2), reason: 'Only the filters applied should show');
+    });
+
+    testWidgets('Should keep the filters of X when those of Bluesky are edited', (tester) async {
+      _answerBluesky();
+      await _openResults(tester, SearchTab.latest, query: 'flutter -filter:replies min_faves:10');
+      await _pick(tester, 'Bluesky');
+      await tester.tap(find.byType(SearchFiltersButton));
+      await pumpTransition(tester);
+      await tester.tap(find.text('Clear all'));
+      await tester.pump();
+      await tester.tap(find.text('Show results'));
+      await pumpTransition(tester);
+      await pumpUntilLoaded(tester);
+      expect(find.byType(InputChip), findsNothing, reason: 'The filters of Bluesky were cleared');
+
+      await _pick(tester, '𝕏');
+
+      expect(
+        tester.widget<SearchFiltersButton>(find.byType(SearchFiltersButton)).count,
+        1,
+        reason: 'The likes, which Bluesky does not show, should stay',
+      );
+    });
+
+    testWidgets('Should have no filters on Mastodon', (tester) async {
+      _answerBluesky();
+      await _openResults(tester, SearchTab.latest, query: 'flutter min_faves:10');
+      await _pick(tester, 'Mastodon');
+
+      expect(find.byType(SearchFiltersButton), findsNothing, reason: 'Mastodon only searches hashtags');
+      expect(find.byType(InputChip), findsNothing, reason: 'Mastodon applies no filter');
     });
 
     testWidgets('Should send nothing to Bluesky without words', (tester) async {

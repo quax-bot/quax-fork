@@ -4,7 +4,29 @@ enum MediaFilter { all, images, videos }
 
 enum LanguageChoice { all, mine, other }
 
-/// The filters of an advanced search, written in X's search syntax by [toOperators].
+/// What a filter acts on. Each network has its own [SupportedFilters] among them.
+enum SearchFilterKind {
+  anyWords,
+  noneWords,
+  hashtags,
+  from,
+  to,
+  mentions,
+  language,
+  replies,
+  links,
+  images,
+  videos,
+  reposts,
+  minReplies,
+  minFaves,
+  minRetweets,
+  since,
+  until,
+  quotes,
+}
+
+/// The filters of an advanced search. QuaX writes them with [toOperators] in X's search syntax, whatever the network.
 class SearchFilters {
   final LanguageChoice language;
   final String otherLanguage;
@@ -116,7 +138,7 @@ class SearchFilters {
     );
   }
 
-  /// The language code X filters on, or null for every language.
+  /// The language code to filter on, or null for every language.
   String? languageCode(String appLanguage) => switch (language) {
         LanguageChoice.all => null,
         LanguageChoice.mine => appLanguage,
@@ -210,89 +232,142 @@ String formatSearchDate(DateTime date) =>
 
 sealed class ActiveFilter {
   const ActiveFilter();
+
+  SearchFilterKind get kind;
 }
 
 class AnyWordsFilter extends ActiveFilter {
   final List<String> words;
   const AnyWordsFilter(this.words);
+
+  @override
+  SearchFilterKind get kind => SearchFilterKind.anyWords;
 }
 
 class NoneWordFilter extends ActiveFilter {
   final String word;
   const NoneWordFilter(this.word);
+
+  @override
+  SearchFilterKind get kind => SearchFilterKind.noneWords;
 }
 
 class HashtagFilter extends ActiveFilter {
   final String tag;
   const HashtagFilter(this.tag);
+
+  @override
+  SearchFilterKind get kind => SearchFilterKind.hashtags;
 }
 
 class FromFilter extends ActiveFilter {
   final String account;
   const FromFilter(this.account);
+
+  @override
+  SearchFilterKind get kind => SearchFilterKind.from;
 }
 
 class ToFilter extends ActiveFilter {
   final String account;
   const ToFilter(this.account);
+
+  @override
+  SearchFilterKind get kind => SearchFilterKind.to;
 }
 
 class MentionFilter extends ActiveFilter {
   final String account;
   const MentionFilter(this.account);
+
+  @override
+  SearchFilterKind get kind => SearchFilterKind.mentions;
 }
 
 class LanguageFilter extends ActiveFilter {
   final LanguageChoice choice;
   final String otherLanguage;
   const LanguageFilter(this.choice, this.otherLanguage);
+
+  @override
+  SearchFilterKind get kind => SearchFilterKind.language;
 }
 
 class RepliesFilter extends ActiveFilter {
   final ContentFilter filter;
   const RepliesFilter(this.filter);
+
+  @override
+  SearchFilterKind get kind => SearchFilterKind.replies;
 }
 
 class LinksFilter extends ActiveFilter {
   final ContentFilter filter;
   const LinksFilter(this.filter);
+
+  @override
+  SearchFilterKind get kind => SearchFilterKind.links;
 }
 
 class MediaTypeFilter extends ActiveFilter {
   final MediaFilter media;
   const MediaTypeFilter(this.media);
+
+  @override
+  SearchFilterKind get kind => media == MediaFilter.videos ? SearchFilterKind.videos : SearchFilterKind.images;
 }
 
 class RepostsFilter extends ActiveFilter {
   const RepostsFilter();
+
+  @override
+  SearchFilterKind get kind => SearchFilterKind.reposts;
 }
 
 class MinRepliesFilter extends ActiveFilter {
   final int count;
   const MinRepliesFilter(this.count);
+
+  @override
+  SearchFilterKind get kind => SearchFilterKind.minReplies;
 }
 
 class MinFavesFilter extends ActiveFilter {
   final int count;
   const MinFavesFilter(this.count);
+
+  @override
+  SearchFilterKind get kind => SearchFilterKind.minFaves;
 }
 
 class MinRetweetsFilter extends ActiveFilter {
   final int count;
   const MinRetweetsFilter(this.count);
+
+  @override
+  SearchFilterKind get kind => SearchFilterKind.minRetweets;
 }
 
 class SinceFilter extends ActiveFilter {
   final DateTime date;
   const SinceFilter(this.date);
+
+  @override
+  SearchFilterKind get kind => SearchFilterKind.since;
 }
 
 class UntilFilter extends ActiveFilter {
   final DateTime date;
   const UntilFilter(this.date);
+
+  @override
+  SearchFilterKind get kind => SearchFilterKind.until;
 }
 
 class QuotesFilter extends ActiveFilter {
   final String tweetId;
   const QuotesFilter(this.tweetId);
+
+  @override
+  SearchFilterKind get kind => SearchFilterKind.quotes;
 }

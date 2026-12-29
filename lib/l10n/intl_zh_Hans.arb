@@ -815,9 +815,9 @@
   "@search_network": {},
   "search_on_x": "在 X 上搜索“{query}”",
   "@search_on_x": {},
-  "search_rejected_message": "𝕏 不接受某些关键词与筛选条件的组合。请换一个搜索再试。",
+  "search_rejected_message": "{server} 不接受某些关键词与筛选条件的组合。请换一个搜索再试。",
   "@search_rejected_message": {},
-  "search_rejected_title": "𝕏 拒绝了此次搜索",
+  "search_rejected_title": "{server} 拒绝了此次搜索",
   "@search_rejected_title": {},
   "search_tab_communities": "社群",
   "@search_tab_communities": {},
@@ -962,6 +962,7 @@
   "timed_out": "超时",
   "@timed_out": {},
   "too_many_requests_message": "短时间内请求过多，请稍后重试。",
+  "@too_many_requests_message": {},
   "translate": "翻译",
   "@translate": {},
   "true_black": "纯黑模式？",
@@ -1103,6 +1104,5 @@
   "you_have_not_saved_any_tweets_yet": "您尚未保存任何推文！",
   "@you_have_not_saved_any_tweets_yet": {},
   "you_must_have_at_least_2_home_screen_pages": "必须至少有 2 个主屏幕页面",
-  "@you_must_have_at_least_2_home_screen_pages": {},
-  "@too_many_requests_message": {}
+  "@you_must_have_at_least_2_home_screen_pages": {}
 }
