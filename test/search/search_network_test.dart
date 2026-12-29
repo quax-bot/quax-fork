@@ -11,6 +11,7 @@ import 'package:quax/constants.dart';
 import 'package:quax/mastodon/mastodon_network.dart';
 import 'package:quax/network/network_search.dart';
 import 'package:quax/network/social_network.dart';
+import 'package:quax/post/author.dart';
 import 'package:quax/search/search.dart';
 import 'package:quax/search/search_arguments.dart';
 import 'package:quax/search/search_filters_button.dart';
@@ -169,6 +170,21 @@ void main() {
   });
 
   group('Results', () {
+    testWidgets('Should search the posts of a Bluesky account, and let the user add words', (tester) async {
+      final sent = _answerBluesky();
+      const author = Author(id: 'did:plc:z72i7hdynmk6r22z27h6tvur', handle: 'bsky.app', name: 'Bluesky');
+      final posts = const BlueskyNetwork().search.postsOf(author);
+      await pumpScreen(
+        tester,
+        const ResultsScreen(),
+        arguments: SearchArguments(const BlueskyNetwork(), SearchTab.latest, query: '$posts '),
+        fixtures: _fixtures,
+      );
+
+      expect(sent.searches.single.queryParameters, containsPair('query', 'from:bsky.app'), reason: 'Bluesky reads this operator');
+      expect(tester.widget<TextField>(find.byType(TextField)).controller?.text, 'from:bsky.app ', reason: 'The words typed next should not join the handle');
+    });
+
     testWidgets('Should keep the words and the tab when the network changes', (tester) async {
       final sent = _answerBluesky();
       await _openResults(tester, SearchTab.latest);

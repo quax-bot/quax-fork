@@ -112,6 +112,9 @@ class _BlueskySearch extends NetworkSearch {
   List<SearchTab> get tabs => const [SearchTab.top, SearchTab.latest, SearchTab.media, SearchTab.people];
 
   @override
+  String postsOf(Author author) => 'from:${author.handle}';
+
+  @override
   PostLoader posts(String query, SearchTab tab) =>
       (cursor) => Bluesky.searchPosts(query, tab, cursor: cursor);
 

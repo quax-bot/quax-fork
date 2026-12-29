@@ -133,7 +133,8 @@ class _ResultsScreenState extends State<_ResultsScreen> with SingleTickerProvide
     _lists = SearchListsPagination(initialQuery: opened.text);
     _searchUsersModel = SearchUsersModel(_search.accounts);
 
-    _queryController.text = opened.text;
+    // The space at the end keeps the next words apart from an operator
+    _queryController.text = _hasFilters ? opened.text : widget.query ?? '';
     _sentQuery = SentQuery(initialQuery);
     _queryController.addListener(_onQueryChanged);
     _tabController.addListener(_loadPeopleIfShown);
