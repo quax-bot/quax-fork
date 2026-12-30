@@ -1,4 +1,4 @@
-import 'package:quax/network/post_loader.dart';
+import 'package:quax/search/search_query.dart';
 
 /// The trends of a network.
 sealed class NetworkTrends {
@@ -16,29 +16,11 @@ class TrendsByPlace extends NetworkTrends {
   const TrendsByPlace();
 }
 
-/// A subject people talk about on a network.
+/// A subject people talk about on a network, with the search it opens.
 class Trend {
   final String name;
   final int? postCount;
-  final TrendTarget target;
+  final SearchQuery search;
 
-  const Trend({required this.name, required this.postCount, required this.target});
-}
-
-/// Where the posts of a trend are.
-sealed class TrendTarget {
-  const TrendTarget();
-}
-
-class TrendSearch extends TrendTarget {
-  final String query;
-
-  const TrendSearch(this.query);
-}
-
-/// A feed of its own, for a network whose posts seldom hold the name of the trend.
-class TrendFeed extends TrendTarget {
-  final PostLoader Function() posts;
-
-  const TrendFeed(this.posts);
+  const Trend({required this.name, required this.postCount, required this.search});
 }

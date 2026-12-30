@@ -24,7 +24,11 @@ enum SearchFilterKind {
   since,
   until,
   quotes,
+  trend,
 }
+
+/// A trend whose posts its network gathers, by its [id] there.
+typedef TrendRef = ({String id, String name});
 
 /// The filters of an advanced search. QuaX writes them with [toOperators] in X's search syntax, whatever the network.
 class SearchFilters {
@@ -46,6 +50,7 @@ class SearchFilters {
   final DateTime? since;
   final DateTime? until;
   final String? quotedTweetId;
+  final TrendRef? trend;
 
   const SearchFilters({
     this.language = LanguageChoice.all,
@@ -66,6 +71,7 @@ class SearchFilters {
     this.since,
     this.until,
     this.quotedTweetId,
+    this.trend,
   });
 
   static const none = SearchFilters();
@@ -89,6 +95,7 @@ class SearchFilters {
     DateTime? Function()? since,
     DateTime? Function()? until,
     String? Function()? quotedTweetId,
+    TrendRef? Function()? trend,
   }) {
     return SearchFilters(
       language: language ?? this.language,
@@ -109,6 +116,7 @@ class SearchFilters {
       since: since != null ? since() : this.since,
       until: until != null ? until() : this.until,
       quotedTweetId: quotedTweetId != null ? quotedTweetId() : this.quotedTweetId,
+      trend: trend != null ? trend() : this.trend,
     );
   }
 
@@ -135,6 +143,7 @@ class SearchFilters {
       since: typed.since ?? since,
       until: typed.until ?? until,
       quotedTweetId: typed.quotedTweetId ?? quotedTweetId,
+      trend: typed.trend ?? trend,
     );
   }
 
@@ -166,6 +175,7 @@ class SearchFilters {
       if (since != null) 'since:${formatSearchDate(since!)}',
       if (until != null) 'until:${formatSearchDate(until!)}',
       if (quotedTweetId != null) ?_anyOf(quotesTerms(quotedTweetId!)),
+      if (trend case (:final id, :final name)?) 'trend:${Uri.encodeComponent(id)}/${Uri.encodeComponent(name)}',
     ];
   }
 
@@ -188,6 +198,7 @@ class SearchFilters {
         if (since != null) SinceFilter(since!),
         if (until != null) UntilFilter(until!),
         if (quotedTweetId != null) QuotesFilter(quotedTweetId!),
+        if (trend != null) TrendFilter(trend!),
       ];
 
   SearchFilters without(ActiveFilter filter) => switch (filter) {
@@ -208,6 +219,7 @@ class SearchFilters {
         SinceFilter() => copyWith(since: () => null),
         UntilFilter() => copyWith(until: () => null),
         QuotesFilter() => copyWith(quotedTweetId: () => null),
+        TrendFilter() => copyWith(trend: () => null),
       };
 
   static String? _anyOf(List<String> terms) => switch (terms.length) {
@@ -370,4 +382,12 @@ class QuotesFilter extends ActiveFilter {
 
   @override
   SearchFilterKind get kind => SearchFilterKind.quotes;
+}
+
+class TrendFilter extends ActiveFilter {
+  final TrendRef trend;
+  const TrendFilter(this.trend);
+
+  @override
+  SearchFilterKind get kind => SearchFilterKind.trend;
 }

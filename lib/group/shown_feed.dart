@@ -1,5 +1,6 @@
 import 'package:quax/group/feed_cache.dart';
 import 'package:quax/post/conversation.dart';
+import 'package:quax/post/conversation_order.dart';
 import 'package:quax/utils/iterables.dart';
 
 /// Where the list of a feed stands in a chunk: the cursor of its next page, and its oldest post loaded.

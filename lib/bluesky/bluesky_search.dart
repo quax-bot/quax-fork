@@ -15,6 +15,7 @@ const blueskyFilters = SupportedFilters({
   SearchFilterKind.videos,
   SearchFilterKind.since,
   SearchFilterKind.until,
+  SearchFilterKind.trend,
 }, readHandle: _readHandle);
 
 /// The filters Bluesky reads in the words of the search. It has a parameter for each of the others.

@@ -8,7 +8,10 @@ import 'package:quax/post/post.dart';
 import 'package:quax/search/search_filters.dart';
 import 'package:quax/search/supported_filters.dart';
 
-const xFilters = SupportedFilters({...SearchFilterKind.values}, readHandle: _readHandle);
+final xFilters = SupportedFilters(
+  SearchFilterKind.values.toSet().difference(const {SearchFilterKind.trend}),
+  readHandle: _readHandle,
+);
 
 final _handlePattern = RegExp(r'^@?(\w{1,50})$');
 

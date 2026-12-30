@@ -16,6 +16,7 @@ import 'package:quax/network/trend.dart';
 import 'package:quax/post/author.dart';
 import 'package:quax/post/conversation.dart';
 import 'package:quax/post/post.dart';
+import 'package:quax/utils/iterables.dart';
 import 'package:quax/utils/paging.dart';
 
 class MastodonNetwork extends SocialNetwork {
@@ -104,11 +105,22 @@ class _MastodonSearch extends NetworkSearch {
   const _MastodonSearch();
 
   @override
-  List<SearchTab> get tabs => const [SearchTab.latest, SearchTab.media, SearchTab.people];
+  List<SearchTab> get tabs => const [SearchTab.top, SearchTab.latest, SearchTab.media, SearchTab.people];
 
   @override
-  PostLoader posts(String query, SearchTab tab) =>
-      (cursor) => Mastodon.getTagPosts(query, onlyMedia: tab == SearchTab.media, cursor: cursor);
+  PostLoader posts(String query, SearchTab tab) {
+    Future<PostPage> latest(String? cursor) =>
+        Mastodon.getTagPosts(query, onlyMedia: tab == SearchTab.media, cursor: cursor);
+    return tab == SearchTab.top ? latest.sortedBy(_mostPopularFirst, count: _pagesSorted) : latest;
+  }
+
+  // The server only sorts by date. Each page takes it seconds, so the first posts wait for two of them, 80 posts
+  static const _pagesSorted = 2;
+
+  static List<Conversation> _mostPopularFirst(Iterable<Conversation> posts) =>
+      posts.sorted((a, b) => _popularity(b.posts.first.counts).compareTo(_popularity(a.posts.first.counts))).toList();
+
+  static int _popularity(PostCounts counts) => (counts.likes ?? 0) + (counts.reposts ?? 0);
 
   @override
   Future<List<Author>> accounts(String query) => Mastodon.searchUsers(query);

@@ -9,6 +9,7 @@ import 'package:quax/network/server_quota.dart';
 import 'package:quax/network/trend.dart';
 import 'package:quax/post/author.dart';
 import 'package:quax/post/conversation.dart';
+import 'package:quax/search/search_query.dart';
 import 'package:quax/utils/app_clock.dart';
 import 'package:quax/utils/json.dart';
 import 'package:quax/utils/paging.dart';
@@ -116,7 +117,7 @@ class Mastodon {
     if (tag.isEmpty) return PostPage.empty;
     final path = 'v1/timelines/tag/$tag';
     return parseMastodonPage(
-      await _get(path, parameters: {'limit': _pageSize, 'only_media': '$onlyMedia', 'max_id': cursor}),
+      await _get(path, parameters: {'limit': _listSize, 'only_media': '$onlyMedia', 'max_id': cursor}),
     );
   }
 
@@ -126,7 +127,7 @@ class Mastodon {
         Trend(
           name: '#$name',
           postCount: int.tryParse('${jsonObjects(tag['history']).firstOrNull?['uses']}'),
-          target: TrendSearch('#$name'),
+          search: SearchQuery('#$name'),
         ),
   ];
 }

@@ -4,7 +4,6 @@ import 'package:quax/generated/l10n.dart';
 import 'package:quax/network/social_network.dart';
 import 'package:quax/network/trend.dart';
 import 'package:quax/search/search_arguments.dart';
-import 'package:quax/trends/trend_feed_screen.dart';
 import 'package:quax/ui/locale_fallback.dart';
 import 'package:quax/ui/skeleton.dart';
 import 'package:skeletonizer/skeletonizer.dart';
@@ -19,16 +18,8 @@ class TrendTile extends StatelessWidget {
 
   const TrendTile({super.key, required this.network, required this.rank, required this.trend});
 
-  void _open(BuildContext context) => switch (trend.target) {
-    TrendSearch(:final query) => openSearch(
-      context,
-      SearchArguments(network, null, query: query),
-    ),
-    TrendFeed(:final posts) => Navigator.push(
-      context,
-      MaterialPageRoute(builder: (_) => TrendFeedScreen(name: trend.name, load: posts())),
-    ),
-  };
+  void _open(BuildContext context) =>
+      openSearch(context, SearchArguments(network, null, query: trend.search.text, filters: trend.search.filters));
 
   @override
   Widget build(BuildContext context) {

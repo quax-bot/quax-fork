@@ -112,11 +112,23 @@ SearchFilters? _readOperator(
     (false, 'min_retweets', _) => _count(value).let((count) => filters.copyWith(minRetweets: () => count)),
     (false, 'since', _) => _date(value).let((date) => filters.copyWith(since: () => date)),
     (false, 'until', _) => _date(value).let((date) => filters.copyWith(until: () => date)),
+    (false, 'trend', _) => _trend(value).let((trend) => filters.copyWith(trend: () => trend)),
     _ => null,
   };
 }
 
 int? _count(String value) => RegExp(r'^\d{1,9}$').hasMatch(value) ? int.parse(value) : null;
+
+TrendRef? _trend(String value) {
+  try {
+    return switch (value.split('/')) {
+      [final id, final name] => (id: Uri.decodeComponent(id), name: Uri.decodeComponent(name)),
+      _ => null,
+    };
+  } on ArgumentError {
+    return null;
+  }
+}
 
 DateTime? _date(String value) {
   final match = _datePattern.firstMatch(value);

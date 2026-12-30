@@ -15,7 +15,7 @@ class _Page {
   bool closed = false;
 }
 
-Future<_Page> _openPage(WidgetTester tester, [SearchFilters initial = SearchFilters.none, SupportedFilters supported = xFilters]) async {
+Future<_Page> _openPage(WidgetTester tester, [SearchFilters initial = SearchFilters.none, SupportedFilters? supported]) async {
   final page = _Page();
   tester.view
     ..physicalSize = const Size(1080, 2400)
@@ -26,7 +26,7 @@ Future<_Page> _openPage(WidgetTester tester, [SearchFilters initial = SearchFilt
     Builder(
       builder: (context) => TextButton(
         onPressed: () async {
-          page.result = await SearchFiltersScreen.open(context, initial, supported);
+          page.result = await SearchFiltersScreen.open(context, initial, supported ?? xFilters);
           page.closed = true;
         },
         child: const Text('Open the filters'),

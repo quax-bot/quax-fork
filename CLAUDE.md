@@ -158,7 +158,7 @@ The Bluesky accounts of a feed make one `BlueskyFeedChunk`. It searches their la
 
 `tool/record/bluesky_links.json` lists the kinds of content a post can hold, one recorded example each, from the schema Bluesky publishes (`app.bsky.embed.*`, `app.bsky.feed.defs`). To support a new one, add its scenario, record it with `fvm dart run tool/record/bluesky.dart --only <name>`, then test it in `test/bluesky/bluesky_content_test.dart`. What QuaX has no page for (a feed, a list, a starter pack, a moderation service) shows as a link card.
 
-A search runs on one network at a time, picked in the bar of the search page and of the results; the settings hold the one it starts with. The saved searches, the lists and the communities are those of X, so they hide on the other networks. Bluesky answers the searches of posts without an account, but their first page only: never ask for the next one without `blueskyAccount`. Its trends are feeds (`TrendFeed`), not words to search.
+A search runs on one network at a time, picked in the bar of the search page and of the results; the settings hold the one it starts with. The saved searches, the lists and the communities are those of X, so they hide on the other networks. Bluesky answers the searches of posts without an account, but their first page only: never ask for the next one without `blueskyAccount`. The name of one of its trends is a title that few posts hold, so it opens a search with the filter `SearchFilterKind.trend`, which shows the posts of the feed of the trend. Bluesky searches nothing in a feed, so the app applies the words and the other filters itself (`blueskyTrendPosts()`). Mastodon only sorts by date: its Top tab sorts the posts two pages at a time (`sortedBy()`).
 
 ### Loading skeletons
 

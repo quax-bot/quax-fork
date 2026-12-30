@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import 'package:quax/client/x_network.dart';
 import 'package:quax/generated/l10n.dart';
 import 'package:quax/network/trend.dart';
+import 'package:quax/search/search_query.dart';
 import 'package:quax/trends/trend_tile.dart';
 import 'package:quax/trends/trends_model.dart';
 import 'package:quax/ui/errors.dart';
@@ -67,7 +68,7 @@ class _TrendsListState extends State<TrendsList> {
                   trend: Trend(
                     name: trend.name ?? '',
                     postCount: trend.tweetVolume,
-                    target: TrendSearch(Uri.decodeQueryComponent(trend.query ?? '')),
+                    search: SearchQuery(Uri.decodeQueryComponent(trend.query ?? '')),
                   ),
                 );
               },

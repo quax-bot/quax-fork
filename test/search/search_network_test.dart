@@ -18,7 +18,6 @@ import 'package:quax/search/search_filters_button.dart';
 import 'package:quax/search/search_network.dart';
 import 'package:quax/subscriptions/follow_button.dart';
 import 'package:quax/trends/_tabs.dart';
-import 'package:quax/trends/trend_feed_screen.dart';
 import 'package:quax/tweet/conversation.dart';
 
 import '../bluesky/bluesky_fixtures.dart';
@@ -141,7 +140,7 @@ void main() {
       expect(sent.last.path, '/api/v1/timelines/tag/$tag', reason: 'The posts are those of the hashtag');
     });
 
-    testWidgets('Should open the posts of a trend of Bluesky', (tester) async {
+    testWidgets('Should search a trend of Bluesky, and show its posts', (tester) async {
       final sent = _answerBluesky();
       await _openSearchPage(tester, network: 'bluesky');
       final trend = (blueskyFixture('trends')['trends'] as List).first;
@@ -149,10 +148,23 @@ void main() {
       await pumpTransition(tester);
       await pumpUntilLoaded(tester);
 
-      expect(find.byType(TrendFeedScreen), findsOneWidget, reason: 'The trend should open');
+      final name = trend['displayName'] as String;
+      expect(find.byType(ResultsScreen), findsOneWidget, reason: 'A trend opens a search, like those of X');
+      expect(find.widgetWithText(InputChip, name), findsOneWidget, reason: 'The trend is a filter of the search');
       expect(find.byType(TweetConversation), findsWidgets, reason: 'Its posts should show');
       expect(sent.last.queryParameters['feed'], endsWith('/${trend['topic']}'), reason: 'A trend has its own feed');
+      expect(sent.searches, isEmpty, reason: 'Few posts hold the name of the trend');
+
+      await tester.enterText(find.byType(SearchBar).last, 'flutter');
+      await tester.testTextInput.receiveAction(TextInputAction.search);
+      await pumpUntilLoaded(tester);
+      expect(sent.searches, isEmpty, reason: 'The words are searched among the posts of the trend');
+
+      tester.widget<InputChip>(find.widgetWithText(InputChip, name)).onDeleted!();
+      await pumpUntilLoaded(tester);
+      expect(sent.searches.last.queryParameters, containsPair('query', 'flutter'), reason: 'The words are left alone');
     });
+
 
     testWidgets('Should search on the network picked', (tester) async {
       final sent = _answerBluesky();

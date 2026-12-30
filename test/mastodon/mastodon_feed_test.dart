@@ -4,7 +4,10 @@ import 'package:quax/database/entities.dart';
 import 'package:quax/group/feed_chunks.dart';
 import 'package:quax/group/group_icon.dart';
 import 'package:quax/mastodon/mastodon_client.dart';
+import 'package:quax/mastodon/mastodon_ids.dart';
 import 'package:quax/mastodon/mastodon_latest_posts.dart';
+import 'package:quax/mastodon/mastodon_network.dart';
+import 'package:quax/network/network_search.dart';
 import 'package:quax/utils/json.dart';
 
 import 'mastodon_fixtures.dart';
@@ -101,6 +104,43 @@ void main() {
 
     expect(sent.single.path, '/api/v1/timelines/tag/Climatechange', reason: 'Only the hashtags need no account');
     expect(sent.single.queryParameters, containsPair('only_media', 'true'), reason: 'The tab only shows media');
+  });
+
+  test('Should put the most popular posts of a hashtag first, two pages at a time', () async {
+    Json post(int id, int likes, int boosts) => {
+      ...(mastodonFixture('statuses') as List).first as Json,
+      'id': '$id',
+      'favourites_count': likes,
+      'reblogs_count': boosts,
+    };
+    final sent = answerAsMastodon(
+      (uri) => switch (uri.queryParameters['max_id']) {
+        null => [post(9, 1, 0), post(8, 5, 0)],
+        '8' => [post(7, 4, 4), post(6, 0, 0)],
+        _ => [post(5, 99, 0)],
+      },
+    );
+    final search = const MastodonNetwork().search;
+    final page = await search.posts('#cats', SearchTab.top)(null);
+
+    expect(search.tabs.first, SearchTab.top, reason: 'A search opens on the top posts, like on the other networks');
+    expect(
+      page.conversations.map((conversation) => mastodonNumber(conversation.id)),
+      ['7', '8', '9', '6'],
+      reason: 'The likes and the boosts count, over both pages',
+    );
+    expect(page.nextCursor, '6', reason: 'The next posts load once scrolled to');
+    expect(sent, hasLength(2), reason: 'Each page takes the server seconds');
+  });
+
+  test('Should stop at the last posts of a hashtag', () async {
+    final sent = answerAsMastodon(
+      (uri) => uri.queryParameters.containsKey('max_id') ? const <Json>[] : mastodonFixture('statuses'),
+    );
+    final page = await const MastodonNetwork().search.posts('#cats', SearchTab.top)(null);
+
+    expect(page.nextCursor, isNull, reason: 'Nothing is left to load');
+    expect(sent, hasLength(2), reason: 'An empty page ends the hashtag');
   });
 
   test('Should read the next page of the follows in the links', () async {

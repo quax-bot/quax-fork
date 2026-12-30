@@ -87,7 +87,7 @@ class Bluesky {
 
   /// The posts of the feed [uri], which anyone can make on Bluesky.
   static Future<PostPage> getFeed(String uri, {String? cursor}) async =>
-      parseBlueskyFeed(await _get('app.bsky.feed.getFeed', {'feed': uri, 'limit': '$_pageSize', 'cursor': cursor}));
+      parseBlueskyFeed(await _get('app.bsky.feed.getFeed', {'feed': uri, 'limit': '50', 'cursor': cursor}));
 
   static Future<CursorPage<String, Author>> getFollows(String actor, {required bool following, String? cursor}) async {
     final body = await _get(following ? 'app.bsky.graph.getFollows' : 'app.bsky.graph.getFollowers', {

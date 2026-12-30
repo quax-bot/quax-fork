@@ -18,20 +18,6 @@ import 'package:sqflite/sqflite.dart';
 List<Conversation> readCachedConversations(String response) =>
     jsonObjects(jsonDecode(response)).map(readStoredConversation).toList();
 
-/// Sorts the conversations by the date of their first post. Those without a date come last.
-List<Conversation> sortNewestFirst(Iterable<Conversation> conversations) =>
-    conversations.sorted((a, b) => compareDates(dateOf(b), dateOf(a))).toList();
-
-DateTime? dateOf(Conversation conversation) => conversation.posts.firstOrNull?.createdAt;
-
-/// A missing date counts as the oldest.
-int compareDates(DateTime? a, DateTime? b) => switch ((a, b)) {
-  (null, null) => 0,
-  (null, _) => -1,
-  (_, null) => 1,
-  (final a?, final b?) => a.compareTo(b),
-};
-
 /// Removes from [conversations] the posts listed twice, or already in [shown]. A conversation that got a reply comes again
 /// with it: its other posts stay where they were.
 List<Conversation> unseenConversations(

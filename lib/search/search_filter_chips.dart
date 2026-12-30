@@ -29,6 +29,7 @@ class SearchFilterChips extends StatelessWidget {
                   visualDensity: VisualDensity.compact,
                   materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
                   labelStyle: Theme.of(context).textTheme.labelMedium,
+                  avatar: filter is TrendFilter ? const Icon(Icons.trending_up) : null,
                   label: Text(activeFilterLabel(l10n, filter)),
                   onPressed: onTap,
                   onDeleted: () => onRemoved(filter),

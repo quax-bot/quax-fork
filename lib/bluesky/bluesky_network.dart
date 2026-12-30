@@ -19,6 +19,8 @@ import 'package:quax/network/social_network.dart';
 import 'package:quax/network/trend.dart';
 import 'package:quax/post/author.dart';
 import 'package:quax/post/post.dart';
+import 'package:quax/search/search_filter_labels.dart';
+import 'package:quax/search/search_query.dart';
 import 'package:quax/search/supported_filters.dart';
 import 'package:quax/utils/paging.dart';
 
@@ -120,8 +122,13 @@ class _BlueskySearch extends NetworkSearch {
   String postsOf(Author author) => 'from:${author.handle}';
 
   @override
-  PostLoader posts(String query, SearchTab tab) =>
-      (cursor) => Bluesky.searchPosts(query, tab, cursor: cursor);
+  PostLoader posts(String query, SearchTab tab) {
+    final parsed = SearchQuery.parse(query, appSearchLanguage(), blueskyFilters);
+    return switch (parsed.filters.trend) {
+      final trend? => blueskyTrendPosts(trend.id, parsed, tab),
+      null => (cursor) => Bluesky.searchPosts(query, tab, cursor: cursor),
+    };
+  }
 
   @override
   Future<List<Author>> accounts(String query) => Bluesky.searchUsers(query);
