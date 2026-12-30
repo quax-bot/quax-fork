@@ -647,6 +647,10 @@ class _FullscreenButton extends StatelessWidget {
 
   const _FullscreenButton({required this.controller});
 
+  // Not exitFullScreen(): it skips the PopScope of the page, which turns the screen back first
+  void _toggleFullscreen(BuildContext context) =>
+      controller.isFullScreen ? Navigator.maybePop(context) : controller.enterFullScreen();
+
   @override
   Widget build(BuildContext context) {
     return _PlayerListenable(
@@ -657,7 +661,7 @@ class _FullscreenButton extends StatelessWidget {
           controller.isFullScreen ? Icons.fullscreen_exit_rounded : Icons.fullscreen_rounded,
           semanticLabel: controller.isFullScreen ? L10n.of(context).exit_full_screen : L10n.of(context).full_screen,
         ),
-        onPressed: controller.toggleFullScreen,
+        onPressed: () => _toggleFullscreen(context),
       ),
     );
   }
@@ -710,9 +714,9 @@ class _MoreButtonState extends State<_MoreButton> {
   }
 
   Future<void> _openMenu(BuildContext context) async {
-    await showPlayerSheet<void>(
+    await showListSheet<void>(
       context,
-      widget.controller,
+      useRootNavigator: true,
       (sheetContext) => ListSheet(
         children: [
           ListTile(
@@ -762,49 +766,6 @@ class _MoreButtonState extends State<_MoreButton> {
   }
 }
 
-bool isLandscapeVideo(BetterPlayerController controller) =>
-    (controller.videoPlayerController?.value.aspectRatio ?? 1.0) >= 1.0;
-
-Future<T?> showPlayerSheet<T>(BuildContext context, BetterPlayerController controller, WidgetBuilder builder) {
-  // Fullscreen turns a landscape video inside a portrait screen, so sheets must turn with it.
-  if (!(controller.isFullScreen && isLandscapeVideo(controller))) {
-    return showListSheet<T>(context, builder, useRootNavigator: true);
-  }
-  return showGeneralDialog<T>(
-    context: context,
-    useRootNavigator: true,
-    barrierDismissible: true,
-    barrierLabel: MaterialLocalizations.of(context).modalBarrierDismissLabel,
-    barrierColor: Theme.of(context).bottomSheetTheme.modalBarrierColor!,
-    transitionDuration: const Duration(milliseconds: 200),
-    pageBuilder: (sheetContext, _, _) => RotatedBox(
-      quarterTurns: 1,
-      child: Align(
-        alignment: Alignment.bottomCenter,
-        child: LayoutBuilder(
-          builder: (_, constraints) => ConstrainedBox(
-            constraints: BoxConstraints(maxWidth: 480, maxHeight: constraints.maxHeight * 0.9),
-            child: Material(
-              color: Theme.of(sheetContext).bottomSheetTheme.backgroundColor,
-              borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
-              clipBehavior: Clip.antiAlias,
-              child: ScrollConfiguration(
-                behavior: ScrollConfiguration.of(sheetContext).copyWith(overscroll: false),
-                child: MediaQuery.removePadding(
-                  context: sheetContext,
-                  removeTop: true,
-                  removeBottom: true,
-                  child: Padding(padding: const EdgeInsets.only(top: 16, bottom: 8), child: listSheetTiles(builder)),
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
-    ),
-  );
-}
-
 TweetVideoQuality? _qualityOf(BetterPlayerController controller, List<TweetVideoQuality> qualities) =>
     qualities.firstWhereOrNull((quality) => quality.url == controller.betterPlayerDataSource?.url);
 
@@ -825,9 +786,9 @@ const _kSpeeds = [0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 1.75, 2.0];
 
 Future<void> _openSpeedSheet(BuildContext context, BetterPlayerController controller) async {
   final current = _valueOf(controller).speed;
-  final chosen = await showPlayerSheet<double>(
+  final chosen = await showListSheet<double>(
     context,
-    controller,
+    useRootNavigator: true,
     (context) => ListSheetChoices(
       title: L10n.of(context).playback_speed,
       choices: {for (final speed in _kSpeeds.reversed) speed: _speedLabel(speed)},
@@ -844,9 +805,9 @@ Future<void> _openQualitySheet(
   BetterPlayerController controller,
   List<TweetVideoQuality> qualities,
 ) async {
-  final chosen = await showPlayerSheet<TweetVideoQuality>(
+  final chosen = await showListSheet<TweetVideoQuality>(
     context,
-    controller,
+    useRootNavigator: true,
     (context) => ListSheetChoices(
       title: L10n.of(context).quality,
       choices: {for (final quality in qualities) quality: quality.label},

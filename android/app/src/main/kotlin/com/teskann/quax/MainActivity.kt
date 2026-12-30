@@ -71,6 +71,8 @@ class MainActivity : FlutterActivity() {
                     result.success(null)
                 } else if (call.method == "getSdkInt") {
                     result.success(Build.VERSION.SDK_INT)
+                } else if (call.method == "obeysOrientationRequests") {
+                    result.success(obeysOrientationRequests())
                 } else if (call.method == "getVideoHardware") {
                     val activityManager = getSystemService(ACTIVITY_SERVICE) as ActivityManager
                     result.success(mapOf(
@@ -79,6 +81,12 @@ class MainActivity : FlutterActivity() {
                     ))
                 }
             }
+    }
+
+    // Since Android 16, large screens ignore the orientation apps ask for
+    private fun obeysOrientationRequests(): Boolean {
+        val isLargeScreen = resources.configuration.smallestScreenWidthDp >= 600
+        return !isInMultiWindowMode && !(Build.VERSION.SDK_INT >= 36 && isLargeScreen)
     }
 
     private fun maxHardwareDecoders(mime: String): Int =
