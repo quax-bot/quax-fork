@@ -752,9 +752,9 @@
   },
   "onboarding_logged_in_title": "You're logged in",
   "@onboarding_logged_in_title": {},
-  "onboarding_login_details": "Which account should I use?",
+  "onboarding_login_details": "How does QuaX use my account?",
   "@onboarding_login_details": {
-    "description": "Title of an expandable section explaining that any X account can be used to log in, and that several can be added"
+    "description": "Title of an expandable section explaining what the X account is used for, and that several can be added"
   },
   "onboarding_login_text": "𝕏 only shows its content to logged-in users. QuaX never posts, likes or follows for you.",
   "@onboarding_login_text": {},
