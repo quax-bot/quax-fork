@@ -445,7 +445,7 @@
   "@log_out": {},
   "logging_in_quax": "Connexion dans QuaX",
   "@logging_in_quax": {},
-  "logging_in_quax_information": "QuaX fonctionne de la même façon avec n'importe quel compte : vos abonnements, vos groupes et vos posts enregistrés sont stockés dans l'application. La connexion sert uniquement à charger le contenu de 𝕏, pas à aimer ou à reposter.\n\nVous pouvez ajouter plusieurs comptes. QuaX en choisit alors un au hasard pour chaque requête, ce qui réduit les erreurs « Trop de requêtes ».",
+  "logging_in_quax_information": "QuaX fonctionne de la même façon avec n'importe quel compte : vos abonnements, vos groupes et vos posts enregistrés sont stockés dans l'application. La connexion sert uniquement à charger le contenu de 𝕏.\n\nVous pouvez ajouter plusieurs comptes. QuaX en choisit alors un au hasard pour chaque requête, ce qui réduit les erreurs « Trop de requêtes ».",
   "@logging_in_quax_information": {},
   "login": "Connexion",
   "@login": {},

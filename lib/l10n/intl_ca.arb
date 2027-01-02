@@ -433,7 +433,7 @@
   "@log_out": {},
   "logging_in_quax": "Iniciant sessió a QuaX",
   "@logging_in_quax": {},
-  "logging_in_quax_information": "QuaX funciona igual amb qualsevol compte: les teves subscripcions, grups i publicacions desades es guarden a l'aplicació. Iniciar sessió només cal per carregar contingut d'𝕏, no per fer m'agrada ni repiulades.\n\nPots afegir diversos comptes. Aleshores QuaX en tria un a l'atzar per a cada petició, cosa que redueix els errors per excés de peticions.",
+  "logging_in_quax_information": "QuaX funciona igual amb qualsevol compte: les teves subscripcions, grups i publicacions desades es guarden a l'aplicació. Iniciar sessió només cal per carregar contingut d'𝕏.\n\nPots afegir diversos comptes. Aleshores QuaX en tria un a l'atzar per a cada petició, cosa que redueix els errors per excés de peticions.",
   "@logging_in_quax_information": {},
   "login": "Inicia sessió",
   "@login": {},

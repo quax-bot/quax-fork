@@ -433,7 +433,7 @@
   "@log_out": {},
   "logging_in_quax": "QuaX'a giriş yapılıyor",
   "@logging_in_quax": {},
-  "logging_in_quax_information": "QuaX her hesapla aynı şekilde çalışır: abonelikleriniz, gruplarınız ve kaydettiğiniz gönderiler uygulamada saklanır. Giriş yapmak yalnızca 𝕏 içeriğini yüklemek için gereklidir, beğenmek veya yeniden göndermek için değil.\n\nBirden fazla hesap ekleyebilirsiniz. QuaX bu durumda her istek için rastgele birini seçer, bu da çok fazla istekten kaynaklanan hataları azaltır.",
+  "logging_in_quax_information": "QuaX her hesapla aynı şekilde çalışır: abonelikleriniz, gruplarınız ve kaydettiğiniz gönderiler uygulamada saklanır. Giriş yapmak yalnızca 𝕏 içeriğini yüklemek için gereklidir.\n\nBirden fazla hesap ekleyebilirsiniz. QuaX bu durumda her istek için rastgele birini seçer, bu da çok fazla istekten kaynaklanan hataları azaltır.",
   "@logging_in_quax_information": {},
   "login": "Giriş yap",
   "@login": {},

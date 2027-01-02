@@ -433,7 +433,7 @@
   "@log_out": {},
   "logging_in_quax": "Logger inn på QuaX",
   "@logging_in_quax": {},
-  "logging_in_quax_information": "QuaX fungerer likt med alle kontoer: abonnementene, gruppene og de lagrede innleggene dine ligger i appen. Innlogging trengs bare for å laste inn innhold fra 𝕏, ikke for å like eller reposte.\n\nDu kan legge til flere kontoer. Da velger QuaX en tilfeldig konto for hver forespørsel, noe som gir færre feil på grunn av for mange forespørsler.",
+  "logging_in_quax_information": "QuaX fungerer likt med alle kontoer: abonnementene, gruppene og de lagrede innleggene dine ligger i appen. Innlogging trengs bare for å laste inn innhold fra 𝕏.\n\nDu kan legge til flere kontoer. Da velger QuaX en tilfeldig konto for hver forespørsel, noe som gir færre feil på grunn av for mange forespørsler.",
   "@logging_in_quax_information": {},
   "login": "Logg inn",
   "@login": {},

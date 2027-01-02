@@ -433,7 +433,7 @@
   "@log_out": {},
   "logging_in_quax": "Inloggen bij QuaX",
   "@logging_in_quax": {},
-  "logging_in_quax_information": "QuaX werkt met elk account hetzelfde: je abonnementen, groepen en opgeslagen berichten staan in de app. Inloggen is alleen nodig om inhoud van 𝕏 te laden, niet om te liken of te reposten.\n\nJe kunt meerdere accounts toevoegen. QuaX kiest dan voor elk verzoek willekeurig een account, wat fouten door te veel verzoeken vermindert.",
+  "logging_in_quax_information": "QuaX werkt met elk account hetzelfde: je abonnementen, groepen en opgeslagen berichten staan in de app. Inloggen is alleen nodig om inhoud van 𝕏 te laden.\n\nJe kunt meerdere accounts toevoegen. QuaX kiest dan voor elk verzoek willekeurig een account, wat fouten door te veel verzoeken vermindert.",
   "@logging_in_quax_information": {},
   "login": "Inloggen",
   "@login": {},

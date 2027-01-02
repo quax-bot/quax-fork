@@ -433,7 +433,7 @@
   "@log_out": {},
   "logging_in_quax": "Autentificare în QuaX",
   "@logging_in_quax": {},
-  "logging_in_quax_information": "QuaX funcționează la fel cu orice cont: abonamentele, grupurile și postările salvate sunt păstrate în aplicație. Autentificarea este necesară doar pentru a încărca conținut de pe 𝕏, nu pentru a aprecia sau a redistribui.\n\nPuteți adăuga mai multe conturi. QuaX alege atunci unul la întâmplare pentru fiecare cerere, ceea ce reduce erorile cauzate de prea multe cereri.",
+  "logging_in_quax_information": "QuaX funcționează la fel cu orice cont: abonamentele, grupurile și postările salvate sunt păstrate în aplicație. Autentificarea este necesară doar pentru a încărca conținut de pe 𝕏.\n\nPuteți adăuga mai multe conturi. QuaX alege atunci unul la întâmplare pentru fiecare cerere, ceea ce reduce erorile cauzate de prea multe cereri.",
   "@logging_in_quax_information": {},
   "login": "Autentificare",
   "@login": {},

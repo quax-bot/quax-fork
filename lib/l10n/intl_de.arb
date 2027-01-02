@@ -433,7 +433,7 @@
   "@log_out": {},
   "logging_in_quax": "Anmeldung bei QuaX",
   "@logging_in_quax": {},
-  "logging_in_quax_information": "QuaX funktioniert mit jedem Konto gleich: Deine Abos, Gruppen und gespeicherten Posts liegen in der App. Die Anmeldung ist nur nötig, um Inhalte von 𝕏 zu laden, nicht zum Liken oder Reposten.\n\nDu kannst mehrere Konten hinzufügen. QuaX wählt dann für jede Anfrage zufällig eines aus, was Fehler wegen zu vieler Anfragen verringert.",
+  "logging_in_quax_information": "QuaX funktioniert mit jedem Konto gleich: Deine Abos, Gruppen und gespeicherten Posts liegen in der App. Die Anmeldung ist nur nötig, um Inhalte von 𝕏 zu laden.\n\nDu kannst mehrere Konten hinzufügen. QuaX wählt dann für jede Anfrage zufällig eines aus, was Fehler wegen zu vieler Anfragen verringert.",
   "@logging_in_quax_information": {},
   "login": "Anmelden",
   "@login": {},

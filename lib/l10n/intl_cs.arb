@@ -433,7 +433,7 @@
   "@log_out": {},
   "logging_in_quax": "Přihlašování do QuaX",
   "@logging_in_quax": {},
-  "logging_in_quax_information": "QuaX funguje stejně s jakýmkoli účtem: vaše odběry, skupiny a uložené příspěvky zůstávají v aplikaci. Přihlášení je potřeba jen k načítání obsahu z 𝕏, ne k lajkování ani přeposílání.\n\nMůžete přidat více účtů. QuaX pak pro každý požadavek náhodně vybere jeden z nich, takže se méně často objevují chyby kvůli příliš mnoha požadavkům.",
+  "logging_in_quax_information": "QuaX funguje stejně s jakýmkoli účtem: vaše odběry, skupiny a uložené příspěvky zůstávají v aplikaci. Přihlášení je potřeba jen k načítání obsahu z 𝕏.\n\nMůžete přidat více účtů. QuaX pak pro každý požadavek náhodně vybere jeden z nich, takže se méně často objevují chyby kvůli příliš mnoha požadavkům.",
   "@logging_in_quax_information": {},
   "login": "Přihlásit se",
   "@login": {},

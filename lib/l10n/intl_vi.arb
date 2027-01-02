@@ -433,7 +433,7 @@
   "@log_out": {},
   "logging_in_quax": "Logging in QuaX",
   "@logging_in_quax": {},
-  "logging_in_quax_information": "QuaX hoạt động như nhau với mọi tài khoản: các đăng ký, nhóm và bài viết đã lưu của bạn được lưu trong ứng dụng. Chỉ cần đăng nhập để tải nội dung từ 𝕏, không phải để thích hay đăng lại.\n\nBạn có thể thêm nhiều tài khoản. Khi đó, QuaX chọn ngẫu nhiên một tài khoản cho mỗi yêu cầu, giúp giảm lỗi do gửi quá nhiều yêu cầu.",
+  "logging_in_quax_information": "QuaX hoạt động như nhau với mọi tài khoản: các đăng ký, nhóm và bài viết đã lưu của bạn được lưu trong ứng dụng. Việc đăng nhập chỉ dùng để tải nội dung từ 𝕏.\n\nBạn có thể thêm nhiều tài khoản. Khi đó, QuaX chọn ngẫu nhiên một tài khoản cho mỗi yêu cầu, giúp giảm lỗi do gửi quá nhiều yêu cầu.",
   "@logging_in_quax_information": {},
   "login": "Đăng nhập",
   "@login": {},

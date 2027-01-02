@@ -433,7 +433,7 @@
   "@log_out": {},
   "logging_in_quax": "正在登入 QuaX",
   "@logging_in_quax": {},
-  "logging_in_quax_information": "使用任何帳號，QuaX 的體驗都一樣：您的訂閱、群組和已儲存的貼文都存放在應用程式內。登入只是為了從 𝕏 載入內容，無法用來按讚或轉發。\n\n您可以新增多個帳號。QuaX 會為每個請求隨機選擇一個帳號，從而減少請求過多的錯誤。",
+  "logging_in_quax_information": "使用任何帳號，QuaX 的體驗都一樣：您的訂閱、群組和已儲存的貼文都存放在應用程式內。登入只是為了從 𝕏 載入內容。\n\n您可以新增多個帳號。QuaX 會為每個請求隨機選擇一個帳號，從而減少請求過多的錯誤。",
   "@logging_in_quax_information": {},
   "login": "登入",
   "@login": {},

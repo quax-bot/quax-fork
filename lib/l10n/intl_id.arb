@@ -433,7 +433,7 @@
   "@log_out": {},
   "logging_in_quax": "Masuk ke QuaX",
   "@logging_in_quax": {},
-  "logging_in_quax_information": "QuaX bekerja sama saja dengan akun apa pun: langganan, grup, dan postingan tersimpan Anda disimpan di aplikasi. Login hanya diperlukan untuk memuat konten dari 𝕏, bukan untuk menyukai atau memposting ulang.\n\nAnda dapat menambahkan beberapa akun. QuaX lalu memilih salah satunya secara acak untuk setiap permintaan, sehingga kesalahan akibat terlalu banyak permintaan berkurang.",
+  "logging_in_quax_information": "QuaX bekerja sama saja dengan akun apa pun: langganan, grup, dan postingan tersimpan Anda disimpan di aplikasi. Login hanya diperlukan untuk memuat konten dari 𝕏.\n\nAnda dapat menambahkan beberapa akun. QuaX lalu memilih salah satunya secara acak untuk setiap permintaan, sehingga kesalahan akibat terlalu banyak permintaan berkurang.",
   "@logging_in_quax_information": {},
   "login": "Masuk",
   "@login": {},

@@ -433,7 +433,7 @@
   "@log_out": {},
   "logging_in_quax": "Logowanie do QuaX",
   "@logging_in_quax": {},
-  "logging_in_quax_information": "QuaX działa tak samo z każdym kontem: Twoje subskrypcje, grupy i zapisane posty są przechowywane w aplikacji. Logowanie jest potrzebne tylko do wczytywania treści z 𝕏, a nie do polubień czy podawania dalej.\n\nMożesz dodać kilka kont. QuaX losuje wtedy jedno z nich dla każdego żądania, co zmniejsza liczbę błędów spowodowanych zbyt wieloma żądaniami.",
+  "logging_in_quax_information": "QuaX działa tak samo z każdym kontem: Twoje subskrypcje, grupy i zapisane posty są przechowywane w aplikacji. Logowanie jest potrzebne tylko do wczytywania treści z 𝕏.\n\nMożesz dodać kilka kont. QuaX losuje wtedy jedno z nich dla każdego żądania, co zmniejsza liczbę błędów spowodowanych zbyt wieloma żądaniami.",
   "@logging_in_quax_information": {},
   "login": "Zaloguj się",
   "@login": {},

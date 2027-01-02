@@ -433,7 +433,7 @@
   "@log_out": {},
   "logging_in_quax": "Fazendo login no QuaX",
   "@logging_in_quax": {},
-  "logging_in_quax_information": "O QuaX funciona da mesma forma com qualquer conta: suas inscrições, grupos e posts salvos ficam no aplicativo. O login só é necessário para carregar conteúdo do 𝕏, não para curtir ou repostar.\n\nVocê pode adicionar várias contas. O QuaX então escolhe uma ao acaso para cada solicitação, o que reduz os erros por excesso de solicitações.",
+  "logging_in_quax_information": "O QuaX funciona da mesma forma com qualquer conta: suas inscrições, grupos e posts salvos ficam no aplicativo. O login só é necessário para carregar conteúdo do 𝕏.\n\nVocê pode adicionar várias contas. O QuaX então escolhe uma ao acaso para cada solicitação, o que reduz os erros por excesso de solicitações.",
   "@logging_in_quax_information": {},
   "login": "Entrar",
   "@login": {},

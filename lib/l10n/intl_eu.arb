@@ -433,7 +433,7 @@
   "@log_out": {},
   "logging_in_quax": "QuaX-en saioa hasten",
   "@logging_in_quax": {},
-  "logging_in_quax_information": "QuaX-ek berdin funtzionatzen du edozein konturekin: zure harpidetzak, taldeak eta gordetako argitalpenak aplikazioan gordetzen dira. Saioa hastea 𝕏-eko edukia kargatzeko baino ez da behar, ez gogoko egiteko edo birpartekatzeko.\n\nHainbat kontu gehi ditzakezu. Orduan, QuaX-ek bat ausaz aukeratzen du eskaera bakoitzerako, eta horrek eskaera gehiegi egiteagatiko erroreak gutxitzen ditu.",
+  "logging_in_quax_information": "QuaX-ek berdin funtzionatzen du edozein konturekin: zure harpidetzak, taldeak eta gordetako argitalpenak aplikazioan gordetzen dira. Saioa hastea 𝕏-eko edukia kargatzeko baino ez da behar.\n\nHainbat kontu gehi ditzakezu. Orduan, QuaX-ek bat ausaz aukeratzen du eskaera bakoitzerako, eta horrek eskaera gehiegi egiteagatiko erroreak gutxitzen ditu.",
   "@logging_in_quax_information": {},
   "login": "Hasi saioa",
   "@login": {},

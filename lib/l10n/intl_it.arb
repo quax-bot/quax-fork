@@ -433,7 +433,7 @@
   "@log_out": {},
   "logging_in_quax": "Accesso a QuaX",
   "@logging_in_quax": {},
-  "logging_in_quax_information": "QuaX funziona allo stesso modo con qualsiasi account: le tue iscrizioni, i gruppi e i post salvati restano nell'app. L'accesso serve solo a caricare i contenuti da 𝕏, non a mettere mi piace o a ripubblicare.\n\nPuoi aggiungere più account. QuaX ne sceglie uno a caso per ogni richiesta, riducendo gli errori dovuti alle troppe richieste.",
+  "logging_in_quax_information": "QuaX funziona allo stesso modo con qualsiasi account: le tue iscrizioni, i gruppi e i post salvati restano nell'app. L'accesso serve solo a caricare i contenuti da 𝕏.\n\nPuoi aggiungere più account. QuaX ne sceglie uno a caso per ogni richiesta, riducendo gli errori dovuti alle troppe richieste.",
   "@logging_in_quax_information": {},
   "login": "Accedi",
   "@login": {},

@@ -433,7 +433,7 @@
   "@log_out": {},
   "logging_in_quax": "正在登录QuaX",
   "@logging_in_quax": {},
-  "logging_in_quax_information": "使用任何账户，QuaX 的体验都一样：你的订阅、分组和保存的帖子都存储在应用内。登录只是为了从 𝕏 加载内容，不能用来点赞或转发。\n\n你可以添加多个账户。QuaX 会为每个请求随机选择一个账户，从而减少请求过多的错误。",
+  "logging_in_quax_information": "使用任何账户，QuaX 的体验都一样：你的订阅、分组和保存的帖子都存储在应用内。登录只是为了从 𝕏 加载内容。\n\n你可以添加多个账户。QuaX 会为每个请求随机选择一个账户，从而减少请求过多的错误。",
   "@logging_in_quax_information": {},
   "login": "登录",
   "@login": {},

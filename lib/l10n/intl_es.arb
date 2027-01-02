@@ -433,7 +433,7 @@
   "@log_out": {},
   "logging_in_quax": "Iniciando sesión en QuaX",
   "@logging_in_quax": {},
-  "logging_in_quax_information": "QuaX funciona igual con cualquier cuenta: tus suscripciones, grupos y publicaciones guardadas se almacenan en la aplicación. Iniciar sesión solo hace falta para cargar contenido de 𝕏, no para dar me gusta ni republicar.\n\nPuedes añadir varias cuentas. QuaX elegirá una al azar para cada solicitud, lo que reduce los errores por exceso de solicitudes.",
+  "logging_in_quax_information": "QuaX funciona igual con cualquier cuenta: tus suscripciones, grupos y publicaciones guardadas se almacenan en la aplicación. Iniciar sesión solo hace falta para cargar contenido de 𝕏.\n\nPuedes añadir varias cuentas. QuaX elegirá una al azar para cada solicitud, lo que reduce los errores por exceso de solicitudes.",
   "@logging_in_quax_information": {},
   "login": "Iniciar sesión",
   "@login": {},

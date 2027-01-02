@@ -573,7 +573,7 @@
   },
   "logging_in_quax": "Logging in QuaX",
   "@logging_in_quax": {},
-  "logging_in_quax_information": "QuaX works the same with any account: your subscriptions, groups and saved posts are stored in the app. Logging in is only needed to load content from 𝕏, not to like or repost.\n\nYou can add several accounts. QuaX then picks one at random for each request, which reduces \"Too many requests\" errors.",
+  "logging_in_quax_information": "QuaX works the same with any account: your subscriptions, groups and saved posts are stored in the app. Logging in is only needed to load content from 𝕏.\n\nYou can add several accounts. QuaX then picks one at random for each request, which reduces \"Too many requests\" errors.",
   "@logging_in_quax_information": {},
   "login": "Login",
   "@login": {},

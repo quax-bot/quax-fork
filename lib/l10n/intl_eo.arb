@@ -433,7 +433,7 @@
   "@log_out": {},
   "logging_in_quax": "Ensalutante al QuaX",
   "@logging_in_quax": {},
-  "logging_in_quax_information": "QuaX funkcias same per iu ajn konto: viaj abonoj, grupoj kaj konservitaj afiŝoj restas en la aplikaĵo. Ensaluto necesas nur por ŝargi enhavon el 𝕏, ne por ŝati aŭ reafiŝi.\n\nVi povas aldoni plurajn kontojn. Tiam QuaX hazarde elektas unu por ĉiu peto, kio malpliigas erarojn pro tro multaj petoj.",
+  "logging_in_quax_information": "QuaX funkcias same per iu ajn konto: viaj abonoj, grupoj kaj konservitaj afiŝoj restas en la aplikaĵo. Ensaluto necesas nur por ŝargi enhavon el 𝕏.\n\nVi povas aldoni plurajn kontojn. Tiam QuaX hazarde elektas unu por ĉiu peto, kio malpliigas erarojn pro tro multaj petoj.",
   "@logging_in_quax_information": {},
   "login": "Ensaluti",
   "@login": {},

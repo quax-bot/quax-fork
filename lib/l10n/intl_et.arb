@@ -433,7 +433,7 @@
   "@log_out": {},
   "logging_in_quax": "QuaXi sisselogimine",
   "@logging_in_quax": {},
-  "logging_in_quax_information": "QuaX töötab iga kontoga ühtemoodi: sinu tellimused, grupid ja salvestatud postitused on rakenduses. Sisselogimist on vaja ainult 𝕏-i sisu laadimiseks, mitte meeldivaks märkimiseks ega edasi postitamiseks.\n\nVõid lisada mitu kontot. Siis valib QuaX iga päringu jaoks neist juhuslikult ühe, mis vähendab liiga paljudest päringutest tingitud vigu.",
+  "logging_in_quax_information": "QuaX töötab iga kontoga ühtemoodi: sinu tellimused, grupid ja salvestatud postitused on rakenduses. Sisselogimist on vaja ainult 𝕏-i sisu laadimiseks.\n\nVõid lisada mitu kontot. Siis valib QuaX iga päringu jaoks neist juhuslikult ühe, mis vähendab liiga paljudest päringutest tingitud vigu.",
   "@logging_in_quax_information": {},
   "login": "Logi sisse",
   "@login": {},
