@@ -8,5 +8,8 @@ enum ProfileTab {
   media,
 
   /// The posts of the account the user saved, which come from no network.
-  saved,
+  saved;
+
+  /// Whether its replies show below the posts they answer.
+  bool get hasThreads => this == posts || this == postsAndReplies;
 }

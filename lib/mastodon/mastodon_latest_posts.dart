@@ -27,7 +27,7 @@ class MastodonLatestPosts {
         forFeed: true,
       ),
     );
-    final page = parseMastodonPage(statuses.toList());
+    final page = parseMastodonPage(statuses);
     _known[key] = (count: statuses.firstOrNull?['account']?['statuses_count'] as int?, page: page);
     return page;
   }

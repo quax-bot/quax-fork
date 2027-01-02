@@ -210,6 +210,9 @@ Color shownAccent(AccentColor accent, Brightness brightness) =>
 extension AppColors on ColorScheme {
   Color get warning => brightness == Brightness.dark ? Colors.amber : const Color(0xFF8A5A00);
 
+  /// The logo of a network: the brands allow no other color beside each other.
+  Color get networkLogo => brightness == Brightness.dark ? Colors.white : Colors.black;
+
   /// The heart of a liked post.
   Color get liked => const Color(0xFFFF4D67);
 

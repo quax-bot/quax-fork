@@ -12,6 +12,7 @@ import 'package:quax/network/network_logos.dart';
 import 'package:quax/network/network_search.dart';
 import 'package:quax/network/post_loader.dart';
 import 'package:quax/network/profile_tab.dart';
+import 'package:quax/network/profile_threads.dart';
 import 'package:quax/network/social_network.dart';
 import 'package:quax/network/trend.dart';
 import 'package:quax/post/author.dart';
@@ -39,25 +40,55 @@ class MastodonNetwork extends SocialNetwork {
   Future<Profile> profile(AccountRef account) => Mastodon.getProfile(account);
 
   @override
-  PostLoader profilePosts(Author author, ProfileTab tab) => (cursor) async {
-    final isMediaTab = tab == ProfileTab.media || tab == ProfileTab.photos;
+  PostLoader profilePosts(Author author, ProfileTab tab) => tab.hasThreads
+      ? profileThreads((cursor) => _postsInContext(author, tab, cursor))
+      : (cursor) async => parseMastodonPage(
+          await Mastodon.getLatestStatuses(
+            author.id,
+            includeReplies: true,
+            includeReposts: false,
+            onlyMedia: true,
+            cursor: cursor,
+          ),
+        );
+
+  Future<PostsInContext> _postsInContext(Author author, ProfileTab tab, String? cursor) async {
     final (statuses, pinned) = await (
       Mastodon.getLatestStatuses(
         author.id,
-        includeReplies: tab == ProfileTab.postsAndReplies || isMediaTab,
-        includeReposts: !isMediaTab,
-        onlyMedia: isMediaTab,
+        includeReplies: tab == ProfileTab.postsAndReplies,
+        includeReposts: true,
         cursor: cursor,
       ),
-      isMediaTab || cursor != null ? Future.value(PostPage.empty) : Mastodon.getPinnedPosts(author.id),
+      cursor != null ? Future.value(PostPage.empty) : Mastodon.getPinnedPosts(author.id),
     ).wait;
-    final latest = parseMastodonPage(statuses.toList());
+    final latest = parseMastodonPage(statuses);
     final pinnedIds = pinned.conversations.map((conversation) => conversation.id).toSet();
-    return PostPage([
+    final page = PostPage([
       ...pinned.conversations,
       ...latest.conversations.where((conversation) => !pinnedIds.contains(conversation.id)),
     ], nextCursor: latest.nextCursor);
-  };
+    return (page: page, above: await _answeredBy(page));
+  }
+
+  /// The posts that the replies of [page] answer, without those it already holds.
+  Future<Map<String, List<Post>>> _answeredBy(PostPage page) async {
+    final posts = page.conversations.expand((conversation) => conversation.posts);
+    final ids = posts.map((post) => post.id).toSet();
+    final answered = {
+      for (final post in posts)
+        if (post.replyTo?.postId case final id? when !ids.contains(id)) post.id: id,
+    };
+    final found = await postsById(answered.values.toSet().toList())
+        // The replies still show without them
+        .onError<Exception>((_, _) => const {});
+    return {
+      for (final MapEntry(key: reply, value: id) in answered.entries) reply: [?found[id]],
+    };
+  }
+
+  @override
+  Future<Map<String, Post>> postsById(List<String> ids) => Mastodon.getPostsByIds(ids);
 
   @override
   PostLoader thread(String id) =>

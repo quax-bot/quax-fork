@@ -77,8 +77,20 @@ ReplyTo? _replyTo(dynamic parent) => parent is Json && parent['uri'] is String
       )
     : null;
 
-/// Reads a post that comes alone, which only tells the id of the one it answers.
-Post parseBlueskyReply(Json post) => parseBlueskyPost(post, replyTo: _replyTo(post['record']?['reply']?['parent']));
+/// Reads the posts a feed sends with each reply, by the id of the reply: the start of its thread, and the one it answers.
+Map<String, List<Post>> parseBlueskyContext(Json body) => {
+  for (final item in jsonObjects(body['feed']))
+    if (item['reply'] case {'root': final root, 'parent': final parent})
+      if (item['post']?['uri'] case final String id)
+        id: [
+          for (final post in [root, parent])
+            // A deleted post has no record
+            if (post is Json && post['record'] is Json) _parsePostAbove(post),
+        ],
+};
+
+/// Such a post only tells the id of the one it answers itself.
+Post _parsePostAbove(Json post) => parseBlueskyPost(post, replyTo: _replyTo(post['record']['reply']?['parent']));
 
 /// Reads a page of a feed, whose items are posts and reposts.
 PostPage parseBlueskyFeed(Json body) => PostPage(

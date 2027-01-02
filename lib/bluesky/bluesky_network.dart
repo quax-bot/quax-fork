@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:quax/bluesky/bluesky_account.dart';
 import 'package:quax/bluesky/bluesky_account_row.dart';
-import 'package:quax/bluesky/bluesky_author_threads.dart';
 import 'package:quax/bluesky/bluesky_client.dart';
 import 'package:quax/bluesky/bluesky_feed_chunk.dart';
 import 'package:quax/bluesky/bluesky_ids.dart';
@@ -17,6 +16,7 @@ import 'package:quax/network/network_logos.dart';
 import 'package:quax/network/network_search.dart';
 import 'package:quax/network/post_loader.dart';
 import 'package:quax/network/profile_tab.dart';
+import 'package:quax/network/profile_threads.dart';
 import 'package:quax/network/social_network.dart';
 import 'package:quax/network/trend.dart';
 import 'package:quax/post/author.dart';
@@ -46,9 +46,9 @@ class BlueskyNetwork extends SocialNetwork {
   Future<Profile> profile(AccountRef account) => Bluesky.getProfile(account.id ?? account.handle ?? '');
 
   @override
-  PostLoader profilePosts(Author author, ProfileTab tab) => tab == ProfileTab.posts
-      ? blueskyAuthorThreads(author.id)
-      : (cursor) => Bluesky.getPosts(author.id, tab, cursor: cursor);
+  PostLoader profilePosts(Author author, ProfileTab tab) => tab.hasThreads
+      ? profileThreads((cursor) => Bluesky.getPosts(author.id, tab, cursor: cursor))
+      : (cursor) async => (await Bluesky.getPosts(author.id, tab, cursor: cursor)).page;
 
   @override
   PostLoader thread(String id) =>

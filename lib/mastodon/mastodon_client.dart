@@ -9,8 +9,10 @@ import 'package:quax/network/server_quota.dart';
 import 'package:quax/network/trend.dart';
 import 'package:quax/post/author.dart';
 import 'package:quax/post/conversation.dart';
+import 'package:quax/post/post.dart';
 import 'package:quax/search/search_query.dart';
 import 'package:quax/utils/app_clock.dart';
+import 'package:quax/utils/iterables.dart';
 import 'package:quax/utils/json.dart';
 import 'package:quax/utils/paging.dart';
 
@@ -82,7 +84,7 @@ class Mastodon {
   static String? _nextPageOf(String? links) => _nextLink.firstMatch(links ?? '')?.group(1);
 
   /// A page of the latest posts of [actor], from the newest to the oldest, as the server sends it.
-  static Future<Iterable<Json>> getLatestStatuses(
+  static Future<List<Json>> getLatestStatuses(
     String actor, {
     required bool includeReplies,
     required bool includeReposts,
@@ -97,12 +99,23 @@ class Mastodon {
       'only_media': '$onlyMedia',
       'max_id': cursor,
     }),
-  );
+  ).toList();
 
   static Future<PostPage> getPinnedPosts(String actor) async => parseMastodonPage(
     await _get('v1/accounts/${mastodonNumber(actor)}/statuses', parameters: {'pinned': 'true'}),
     arePinned: true,
   );
+
+  /// How many posts the server gives at once without an account.
+  static const _maxPosts = 20;
+
+  /// The posts among [ids] the server still has, by id.
+  static Future<Map<String, Post>> getPostsByIds(List<String> ids) async {
+    final found = await Future.wait(
+      ids.slices(_maxPosts).map((ids) => _get('v1/statuses', parameters: {'id[]': ids.map(mastodonNumber).toList()})),
+    );
+    return {for (final post in found.expand(jsonObjects).map(parseMastodonPost)) post.id: post};
+  }
 
   static Future<PostPage> getThread(String id) async {
     final path = 'v1/statuses/${mastodonNumber(id)}';

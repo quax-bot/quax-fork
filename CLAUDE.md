@@ -137,7 +137,7 @@ To add a network:
 - add it to `networks` (`networks.dart`), the only list of them;
 - add its logo to `tool/fonts/generate_logo_font.py`, for its `logo`. It is a trademark: take the official file, and only show it with `NetworkLogo`, in black or white;
 - add its name to the ARB files, and an `intent-filter` for its links to `AndroidManifest.xml`;
-- use `NetworkHttp` for its requests, which gives the errors their cards, and `threadOf()` for its threads.
+- use `NetworkHttp` for its requests, which gives the errors their cards, `threadOf()` for its threads, and `profileThreads()` for the tabs of a profile that hold replies: it puts each one below the posts it answers, from what the network sent with it.
 
 A feed is made of chunks (`network/feed_chunk.dart`), each with its request, its cache and its pages. Each network declares how it refreshes its own in `refresherFor()`, with a `FeedRefresher` (`network/refresh/`):
 - `DirectRefresher`, the default, loads all the chunks of a feed at once when it opens late and on a pull. It suits the networks read without an account;
@@ -153,7 +153,7 @@ Everything is read from one server, `mastodon.social`, whose numbers the ids hol
 
 ### Bluesky (`lib/bluesky/`)
 
-The Bluesky accounts of a feed make one `BlueskyFeedChunk`. It searches their latest posts, 25 accounts at a time, and has a single page. With a Bluesky account, a chunk holds up to 200 accounts and has pages like those of X (`hasPages`). A search leaves the reposts out: they only show on the profiles. On a profile, the answers of an account to itself show below the posts they answer (`blueskyAuthorThreads()`). As it uses no account, it loads when the feed opens late and on a pull, never in a loop.
+The Bluesky accounts of a feed make one `BlueskyFeedChunk`. It searches their latest posts, 25 accounts at a time, and has a single page. With a Bluesky account, a chunk holds up to 200 accounts and has pages like those of X (`hasPages`). A search leaves the reposts out: they only show on the profiles. As it uses no account, it loads when the feed opens late and on a pull, never in a loop.
 
 `BlueskyAccountModel` (`bluesky_account.dart`) holds the optional Bluesky account. It only unlocks the next pages of the searches, sent through the server of the account: the content never depends on what the account follows. The user logs in with an app password, which is not kept: the tokens are in the secure storage, and out of the backups. A session the server ends falls back to the first pages without an account.
 

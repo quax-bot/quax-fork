@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:quax/ui/app_theme.dart';
 
-/// The logo of a network, in black or white: the brands allow no other color beside each other.
+/// The logo of a network, in the color its brand allows.
 class NetworkLogo extends StatelessWidget {
   final IconData logo;
   final double? size;
@@ -12,7 +13,7 @@ class NetworkLogo extends StatelessWidget {
   Widget build(BuildContext context) => Icon(
     logo,
     size: size,
-    color: Theme.of(context).brightness == Brightness.dark ? Colors.white : Colors.black,
+    color: Theme.of(context).colorScheme.networkLogo,
     semanticLabel: semanticLabel,
   );
 }

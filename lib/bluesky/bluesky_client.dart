@@ -6,6 +6,7 @@ import 'package:quax/catcher/exceptions.dart';
 import 'package:quax/network/network_http.dart';
 import 'package:quax/network/network_search.dart';
 import 'package:quax/network/profile_tab.dart';
+import 'package:quax/network/profile_threads.dart';
 import 'package:quax/post/author.dart';
 import 'package:quax/post/conversation.dart';
 import 'package:quax/utils/iterables.dart';
@@ -101,22 +102,16 @@ class Bluesky {
     );
   }
 
-  static Future<PostPage> getPosts(String actor, ProfileTab tab, {String? cursor}) async {
+  static Future<PostsInContext> getPosts(String actor, ProfileTab tab, {String? cursor}) async {
     final filter = switch (tab) {
       ProfileTab.media => 'posts_with_video',
       ProfileTab.photos => 'posts_with_media',
       ProfileTab.postsAndReplies => 'posts_with_replies',
-      ProfileTab.posts || ProfileTab.saved => _postsAndThreads,
+      ProfileTab.posts || ProfileTab.saved => 'posts_and_author_threads',
     };
-    final hasPins = tab == ProfileTab.posts || tab == ProfileTab.postsAndReplies;
-    return parseBlueskyFeed(await _getAuthorFeed(actor, filter, cursor: cursor, includePins: hasPins));
+    final feed = await _getAuthorFeed(actor, filter, cursor: cursor, includePins: tab.hasThreads);
+    return (page: parseBlueskyFeed(feed), above: parseBlueskyContext(feed));
   }
-
-  static const _postsAndThreads = 'posts_and_author_threads';
-
-  /// The posts of [actor] and their answers to themselves, as Bluesky sends them.
-  static Future<Json> getPostsAndThreads(String actor, {String? cursor}) =>
-      _getAuthorFeed(actor, _postsAndThreads, cursor: cursor, includePins: true);
 
   static Future<Json> _getAuthorFeed(
     String actor,
