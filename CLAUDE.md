@@ -135,7 +135,7 @@ Ids are stored in the database, so they never change: `did:…` and `at://…` f
 To add a network:
 - give its ids a prefix no other network has, and implement `SocialNetwork`, with a `FeedChunk` for its feeds;
 - add it to `networks` (`networks.dart`), the only list of them;
-- add its logo to `tool/fonts/generate_logo_font.py`, for its `look`;
+- add its logo to `tool/fonts/generate_logo_font.py`, for its `logo`. It is a trademark: take the official file, and only show it with `NetworkLogo`, in black or white;
 - add its name to the ARB files, and an `intent-filter` for its links to `AndroidManifest.xml`;
 - use `NetworkHttp` for its requests, which gives the errors their cards, and `threadOf()` for its threads.
 

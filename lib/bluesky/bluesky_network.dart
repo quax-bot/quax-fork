@@ -36,7 +36,7 @@ class BlueskyNetwork extends SocialNetwork {
   String nameIn(L10n l10n) => l10n.bluesky;
 
   @override
-  NetworkLook get look => (icon: NetworkLogos.bluesky, color: const Color(0xFF1185FE));
+  IconData get logo => NetworkLogos.bluesky;
 
   @override
   bool owns(String id) => isBlueskyId(id);

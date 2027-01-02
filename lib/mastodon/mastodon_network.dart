@@ -30,7 +30,7 @@ class MastodonNetwork extends SocialNetwork {
   String nameIn(L10n l10n) => l10n.mastodon;
 
   @override
-  NetworkLook get look => (icon: NetworkLogos.mastodon, color: const Color(0xFF7B7DFF));
+  IconData get logo => NetworkLogos.mastodon;
 
   @override
   bool owns(String id) => isMastodonId(id);

@@ -16,9 +16,6 @@ import 'package:quax/post/post.dart';
 import 'package:quax/post/post_text.dart';
 import 'package:quax/utils/paging.dart';
 
-/// The icon that tells the accounts and posts of a network apart.
-typedef NetworkLook = ({IconData icon, Color color});
-
 /// What a feed keeps besides the posts of its accounts.
 typedef FeedOptions = ({bool includeReplies, bool includeReposts});
 
@@ -44,8 +41,8 @@ abstract class SocialNetwork {
 
   String nameIn(L10n l10n);
 
-  /// Null for the network that needs no badge.
-  NetworkLook? get look => null;
+  /// Tells its accounts and posts apart. Null for the network that needs no badge.
+  IconData? get logo => null;
 
   /// Whether [id], of an account or of a post, is one of this network. No other network has such ids.
   bool owns(String id);

@@ -3,13 +3,16 @@ import 'package:material_ui/material_ui.dart';
 import 'package:pref/pref.dart';
 import 'package:quax/constants.dart';
 import 'package:quax/generated/l10n.dart';
+import 'package:quax/network/network_logo.dart';
 import 'package:quax/network/networks.dart';
 import 'package:quax/network/social_network.dart';
 import 'package:quax/ui/list_sheet.dart';
 import 'package:quax/ui/pills.dart';
 
 /// The names of the networks that can be searched, by their keys in the settings.
-Map<String, String> networkNames(L10n l10n) => {for (final network in searchableNetworks) network.key: network.nameIn(l10n)};
+Map<String, String> networkNames(L10n l10n) => {
+  for (final network in searchableNetworks) network.key: network.nameIn(l10n),
+};
 
 /// The network picked on the search page. It starts with the one of the settings, and follows it when it changes.
 class SearchNetworkModel extends Store<SocialNetwork> {
@@ -58,8 +61,8 @@ class SearchNetworkButton extends StatelessWidget {
         tooltip: '${l10n.search_network} $name',
         style: discStyle(context),
         onPressed: () => _pick(context),
-        icon: switch (network.look) {
-          (:final icon, :final color) => Icon(icon, color: color),
+        icon: switch (network.logo) {
+          final logo? => NetworkLogo(logo),
           null => ExcludeSemantics(child: Text(name, style: const TextStyle(fontSize: 17))),
         },
       ),

@@ -2,9 +2,10 @@ import 'package:flutter_triple/flutter_triple.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:quax/bluesky/bluesky_account.dart';
 import 'package:quax/bluesky/bluesky_login_dialog.dart';
-import 'package:quax/bluesky/bluesky_network.dart';
 import 'package:quax/bluesky/bluesky_session.dart';
 import 'package:quax/generated/l10n.dart';
+import 'package:quax/network/network_logo.dart';
+import 'package:quax/network/network_logos.dart';
 import 'package:quax/ui/action_row.dart';
 import 'package:quax/ui/confirm.dart';
 
@@ -19,12 +20,10 @@ class BlueskyAccountRow extends StatelessWidget {
   );
 }
 
-const _network = BlueskyNetwork();
-
 Widget _blueskyDisc(BuildContext context) => CircleAvatar(
   radius: ActionRow.leadingSize / 2,
   backgroundColor: Theme.of(context).colorScheme.surfaceContainerHigh,
-  child: Icon(_network.look.icon, color: _network.look.color),
+  child: const NetworkLogo(NetworkLogos.bluesky),
 );
 
 class _LogInRow extends StatelessWidget {

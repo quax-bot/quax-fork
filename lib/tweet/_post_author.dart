@@ -54,7 +54,7 @@ class AuthorLine extends StatelessWidget {
       style: muted,
       children: [
         // Before the handle, which is cut when the line is too short
-        if (networkOf(post.id) case final network? when !hidden && network.look != null)
+        if (networkOf(post.id) case final network? when !hidden && network.logo != null)
           WidgetSpan(
             alignment: PlaceholderAlignment.middle,
             child: NetworkBadge(network, padding: const EdgeInsetsDirectional.only(end: 4)),
