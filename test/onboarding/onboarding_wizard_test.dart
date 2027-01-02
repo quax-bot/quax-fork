@@ -194,6 +194,8 @@ void main() {
         reason: 'X may suspend the account, so the user should know before picking one');
     expect(find.textContaining('may suspend your account'), findsOneWidget,
         reason: 'The warning should say what the risk is');
+    expect(find.textContaining('import the subscriptions of your main account later'), findsOneWidget,
+        reason: 'Using another account should not feel like losing the subscriptions');
     expectNoPopup();
 
     await tapText(tester, 'Login');
