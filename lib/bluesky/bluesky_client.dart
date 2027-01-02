@@ -106,11 +106,17 @@ class Bluesky {
       ProfileTab.media => 'posts_with_video',
       ProfileTab.photos => 'posts_with_media',
       ProfileTab.postsAndReplies => 'posts_with_replies',
-      ProfileTab.posts || ProfileTab.saved => 'posts_and_author_threads',
+      ProfileTab.posts || ProfileTab.saved => _postsAndThreads,
     };
     final hasPins = tab == ProfileTab.posts || tab == ProfileTab.postsAndReplies;
     return parseBlueskyFeed(await _getAuthorFeed(actor, filter, cursor: cursor, includePins: hasPins));
   }
+
+  static const _postsAndThreads = 'posts_and_author_threads';
+
+  /// The posts of [actor] and their answers to themselves, as Bluesky sends them.
+  static Future<Json> getPostsAndThreads(String actor, {String? cursor}) =>
+      _getAuthorFeed(actor, _postsAndThreads, cursor: cursor, includePins: true);
 
   static Future<Json> _getAuthorFeed(
     String actor,

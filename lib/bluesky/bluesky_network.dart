@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:quax/bluesky/bluesky_account.dart';
 import 'package:quax/bluesky/bluesky_account_row.dart';
+import 'package:quax/bluesky/bluesky_author_threads.dart';
 import 'package:quax/bluesky/bluesky_client.dart';
 import 'package:quax/bluesky/bluesky_feed_chunk.dart';
 import 'package:quax/bluesky/bluesky_ids.dart';
@@ -44,8 +45,9 @@ class BlueskyNetwork extends SocialNetwork {
   Future<Profile> profile(AccountRef account) => Bluesky.getProfile(account.id ?? account.handle ?? '');
 
   @override
-  PostLoader profilePosts(Author author, ProfileTab tab) =>
-      (cursor) => Bluesky.getPosts(author.id, tab, cursor: cursor);
+  PostLoader profilePosts(Author author, ProfileTab tab) => tab == ProfileTab.posts
+      ? blueskyAuthorThreads(author.id)
+      : (cursor) => Bluesky.getPosts(author.id, tab, cursor: cursor);
 
   @override
   PostLoader thread(String id) =>

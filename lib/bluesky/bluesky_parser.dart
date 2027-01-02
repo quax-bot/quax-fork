@@ -77,6 +77,9 @@ ReplyTo? _replyTo(dynamic parent) => parent is Json && parent['uri'] is String
       )
     : null;
 
+/// Reads a post that comes alone, which only tells the id of the one it answers.
+Post parseBlueskyReply(Json post) => parseBlueskyPost(post, replyTo: _replyTo(post['record']?['reply']?['parent']));
+
 /// Reads a page of a feed, whose items are posts and reposts.
 PostPage parseBlueskyFeed(Json body) => PostPage(
   jsonObjects(body['feed']).map(_parseFeedItem).nonNulls.toList(),

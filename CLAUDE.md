@@ -152,7 +152,7 @@ Everything is read from one server, `mastodon.social`, whose numbers the ids hol
 
 ### Bluesky (`lib/bluesky/`)
 
-The Bluesky accounts of a feed make one `BlueskyFeedChunk`. It searches their latest posts, 25 accounts at a time, and has a single page. With a Bluesky account, a chunk holds up to 200 accounts and has pages like those of X (`hasPages`). A search leaves the reposts out: they only show on the profiles. As it uses no account, it loads when the feed opens late and on a pull, never in a loop.
+The Bluesky accounts of a feed make one `BlueskyFeedChunk`. It searches their latest posts, 25 accounts at a time, and has a single page. With a Bluesky account, a chunk holds up to 200 accounts and has pages like those of X (`hasPages`). A search leaves the reposts out: they only show on the profiles. On a profile, the answers of an account to itself show below the posts they answer (`blueskyAuthorThreads()`). As it uses no account, it loads when the feed opens late and on a pull, never in a loop.
 
 `BlueskyAccountModel` (`bluesky_account.dart`) holds the optional Bluesky account. It only unlocks the next pages of the searches, sent through the server of the account: the content never depends on what the account follows. The user logs in with an app password, which is not kept: the tokens are in the secure storage, and out of the backups. A session the server ends falls back to the first pages without an account.
 
