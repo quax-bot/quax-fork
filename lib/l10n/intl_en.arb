@@ -752,7 +752,7 @@
   },
   "onboarding_logged_in_title": "You're logged in",
   "@onboarding_logged_in_title": {},
-  "onboarding_login_details": "How does QuaX use my account?",
+  "onboarding_login_details": "How does QuaX use your account?",
   "@onboarding_login_details": {
     "description": "Title of an expandable section explaining what the X account is used for, and that several can be added"
   },
