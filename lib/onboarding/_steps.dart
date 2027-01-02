@@ -95,6 +95,14 @@ class LoginStep extends StatelessWidget {
       text: Text(l10n.onboarding_login_text),
       content: [
         if (model.error != null) ErrorCard(error: model.error, stackTrace: null, prefix: (l10n) => l10n.login),
+        StatusCard(
+          icon: Icons.warning_amber_rounded,
+          title: l10n.onboarding_login_warning_title,
+          details: l10n.onboarding_login_warning_details,
+          actions: const [],
+          margin: const EdgeInsets.only(bottom: 12),
+          level: StatusLevel.warning,
+        ),
         Card(
           margin: EdgeInsets.zero,
           clipBehavior: Clip.antiAlias,
