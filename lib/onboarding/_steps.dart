@@ -8,6 +8,7 @@ import 'package:quax/onboarding/onboarding_model.dart';
 import 'package:quax/onboarding/_theme_picker.dart';
 import 'package:quax/ui/action_row.dart';
 import 'package:quax/ui/errors.dart';
+import 'package:quax/ui/main_account_warning.dart';
 
 class WelcomeStep extends StatelessWidget {
   final OnboardingModel model;
@@ -95,6 +96,8 @@ class LoginStep extends StatelessWidget {
       text: Text(l10n.onboarding_login_text),
       content: [
         if (model.error != null) ErrorCard(error: model.error, stackTrace: null, prefix: (l10n) => l10n.login),
+        const MainAccountWarning(),
+        const SizedBox(height: 12),
         Card(
           margin: EdgeInsets.zero,
           clipBehavior: Clip.antiAlias,

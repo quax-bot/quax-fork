@@ -12,6 +12,7 @@ import 'package:quax/client/accounts.dart';
 import 'package:quax/client/client.dart';
 import 'package:quax/client/login_webview.dart';
 import 'package:quax/ui/errors.dart';
+import 'package:quax/ui/main_account_warning.dart';
 // ignore: depend_on_referenced_packages
 import 'package:webview_flutter_platform_interface/webview_flutter_platform_interface.dart';
 
@@ -106,7 +107,7 @@ void main() {
   /// Runs [test] on the login page, opened over a page that says "Accounts", with the [cookies] X left there. X answers
   /// [answer] to the request for the profile.
   Future<void> onLoginPage(WidgetTester tester, Future<void> Function(Future<void> Function() reachHome) test,
-      {Map<String, String> cookies = _session, required FutureOr<(int, Map<String, dynamic>)> Function() answer}) async {
+      {Map<String, String> cookies = _session, bool closeDialog = true, required FutureOr<(int, Map<String, dynamic>)> Function() answer}) async {
     final views = _FakeWebViews();
     WebViewPlatform.instance = views;
     tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
@@ -123,14 +124,23 @@ void main() {
                 MaterialPageRoute(builder: (_) => const TwitterLoginWebview()),
               ]));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('OK'));
-      await tester.pumpAndSettle();
+      if (closeDialog) {
+        await tester.tap(find.text('OK'));
+        await tester.pumpAndSettle();
+      }
       await test(() async {
         views.reach(const UrlChange(url: 'https://x.com/home'));
         await _letXAnswer(tester);
       });
     }, () => _xAnswering(answer));
   }
+
+  testWidgets('Should warn against using the main account before the login', (tester) async {
+    await onLoginPage(tester, closeDialog: false, answer: () => (200, _profile), (_) async {
+      expect(find.descendant(of: find.byType(AlertDialog), matching: find.byType(MainAccountWarning)), findsOneWidget,
+          reason: 'X may also suspend an account added after the onboarding');
+    });
+  });
 
   testWidgets('Should save the account and offer to import its subscriptions', (tester) async {
     await onLoginPage(tester, answer: () => (200, _profile), (reachHome) async {

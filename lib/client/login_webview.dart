@@ -11,6 +11,7 @@ import 'package:quax/generated/l10n.dart';
 import 'package:quax/subscriptions/_import.dart' show SubscriptionImportScreen;
 import 'package:quax/ui/confirm.dart';
 import 'package:quax/ui/errors.dart';
+import 'package:quax/ui/main_account_warning.dart';
 import 'package:webview_cookie_manager_plus/webview_cookie_manager_plus.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'package:webview_flutter_android/webview_flutter_android.dart';
@@ -50,7 +51,13 @@ class _TwitterLoginWebviewState extends State<TwitterLoginWebview> {
         context: context,
         builder: (context) => AlertDialog(
           title: Text(L10n.of(context).logging_in_quax),
-          content: Text(L10n.of(context).logging_in_quax_information),
+          scrollable: true,
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: 16,
+            children: [const MainAccountWarning(), Text(L10n.of(context).logging_in_quax_information)],
+          ),
           actions: [
             TextButton(
               onPressed: () {
