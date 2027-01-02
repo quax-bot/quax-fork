@@ -13,6 +13,7 @@ import 'package:quax/network/account_ref.dart';
 import 'package:quax/network/feed_chunk.dart';
 import 'package:quax/network/link_target.dart';
 import 'package:quax/network/network_account.dart';
+import 'package:quax/network/network_logos.dart';
 import 'package:quax/network/network_search.dart';
 import 'package:quax/network/post_loader.dart';
 import 'package:quax/network/profile_tab.dart';
@@ -35,7 +36,7 @@ class BlueskyNetwork extends SocialNetwork {
   String nameIn(L10n l10n) => l10n.bluesky;
 
   @override
-  NetworkLook get look => (icon: Icons.cloud, color: const Color(0xFF1185FE));
+  NetworkLook get look => (icon: NetworkLogos.bluesky, color: const Color(0xFF1185FE));
 
   @override
   bool owns(String id) => isBlueskyId(id);

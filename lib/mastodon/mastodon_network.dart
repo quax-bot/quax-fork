@@ -8,6 +8,7 @@ import 'package:quax/mastodon/mastodon_parser.dart';
 import 'package:quax/network/account_ref.dart';
 import 'package:quax/network/feed_chunk.dart';
 import 'package:quax/network/link_target.dart';
+import 'package:quax/network/network_logos.dart';
 import 'package:quax/network/network_search.dart';
 import 'package:quax/network/post_loader.dart';
 import 'package:quax/network/profile_tab.dart';
@@ -29,7 +30,7 @@ class MastodonNetwork extends SocialNetwork {
   String nameIn(L10n l10n) => l10n.mastodon;
 
   @override
-  NetworkLook get look => (icon: Icons.hub, color: const Color(0xFF7B7DFF));
+  NetworkLook get look => (icon: NetworkLogos.mastodon, color: const Color(0xFF7B7DFF));
 
   @override
   bool owns(String id) => isMastodonId(id);
